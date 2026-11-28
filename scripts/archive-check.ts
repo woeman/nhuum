@@ -25,10 +25,10 @@ export interface CheckInput {
 export interface CheckResult {
   errors: string[];
   warnings: string[];
-  counts: { records: number; murmured: number; clips: number; art: number; dialect: number };
+  counts: { records: number; murmured: number; clips: number; art: number; dialect: number; notices: number; logs: number };
 }
 
-const DATA_FILES = ['records.json', 'murmured.json', 'clips.json', 'art.json', 'dialect.json'] as const;
+const DATA_FILES = ['records.json', 'murmured.json', 'clips.json', 'art.json', 'dialect.json', 'notices.json', 'logs.json'] as const;
 const NOTE_FILES = ['CHANGELOG.md', 'CANON.md'];
 const TIERS = ['texture', 'backbone', 'chain'];
 const RITUALS = ['tribute', 'order', 'conduit'];
@@ -77,6 +77,8 @@ export function checkArchive(input: CheckInput): CheckResult {
   const clips: Array<{ c: StaticClip; at: string }> = [];
   const art: Array<{ a: ArtItem; at: string }> = [];
   const dialect: Array<{ v: DialectVariant; at: string }> = [];
+  let notices = 0;
+  let logs = 0;
   const ids = new Map<string, string>();
   const claim = (id: unknown, at: string) => {
     if (!isStr(id)) return err(at, 'id is missing or not a string');
@@ -159,6 +161,30 @@ export function checkArchive(input: CheckInput): CheckResult {
       if (raw.taps !== undefined && (typeof raw.taps !== 'string' || !TAPS.test(raw.taps))) err(at, 'taps must be digit groups separated by single spaces');
       if (raw.echoes !== undefined && !isStr(raw.echoes)) err(at, 'echoes must be a record id');
       murmured.push({ m: raw as unknown as MurmuredLine, at });
+    });
+
+    (parse('notices.json', 'notices') ?? []).forEach((raw, i) => {
+      const at = `${P}/notices.json[${i}]${isObj(raw) && isStr(raw.id) ? ` ${raw.id}` : ''}`;
+      if (!isObj(raw)) return err(at, 'notice must be an object');
+      claim(raw.id, at);
+      if (!isStr(raw.text)) err(at, 'text is required');
+      else {
+        if (raw.text.length > 160) err(at, `text is ${raw.text.length} characters (max 160)`);
+        lint(at, raw.text, true);
+      }
+      notices++;
+    });
+
+    (parse('logs.json', 'logs') ?? []).forEach((raw, i) => {
+      const at = `${P}/logs.json[${i}]${isObj(raw) && isStr(raw.id) ? ` ${raw.id}` : ''}`;
+      if (!isObj(raw)) return err(at, 'log must be an object');
+      claim(raw.id, at);
+      if (!isStr(raw.title)) err(at, 'title is required');
+      if (!isStrArr(raw.body)) err(at, 'body must be a non-empty array of strings');
+      else for (const t of raw.body) lint(at, t, false);
+      if (isObj(raw.unlock) && (raw.unlock.type === 'sequence' || raw.unlock.type === 'chain')) err(at, 'terminal logs cannot use sequence or chain unlocks');
+      else checkUnlock(raw, at, err);
+      logs++;
     });
 
     (parse('clips.json', 'clips') ?? []).forEach((raw, i) => {
@@ -274,7 +300,7 @@ export function checkArchive(input: CheckInput): CheckResult {
   }
   for (const id of chains.keys()) if (!paid.has(id)) err(`chain ${id}`, 'no record has a chain unlock for this chain (the payoff is missing)');
 
-  return { errors, warnings, counts: { records: records.length, murmured: murmured.length, clips: clips.length, art: art.length, dialect: dialect.length } };
+  return { errors, warnings, counts: { records: records.length, murmured: murmured.length, clips: clips.length, art: art.length, dialect: dialect.length, notices, logs } };
 }
 
 function checkUnlock(raw: Record<string, unknown>, at: string, err: (at: string, msg: string) => void) {

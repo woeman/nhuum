@@ -6,6 +6,7 @@ import { describePlan } from '../core/covenant.ts';
 import { LORE, nextSequenceIn, personalise } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { murmuredFor } from '../content/murmured.ts';
+import { noticeAt } from '../content/notices.ts';
 import { madText } from '../fx/mad.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 import { puzzleKey, puzzleLabel } from '../puzzles/types.ts';
@@ -15,14 +16,15 @@ import { covenantSheet, setupSheet } from '../ui/covenant-sheet.ts';
 import { h } from '../ui/dom.ts';
 import { toast } from '../ui/sheet.ts';
 import { recordSheet } from './archive.ts';
+import { scope } from '../ui/scope.ts';
 
 const STATUS: Record<string, { word: string; line: string }> = {
-  none: { word: 'Unbound', line: 'No rhythm chosen. Every puzzle still counts.' },
-  dormant: { word: 'Unbound', line: 'Casual play. Every first solve still counts toward clearance.' },
+  none: { word: 'Unbound', line: 'No covenant has been made. Tributes still count.' },
+  dormant: { word: 'Unbound', line: 'No covenant is held. Every first answer still counts.' },
   paused: { word: 'Held', line: 'Covenant paused. Nothing is owed.' },
-  stable: { word: 'Contained', line: 'Containment holding. You are keeping your rhythm.' },
-  unstable: { word: 'Unstable', line: 'Containment failing. A puzzle is overdue.' },
-  lapsed: { word: 'Breached', line: 'Your rhythm lapsed. Your records are safe; your next puzzle starts a new streak.' },
+  stable: { word: 'Contained', line: 'Containment holding. The hull is quiet.' },
+  unstable: { word: 'Unstable', line: 'Containment failing. Tribute outstanding.' },
+  lapsed: { word: 'Breached', line: 'The covenant lapsed. Your records are safe. The next tribute begins it again.' },
 };
 
 /**
@@ -58,7 +60,7 @@ function crewCounter(app: App): HTMLElement {
   return b;
 }
 
-/** Where one tap on a ritual's icon goes: its unfinished puzzle, today's if it is today's, else its next unpaid. */
+/** Where one tap on a ritual's icon goes: its unfinished puzzle, today's if it is today's, else its next unanswered. */
 function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']>): { route: Parameters<App['go']>[0]; resume: boolean } {
   const open = Object.values(app.save.sessions)
     .filter((s) => s.key.split(':')[0] === ritualId)
@@ -145,6 +147,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
         inProgress ? "Continue today's puzzle" : "Play today's puzzle",
       ),
     );
+    if (inProgress) hero.append(wipeButton(app, key, "Wipe today's progress"));
   } else {
     const next = app.nextPuzzle(daily.ritual.id, daily.puzzle) ?? app.nextPuzzle(RITUALS[0].id);
     hero.append(h('p', { class: 'hero__note' }, 'Solved. The signal is quiet for now; a new puzzle arrives tomorrow.'));
@@ -162,8 +165,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   screen.append(hero);
 
   // The tribute picker: the three rituals, one tap each, straight into a puzzle.
-  const picker = h('nav', { class: 'picker', 'aria-label': 'Pay a tribute' });
-  picker.append(h('div', { class: 'picker__head' }, h('span', { class: 'eyebrow' }, 'Pay a tribute'), h('a', { class: 'picker__all', href: '#/rituals' }, 'All puzzles')));
+  const picker = h('nav', { class: 'picker', 'aria-label': 'Offer a tribute' });
+  picker.append(h('div', { class: 'picker__head' }, h('span', { class: 'eyebrow' }, 'Offer a tribute'), h('a', { class: 'picker__all', href: '#/rituals' }, 'All puzzles')));
   const row = h('div', { class: 'picker__row' });
   for (const r of RITUALS) {
     const { route, resume } = ritualTarget(app, r.id, daily);
@@ -209,6 +212,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           h('span', { class: 'resume__name' }, `${ritual.name} · ${ritual.standard} · ${puzzleLabel(puzzle)}`),
           h('span', { class: 'resume__go', html: ICONS.play }),
         ),
+        wipeButton(app, s.key, 'Wipe this unfinished puzzle', 'resume__wipe'),
       );
     }
   }
@@ -222,8 +226,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       h(
         'div',
         { class: 'premise__text' },
-        h('p', {}, 'You wake in a sealed room with a headache and no memory. One terminal still works. Through the walls, someone is talking.'),
-        h('p', {}, 'The terminal receives numbers. Every puzzle you solve is paid back as tribute, and recovers a little more of what happened here.'),
+        h('p', {}, 'You woke here. The door does not open. Your head aches and you do not know your name. Through the walls, something is tapping in numbers.'),
+        h('p', {}, 'One terminal still answers. It asks for numbers. Solve what it gives you: each answer is a tribute, and the Constant is appeased by it. While it is appeased, the room stays quiet, and the terminal gives back what it remembers.'),
         !app.save.profile.onboarded ? h('button', { class: 'link', type: 'button', onclick: () => setupSheet(app, () => app.render()) }, 'Choose your callsign (optional)') : '',
       ),
     );
@@ -231,7 +235,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   }
 
   // 3. Everything else, one tap away.
-  const unread = Object.keys(app.save.unlocked).filter((id) => !app.save.read[id]).length;
+  const unread = LORE.filter((r) => app.save.unlocked[r.id] && !app.save.read[r.id]).length;
   // The main story opens one record at the first tribute, then one every third (null: the queue is dry for now).
   const toNext = nextSequenceIn(prog, app.save);
   const tile = (route: 'log' | 'archive', icon: string, label: string, sub: string, badge = '') =>
@@ -258,11 +262,11 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       tile(
         'archive',
         ICONS.archive,
-        'Story records',
-        unread ? `${unread} new` : toNext !== null ? `Next in ${toNext} ${toNext === 1 ? 'solve' : 'solves'}` : 'All recovered',
+        'What the Dark Kept',
+        unread ? `${unread} unread` : toNext !== null ? `Another surfaces in ${toNext} ${toNext === 1 ? 'answer' : 'answers'}` : 'All recovered, for now',
         unread ? String(unread) : '',
       ),
-      tile('log', ICONS.log, 'Your progress', prog.clearance ? `${prog.clearance} solved` : 'Streaks and times'),
+      tile('log', ICONS.log, 'The Measure of You', prog.clearance ? `${prog.clearance} answered · ${prog.rank.name}` : 'How far it reaches'),
     ),
   );
 
@@ -302,21 +306,22 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const hasPlan = !!(cov.plan || cov.pending) && cov.condition !== 'dormant';
   const word = h('div', { class: 'containment__word', id: 'cont-h' });
   madText(word, st.word.toUpperCase());
-  panel.append(h('div', { class: 'containment__label' }, hasPlan ? 'Daily rhythm · containment' : 'Daily rhythm · optional'));
+  panel.append(h('div', { class: 'containment__label' }, hasPlan ? 'Containment · covenant' : 'Containment · optional'));
   const lines = h('div', { class: 'containment__lines' });
   if (!hasPlan) {
     lines.append(
-      h('p', { class: 'containment__title' }, 'Play at your own pace'),
-      h('p', {}, 'If you like a habit, choose how often you want to play and the station keeps your streak. Skip it and every puzzle still counts.'),
+      h('p', { class: 'containment__title' }, 'Unbound'),
+      h('p', {}, 'No covenant has been made. Tributes still count.'),
+      h('p', { class: 'small' }, 'A covenant binds you to a rhythm of tribute: daily, or so many a week. Keep it and containment holds. Break it and the lights go red. Nothing recovered is ever taken back.'),
     );
   } else {
     panel.append(word);
     if (cov.condition === 'unstable' && (cov.deadline || cov.graceStart)) {
       const deadline = cov.deadline;
       lines.append(
-        h('p', { class: 'strong' }, `${cov.arrears} puzzle${cov.arrears === 1 ? '' : 's'} behind your rhythm.`),
-        deadline ? h('p', {}, `Catch up within ${untilText(deadline - now)} to keep your streak (by ${formatDateTime(deadline, tz)}).`) : h('p', {}, 'Grace clock paused.'),
-        h('p', { class: 'small' }, 'Nothing is ever taken away: puzzles, records and progress stay yours.'),
+        h('p', { class: 'strong' }, `${cov.arrears} tribute${cov.arrears === 1 ? '' : 's'} outstanding.`),
+        deadline ? h('p', {}, `Offer tribute within ${untilText(deadline - now)} and containment holds (by ${formatDateTime(deadline, tz)}).`) : h('p', {}, 'Grace clock paused.'),
+        h('p', { class: 'small' }, 'Nothing recovered is ever taken back.'),
       );
       const meter = h('div', {
         class: 'meter meter--grace',
@@ -331,10 +336,10 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     } else lines.append(h('p', {}, st.line));
     if (cov.current && cov.current.need > 0) {
       const c = cov.current;
-      const label = c.kind === 'daily' ? 'Today' : 'This week';
+      const label = c.kind === 'daily' ? 'Owed today' : 'Owed this week';
       const done = c.credited >= c.need;
       lines.append(
-        h('p', { class: done ? 'ok' : '' }, `${label}: ${Math.min(c.credited, c.need)} of ${c.need} puzzle${c.need === 1 ? '' : 's'}${done ? ' done.' : `. Closes in ${untilText(c.end - now)}.`}`),
+        h('p', { class: done ? 'ok' : '' }, `${label}: ${Math.min(c.credited, c.need)} of ${c.need}${done ? '. Received.' : `. The window closes in ${untilText(c.end - now)}.`}`),
       );
       const pips = h('div', { class: 'pips', 'aria-hidden': 'true' });
       for (let k = 0; k < c.need; k++) pips.append(h('span', { class: k < c.credited ? 'on' : '' }));
@@ -350,7 +355,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       { class: 'containment__foot' },
       h('span', {}, hasPlan && cov.plan ? describePlan(cov.plan) : ''),
       cov.streak || cov.best ? h('span', {}, `Streak ${cov.streak} · best ${cov.best}`) : '',
-      h('button', { class: hasPlan ? 'link' : 'btn btn--quiet', type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, hasPlan ? 'Change' : 'Choose a rhythm'),
+      h('button', { class: hasPlan ? 'link' : 'btn btn--quiet', type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, hasPlan ? 'Change' : 'Make a covenant'),
     ),
   );
   if (urgent) hero.after(panel);
@@ -358,7 +363,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
 
   // The quiet strip at the bottom: instruments, then the day's overheard line.
   // One line per local date, the same for everyone (src/content/murmured.ts).
-  screen.append(readout);
+  const sc = scope(app.atmosphere.window);
+  screen.append(h('div', { class: 'instruments' }, sc.el, readout));
   const heard = murmuredFor(daily.key);
   if (heard) {
     screen.append(
@@ -370,6 +376,22 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       ),
     );
   }
+
+  // The notice board: absurd, cryptic, a new one every ten minutes.
+  const board = h('p', { class: 'notice-board' });
+  const drawNotice = () => {
+    const n = noticeAt(Date.now());
+    if (!n || board.dataset.id === n.id) return;
+    board.dataset.id = n.id;
+    const stamp = new Date(Math.floor(Date.now() / 600_000) * 600_000);
+    const at = `${String(stamp.getHours()).padStart(2, '0')}:${String(stamp.getMinutes()).padStart(2, '0')}`;
+    board.classList.remove('notice-board--on');
+    board.replaceChildren(h('span', { class: 'notice-board__tag' }, `Notice board · ${at}`), h('span', { class: 'notice-board__line' }, n.text));
+    requestAnimationFrame(() => board.classList.add('notice-board--on'));
+  };
+  drawNotice();
+  screen.append(board);
+  const noticeTimer = window.setInterval(drawNotice, 30_000);
 
   // Someone else at the terminal: after a long idle, a line appears (not during a puzzle).
   let idle = 0;
@@ -394,6 +416,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   return () => {
     clearInterval(idleTimer);
     clearInterval(readTimer);
+    sc.stop();
+    clearInterval(noticeTimer);
     window.removeEventListener('pointerdown', bump);
     window.removeEventListener('keydown', bump);
   };
@@ -433,4 +457,29 @@ function commsArt(): HTMLElement | string {
   if (!img) return '';
   img.alt = '';
   return h('span', { class: 'transmission__thumb', 'aria-hidden': 'true' }, img);
+}
+
+/** Wipes an unfinished puzzle's progress. The first tap asks; the second wipes. Tributes already offered are untouched. */
+function wipeButton(app: App, key: string, label: string, cls = 'hero__wipe'): HTMLElement {
+  let armed = 0;
+  const b = h('button', { class: `link ${cls}`, type: 'button' }, label) as HTMLButtonElement;
+  b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!armed) {
+      b.textContent = 'Tap again to wipe it. The answers so far will be lost.';
+      b.classList.add('link--armed');
+      armed = window.setTimeout(() => {
+        armed = 0;
+        b.textContent = label;
+        b.classList.remove('link--armed');
+      }, 4000);
+      return;
+    }
+    clearTimeout(armed);
+    delete app.save.sessions[key];
+    app.persist();
+    toast('Wiped. The terminal has forgotten it. Mostly.', 3500);
+    app.render();
+  });
+  return b;
 }

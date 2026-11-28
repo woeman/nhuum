@@ -22,9 +22,9 @@
   --ok: #8fbf8f;
 
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  /* Headings, labels and archive text: a terminal / OCR mono (Share Tech Mono).
+  /* Headings, labels and archive text: a 1970s typewriter face (Courier Prime).
      Phosphor instruments keep VT323. Puzzle boards and controls stay in Plex. */
-  --font-term: 'Share Tech Mono', 'OCR A Std', var(--font-mono);
+  --font-term: 'Courier Prime', 'Courier New', var(--font-mono);
   --font-head: var(--font-term);
   --font-type: var(--font-term);
   --font-crt: 'VT323', var(--font-mono);

@@ -226,7 +226,7 @@ function sealedRow(rec: ArchiveRecord, hint: string): HTMLElement {
 
 export function archiveScreen(app: App, el: HTMLElement, open?: string): () => void {
   const screen = h('div', { class: 'screen archive' });
-  const title = madText(h('h1', { class: 'page-title' }), 'Archive');
+  const title = madText(h('h1', { class: 'page-title' }), 'What the Dark Kept');
   screen.append(h('header', { class: 'topbar topbar--plain' }, title, h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })));
   const recovered = RECORDS.filter((r) => app.save.unlocked[r.id]);
   const found = recovered.length;

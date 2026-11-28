@@ -13,6 +13,7 @@ import { puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.t
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
 import { openSheet, toast } from '../ui/sheet.ts';
+import { firstRite } from '../ui/first-rite.ts';
 import { recordSheet } from './archive.ts';
 
 const newId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `s${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`);
@@ -21,7 +22,7 @@ const ALLOCATION_TEXT: Record<CompletionResult['allocation'], string> = {
   current: 'Tribute accepted toward your covenant.',
   'catch-up': 'Tribute accepted. An outstanding obligation has been settled.',
   extra: 'Tribute accepted. Nothing was owed; it still counts toward clearance.',
-  practice: 'Practice. You have paid this tribute before, so this solve does not count again.',
+  practice: 'Practice. This tribute was already offered, so this answer does not count again.',
 };
 
 export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { name: 'play' }>): () => void {
@@ -84,7 +85,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   actions.append(hintBtn, legendBtn, helpBtn, restartBtn);
   if (app.settings.numerals === 'translated') legendBtn.hidden = true;
   screen.append(header, legend, boardWrap, actions, status);
-  if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: you have already paid this tribute. Solving it again will not count twice.'), boardWrap);
+  if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: this tribute was already offered. Answering it again will not count twice.'), boardWrap);
   el.append(screen);
 
   const persist = () => {
@@ -205,6 +206,9 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     else app.go({ name: 'terminal' }, true);
   }
 
+  // The first time a ritual is opened, the terminal teaches it.
+  const riteTimer = alreadyPaid ? 0 : window.setTimeout(() => firstRite(app, ritual), 350);
+
   let resultsTimer = 0;
   function solved() {
     if (finished) return;
@@ -221,6 +225,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   return () => {
     // Leaving before the results panel appears must not leave it to open over the next screen.
     clearTimeout(resultsTimer);
+    clearTimeout(riteTimer);
     persist();
     board.destroy();
     clearInterval(timer);
@@ -249,7 +254,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   stat('Clearance', res.allocation === 'practice' ? String(app.progress.clearance) : `${res.before.clearance} → ${app.progress.clearance}`);
   if (app.covenant.plan && (app.covenant.plan.kind === 'daily' || app.covenant.plan.kind === 'weekly')) stat('Streak', String(app.covenant.streak));
   const bound = app.covenant.plan?.kind === 'daily' || app.covenant.plan?.kind === 'weekly';
-  const allocText = res.allocation === 'extra' && !bound ? 'Tribute paid. It counts toward clearance; make a covenant any time to keep a streak.' : ALLOCATION_TEXT[res.allocation];
+  const allocText = res.allocation === 'extra' && !bound ? 'Tribute received. It counts toward clearance; make a covenant any time to keep a streak.' : ALLOCATION_TEXT[res.allocation];
   body.append(stats, h('p', { class: 'complete__alloc' }, allocText));
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
   if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach: ${app.progress.stageName}.`));

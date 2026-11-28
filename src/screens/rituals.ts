@@ -35,7 +35,7 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
         'div',
         { class: 'ritual-card__head' },
         h('div', { class: 'ritual-card__art', html: RITUAL_ART[r.id] ?? '' }),
-        h('div', {}, h('h2', { id: `rh-${r.id}` }, r.name), h('p', { class: 'sub' }, r.standard), h('p', { class: 'small' }, `${solvedCount} of ${r.puzzles.length} paid`)),
+        h('div', {}, h('h2', { id: `rh-${r.id}` }, r.name), h('p', { class: 'sub' }, r.standard), h('p', { class: 'small' }, `${solvedCount} of ${r.puzzles.length} answered`)),
       ),
       h('p', { class: 'ritual-card__summary' }, r.summary),
     );
@@ -68,7 +68,7 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
               class: `chip ${solved ? 'chip--solved' : ''} ${session ? 'chip--open' : ''}`,
               type: 'button',
               role: 'listitem',
-              'aria-label': `${r.name} ${diff} ${n}${solved ? ', paid' : session ? ', in progress' : ''}`,
+              'aria-label': `${r.name} ${diff} ${n}${solved ? ', answered' : session ? ', in progress' : ''}`,
               onclick: () => app.go({ name: 'play', ritual: r.id, puzzle: p.id }),
             },
             numeral(n, app.settings.numerals, { variant: 'key' }),
@@ -104,7 +104,7 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
     const start = h(
       'button',
       { class: 'btn btn--primary', type: 'button', disabled: !next, onclick: () => next && app.go({ name: 'play', ritual: r.id, puzzle: next.puzzle.id }) },
-      next ? 'Next unpaid' : 'All paid',
+      next ? 'Next unanswered' : 'All answered',
     );
     card.append(tabs, note, grid, h('div', { class: 'row' }, start));
     draw();

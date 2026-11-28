@@ -90,3 +90,16 @@ Canon lives in `docs/lore-bible.md`; every record and Murmured line is checked a
 - **The terminal assistant:** a neutral system voice, never confirmed compromised; small deniable tells from Movement 3.
 - **Crew counter:** your section's roster. 37 in Movements 1–2, 37 with census pending in 3, 38 in 4. Tapping shows one roster line.
 - **Look:** Share Tech Mono for headings, labels and archive; boards keep Plex Mono. The Conduit path is dim copper. Hollow (0) is now a tall narrow oval so it can't be mistaken for the Eye (5) at phone size. The home premise mentions only the room, the terminal and the voices; the exterior image is gone from it. Archive filter chips appear only once their first record is recovered, and the archive never shows a total.
+
+## Overnight batch (Nov 28, evening)
+
+- **Type:** Courier Prime (typewriter) replaces Share Tech Mono for headings, labels and archive text: 1970s station paperwork rather than OCR. Bold for headings. VT323 stays for instruments; boards keep Plex Mono.
+- **Names:** the archive is "What the Dark Kept" and the log is "The Measure of You" (tiles and page titles); the bottom tabs keep Archive and Log for wayfinding. "Pay a tribute" became "Offer a tribute"; "unpaid/paid" became "unanswered/answered/offered/received" everywhere a player reads it. The tagline keeps "paid".
+- **Containment** is back to its covenant wording: "Containment · optional", Unbound, "No covenant has been made. Tributes still count.", "Make a covenant".
+- **Home premise:** cryptic but says what to do: solve what the terminal gives you; each answer is a tribute that appeases the Constant.
+- **Wipe:** "Wipe today's progress" under the hero and on the Unfinished card; two taps, never touches tributes already offered.
+- **Notice board:** 50 goofy-cryptic notices, a new one every ten minutes.
+- **Terminal logs:** 35 entries in the Log that unseal with tributes, rituals, behaviour, mastery, fluency and Reach.
+- **Console screen:** the green radar now drops into auto-typing code, falling numbers or surfacing glyphs every half a minute or so, and very rarely (only when idle) one glyph fills it for a breath. A copy of it sits beside the readout on the Terminal so it can be seen on phones. Changes fade over 0.1–0.5 s; nothing strobes. ?window=code|rain|glyphs|stare previews them.
+- **Falling glyphs:** a very faint fall of tiny glyphs over the window, behind every panel; off during puzzles, with reduced motion and with Minimal atmosphere; half density when Subdued.
+- **First-run lessons:** the first time each ritual is opened, a short in-world note with a tiny worked example, the rules and the controls.

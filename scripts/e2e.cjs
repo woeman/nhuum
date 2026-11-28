@@ -16,6 +16,15 @@ const shots = process.argv[3];
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
+  // The first visit to each ritual opens the terminal's lesson; close it with Begin.
+  const rite = async (expect) => {
+    const found = await p.waitForSelector('.sheet--howto', { timeout: 2000 }).catch(() => null);
+    if (expect) assert.ok(found, 'first-run lesson shown');
+    if (found) {
+      await p.click('.sheet--howto .first-rite__go');
+      await p.waitForSelector('.sheet--howto', { state: 'detached' });
+    }
+  };
   const snap = async (name) => shots && p.screenshot({ path: `${shots}/e2e-${name}.png` });
 
   // 1. First visit: the featured tribute is an easy Kakuro.
@@ -26,6 +35,7 @@ const shots = process.argv[3];
   assert.match(feat, /Easy/, 'first featured tribute should be easy');
   await p.click('.hero .btn--primary');
   await p.waitForSelector('.board--kakuro');
+  await rite(true);
   const hash = await p.evaluate(() => location.hash);
   const pid = hash.split('/')[3].split('?')[0];
   const kp = tribute.puzzles.find((x) => x.id === pid);
@@ -68,6 +78,7 @@ const shots = process.argv[3];
   const cp = conduit.puzzles.find((x) => x.id === 'conduit-e001');
   await p.goto(base + '#/play/conduit/conduit-e001');
   await p.waitForSelector('.board--conduit');
+  await rite(true);
   await p.waitForTimeout(400);
   const box = await p.locator('.board--conduit').boundingBox();
   const at = (i) => ({ x: box.x + ((i % cp.cols) + 0.5) * (box.width / cp.cols), y: box.y + (Math.floor(i / cp.cols) + 0.5) * (box.height / cp.rows) });
@@ -88,6 +99,7 @@ const shots = process.argv[3];
   const sp = order.puzzles.find((x) => x.id === 'order-e001');
   await p.goto(base + '#/play/order/order-e001');
   await p.waitForSelector('.board--entry');
+  await rite(true);
   const empties = [...sp.givens].map((c, i) => (c === '0' ? i : -1)).filter((i) => i >= 0);
   await p.click(`.board [data-i="${empties[0]}"]`);
   await p.keyboard.press(sp.solution[empties[0]]);

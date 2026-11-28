@@ -126,3 +126,10 @@ Each variant carries all ten values, each once, with non-empty SVG path data (`d
 - The Archive lede counts only what is recovered ("41 records recovered."), never "of N". The necropolis has no knowable size.
 - Sealed rows show under All only, never under a kind chip, with a fixed-width bar for the title, so a sealed record reveals neither its kind nor its length: at most the next three main-story records; the nearest record for each rule the player can see coming (a ritual, a difficulty, Dual or Native numerals, reach); a chain's payoff once one of its steps is recovered ("4 of 15 recovered"). Condition, behaviour and mastery records are not listed: one quiet line, "Some records are sealed by circumstance.", stands for all of them.
 - Recovered chain steps show "n of m".
+
+## Notices and terminal logs (added Nov 28)
+
+Two more optional package files:
+
+- `notices.json` — `{ "notices": [{ "id", "text" }] }`. The home screen's notice board: absurd, cryptic station notices (max 160 characters), one at a time, changing every ten minutes (`src/content/notices.ts`). Same notice for everyone in the same ten minutes. Goofy is welcome; explaining is not. Notices must still pass the canon check (nobody aboard knows the player exists: never mention C-7 as occupied).
+- `logs.json` — `{ "logs": [{ "id", "title", "unlock", "body": [] }] }`. The terminal's own dry log of the one using it, shown in the Log ("The Measure of You"). Any unlock rule except `sequence` and `chain`. Condition, behaviour and mastery logs are never listed while sealed.

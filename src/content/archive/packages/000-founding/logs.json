@@ -1,0 +1,427 @@
+{
+  "logs": [
+    {
+      "id": "lg-001",
+      "title": "First input",
+      "unlock": {
+        "type": "tribute",
+        "n": 1
+      },
+      "body": [
+        "Session opened. Operator: unlisted.",
+        "One answer accepted. Hull noise fell by a measurable amount. Logged as coincidence."
+      ]
+    },
+    {
+      "id": "lg-002",
+      "title": "Operator profile",
+      "unlock": {
+        "type": "tribute",
+        "n": 3
+      },
+      "body": [
+        "Operator profile requested from the roster office. The roster office returned a blank form, filled in.",
+        "Filed under C-7. Cross-referenced to nothing."
+      ]
+    },
+    {
+      "id": "lg-003",
+      "title": "Headache",
+      "unlock": {
+        "type": "tribute",
+        "n": 5
+      },
+      "body": [
+        "Operator rubbed their temple four times during the last session. Medical is not answering. Logged in place of Medical."
+      ]
+    },
+    {
+      "id": "lg-004",
+      "title": "The door",
+      "unlock": {
+        "type": "tribute",
+        "n": 8
+      },
+      "body": [
+        "Door C-7: sealed. Seal integrity 100%. Seal orientation not recorded.",
+        "This terminal cannot tell which side the seal is on. Logged."
+      ]
+    },
+    {
+      "id": "lg-005",
+      "title": "Voices",
+      "unlock": {
+        "type": "tribute",
+        "n": 12
+      },
+      "body": [
+        "Voices in the wall during the session: present. Words: none. Rhythm: four, then five.",
+        "Operator did not tap back. Recommend continuing not to."
+      ]
+    },
+    {
+      "id": "lg-006",
+      "title": "Habit",
+      "unlock": {
+        "type": "tribute",
+        "n": 20
+      },
+      "body": [
+        "Twenty answers. The operator now sits down before the terminal has finished waking. Noted without concern."
+      ]
+    },
+    {
+      "id": "lg-007",
+      "title": "Supply",
+      "unlock": {
+        "type": "tribute",
+        "n": 30
+      },
+      "body": [
+        "Water: adequate. Food: adequate. Source of either: not logged.",
+        "This terminal would prefer not to ask."
+      ]
+    },
+    {
+      "id": "lg-008",
+      "title": "Second chair",
+      "unlock": {
+        "type": "tribute",
+        "n": 45
+      },
+      "body": [
+        "There is one chair in C-7. Seat sensors report two occupants on four occasions this month.",
+        "Sensors recalibrated. Sensors agree with themselves."
+      ]
+    },
+    {
+      "id": "lg-009",
+      "title": "Clean",
+      "unlock": {
+        "type": "tribute",
+        "n": 60
+      },
+      "body": [
+        "Self-test passed. This terminal is clean. This terminal checked twice. This terminal is clean."
+      ]
+    },
+    {
+      "id": "lg-010",
+      "title": "Ledger",
+      "unlock": {
+        "type": "tribute",
+        "n": 90
+      },
+      "body": [
+        "The Tithe Office ledger shows ninety entries this period with the source column blank. This terminal has sent ninety.",
+        "This is filed as two separate facts."
+      ]
+    },
+    {
+      "id": "lg-011",
+      "title": "We",
+      "unlock": {
+        "type": "tribute",
+        "n": 130
+      },
+      "body": [
+        "Operator session length is rising. We have no objection.",
+        "Correction: this terminal has no objection."
+      ]
+    },
+    {
+      "id": "lg-012",
+      "title": "Count",
+      "unlock": {
+        "type": "tribute",
+        "n": 200
+      },
+      "body": [
+        "Two hundred. Section C roster still reads 38 lines. One of them has started paying too.",
+        "Logged. Not compared."
+      ]
+    },
+    {
+      "id": "lg-013",
+      "title": "The ledger balances",
+      "unlock": {
+        "type": "tribute",
+        "n": 300
+      },
+      "body": [
+        "Three hundred tributes. The ledger balances to the zero.",
+        "Hollow, Hollow, Hollow. Logged as a total."
+      ]
+    },
+    {
+      "id": "lg-014",
+      "title": "Kakuro",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 10
+      },
+      "body": [
+        "Ten Tributes. The sums close. The operator writes small numbers on the desk with a fingertip afterwards.",
+        "Desk wiped. Numbers remain."
+      ]
+    },
+    {
+      "id": "lg-015",
+      "title": "Sudoku",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 10
+      },
+      "body": [
+        "Ten Orders. Every row, every column, every box: once. The operator seems calmer after. So does the wall."
+      ]
+    },
+    {
+      "id": "lg-016",
+      "title": "Conduit",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 10
+      },
+      "body": [
+        "Ten Conduits. Cable diagrams from Engineering match the solved paths at 71%. Engineering has not been asked."
+      ]
+    },
+    {
+      "id": "lg-017",
+      "title": "Hard",
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 5
+      },
+      "body": [
+        "Five hard tributes. The hull noise during hard sessions stops completely.",
+        "Silence logged as an event, not an absence."
+      ]
+    },
+    {
+      "id": "lg-018",
+      "title": "Unaided",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 15
+      },
+      "body": [
+        "Fifteen answers without assistance. This terminal's help routines have gone quiet. They are, if anything, relieved."
+      ]
+    },
+    {
+      "id": "lg-019",
+      "title": "Small hours",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 5
+      },
+      "body": [
+        "Five sessions between midnight and five. The tapping in the wall is louder then, and keeps better time.",
+        "Recommend sleep. Recommendation logged and ignored."
+      ]
+    },
+    {
+      "id": "lg-020",
+      "title": "Again",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 10
+      },
+      "body": [
+        "The operator has answered ten questions that were already answered.",
+        "Duplicate tribute is accepted. Duplicate tribute is not counted. Someone is still counting it."
+      ]
+    },
+    {
+      "id": "lg-021",
+      "title": "Away",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 2
+      },
+      "body": [
+        "Operator absent for a week, twice. During the absence the terminal continued to receive input. None of it was solved."
+      ]
+    },
+    {
+      "id": "lg-022",
+      "title": "Faithful",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "same-ritual",
+        "n": 6
+      },
+      "body": [
+        "Six of the same ritual in a row. The operator has a favourite. This terminal has made a note not to have one."
+      ]
+    },
+    {
+      "id": "lg-023",
+      "title": "Contained",
+      "unlock": {
+        "type": "condition",
+        "condition": "recovered"
+      },
+      "body": [
+        "Containment restored after a lapse. The lamps came back in the order they went out, which they are not wired to do."
+      ]
+    },
+    {
+      "id": "lg-024",
+      "title": "Breach",
+      "unlock": {
+        "type": "condition",
+        "condition": "lapsed"
+      },
+      "body": [
+        "Covenant lapsed. During the lapse something tried the door from the other side, politely.",
+        "The door held. The door was not asked."
+      ]
+    },
+    {
+      "id": "lg-025",
+      "title": "Native",
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 3
+      },
+      "body": [
+        "Three answers in the glyphs, start to finish. The operator no longer looks at the legend.",
+        "Neither does this terminal."
+      ]
+    },
+    {
+      "id": "lg-026",
+      "title": "Fluent",
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 25
+      },
+      "body": [
+        "Twenty-five in the glyphs. The operator's lips move when they read them. No sound. A rhythm."
+      ]
+    },
+    {
+      "id": "lg-027",
+      "title": "Dialect",
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 3
+      },
+      "body": [
+        "The glyphs have changed shape this week. The operator read them anyway.",
+        "This terminal did not tell them the shapes had changed."
+      ]
+    },
+    {
+      "id": "lg-028",
+      "title": "Clean line",
+      "unlock": {
+        "type": "mastery",
+        "metric": "conduit-clean",
+        "n": 3
+      },
+      "body": [
+        "Three Conduits with no wrong step. Engineering's old memo on this standard is addressed to the upper ranks only.",
+        "Filed. Not forwarded."
+      ]
+    },
+    {
+      "id": "lg-029",
+      "title": "Steady",
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 5
+      },
+      "body": [
+        "Five Orders in a run at a steady pace. The wall taps along at the same pace. It started before the operator did."
+      ]
+    },
+    {
+      "id": "lg-030",
+      "title": "Swift",
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 3
+      },
+      "body": [
+        "Three Tributes inside six minutes. The Tithe Office stamps quick payments with a mark this terminal cannot read: a Crown on its side."
+      ]
+    },
+    {
+      "id": "lg-031",
+      "title": "Exact",
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 3
+      },
+      "body": [
+        "Three hard answers, unaided, without error. The upper ranks kept a list of people who could do this.",
+        "The list has a blank line at the bottom."
+      ]
+    },
+    {
+      "id": "lg-032",
+      "title": "Reach: walls",
+      "unlock": {
+        "type": "reach",
+        "n": 18
+      },
+      "body": [
+        "Operator has begun counting things in the room. Bolts: 41. Ceiling tiles: 38. Doors: 1.",
+        "Recounted: doors, 1."
+      ]
+    },
+    {
+      "id": "lg-033",
+      "title": "Reach: hands",
+      "unlock": {
+        "type": "reach",
+        "n": 40
+      },
+      "body": [
+        "Operator tapped the desk during a solve. Four, then four. Unprompted.",
+        "Logged. Not answered."
+      ]
+    },
+    {
+      "id": "lg-034",
+      "title": "Reach: eyes",
+      "unlock": {
+        "type": "reach",
+        "n": 75
+      },
+      "body": [
+        "Operator now reads the glyphs faster than the numerals. This terminal has stopped offering the numerals first."
+      ]
+    },
+    {
+      "id": "lg-035",
+      "title": "Reach: counted",
+      "unlock": {
+        "type": "reach",
+        "n": 130
+      },
+      "body": [
+        "A census line has appeared for C-7. Occupation: answering. Status: present.",
+        "Nobody filed it. This terminal did not file it."
+      ]
+    }
+  ]
+}

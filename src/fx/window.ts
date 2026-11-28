@@ -6,6 +6,7 @@
 // and while the tab is hidden. Without WebGL the painted master is shown still.
 
 import { FRAG, VERT } from './window.glsl.ts';
+import { RadarScreen } from './radar-screen.ts';
 import { Anomalies, TentacleCycle, easeMood, envelope, lighting, type Anomaly } from './window-director.ts';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
@@ -149,6 +150,9 @@ export class WindowScene {
   private dim: number;
   private tentacle = new TentacleCycle();
   private anomalies = new Anomalies();
+  private radar = new RadarScreen();
+  private radarMix: [number, number] = [0, 1];
+  private radarTex: WebGLTexture | null = null;
   private anomaly: Anomaly | null = null;
   private lastInput = 0;
   private approach = 0;
@@ -191,6 +195,7 @@ export class WindowScene {
       this.lastInput = this.clock;
       this.tentacle.touch(this.clock);
       this.anomalies.touch(this.clock);
+      this.radar.director.touch(this.clock);
     };
     for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const) window.addEventListener(ev, touch, { passive: true });
     window.addEventListener('scroll', touch, { passive: true });
@@ -250,6 +255,7 @@ export class WindowScene {
       'uGrain',
       'uGrainOff',
       'uSkyY',
+      'uRadarMix',
     ];
     for (const n of names) this.u[n] = gl.getUniformLocation(p, n);
     this.canvas.addEventListener('webglcontextlost', (e) => {
@@ -280,6 +286,8 @@ export class WindowScene {
     const noise = new Uint8Array(256 * 256 * 4);
     for (let i = 0; i < noise.length; i++) noise[i] = (Math.random() * 256) | 0;
     tex(5, 'tNoise', null, true, noise, 256);
+    tex(6, 'tRadar', this.radar.canvas);
+    this.radarTex = gl.getParameter(gl.TEXTURE_BINDING_2D);
     this.ready = true;
     this.resize();
     this.draw(performance.now());
@@ -373,6 +381,7 @@ export class WindowScene {
     const idle = this.clock - this.lastInput;
     this.tentacle.step(this.clock, dt, idle, this.mood, this.state.stage);
     this.anomaly = this.anomalies.step(this.clock, idle, this.mood);
+    this.radarMix = this.radar.update(this.clock, dt, idle, this.mood);
     if (this.clock - this.savedAt > 10) {
       this.savedAt = this.clock;
       store.set(MOOD_KEY, this.mood.toFixed(3));
@@ -435,10 +444,22 @@ export class WindowScene {
       const p = (this.clock - a.start) / a.dur;
       gl.uniform4f(u.uBlip, 0.86 - p * 0.3, 0.8 - p * 0.24, env, 1);
     } else gl.uniform4f(u.uBlip, 0.74, 0.3, contact * 0.9, 0);
+    // The console screen: the sweep, or whatever it is showing instead.
+    gl.uniform2f(u.uRadarMix, this.radarMix[0], this.radarMix[1]);
+    if (this.radarMix[0] > 0.01 && this.radarTex) {
+      gl.activeTexture(gl.TEXTURE6);
+      gl.bindTexture(gl.TEXTURE_2D, this.radarTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.radar.canvas);
+    }
     gl.uniform1f(u.uDim, this.dim);
     gl.uniform2f(u.uGrainOff, moving ? Math.random() * 256 : 0, moving ? Math.random() * 256 : 0);
     gl.uniform1f(u.uGrain, this.state.intensity >= 1 ? 0.055 : 0.035);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /** The console screen, for the small scope on the Terminal: its canvas, how much it is showing, and the sweep angle. */
+  radarView() {
+    return { canvas: this.radar.canvas, level: this.ready ? this.radarMix[0] : 0, sweep: ((this.clock / 6) * Math.PI * 2) % (Math.PI * 2), moving: this.animated };
   }
 
   /**
@@ -478,7 +499,9 @@ export class WindowScene {
       this.boost = 6;
       what = what.slice(0, -1);
     }
-    if (what === 'tentacle') {
+    if (['code', 'rain', 'glyphs', 'stare'].includes(what)) {
+      this.radar.director.force(what as 'code', this.clock);
+    } else if (what === 'tentacle') {
       this.tentacle = new TentacleCycle(Math.random, this.clock);
       this.lastInput = -100;
     } else {

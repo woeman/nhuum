@@ -8,7 +8,7 @@ import { MURMURED, type MurmuredLine } from './archive/index.ts';
 import { hash } from '../core/rng.ts';
 
 /** FNV-1a with a murmur-style finaliser, so neighbouring dates land far apart. */
-function mix(s: string): number {
+export function mix(s: string): number {
   let h = hash(s);
   h ^= h >>> 16;
   h = Math.imul(h, 0x85ebca6b);

@@ -118,6 +118,26 @@ export interface DialectVariant {
   glyphs: Array<{ value: number; d: string; dots?: Array<[number, number, number]> }>;
 }
 
+/**
+ * A notice from the station's notice board: absurd, cryptic, never explained.
+ * Rotates every few minutes on the Terminal.
+ */
+export interface Notice {
+  id: string;
+  text: string;
+}
+
+/**
+ * A terminal log: the terminal's own dry record of the one using it, shown in
+ * the Log as it unseals. Never a sequence rule (that is the archive's queue).
+ */
+export interface TerminalLog {
+  id: string;
+  title: string;
+  unlock: Exclude<UnlockRule, { type: 'sequence' } | { type: 'chain'; chain: string }>;
+  body: string[];
+}
+
 /** What each package file holds. Every file is optional. */
 export interface PackageFiles {
   'records.json': { records: ArchiveRecord[] };
@@ -125,4 +145,6 @@ export interface PackageFiles {
   'clips.json': { clips: StaticClip[] };
   'art.json': { art: ArtItem[] };
   'dialect.json': { variants: DialectVariant[] };
+  'notices.json': { notices: Notice[] };
+  'logs.json': { logs: TerminalLog[] };
 }

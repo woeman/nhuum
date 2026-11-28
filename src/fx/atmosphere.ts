@@ -7,6 +7,7 @@
 // change takes seconds); reduced motion and Minimal atmosphere get one still
 // frame; it stops while the tab is hidden.
 
+import { GlyphRain } from './glyph-rain.ts';
 import { WindowScene } from './window.ts';
 import { moodTarget } from './window-director.ts';
 
@@ -32,10 +33,13 @@ export class Atmosphere {
   private state: AtmosphereState;
   private route = 'terminal';
   readonly window: WindowScene;
+  private rain: GlyphRain;
 
   constructor(host: HTMLElement, state: AtmosphereState) {
     this.state = state;
     this.window = new WindowScene(host, this.windowState());
+    this.rain = new GlyphRain(host);
+    this.applyRain();
     (window as unknown as { __nhuumWindow?: WindowScene }).__nhuumWindow = this.window;
     // ?window=tentacle|moon|figure|star|lamps|ghost previews the rare things without waiting for them.
     const force = new URLSearchParams(location.search).get('window');
@@ -58,10 +62,19 @@ export class Atmosphere {
   set(next: Partial<AtmosphereState>) {
     this.state = { ...this.state, ...next };
     this.window.set(this.windowState());
+    this.applyRain();
   }
 
   setRoute(name: string) {
     this.route = name;
     this.window.set(this.windowState());
+    this.applyRain();
+  }
+
+  /** The faint fall of glyphs: never over a puzzle, never with reduced motion or Minimal atmosphere. */
+  private applyRain() {
+    const s = this.state;
+    const on = !s.reducedMotion && s.intensity > 0 && !s.focus && this.route !== 'play';
+    this.rain.set(on, s.intensity >= 1 ? 1 : 0.5);
   }
 }

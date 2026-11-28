@@ -5,7 +5,8 @@
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { MOVEMENTS, REACH_STAGES } from '../core/progression.ts';
+import { LOGS } from '../content/archive/index.ts';
+import { MOVEMENTS, REACH_STAGES, meets, sealedHint, type LoreRecord } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 import { DIFFICULTIES } from '../puzzles/types.ts';
@@ -30,7 +31,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const tz = app.tz;
   const screen = h('div', { class: 'screen log' });
   screen.append(
-    h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'Log'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })),
+    h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'The Measure of You'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })),
   );
 
   // Reach: how far it reaches into you. Stages reached keep their line; the next stays unnamed.
@@ -54,12 +55,52 @@ export function logScreen(app: App, el: HTMLElement): () => void {
     reach.append(h('ol', { class: 'reach__stages' }, ...REACH_STAGES.slice(0, p.stage).map((x) => h('li', {}, h('span', { class: 'reach__name' }, x.name), h('span', { class: 'small' }, x.line)))));
   screen.append(reach);
 
+  // The terminal's own log of the one using it: entries unseal as you play and stay.
+  const asRec = (l: (typeof LOGS)[number]) => l as unknown as LoreRecord;
+  let fresh = false;
+  for (const l of LOGS) {
+    if (!app.save.unlocked[l.id] && meets(asRec(l), p, app.save.flags)) {
+      app.save.unlocked[l.id] = app.now;
+      fresh = true;
+    }
+  }
+  if (fresh) app.persist();
+  const open = LOGS.filter((l) => app.save.unlocked[l.id]).sort((a, b) => app.save.unlocked[b.id] - app.save.unlocked[a.id] || b.id.localeCompare(a.id));
+  const sealed = LOGS.filter((l) => !app.save.unlocked[l.id]);
+  const tlog = h('section', { class: 'panel tlog' }, h('p', { class: 'eyebrow' }, 'Terminal log'), h('h2', {}, open.length ? `${open.length} ${open.length === 1 ? 'entry' : 'entries'}` : 'Nothing logged yet'));
+  const list = h('ul', { class: 'tlog__list' });
+  for (const l of open) {
+    const unread = !app.save.read[l.id];
+    const item = h(
+      'details',
+      { class: `tlog__item${unread ? ' tlog__item--new' : ''}` },
+      h('summary', {}, h('span', { class: 'tlog__no' }, l.id.replace('lg-', 'LOG ')), h('span', { class: 'tlog__title' }, l.title), unread ? h('span', { class: 'dot', 'aria-label': 'unread' }) : ''),
+      ...l.body.map((b) => h('p', { class: 'tlog__body' }, b)),
+    );
+    item.addEventListener('toggle', () => {
+      if ((item as HTMLDetailsElement).open && !app.save.read[l.id]) {
+        app.save.read[l.id] = app.now;
+        app.persist();
+        item.classList.remove('tlog__item--new');
+        item.querySelector('.dot')?.remove();
+      }
+    });
+    list.append(h('li', {}, item));
+  }
+  // The next two sealed entries the player can see coming; the rest stay unmentioned.
+  const visible = sealed.filter((l) => !['condition', 'behaviour', 'mastery'].includes(l.unlock.type)).slice(0, 2);
+  for (const l of visible)
+    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'LOG ▒▒▒'), h('span', { class: 'tlog__title redacted', 'aria-hidden': 'true' }, '██████████'), h('span', { class: 'small' }, sealedHint(asRec(l), p))));
+  tlog.append(list);
+  if (sealed.length > visible.length) tlog.append(h('p', { class: 'small' }, 'Some entries are sealed by circumstance.'));
+  screen.append(tlog);
+
   // Clearance rank.
   const rank = h('section', { class: 'panel' }, h('h2', {}, 'Clearance'));
   const rdl = h('dl', { class: 'stats stats--grid' });
   const rstat = (k: string, v: string) => rdl.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
   rstat('Rank', p.rank.name);
-  rstat('Tributes paid', String(p.clearance));
+  rstat('Tributes offered', String(p.clearance));
   rstat('Movement', MOVEMENTS[p.movement - 1]?.name ?? '');
   rstat('Next rank', p.rank.nextAt === null ? 'None on record' : `${p.rank.nextAt - p.clearance} more`);
   rank.append(rdl, h('p', { class: 'small' }, p.rank.nextName ? `Next: ${p.rank.nextName}, at ${p.rank.nextAt} tributes.` : 'The ranks end here.'));

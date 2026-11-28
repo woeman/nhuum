@@ -37,13 +37,13 @@ function explain(plan: Plan, app: App, tz: string): string[] {
   switch (plan.kind) {
     case 'daily':
       return [
-        `Pay one tribute each local day, from ${when}. Today is free.`,
+        `Offer one tribute each local day, from ${when}. Today is free.`,
         'Miss a day and containment becomes unstable for seven days. Catch up within that week and nothing is lost. If the week runs out, the streak closes; your best streak, archive and records stay.',
         zone,
       ];
     case 'weekly':
       return [
-        `Pay ${plan.target} tribute${plan.target === 1 ? '' : 's'} in each Monday-to-Sunday week, on any days you like, from ${when}. A partial first week asks for a fair share, rounded down.`,
+        `Offer ${plan.target} tribute${plan.target === 1 ? '' : 's'} in each Monday-to-Sunday week, on any days you like, from ${when}. A partial first week asks for a fair share, rounded down.`,
         'A short week is only counted once Sunday ends. Then you have seven days to make up the difference.',
         zone,
       ];
@@ -269,7 +269,7 @@ export function setupSheet(app: App, onDone: () => void) {
     } else {
       const plan = app.covenant.pending?.plan ?? app.covenant.plan;
       panel.append(
-        h('p', { class: 'lede' }, 'Choose how often you will pay tribute. Daily play is not required; a weekly or casual rhythm progresses just as permanently.'),
+        h('p', { class: 'lede' }, 'Choose how often you will offer tribute. Daily is not required; a weekly or unbound rhythm recovers just as much, just as permanently.'),
         h('p', {}, `Current: ${describePlan(plan)}.`),
         h('button', { class: 'btn', type: 'button', onclick: () => covenantSheet(app, () => draw()) }, plan ? 'Change covenant' : 'Choose a covenant'),
       );

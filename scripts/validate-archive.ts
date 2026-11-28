@@ -32,7 +32,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const w of warnings) console.log(`warning  ${w}`);
   for (const e of errors) console.log(`error    ${e}`);
   console.log(
-    `\n${packages.length} package${packages.length === 1 ? '' : 's'}: ${counts.records} records, ${counts.murmured} murmured lines, ${counts.clips} clips, ${counts.art} art items, ${counts.dialect} dialect variants. ${errors.length} error${errors.length === 1 ? '' : 's'}, ${warnings.length} warning${warnings.length === 1 ? '' : 's'}.`,
+    `\n${packages.length} package${packages.length === 1 ? '' : 's'}: ${counts.records} records, ${counts.murmured} murmured lines, ${counts.clips} clips, ${counts.art} art items, ${counts.dialect} dialect variants, ${counts.notices} notices, ${counts.logs} terminal logs. ${errors.length} error${errors.length === 1 ? '' : 's'}, ${warnings.length} warning${warnings.length === 1 ? '' : 's'}.`,
   );
   process.exit(errors.length ? 1 : 0);
 }

@@ -17,6 +17,9 @@ html.large-text body { font-size: 17px; }
 .window-scene, .window-still { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; display: block; pointer-events: none; }
 .window-still { object-fit: cover; object-position: 10% 50%; filter: brightness(0.8) saturate(0.85); }
 .window-scene { opacity: 0; transition: opacity 1.6s ease; }
+.glyph-rain { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.5s ease; }
+.glyph-rain--on { opacity: 1; }
+html:not([data-route='terminal']) .glyph-rain--on { opacity: 0.6; }
 .window-scene--on { opacity: 1; }
 @media (min-aspect-ratio: 3/2) { .window-still { object-position: 50% 45%; } }
 html:not([data-route='terminal']) .window-still { filter: brightness(0.35) saturate(0.7); }
@@ -559,15 +562,15 @@ html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__met
 @media (max-width: 360px) { .tile__label { font-size: 0.56rem; } .tiles { gap: 6px; } }
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Terminal type. Headings, labels and archive text in an OCR-style terminal
-   mono (Share Tech Mono); VT323 phosphor only for the instruments (readout,
-   crew counter, record stamps); Plex stays on the puzzle board, keypad and
-   controls, where legibility matters most. Share Tech Mono is much narrower
-   than the old extended capitals, so sizes come up a little.
+   Typewriter type. Headings, labels and archive text in Courier Prime, like
+   station paperwork run through a 1970s office typewriter; VT323 phosphor
+   only for the instruments (readout, crew counter, record stamps); Plex stays
+   on the puzzle board, keypad and controls, where legibility matters most.
    ─────────────────────────────────────────────────────────────────────────── */
 h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .record-row__title, .complete__head, .unlock__title, .tile__label, .tagline, .sheet__title {
-  font-family: var(--font-term); font-weight: 400;
+  font-family: var(--font-term); font-weight: 700;
 }
+.record-row__title, .tagline { font-weight: 400; }
 .eyebrow, .containment__label, .tab__label, .stats dt, .steps li, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag {
   font-family: var(--font-term);
 }
@@ -608,3 +611,23 @@ h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete_
 /* The optional Dialect tier sits under the three numeral modes, full width. */
 .choices--1 { grid-template-columns: 1fr; margin-top: 0; }
 .choice--locked { cursor: default; opacity: 0.6; border-style: dashed; }
+
+/* Log: the terminal log. */
+.tlog__list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.tlog__item { border: 1px solid var(--line); background: rgba(8, 7, 6, 0.45); padding: 0 12px; }
+.tlog__item summary { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; cursor: pointer; list-style: none; min-height: 44px; box-sizing: border-box; }
+.tlog__item summary::-webkit-details-marker { display: none; }
+.tlog__item[open] summary { border-bottom: 1px dashed var(--line); margin-bottom: 6px; }
+.tlog__item--new { border-color: var(--bronze-line); }
+.tlog__no { font-family: var(--font-crt); color: #d7b07a; font-size: 1rem; flex: none; }
+.tlog__title { font-family: var(--font-term); flex: 1; }
+.tlog__body { margin: 0 0 8px; font-family: var(--font-term); line-height: 1.6; }
+.tlog__sealed { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px dashed var(--line); opacity: 0.7; }
+
+/* The first-run lesson for each ritual. */
+.first-rite__voice { font-family: var(--font-term); color: #d7b07a; line-height: 1.55; }
+.first-rite__example { margin: 12px 0 16px; padding: 14px; display: grid; justify-items: center; gap: 10px; border: 1px solid var(--line); background: rgba(8, 7, 6, 0.6); color: var(--bone); }
+.first-rite__example svg { max-width: 100%; height: auto; font-family: var(--font-mono); }
+.first-rite__example figcaption { text-align: center; max-width: 34ch; }
+.first-rite__go { width: 100%; margin-top: 14px; min-height: 48px; }
+@media (max-width: 420px) { .page-title { font-size: 1.05rem; letter-spacing: 0.12em; } }

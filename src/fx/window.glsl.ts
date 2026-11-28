@@ -50,6 +50,8 @@ uniform float uDim;       // 0 full, 1 nearly gone
 uniform float uGrain;
 uniform vec2 uGrainOff;
 uniform float uSkyY;
+uniform sampler2D tRadar;
+uniform vec2 uRadarMix;  // x: the screen's other shows, y: the sweep
 
 const vec2 PLATE = vec2(2048.0, 1152.0);
 const vec2 MOON = vec2(338.0, 352.0);
@@ -273,7 +275,8 @@ void main() {
       float blip = exp(-dot(c - bp, c - bp) / 0.0009) * exp(-bDiff * 0.9) * uBlip.z * 1.6;
       float scan = 0.82 + 0.18 * sin(rq.y * 150.0);
       float screenV = smoothstep(0.0, 0.08, rq.x) * smoothstep(1.0, 0.92, rq.x) * smoothstep(0.0, 0.1, rq.y) * smoothstep(1.0, 0.9, rq.y);
-      float e = (rings + cross + trail * 0.55 + clutter + blip) * scan * screenV;
+      float shown = texture2D(tRadar, rq).r;
+      float e = ((rings + cross + trail * 0.55 + clutter) * uRadarMix.y + blip + shown * uRadarMix.x * 1.1) * scan * screenV;
       lit = lit * (1.0 - 0.45 * screenV) + phos * e * 0.75 + phos * 0.035 * screenV;
     } else {
       // Its light spilling on the console.
