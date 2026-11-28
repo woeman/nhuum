@@ -12,12 +12,22 @@ Unreleased living-archive packages. Same format as `../packages/` (see `docs/liv
 | `007-unclaimed` | lost property that matches C-7 | `unclaimed` (Conduit tributes) |
 | `008-the-watch` | the scope watch, contact 041, the port | `scope-rota` (no-hint tributes) |
 | `009-the-concourse` | the Long Concourse signposts | `concourse-signs` (tribute counts) |
+| `010-the-inspection` | second readings of the 29 evidence images (`asset`/`compare`) | `inspection` (tributes, Movement 1) |
+| `011-the-recount` | the census recount | `recount` |
+| `012-the-hymn-board` | the Cathedral of Sums | `hymn-board` |
+| `013-the-tide-tables` | the Inner Ocean | `tide-tables` (medium tributes) |
+| `014-the-second-session` | the second session, the other you through paperwork | `second-session` (tribute counts) |
+| `015-the-unplanned` | Lind's numbered corridors | `unplanned` (hard tributes) |
+| `016-the-briefing-room` | the nine upper ranks | `briefing-room` (order-steady) |
+| `017-the-count-continues` | open-ended Movement 4: lost things return to C-7 | `count-continues` (tribute counts) |
+
+Drops 010 to 017 carry a hidden layer across all eight: see `HIDDEN.md` (writers only, never explain it in game).
 
 Each drop: about 27 records (16 in the sequence queue, a 5-step chain and its payoff, 5 sealed by other rules), 12 Murmured lines, 6 static clips, 8 notices, 4 terminal logs, `CANON.md` (canon check plus the lines to append to the bible's New canon log) and `CHANGELOG.md`. Ids carry the drop prefix (`d2-`, `d3-`, ...), so they never collide with shipped ids.
 
 ## Sequence slots
 
-New sequence records never tie with the shipped queue (whose seqs are multiples of 10). Drop *k* uses Movement 2 seqs `100+k` and `160+k`, Movement 3 `400+k`, `470+k`, `560+k`, Movement 4 gap slots `760+k` and `1000+k`, and nine Movement 4 records after the shipped queue at `1300 + 100(k−2) + 10..90`. Release them in number order so the tail of the queue stays in order.
+New sequence records never tie with the shipped queue (whose seqs are multiples of 10). Drop *k* uses Movement 2 seqs `100+k` and `160+k`, Movement 3 `400+k`, `470+k`, `560+k`, Movement 4 gap slots `760+k` and `1000+k`, and nine Movement 4 records after the shipped queue at `1300 + 100(k−2) + 10..90`. Release them in number order so the tail of the queue stays in order. Drops 010 and later (k ≥ 10) use extra gap slots: Movement 2 `120+j` and `180+j`, Movement 3 `440+j`, `510+j`, `600+j`, `620+j`, Movement 4 `850+j`, `930+j`, `1150+j`, `1250+j` with j = k − 9.
 
 ## Validate
 

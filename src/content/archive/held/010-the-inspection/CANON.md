@@ -6,7 +6,7 @@ Theme: a second reading of the 29 recovered images (src/assets/evidence.json). E
 
 ## Assets
 
-- Records carry `asset` (and `compare` for the two sets) only when the id is in the manifest at build time. On this branch the evidence manifest has not landed, so `art.json` lists every image with status `wanted`. On release, once src/assets/evidence.json is on main, rebuild 010 (or add `asset` from art.json) and set status to `final`.
+- Every record but the static log and terminal-only notes carries `asset` (the two sets use `compare`), pointing at src/assets/evidence.json ids. No art.json: the images are already listed in 001-first-light/art.json, and ids must be unique. ART_NOTES in the build file keeps the burned-in label for each.
 - No 010 record reuses a main record's text; main's records for the same images (lb-001, tn-001, bh-08, ls-01, rs-01..04, au-001, se-001, tt-04, bh-01, ce-001, ce-003, lt-001, ro-003, mt-001/002, ci-001, lp-008, di-001, sv-012/013, ph-001, tn-005) stay the first reading.
 
 ## Chain `inspection` (tributes 3/6/9/12/15, payoff `d10-in-pay`)
