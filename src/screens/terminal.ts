@@ -293,7 +293,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   }
 
   // 4. The daily rhythm (the covenant): clearly optional, never a warning when absent.
-  const st = STATUS[cov.condition];
+  // A covenant made today starts at the next midnight: say so rather than "no covenant".
+  const st = cov.condition === 'none' && cov.pending && cov.pending.plan.kind !== 'casual' ? { word: 'Sworn', line: 'The covenant is made. It is not yet watching. Tributes before then still count.' } : STATUS[cov.condition];
   const now = app.now;
   const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed';
   const panel = h('section', { class: `panel containment containment--${cov.condition}`, 'aria-labelledby': 'cont-h' });

@@ -8,7 +8,7 @@ import { LORE, personalise } from '../core/progression.ts';
 import { dateKey } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
 import { numeral } from '../glyphs/numerals.ts';
-import { findPuzzle } from '../puzzles/registry.ts';
+import { findPuzzle, ritualById } from '../puzzles/registry.ts';
 import { puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
@@ -273,7 +273,8 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   stat('Hints', String(r.hints));
   stat('Clearance', res.allocation === 'practice' ? String(app.progress.clearance) : `${res.before.clearance} → ${app.progress.clearance}`);
   if (app.covenant.plan && (app.covenant.plan.kind === 'daily' || app.covenant.plan.kind === 'weekly')) stat('Streak', String(app.covenant.streak));
-  const bound = app.covenant.plan?.kind === 'daily' || app.covenant.plan?.kind === 'weekly';
+  const sworn = (p: { kind: string } | null | undefined) => p?.kind === 'daily' || p?.kind === 'weekly';
+  const bound = sworn(app.covenant.plan) || sworn(app.covenant.pending?.plan);
   // The covenant explainer only for the first few tributes; after that, a nod.
   const allocText = res.allocation === 'extra' && !bound ? (res.before.clearance < 3 ? 'Tribute received. It counts toward clearance; make a covenant any time to keep a streak.' : 'Tribute received. Counted toward clearance.') : ALLOCATION_TEXT[res.allocation];
   body.append(stats, h('p', { class: 'complete__alloc' }, allocText));
@@ -299,7 +300,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   }
   const next = app.nextPuzzle(ritualId, puzzle as never);
   const row = h('div', { class: 'row row--stack' });
-  const sheet = openSheet({ title: 'Tribute complete', body, className: 'sheet--complete' });
+  const sheet = openSheet({ title: res.allocation === 'practice' ? `${ritualById(ritualId)?.name ?? 'Practice'} · practice` : `${ritualById(ritualId)?.name ?? 'Tribute'} · answered`, body, className: 'sheet--complete' });
   if (next)
     row.append(
       h(
