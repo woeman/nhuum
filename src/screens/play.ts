@@ -73,7 +73,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   for (const g of GLYPHS) legend.append(h('span', { class: 'legend__item' }, numeral(g.value, app.settings.numerals === 'dialect' ? 'dialect' : 'native', { variant: 'key' }), h('span', { class: 'legend__num' }, String(g.value))));
   const boardWrap = h('div', { class: 'board-wrap' });
   const actions = h('div', { class: 'play__actions' });
-  const hintBtn = h('button', { class: 'tool', type: 'button', onclick: () => doHint() }, h('span', { class: 'tool__icon', html: ICONS.hint }), h('span', {}, 'Hint'));
+  const hintBtn = h('button', { class: 'tool', type: 'button', 'aria-label': 'Listen: a hint reveals one correct step', onclick: () => doHint() }, h('span', { class: 'tool__icon', html: ICONS.hint }), h('span', {}, 'Listen'));
   const legendBtn = h(
     'button',
     { class: 'tool', type: 'button', 'aria-pressed': 'false', onclick: () => toggleLegend() },
@@ -166,12 +166,22 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       session.hints++;
       persist();
       app.sound.play('note');
-    } else toast('Nothing to reveal.');
+      // The hint arrives through the wall. Never explained.
+      const HEARD = [
+        'Something in the wall tapped it out. You wrote it down.',
+        'A knock, then the number. It was right.',
+        'The grille whispered a digit. Logged as a hint.',
+        'The terminal filled one in. It says it did not.',
+        'Someone on the other side counted it for you.',
+        'The answer was already written there, faintly. You traced it.',
+      ];
+      toast(HEARD[(session.hints - 1) % HEARD.length], 2600);
+    } else toast('The wall is silent. Nothing left to hear.');
   }
 
   function help() {
     const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
-    body.append(h('p', { class: 'small' }, 'Hints reveal one correct step. They are noted in your log and never reduce what you earn.'));
+    body.append(h('p', { class: 'small' }, 'Listen gives you one correct step (a hint). Hints are noted in your log and never reduce what you earn.'));
     openSheet({ title: `${ritual.name} · ${ritual.standard}`, body });
   }
 

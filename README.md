@@ -12,9 +12,9 @@ The game is meant to be enjoyable as an everyday puzzle app even if you ignore t
 
 | Ritual | Standard name | Bank |
 |---|---|---|
-| The Tribute | Kakuro, the gentle entry ritual | 90 puzzles: 30 easy (6×6), 30 medium (8×8), 30 hard (9×9) |
-| The Order | Classic Sudoku | 90 puzzles: 30 easy, 30 medium, 30 hard |
-| The Conduit | Sequential number path | 90 puzzles: 30 easy (5×5 and 6×5), 30 medium (6×6 and 7×6), 30 hard (7×7 and 8×7) |
+| The Tribute | Kakuro, the gentle entry ritual | 210 puzzles: 70 easy (6×6), 70 medium (8×8), 70 hard (9×9) |
+| The Order | Classic Sudoku | 210 puzzles: 70 easy, 70 medium, 70 hard |
+| The Conduit | Sequential number path | 210 puzzles: 70 easy (5×5 and 6×5), 70 medium (6×6 and 7×6), 70 hard (7×7 and 8×7) |
 
 Every puzzle has been proven to have exactly one solution, and can be solved by a human-style solver without guessing. Each ritual also has its own "how to play" guide. `npm test` re-verifies every puzzle.
 
@@ -31,7 +31,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 
 | Command | What it does |
 |---|---|
-| `npm test` | Unit tests: verifies all 270 puzzles, rule engines, covenant state machine, progression, storage, daily pick |
+| `npm test` | Unit tests: verifies all 630 puzzles, rule engines, covenant state machine, progression, storage, daily pick |
 | `npm run build` | Type-checks and builds the site into `dist/`, including the offline service worker |
 | `npm run preview` | Serves the built site on port 4173 |
 | `npm run e2e` | Browser end-to-end checks against `npm run preview` (Playwright) |

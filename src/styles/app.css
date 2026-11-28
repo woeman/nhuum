@@ -11,6 +11,7 @@ body {
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
+html.large-text { font-size: 112.5%; }
 html.large-text body { font-size: 17px; }
 
 /* The world behind the glass. */
@@ -634,3 +635,4 @@ h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete_
 .setting input[type='checkbox'], .setting select { flex: none; }
 .setting__text { min-width: 0; flex: 1; }
 .mad__word { display: inline-block; white-space: nowrap; }
+.puzzle-grid__more { grid-column: 1 / -1; min-height: 44px; justify-self: center; }

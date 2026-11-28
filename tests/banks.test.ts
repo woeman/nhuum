@@ -19,9 +19,9 @@ describe('bank identity', () => {
       for (const p of b.puzzles) expect(p.id).toMatch(/^(order|tribute|conduit)-[emh]\d{3}$/);
     }
   });
-  it('has 30 puzzles at each difficulty for each ritual', () => {
+  it('has 70 puzzles at each difficulty for each ritual', () => {
     for (const b of [order, tribute, conduit]) {
-      for (const d of ['easy', 'medium', 'hard']) expect(b.puzzles.filter((p) => p.difficulty === d)).toHaveLength(30);
+      for (const d of ['easy', 'medium', 'hard']) expect(b.puzzles.filter((p) => p.difficulty === d)).toHaveLength(70);
     }
   });
 });

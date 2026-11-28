@@ -57,7 +57,7 @@ export function firstRite(app: App, ritual: Ritual<any, any>): boolean {
   const body = h('div', { class: 'help first-rite' });
   if (n) body.append(h('p', { class: 'first-rite__voice' }, n.voice), h('figure', { class: 'first-rite__example' }, h('div', { html: n.example }), h('figcaption', { class: 'small' }, n.caption)));
   body.append(h('h3', {}, 'The rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'How to answer'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
-  body.append(h('p', { class: 'small' }, 'Hints reveal one correct step and never reduce what you earn. The Rules button brings this back.'));
+  body.append(h('p', { class: 'small' }, 'Stuck? Listen: something in the wall gives you one correct step. It never reduces what you earn. The Rules button brings this back.'));
   const sheet = openSheet({ title: `${ritual.name} · ${ritual.standard}`, body, className: 'sheet--howto' });
   body.append(h('button', { class: 'btn btn--primary first-rite__go', type: 'button', onclick: () => sheet.close() }, 'Begin'));
   return true;

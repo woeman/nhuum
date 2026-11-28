@@ -47,6 +47,9 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
     const tabs = h('div', { class: 'seg', role: 'tablist', 'aria-label': `${r.name} difficulty` });
     const grid = h('div', { class: 'puzzle-grid', role: 'list' });
     const note = h('p', { class: 'small seg-note' });
+    // Thirty at a time, so the grid stays calm; more on request.
+    const PAGE = 30;
+    const shown: Record<string, number> = {};
     const draw = () => {
       tabs.querySelectorAll('button').forEach((b) => {
         const on = b.dataset.d === diff;
@@ -55,8 +58,13 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
       });
       note.textContent = DIFF_NOTE[r.id]?.[diff] ?? '';
       grid.replaceChildren();
-      r.puzzles
-        .filter((p) => p.difficulty === diff)
+      const all = r.puzzles.filter((p) => p.difficulty === diff);
+      // Open far enough to show the first unanswered puzzle.
+      const firstOpen = all.findIndex((p) => !app.progress.solvedKeys.has(puzzleKey(r.id, p)));
+      shown[diff] ??= Math.max(PAGE, Math.ceil((firstOpen + 1) / PAGE) * PAGE);
+      const limit = shown[diff];
+      all
+        .slice(0, limit)
         .forEach((p) => {
           const k = puzzleKey(r.id, p);
           const solved = app.progress.solvedKeys.has(k);
@@ -76,6 +84,16 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
           if (solved) b.append(h('span', { class: 'chip__mark', html: ICONS.check }));
           grid.append(b);
         });
+      if (all.length > limit) {
+        const left = all.length - limit;
+        grid.append(
+          h(
+            'button',
+            { class: 'link puzzle-grid__more', type: 'button', onclick: () => ((shown[diff] = limit + PAGE), draw()) },
+            `Show ${Math.min(PAGE, left)} more (${left} unseen)`,
+          ),
+        );
+      }
     };
     for (const d of DIFFICULTIES) {
       tabs.append(

@@ -1,0 +1,8 @@
+{
+  "appId": "com.thedismalstudio.nhuum",
+  "appName": "Nhuum",
+  "webDir": "dist",
+  "backgroundColor": "#070605",
+  "android": { "backgroundColor": "#070605" },
+  "ios": { "backgroundColor": "#070605", "contentInset": "never" }
+}
