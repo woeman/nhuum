@@ -310,3 +310,32 @@ input[type='checkbox'] { accent-color: var(--cyan); width: 22px; height: 22px; }
   .containment__word { font-size: 1.9rem; }
   .choices--3 { grid-template-columns: 1fr; }
 }
+
+/* Insidious type. Headings are old press letters with uneven ink that seems to
+   crawl; records and the intercom come off a worn typewriter. Fell SC has one
+   weight, so headings drop faux bold. Puzzle boards and controls keep Plex. */
+h1, h2, h3, .containment__word, .transmission__title, .record-row__title, .complete__head, .unlock__title {
+  font-weight: 400; text-transform: none; font-feature-settings: 'liga' 1, 'dlig' 1;
+  text-shadow: 0 0 1px rgba(232, 226, 212, 0.45), 0 0 14px rgba(179, 22, 30, 0.28);
+}
+h2 { font-size: 1.2rem; letter-spacing: 0.04em; }
+h1, h2, .transmission__title, .record-row__title, .unlock__title { filter: url(#nh-bleed); }
+.wordmark, .page-title, .containment__word, .complete__head { filter: url(#nh-crawl); }
+.wordmark { font-size: 1.85rem; letter-spacing: 0.34em; }
+.page-title { font-size: 1.55rem; letter-spacing: 0.22em; }
+.containment__word { font-size: 2.6rem; letter-spacing: 0.1em; }
+.complete__head { font-size: 1.8rem; }
+.transmission__body, .record__text, .intercom__text, .intercom, .presence { font-family: var(--font-type); }
+.record__text p { line-height: 1.7; }
+.presence { font-size: 1.1rem; letter-spacing: 0.06em; text-shadow: 0 0 12px #000, 0 0 2px rgba(212, 42, 50, 0.6); }
+/* Puzzle screen: keep the play heading plain enough to read at a glance. */
+.play__title h1 { filter: none; font-size: 1.25rem; letter-spacing: 0.08em; }
+/* Let the world show through the glass a little more. */
+:root { --panel: rgba(14, 14, 19, 0.72); }
+body::before { background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.55) 100%); }
+html[data-atmosphere='minimal'] h1, html[data-atmosphere='minimal'] h2, html[data-atmosphere='minimal'] .wordmark,
+html[data-atmosphere='minimal'] .page-title, html[data-atmosphere='minimal'] .containment__word { filter: none; }
+@media (max-width: 380px) { .containment__word { font-size: 2.2rem; } }
+/* Narrative copy comes off the typewriter too; labels, numbers and controls stay in Plex. */
+html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label) { font-family: var(--font-type); letter-spacing: 0.01em; }
+.wordmark { font-size: 1.7rem; letter-spacing: 0.22em; white-space: nowrap; }
