@@ -18,9 +18,10 @@
 // hidden. Final background artwork (terminal-bg) is drawn over the sky when the
 // manifest says it has arrived.
 
-import { artImage } from '../assets/manifest.ts';
+import { artById, artImage } from '../assets/manifest.ts';
 import { Planet } from './planet.ts';
-import { renderSky } from './sky.ts';
+import { LiveScene } from './live-scene.ts';
+import { cloud, renderSky } from './sky.ts';
 
 /** Resolution of the psychedelic layer: tiny on purpose, it is drawn many times larger. */
 const PSY = 72;
@@ -83,6 +84,7 @@ export class Atmosphere {
   private figure = { level: 0, x: 0.1, nextAt: 60 + Math.random() * 60, side: 0 };
   private scene: HTMLElement;
   private planet!: Planet;
+  private live: LiveScene | null = null;
   private planetAt = -1;
   private sceneId = '';
   /** 0..1: how much a painted scene covers the sky, so the far layers can step back. */
@@ -232,6 +234,8 @@ export class Atmosphere {
     ctx.clearRect(0, 0, W, H);
     // The planet turns so slowly that a few redraws a second are plenty.
     if (!dt || t - this.planetAt > 1) this.drawPlanet();
+    // The painting breathes (lamps, rifts, smoke, consoles). Quiet during a puzzle.
+    if (this.live && (!s.focus || !dt)) this.live.draw(t, k, s.reducedMotion);
     if (k <= 0) return;
     // During a puzzle the world is still there, but quieter.
     const kq = k * (s.focus ? 0.55 : 1);
@@ -407,6 +411,7 @@ export class Atmosphere {
       o.classList.remove('scene__img--on');
       setTimeout(() => o.remove(), 2000);
     }
+    this.live = null;
     if (!id) return;
     const img = artImage(id, 'scene__img', '100vw');
     if (!img) {
@@ -415,9 +420,17 @@ export class Atmosphere {
     }
     img.loading = 'eager';
     img.alt = '';
-    const show = () => requestAnimationFrame(() => img.classList.add('scene__img--on'));
+    this.live = LiveScene.supports(id) ? new LiveScene(img, id, artById(id)?.focus) : null;
+    const live = this.live;
+    const show = () =>
+      requestAnimationFrame(() => {
+        img.classList.add('scene__img--on');
+        live?.canvas.classList.add('scene__img--on');
+      });
     img.addEventListener('load', show, { once: true });
     this.scene.append(img);
+    if (live) this.scene.append(live.canvas);
+    document.documentElement.dataset.scene = id;
     if (img.complete) show();
   }
 
@@ -613,59 +626,6 @@ export class Atmosphere {
     c.fill();
     c.restore();
   }
-}
-
-/** A soft, wispy cloud texture (fractal value noise), coloured and faded at the edges. */
-function cloud(seed: number, rgb: [number, number, number]): HTMLCanvasElement {
-  const S = 128;
-  const c = document.createElement('canvas');
-  c.width = S;
-  c.height = S;
-  const g = c.getContext('2d')!;
-  const img = g.createImageData(S, S);
-  const lattice = (ix: number, iy: number, o: number) => {
-    let n = (ix * 374761393 + iy * 668265263 + (seed * 31 + o) * 2147483647) | 0;
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
-  };
-  const smooth = (v: number) => v * v * (3 - 2 * v);
-  const value = (x: number, y: number, o: number) => {
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    const fx = smooth(x - ix);
-    const fy = smooth(y - iy);
-    const a = lattice(ix, iy, o);
-    const b = lattice(ix + 1, iy, o);
-    const cc = lattice(ix, iy + 1, o);
-    const d = lattice(ix + 1, iy + 1, o);
-    return a + (b - a) * fx + (cc - a) * fy + (a - b - cc + d) * fx * fy;
-  };
-  for (let y = 0; y < S; y++) {
-    for (let x = 0; x < S; x++) {
-      let f = 0;
-      let amp = 0.5;
-      let fr = 3 / S;
-      // Warp the domain a little so the clouds curl instead of blobbing.
-      const wx = x + value(x * 0.03, y * 0.03, 90) * 24;
-      const wy = y + value(x * 0.03 + 5, y * 0.03, 91) * 24;
-      for (let o = 0; o < 5; o++) {
-        f += value(wx * fr, wy * fr, o) * amp;
-        amp *= 0.5;
-        fr *= 2;
-      }
-      const dx = x / S - 0.5;
-      const dy = y / S - 0.5;
-      const fall = Math.max(0, 1 - (dx * dx + dy * dy) * 4);
-      const v = Math.max(0, Math.min(1, (f - 0.4) / 0.38)) ** 1.6 * fall;
-      const i = (y * S + x) * 4;
-      img.data[i] = rgb[0];
-      img.data[i + 1] = rgb[1];
-      img.data[i + 2] = rgb[2];
-      img.data[i + 3] = Math.round(v * 255);
-    }
-  }
-  g.putImageData(img, 0, 0);
-  return c;
 }
 
 function makeTendrils(): Tendril[] {

@@ -276,3 +276,57 @@ export function renderSky(side: number, seed = 9): HTMLCanvasElement {
   ctx.putImageData(all, 0, 0);
   return sky;
 }
+
+/** A soft, wispy cloud texture (fractal value noise), coloured and faded at the edges. */
+export function cloud(seed: number, rgb: [number, number, number]): HTMLCanvasElement {
+  const S = 128;
+  const c = document.createElement('canvas');
+  c.width = S;
+  c.height = S;
+  const g = c.getContext('2d')!;
+  const img = g.createImageData(S, S);
+  const lattice = (ix: number, iy: number, o: number) => {
+    let n = (ix * 374761393 + iy * 668265263 + (seed * 31 + o) * 2147483647) | 0;
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+  };
+  const smooth = (v: number) => v * v * (3 - 2 * v);
+  const value = (x: number, y: number, o: number) => {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const fx = smooth(x - ix);
+    const fy = smooth(y - iy);
+    const a = lattice(ix, iy, o);
+    const b = lattice(ix + 1, iy, o);
+    const cc = lattice(ix, iy + 1, o);
+    const d = lattice(ix + 1, iy + 1, o);
+    return a + (b - a) * fx + (cc - a) * fy + (a - b - cc + d) * fx * fy;
+  };
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      let f = 0;
+      let amp = 0.5;
+      let fr = 3 / S;
+      // Warp the domain a little so the clouds curl instead of blobbing.
+      const wx = x + value(x * 0.03, y * 0.03, 90) * 24;
+      const wy = y + value(x * 0.03 + 5, y * 0.03, 91) * 24;
+      for (let o = 0; o < 5; o++) {
+        f += value(wx * fr, wy * fr, o) * amp;
+        amp *= 0.5;
+        fr *= 2;
+      }
+      const dx = x / S - 0.5;
+      const dy = y / S - 0.5;
+      const fall = Math.max(0, 1 - (dx * dx + dy * dy) * 4);
+      const v = Math.max(0, Math.min(1, (f - 0.4) / 0.38)) ** 1.6 * fall;
+      const i = (y * S + x) * 4;
+      img.data[i] = rgb[0];
+      img.data[i + 1] = rgb[1];
+      img.data[i + 2] = rgb[2];
+      img.data[i + 3] = Math.round(v * 255);
+    }
+  }
+  g.putImageData(img, 0, 0);
+  return c;
+}
+

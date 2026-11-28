@@ -328,11 +328,11 @@ export class App {
     this.sound.setScene(scene);
     // Painted backdrops (see docs/ASSETS.md for where each piece of art is used).
     const art: Record<Route['name'], [string, number]> = {
-      terminal: ['terminal-bg', 0.85],
+      terminal: ['window-bg', 0.92],
       rituals: ['ritual-bg', 0.62],
       play: ['ritual-bg', 0.22],
       archive: ['archive-observatory', 0.6],
-      log: ['exterior-bg', 0.5],
+      log: ['terminal-bg', 0.6],
       settings: ['exterior-bg', 0.42],
     };
     const [sceneArt, sceneOpacity] = art[r.name] ?? ['exterior-bg', 0.5];
