@@ -60,9 +60,9 @@ export function scope(win: WindowScene): { el: HTMLElement; stop: () => void } {
   paint();
   const loop = window.setInterval(() => {
     const v = win.radarView();
-    if (!v.moving && last >= 0) return;
+    if (document.hidden || (!v.moving && last >= 0)) return;
     last = v.sweep;
     paint();
-  }, 1000 / 15);
+  }, 1000 / 12);
   return { el, stop: () => clearInterval(loop) };
 }

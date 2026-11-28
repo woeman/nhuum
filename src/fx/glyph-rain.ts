@@ -16,7 +16,7 @@ interface Drop {
   swap: number;
 }
 
-const FPS = 20;
+const FPS = 15;
 
 export class GlyphRain {
   readonly canvas: HTMLCanvasElement;
@@ -61,7 +61,7 @@ export class GlyphRain {
   }
 
   private resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     this.w = window.innerWidth;
     this.h = window.innerHeight;
     this.canvas.width = Math.round(this.w * dpr);
@@ -69,7 +69,7 @@ export class GlyphRain {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!this.sprites.length) this.build(Math.round(12 * dpr));
     // Roughly one drop per 2,600 px² of screen: about 120 on a phone, 500 on a desktop.
-    const want = Math.round(((this.w * this.h) / 2600) * this.density);
+    const want = Math.round(Math.min(280, (this.w * this.h) / 2600) * this.density);
     while (this.drops.length < want) this.drops.push(this.spawn(true));
     this.drops.length = want;
   }

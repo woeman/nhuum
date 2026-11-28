@@ -16,7 +16,7 @@ const DIFF_NOTE: Record<string, Record<Difficulty, string>> = {
 export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => void {
   const screen = h('div', { class: 'screen rituals' });
   screen.append(h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'Rituals'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })));
-  screen.append(h('p', { class: 'lede' }, 'Every puzzle here has been proven to have exactly one solution. Your first solve of each pays a tribute; replays are practice.'));
+  screen.append(h('p', { class: 'lede' }, 'Every puzzle here has been proven to have exactly one solution. Your first answer to each is offered as tribute; answering again is practice.'));
   const remembered = (id: string): Difficulty => {
     try {
       const v = sessionStorage.getItem(`nhuum.diff.${id}`);

@@ -631,3 +631,6 @@ h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete_
 .first-rite__example figcaption { text-align: center; max-width: 34ch; }
 .first-rite__go { width: 100%; margin-top: 14px; min-height: 48px; }
 @media (max-width: 420px) { .page-title { font-size: 1.05rem; letter-spacing: 0.12em; } }
+.setting input[type='checkbox'], .setting select { flex: none; }
+.setting__text { min-width: 0; flex: 1; }
+.mad__word { display: inline-block; white-space: nowrap; }

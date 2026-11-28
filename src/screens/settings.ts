@@ -67,8 +67,8 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
       'section',
       { class: 'panel' },
       h('h2', {}, 'Atmosphere and motion'),
-      select<Atmosphere>('Atmosphere', s.atmosphere, [['full', 'Full dread'], ['subdued', 'Subdued'], ['minimal', 'Minimal (plain terminal)']], (v) => app.updateSettings({ atmosphere: v }), 'Static, signals and things in the dark. Never over the puzzle board.'),
-      select<MotionPref>('Reduce motion', s.reducedMotion, [['auto', 'Follow this device'], ['on', 'Reduce motion'], ['off', 'Allow motion']], (v) => app.updateSettings({ reducedMotion: v })),
+      select<Atmosphere>('Atmosphere', s.atmosphere, [['full', 'Full dread'], ['subdued', 'Subdued'], ['minimal', 'Minimal']], (v) => app.updateSettings({ atmosphere: v }), 'Static, signals and things in the dark. Never over the puzzle board.'),
+      select<MotionPref>('Reduce motion', s.reducedMotion, [['auto', 'Device setting'], ['on', 'Reduce motion'], ['off', 'Allow motion']], (v) => app.updateSettings({ reducedMotion: v })),
     ),
   );
 

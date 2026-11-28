@@ -16,13 +16,20 @@ export function madText(el: HTMLElement, text: string): HTMLElement {
   el.classList.add('mad');
   const vis = document.createElement('span');
   vis.setAttribute('aria-hidden', 'true');
-  for (const ch of text) {
-    const s = document.createElement('span');
-    s.className = 'mad__ch';
-    s.textContent = ch;
-    s.dataset.ch = ch;
-    vis.append(s);
-  }
+  // Letters are grouped per word, so a heading only ever breaks between words.
+  text.split(' ').forEach((word, i) => {
+    if (i) vis.append(' ');
+    const w = document.createElement('span');
+    w.className = 'mad__word';
+    for (const ch of word) {
+      const s = document.createElement('span');
+      s.className = 'mad__ch';
+      s.textContent = ch;
+      s.dataset.ch = ch;
+      w.append(s);
+    }
+    vis.append(w);
+  });
   el.append(vis);
   live.add(el);
   ensure();
