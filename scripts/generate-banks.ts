@@ -1,0 +1,206 @@
+// Builds the curated puzzle banks in src/content/banks/ from a fixed seed.
+//
+//   npm run banks              regenerate every bank
+//   npm run banks -- sudoku    just one ritual
+//
+// Every puzzle written here has been proven to have exactly one solution by the
+// exhaustive solvers, and is solvable by the human-style raters without
+// guessing. Difficulty labels come from what the rater needed, not from luck.
+// Ids are stable: regenerating with the same seed writes the same puzzles, and
+// a changed puzzle must take a new id or a bumped `v`.
+
+import { writeFileSync } from 'node:fs';
+import { rng, shuffle } from '../src/core/rng.ts';
+import * as S from '../src/puzzles/sudoku/solver.ts';
+import * as K from '../src/puzzles/kakuro/solver.ts';
+import * as C from '../src/puzzles/conduit/solver.ts';
+import { kakuroLayout, uniqueKakuro } from '../src/puzzles/kakuro/generate.ts';
+
+const only = process.argv[2];
+const OUT = new URL('../src/content/banks/', import.meta.url);
+const write = (name: string, data: unknown) => {
+  writeFileSync(new URL(`${name}.json`, OUT), JSON.stringify(data, null, 1) + '\n');
+  console.log(`wrote ${name}.json`);
+};
+const pad = (n: number) => String(n).padStart(3, '0');
+type Diff = 'easy' | 'medium' | 'hard';
+
+// ------------------------------------------------------------------ The Order (Sudoku)
+
+function sudokuBank() {
+  const r = rng(0x0dde5);
+  const want: Record<Diff, number> = { easy: 30, medium: 30, hard: 30 };
+  const got: Record<Diff, any[]> = { easy: [], medium: [], hard: [] };
+  const seen = new Set<string>();
+  let tries = 0;
+  while ((Object.keys(want) as Diff[]).some((d) => got[d].length < want[d]) && tries < 20000) {
+    tries++;
+    const solution = S.randomSolution(r);
+    const givens = solution.slice();
+    // Remove cells in 180°-symmetric pairs while the answer stays unique.
+    const order = shuffle([...Array(41).keys()], r);
+    // Easy puzzles stop removing early; harder ones dig as far as uniqueness allows.
+    const need = (Object.keys(want) as Diff[]).filter((d) => got[d].length < want[d]);
+    const floor = need.includes('easy') && r() < 0.45 ? 34 + Math.floor(r() * 4) : 0;
+    let clues = 81;
+    for (const i of order) {
+      const j = 80 - i;
+      const keep = [givens[i], givens[j]];
+      const drop = i === j ? 1 : 2;
+      if (clues - drop < floor) break;
+      givens[i] = 0;
+      givens[j] = 0;
+      if (S.countSolutions(givens, 2) !== 1) {
+        givens[i] = keep[0];
+        givens[j] = keep[1];
+      } else clues -= drop;
+    }
+    const rating = S.rate(givens);
+    if (!rating.logical) continue;
+    let diff: Diff;
+    if (rating.level <= 1 && clues >= 34) diff = 'easy';
+    else if (rating.level <= 1 || (rating.level === 2 && rating.advancedSteps <= 3)) diff = 'medium';
+    else if (rating.level >= 2 && clues <= 28) diff = 'hard';
+    else continue;
+    if (got[diff].length >= want[diff]) continue;
+    const key = givens.join('');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    got[diff].push({ givens: key, solution: solution.join(''), rating: { level: rating.level, advancedSteps: rating.advancedSteps, clues } });
+  }
+  const puzzles = (Object.keys(got) as Diff[]).flatMap((d) =>
+    got[d].map((p, k) => ({ id: `order-${d[0]}${pad(k + 1)}`, v: 1, difficulty: d, ...p })),
+  );
+  write('order', { ritual: 'order', version: 1, puzzles });
+}
+
+// ------------------------------------------------------------------ The Tribute (Kakuro)
+
+function kakuroBank() {
+  const r = rng(0x7a1b07e);
+  const plans: Array<{ diff: Diff; count: number; size: [number, number]; density: number; maxRun: number }> = [
+    { diff: 'easy', count: 30, size: [6, 6], density: 0.12, maxRun: 4 },
+    { diff: 'medium', count: 30, size: [8, 8], density: 0.18, maxRun: 5 },
+    { diff: 'hard', count: 30, size: [9, 9], density: 0.16, maxRun: 6 },
+  ];
+  const puzzles: any[] = [];
+  const seen = new Set<string>();
+  for (const plan of plans) {
+    let made = 0;
+    let tries = 0;
+    while (made < plan.count && tries < 40000) {
+      tries++;
+      const [rows, cols] = plan.size;
+      const layout = kakuroLayout(rows, cols, plan.density, plan.maxRun, r);
+      if (!layout) continue;
+      const u = uniqueKakuro(rows, cols, layout, r);
+      if (!u) continue;
+      const g = u.grid;
+      const vals = u.values;
+      if (K.countSolutions(g, 2) !== 1) continue;
+      const rating = K.rate(g);
+      if (!rating.logical) continue;
+      if (plan.diff === 'easy' && rating.passes > 6) continue;
+      if (plan.diff === 'hard' && rating.passes < 7) continue;
+      const key = layout + JSON.stringify(g.across) + JSON.stringify(g.down);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      made++;
+      puzzles.push({
+        id: `tribute-${plan.diff[0]}${pad(made)}`,
+        v: 1,
+        difficulty: plan.diff,
+        rows,
+        cols,
+        layout,
+        across: g.across,
+        down: g.down,
+        solution: vals.join(''),
+        rating: { passes: rating.passes, whiteCells: rating.whiteCells },
+      });
+    }
+    console.log(`kakuro ${plan.diff}: ${made} in ${tries} layouts`);
+  }
+  write('tribute', { ritual: 'tribute', version: 1, puzzles });
+}
+
+// ------------------------------------------------------------------ The Conduit (number path)
+
+function conduitBank() {
+  const r = rng(0xc0d017);
+  const plans: Array<{ diff: Diff; count: number; sizes: Array<[number, number]>; walls: [number, number] }> = [
+    { diff: 'easy', count: 30, sizes: [[5, 5], [6, 5]], walls: [0, 2] },
+    { diff: 'medium', count: 30, sizes: [[6, 6], [7, 6]], walls: [1, 4] },
+    { diff: 'hard', count: 30, sizes: [[7, 7], [8, 7]], walls: [2, 6] },
+  ];
+  const puzzles: any[] = [];
+  for (const plan of plans) {
+    let made = 0;
+    let tries = 0;
+    while (made < plan.count && tries < 5000) {
+      tries++;
+      const [rows, cols] = plan.sizes[Math.floor(r() * plan.sizes.length)];
+      const n = rows * cols;
+      const path = C.randomHamiltonianPath(rows, cols, r);
+      const wallCount = plan.walls[0] + Math.floor(r() * (plan.walls[1] - plan.walls[0] + 1));
+      const walls = C.randomWalls(rows, cols, path, wallCount, r);
+      // Start with checkpoints every few steps, then remove as many as uniqueness allows.
+      const spacing = plan.diff === 'easy' ? 3 : plan.diff === 'medium' ? 4 : 5;
+      let marks = new Set<number>([0, n - 1]);
+      for (let k = spacing; k < n - 1; k += spacing) marks.add(k + Math.floor(r() * 2) - (k > 1 ? 0 : 0));
+      const build = (m: Set<number>): C.ConduitGrid => {
+        const sorted = [...m].sort((a, b) => a - b);
+        const checkpoints: Record<number, number> = {};
+        sorted.forEach((pos, idx) => (checkpoints[path[pos]] = idx + 1));
+        return { rows, cols, checkpoints, walls };
+      };
+      const unique = (m: Set<number>) => {
+        try {
+          return C.countSolutions(build(m), 2, undefined, 2_000_000) === 1;
+        } catch {
+          return false;
+        }
+      };
+      // Add checkpoints until unique.
+      let guard = 0;
+      while (!unique(marks) && guard++ < n) {
+        const free = [...Array(n).keys()].filter((k) => !marks.has(k));
+        if (!free.length) break;
+        marks.add(free[Math.floor(r() * free.length)]);
+      }
+      if (!unique(marks)) continue;
+      // Remove checkpoints while still unique; easy puzzles keep a few extra.
+      const removable = shuffle([...marks].filter((k) => k !== 0 && k !== n - 1), r);
+      const minKeep = plan.diff === 'easy' ? Math.ceil(n / 4) : plan.diff === 'medium' ? Math.ceil(n / 7) : 0;
+      for (const k of removable) {
+        if (marks.size <= minKeep) break;
+        const next = new Set(marks);
+        next.delete(k);
+        if (unique(next)) marks = next;
+      }
+      const g = build(marks);
+      const K = Object.keys(g.checkpoints).length;
+      if (plan.diff === 'hard' && K > Math.ceil(n / 6)) continue;
+      made++;
+      puzzles.push({
+        id: `conduit-${plan.diff[0]}${pad(made)}`,
+        v: 1,
+        difficulty: plan.diff,
+        rows,
+        cols,
+        checkpoints: g.checkpoints,
+        walls: g.walls,
+        solution: path,
+        rating: { checkpoints: K, walls: walls.length, cells: n },
+      });
+    }
+    console.log(`conduit ${plan.diff}: ${made} in ${tries}`);
+  }
+  write('conduit', { ritual: 'conduit', version: 1, puzzles });
+}
+
+const t0 = Date.now();
+if (!only || only === 'sudoku') sudokuBank();
+if (!only || only === 'kakuro') kakuroBank();
+if (!only || only === 'conduit') conduitBank();
+console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)} s`);

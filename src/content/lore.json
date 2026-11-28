@@ -1,0 +1,472 @@
+{
+  "version": 1,
+  "notes": "Archive records. Add records freely: ids are permanent once shipped. {callsign} is replaced with the player's callsign (or 'Officer'). Unlock types: clearance (eligible tributes), ritual (eligible tributes of one ritual), difficulty, native (tributes solved in Native numerals), assimilation (points), condition (unstable, recovered, lapsed). 'chrono' is days since the Severance. 'asset' names an archive image id in src/assets/manifest.ts.",
+  "records": [
+    {
+      "id": "tr-001",
+      "kind": "transmission",
+      "title": "First transmission",
+      "from": "Source unknown · decoded by this terminal",
+      "chrono": 3,
+      "unlock": { "type": "clearance", "n": 1 },
+      "asset": "archive-transmission",
+      "body": [
+        "AN ANSWER HAS BEEN RECEIVED.",
+        "WE HAVE NOT YET TRANSMITTED THE QUESTION.",
+        "Terminal note: the signal arrived on the internal band. There is no internal transmitter on the internal band."
+      ]
+    },
+    {
+      "id": "ca-001",
+      "kind": "announcement",
+      "title": "Captain's announcement",
+      "from": "Captain Ansel Marrow",
+      "chrono": 3,
+      "unlock": { "type": "clearance", "n": 2 },
+      "body": [
+        "This is Captain Marrow. As you are aware, the event we are calling the Severance has disabled external communications. Our position is unknown but stable.",
+        "The Unmeasured is a research vessel with a crew of thirty-eight. Rumours to the contrary are unhelpful.",
+        "Communications will continue to process the incoming sequences. Correct answers appear to reduce the hull noise. Keep answering."
+      ]
+    },
+    {
+      "id": "cr-001",
+      "kind": "crew",
+      "title": "Engineering report, Corridor C",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 4,
+      "unlock": { "type": "clearance", "n": 3 },
+      "asset": "corridor-bg",
+      "body": [
+        "Corridor C measured 41.2 metres on Tuesday. I measured it again on Wednesday because Hart insisted. 44.0 metres.",
+        "Same tape. Same corridor. Same two hatches at either end. I have checked the tape against the calibration bar. The tape is fine.",
+        "I am not going to measure it a third time."
+      ]
+    },
+    {
+      "id": "me-001",
+      "kind": "medical",
+      "title": "Medical note: shared dream",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 5,
+      "unlock": { "type": "clearance", "n": 4 },
+      "body": [
+        "Four crew members presented with insomnia. Each independently described the same dream: a long room of numbered doors, and the certainty that one of the doors is theirs.",
+        "None of them could tell me the number on their door. All four drew it for me. It was the same mark.",
+        "I have attached the drawings to this record. I have asked the terminal not to translate them."
+      ]
+    },
+    {
+      "id": "ar-001",
+      "kind": "architecture",
+      "title": "Plan fragment: Communications Chamber",
+      "from": "Cartography · P. Lind",
+      "chrono": 6,
+      "unlock": { "type": "clearance", "n": 5 },
+      "asset": "terminal-bg",
+      "body": [
+        "Recovered plan sheet 7/C. Shows the Communications Chamber: one terminal, one chair, two doors.",
+        "The chamber has one door.",
+        "Lind's annotation, in pencil: 'Do not look for the second door. It does not want to be found by you yet.'"
+      ]
+    },
+    {
+      "id": "ca-002",
+      "kind": "announcement",
+      "title": "Captain's announcement: doors",
+      "from": "Captain Ansel Marrow",
+      "chrono": 8,
+      "unlock": { "type": "clearance", "n": 6 },
+      "body": [
+        "The captain has requested that all personnel stop counting the doors.",
+        "This includes cabin doors, hatches, lockers and any door you remember from home. If you have already started, do not finish.",
+        "Thank you. That is all."
+      ]
+    },
+    {
+      "id": "se-001",
+      "kind": "security",
+      "title": "Security log: Ensign Hart",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 9,
+      "unlock": { "type": "clearance", "n": 7 },
+      "body": [
+        "Ensign Theo Hart did not report for his shift in Communications. His bunk was made. His boots were under it, side by side, facing the wall.",
+        "At 03:14 the intercom logged Hart's voice on channel nine reading a sequence of numbers. The sequence matched this morning's tribute.",
+        "Hart had not seen this morning's tribute. It had not arrived yet."
+      ]
+    },
+    {
+      "id": "tr-002",
+      "kind": "transmission",
+      "title": "Second transmission",
+      "from": "Source unknown · partially translated",
+      "chrono": 10,
+      "unlock": { "type": "clearance", "n": 8 },
+      "body": [
+        "YOU COUNT WELL.",
+        "COUNT FOR US.",
+        "Terminal note: two words of this message did not need translating. You read them before the terminal did."
+      ]
+    },
+    {
+      "id": "ce-001",
+      "kind": "census",
+      "title": "Manifest discrepancy",
+      "from": "Automated census",
+      "chrono": 11,
+      "unlock": { "type": "clearance", "n": 9 },
+      "body": [
+        "Crew manifest discrepancy: 4,821.",
+        "Estimated crew complement: 38.",
+        "Beds occupied last night: 4,859. Breakfasts served: 38. Breakfasts eaten: 4,859."
+      ]
+    },
+    {
+      "id": "di-001",
+      "kind": "district",
+      "title": "District record: the Ninth Residential",
+      "from": "Cartography · P. Lind",
+      "chrono": 12,
+      "unlock": { "type": "clearance", "n": 10 },
+      "asset": "archive-residential",
+      "body": [
+        "Found behind a maintenance panel on Deck Four: a residential district of roughly 1,100 cabins, with a school, a laundry and a small garden of grey ferns.",
+        "Every bed is made. Every kettle is warm. The clocks agree with one another and with nothing else.",
+        "The Unmeasured has a crew of thirty-eight. The district was built for families."
+      ]
+    },
+    {
+      "id": "me-002",
+      "kind": "medical",
+      "title": "Medical directive: Deck Seven",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 14,
+      "unlock": { "type": "clearance", "n": 12 },
+      "body": [
+        "Medical personnel have requested that footage from Deck Seven no longer be reviewed.",
+        "No further terminology is available.",
+        "If you have reviewed it, please come to the infirmary and describe it to me slowly. Do not count anything on the way."
+      ]
+    },
+    {
+      "id": "cr-002",
+      "kind": "crew",
+      "title": "Cartography: numbering",
+      "from": "Cartographer Petra Lind",
+      "chrono": 16,
+      "unlock": { "type": "clearance", "n": 14 },
+      "body": [
+        "None of the plans agree. I have stopped trusting the plans and started numbering corridors myself, with chalk, at each junction.",
+        "This morning there were numbers on the junctions I had not reached yet. They were in my handwriting. They were in the other script.",
+        "They were correct."
+      ]
+    },
+    {
+      "id": "di-002",
+      "kind": "district",
+      "title": "District record: the Observatory",
+      "from": "Cartography · P. Lind",
+      "chrono": 18,
+      "unlock": { "type": "clearance", "n": 16 },
+      "asset": "archive-observatory",
+      "body": [
+        "An observatory dome, abandoned in good order. The great instrument has been turned on its mount to point straight down, into the structure.",
+        "Its last log entry is a single measurement: distance to target, decreasing.",
+        "The eyepiece was warm."
+      ]
+    },
+    {
+      "id": "ca-003",
+      "kind": "announcement",
+      "title": "Captain's announcement: correction",
+      "from": "Captain Ansel Marrow",
+      "chrono": 20,
+      "unlock": { "type": "clearance", "n": 18 },
+      "body": [
+        "This is Captain Marrow. I must correct an earlier announcement.",
+        "There is no Captain Marrow aboard the Unmeasured. There never has been. Please carry on with your duties.",
+        "This is Captain Marrow."
+      ]
+    },
+    {
+      "id": "se-002",
+      "kind": "security",
+      "title": "Security transcript: galley",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 22,
+      "unlock": { "type": "clearance", "n": 20 },
+      "body": [
+        "Transcript, galley, 19:40. TOLLIVER: We should seal the lower — VARGA: — decks before the — LIND: — count reaches —",
+        "KESSLER: Stop that. All of you. Stop finishing each other's sentences.",
+        "ALL (together, calmly): We are not finishing each other's sentences, Juno. We are finishing yours."
+      ]
+    },
+    {
+      "id": "di-003",
+      "kind": "district",
+      "title": "District record: the Inner Ocean",
+      "from": "Cartography · P. Lind",
+      "chrono": 25,
+      "unlock": { "type": "clearance", "n": 23 },
+      "asset": "archive-ocean",
+      "body": [
+        "Below the agricultural levels the stairs end at a shore. Black water, perfectly still, under a ceiling too high to light.",
+        "We rowed out for six hours and did not reach a far side or a wall. The tide comes in nine times a day.",
+        "When the water is calm you can see lights on the bottom, arranged in rows."
+      ]
+    },
+    {
+      "id": "tr-003",
+      "kind": "transmission",
+      "title": "Third transmission",
+      "from": "Source unknown · translation not required",
+      "chrono": 27,
+      "unlock": { "type": "clearance", "n": 26 },
+      "body": [
+        "{CALLSIGN}.",
+        "YOU HAVE BEEN HERE BEFORE.",
+        "YOU WILL REMEMBER THE NUMBERS FIRST, AND THEN THE ROOMS, AND THEN US."
+      ]
+    },
+    {
+      "id": "ph-001",
+      "kind": "photograph",
+      "title": "Recovered photograph: the crew",
+      "from": "Personal effects, Ensign T. Hart",
+      "chrono": 29,
+      "unlock": { "type": "clearance", "n": 30 },
+      "asset": "archive-crew-photo",
+      "body": [
+        "A group photograph of the crew in the forward mess, dated two weeks before the Severance. Thirty-eight names are written on the back.",
+        "There are thirty-nine people in the photograph.",
+        "The thirty-ninth is seated at the communications terminal in the background. The face is turned away. The posture is yours."
+      ]
+    },
+    {
+      "id": "di-004",
+      "kind": "district",
+      "title": "District record: the Cathedral of Sums",
+      "from": "Cartography · P. Lind",
+      "chrono": 33,
+      "unlock": { "type": "clearance", "n": 35 },
+      "asset": "archive-cathedral",
+      "body": [
+        "A nave three hundred metres long. The pews face a wall of carved figures in the Constant's script, ascending in rows past the limit of our lamps.",
+        "The hymn books contain only sums. Some of the sums are this week's tributes, already solved, in a careful hand.",
+        "The congregation's kneelers are worn through in thirty-eight places."
+      ]
+    },
+    {
+      "id": "me-003",
+      "kind": "medical",
+      "title": "Biological archive",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 38,
+      "unlock": { "type": "clearance", "n": 40 },
+      "asset": "archive-biological",
+      "body": [
+        "The biological archive holds tissue samples for every crew member. Our samples are not compatible with our records, or with each other, or with us.",
+        "Kessler's sample is older than Kessler. Mine changes blood type when I look at it and changes back when I look away.",
+        "There is a drawer labelled with your name. I have not opened it. I think you should not either."
+      ]
+    },
+    {
+      "id": "ce-002",
+      "kind": "census",
+      "title": "Census correction",
+      "from": "Automated census",
+      "chrono": 41,
+      "unlock": { "type": "clearance", "n": 45 },
+      "body": [
+        "Crew complement: 38. Crew complement: 37. Crew complement: 38.",
+        "Correction applied. The missing crew member has been found inside the count.",
+        "No further correction is necessary."
+      ]
+    },
+    {
+      "id": "di-005",
+      "kind": "district",
+      "title": "District record: the Unplanned",
+      "from": "Cartography · P. Lind (final entry)",
+      "chrono": 45,
+      "unlock": { "type": "clearance", "n": 50 },
+      "asset": "archive-unplanned",
+      "body": [
+        "There is a district that appears on no plan, in no survey and in no memory. I have been in it for some time.",
+        "It is very quiet. The corridors are numbered all the way down. I have stopped needing the chalk.",
+        "Tell Tolliver the tape was fine."
+      ]
+    },
+    {
+      "id": "cr-003",
+      "kind": "intercept",
+      "title": "Intercom intercept: channel nine",
+      "from": "Ensign Theo Hart (voice)",
+      "chrono": 52,
+      "unlock": { "type": "clearance", "n": 60 },
+      "body": [
+        "— is it on? It's on. Hi. It's Theo. Everyone, it's warm in here, it's really warm, and everyone's here, everyone who went missing.",
+        "We're just counting. It's nice. You'd like it. You're very good at it. We watch you do it.",
+        "Seventy-five, {callsign}. Get to seventy-five and we'll open the other door."
+      ]
+    },
+    {
+      "id": "di-006",
+      "kind": "district",
+      "title": "District record: the second Communications Chamber",
+      "from": "Recovered by this terminal",
+      "chrono": 60,
+      "unlock": { "type": "clearance", "n": 75 },
+      "asset": "archive-duplicate-chamber",
+      "body": [
+        "The second door opened. Behind it is this room: one terminal, one chair. The chair is warm.",
+        "The terminal holds 9,000 completed tributes and a stack of daily reports, each signed 'Communications Officer {callsign}'. They are dated before the Severance.",
+        "The most recent report reads: 'Everything is proceeding. They still think I'm answering questions.'"
+      ]
+    },
+    {
+      "id": "tr-004",
+      "kind": "transmission",
+      "title": "Fourth transmission",
+      "from": "The Constant",
+      "chrono": 90,
+      "unlock": { "type": "clearance", "n": 90 },
+      "body": [
+        "THE QUESTION HAS BEEN TRANSMITTED.",
+        "IT WAS YOU.",
+        "Archive note: further records are being written. Return when the count is higher."
+      ]
+    },
+    {
+      "id": "ri-tribute",
+      "kind": "crew",
+      "title": "On the Tribute",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 4,
+      "unlock": { "type": "ritual", "ritual": "tribute", "n": 1 },
+      "asset": "ritual-tribute",
+      "body": [
+        "The first sequences the Constant sent were sums laid out in a lattice: totals at the margins, empty cells within. The crew called them tributes because the hull went quiet each time one was paid.",
+        "No sign may be offered twice in one line. Nobody told us that rule. Everyone who tried it already knew."
+      ]
+    },
+    {
+      "id": "ri-order",
+      "kind": "crew",
+      "title": "On the Order",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 6,
+      "unlock": { "type": "ritual", "ritual": "order", "n": 1 },
+      "asset": "ritual-order",
+      "body": [
+        "Nine signs in nine rows, nine columns, nine chambers. The Order is the Constant's oldest shape. We have found it carved under floor plates on every deck.",
+        "When the Order is complete the lights on Deck Nine burn steadier for exactly as long as it took to solve."
+      ]
+    },
+    {
+      "id": "ri-conduit",
+      "kind": "crew",
+      "title": "On the Conduit",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 7,
+      "unlock": { "type": "ritual", "ritual": "conduit", "n": 1 },
+      "asset": "ritual-conduit",
+      "body": [
+        "A single line through every chamber, counting upward, never crossing itself. Tolliver says the Conduits match the ship's cable runs. Lind says they match the ship's cable runs next week.",
+        "The line remembers where it has been. So, I think, does the structure."
+      ]
+    },
+    {
+      "id": "ov-hard",
+      "kind": "transmission",
+      "title": "Clearance override",
+      "from": "Source unknown",
+      "chrono": 15,
+      "unlock": { "type": "difficulty", "difficulty": "hard", "n": 1 },
+      "body": [
+        "Terminal note: a hard sequence was completed. The Constant replied within 0.000 seconds.",
+        "THAT ONE WAS FOR US.",
+        "Your clearance has been raised by a party this terminal cannot identify."
+      ]
+    },
+    {
+      "id": "nt-001",
+      "kind": "transmission",
+      "title": "Untranslated",
+      "from": "This terminal",
+      "chrono": 19,
+      "unlock": { "type": "native", "n": 1 },
+      "body": [
+        "You solved a tribute with translation switched off.",
+        "This terminal would like it noted that it did not help you, and that you did not need it to.",
+        "Translation remains available. It always will. Please remember that you asked for it to stop."
+      ]
+    },
+    {
+      "id": "nt-010",
+      "kind": "crew",
+      "title": "The Lexicon",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 31,
+      "unlock": { "type": "native", "n": 10 },
+      "asset": "constant-sigil",
+      "body": [
+        "The crew have names for the signs now, though no one remembers choosing them: Hollow, Spine, Twin, Fork, Seal, Eye, Hook, Stair, Hourglass, Crown.",
+        "The Hollow is never closed. The Eye is the only sign with something inside it. Children in the Ninth Residential drew them on the walls in the right order, and there are no children aboard."
+      ]
+    },
+    {
+      "id": "cf-unstable",
+      "kind": "security",
+      "title": "Containment failure protocol",
+      "from": "Automated · Security",
+      "chrono": 13,
+      "unlock": { "type": "condition", "condition": "unstable" },
+      "body": [
+        "A tribute was not paid when due. Containment is unstable. Hull noise has risen 9 decibels. Crew report hearing their names in the ventilation.",
+        "This is recoverable. Paying the outstanding tribute before the deadline will restore containment in full.",
+        "The puzzles have not changed. Nothing has been taken from you. The structure is simply listening more closely."
+      ]
+    },
+    {
+      "id": "cf-recovered",
+      "kind": "announcement",
+      "title": "Containment provisionally restored",
+      "from": "Captain Ansel Marrow",
+      "chrono": 14,
+      "unlock": { "type": "condition", "condition": "recovered" },
+      "body": [
+        "Transmission accepted. Containment has been provisionally restored.",
+        "Thank you, Communications. The names in the ventilation have stopped. Most of them.",
+        "Keep answering."
+      ]
+    },
+    {
+      "id": "cf-lapsed",
+      "kind": "announcement",
+      "title": "Covenant lapsed",
+      "from": "This terminal",
+      "chrono": 21,
+      "unlock": { "type": "condition", "condition": "lapsed" },
+      "body": [
+        "The grace period ended with tributes outstanding. The covenant streak has closed. Your best streak, your archive and every record you found remain exactly where you left them.",
+        "The structure continued without you. It always does.",
+        "A new covenant begins with your next tribute. The Constant did not notice you were gone. That is the frightening part."
+      ]
+    },
+    {
+      "id": "as-030",
+      "kind": "intercept",
+      "title": "Synchrony",
+      "from": "Intercom, all channels",
+      "chrono": 36,
+      "unlock": { "type": "assimilation", "n": 60 },
+      "body": [
+        "Terminal note: during your last tribute the intercom carried the voices of the crew, speaking quietly in unison.",
+        "They were reading out your answers as you entered them.",
+        "Slightly before you entered them."
+      ]
+    }
+  ]
+}

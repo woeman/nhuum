@@ -1,0 +1,512 @@
+// Sound for Nhuum. Off until the player switches it on (browsers also require
+// a tap before audio can start). Every slot in the asset manifest has a
+// synthesised stand-in, so the game sounds complete before any Suno track
+// arrives; a delivered file replaces its stand-in with no code change.
+//
+// Direction: a held breath. Low drones, ventilation, distant metal; a wordless
+// choir that slowly comes into tune with itself as Assimilation rises; beating
+// dissonance while containment is unstable. No sudden loud events, ever.
+//
+// Routing: layers → their bus (ambience | music) → master; sfx → sfx bus → master → compressor → out.
+
+import { assetUrl, audioById } from '../assets/manifest.ts';
+import type { Settings } from '../core/storage.ts';
+
+export type Scene = 'terminal' | 'ritual' | 'archive' | 'silent';
+export type Sfx = 'click' | 'place' | 'erase' | 'note' | 'step' | 'invalid' | 'complete' | 'unlock' | 'whisper';
+
+const SCENE_TRACK: Record<Exclude<Scene, 'silent'>, string> = { terminal: 'terminal-ambient', ritual: 'ritual-ambient', archive: 'archive-ambient' };
+
+export class Sound {
+  private ctx: AudioContext | null = null;
+  private master!: GainNode;
+  private buses!: { ambience: GainNode; music: GainNode; sfx: GainNode };
+  private layers = new Map<string, { gain: GainNode; stop: () => void }>();
+  private containment: { gain: GainNode; stop: () => void } | null = null;
+  private files = new Map<string, HTMLAudioElement>();
+  private scene: Scene = 'silent';
+  private severity = 0;
+  private stage = 0;
+  private settings: Settings['sound'];
+  private noise: AudioBuffer | null = null;
+  private step = 0;
+
+  constructor(settings: Settings['sound']) {
+    this.settings = { ...settings };
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (!this.ctx) return;
+        if (document.hidden) {
+          this.ctx.suspend().catch(() => {});
+          this.files.forEach((a) => a.pause());
+        } else if (this.settings.enabled) {
+          this.ctx.resume().catch(() => {});
+          this.files.forEach((a) => a.loop && a.play().catch(() => {}));
+        }
+      });
+    }
+  }
+
+  get enabled() {
+    return this.settings.enabled;
+  }
+
+  /** Must be called from a user gesture the first time. */
+  private ensure(): boolean {
+    if (this.ctx) return true;
+    try {
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      this.ctx = new AC();
+    } catch {
+      return false;
+    }
+    const c = this.ctx;
+    const comp = c.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 3;
+    this.master = c.createGain();
+    this.master.connect(comp).connect(c.destination);
+    this.buses = { ambience: c.createGain(), music: c.createGain(), sfx: c.createGain() };
+    Object.values(this.buses).forEach((b) => b.connect(this.master));
+    // Brown noise, reused by every noise source.
+    const len = c.sampleRate * 4;
+    this.noise = c.createBuffer(1, len, c.sampleRate);
+    const d = this.noise.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+      d[i] = last * 3.5;
+    }
+    this.applyVolumes();
+    return true;
+  }
+
+  configure(s: Settings['sound']) {
+    const was = this.settings.enabled;
+    this.settings = { ...s };
+    if (!s.enabled) {
+      this.ctx?.suspend().catch(() => {});
+      this.files.forEach((a) => a.pause());
+      return;
+    }
+    if (!this.ensure()) return;
+    this.ctx!.resume().catch(() => {});
+    this.applyVolumes();
+    if (!was) {
+      const sc = this.scene;
+      this.scene = 'silent';
+      this.setScene(sc === 'silent' ? 'terminal' : sc);
+    }
+  }
+
+  private applyVolumes() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const s = this.settings;
+    this.master.gain.setTargetAtTime(s.master * 0.9, t, 0.1);
+    this.buses.ambience.gain.setTargetAtTime(s.ambience, t, 0.1);
+    this.buses.music.gain.setTargetAtTime(s.music, t, 0.1);
+    this.buses.sfx.gain.setTargetAtTime(s.sfx, t, 0.05);
+    this.files.forEach((a, id) => (a.volume = this.fileVolume(id)));
+  }
+
+  private fileVolume(id: string) {
+    const a = audioById(id);
+    const s = this.settings;
+    const bus = a?.kind === 'sfx' ? s.sfx : a?.kind === 'music' ? s.music : s.ambience;
+    return Math.max(0, Math.min(1, s.master * bus * (a?.gain ?? 1)));
+  }
+
+  setAtmosphere(severity: number, stage: number) {
+    this.severity = severity;
+    this.stage = stage;
+    if (!this.ctx || !this.settings.enabled) return;
+    this.updateContainment();
+  }
+
+  setScene(scene: Scene) {
+    if (scene === this.scene) return;
+    this.scene = scene;
+    if (!this.settings.enabled || !this.ensure()) return;
+    const want = scene === 'silent' ? null : SCENE_TRACK[scene];
+    for (const [id, layer] of this.layers) if (id !== want) this.fadeOut(id, layer);
+    for (const [id, el] of this.files) if (id !== want && el.loop) el.pause();
+    if (want && !this.layers.has(want) && !this.files.has(want)) this.startTrack(want);
+    else if (want && this.files.has(want)) this.files.get(want)!.play().catch(() => {});
+    this.updateContainment();
+  }
+
+  private fadeOut(id: string, layer: { gain: GainNode; stop: () => void }) {
+    const t = this.ctx!.currentTime;
+    layer.gain.gain.cancelScheduledValues(t);
+    layer.gain.gain.setTargetAtTime(0, t, 1.2);
+    setTimeout(() => layer.stop(), 6000);
+    this.layers.delete(id);
+  }
+
+  private startTrack(id: string) {
+    const asset = audioById(id);
+    const url = assetUrl(asset);
+    if (url) {
+      const el = new Audio(url);
+      el.loop = !!asset?.loop;
+      el.volume = this.fileVolume(id);
+      el.play().catch(() => {});
+      this.files.set(id, el);
+      return;
+    }
+    const bus = asset?.kind === 'music' ? this.buses.music : this.buses.ambience;
+    const layer = id === 'ritual-ambient' ? this.synthRitual(bus) : id === 'archive-ambient' ? this.synthArchive(bus) : this.synthTerminal(bus);
+    this.layers.set(id, layer);
+  }
+
+  // ------------------------------------------------------------------ synthesised stand-ins
+
+  private noiseSource(): AudioBufferSourceNode {
+    const src = this.ctx!.createBufferSource();
+    src.buffer = this.noise;
+    src.loop = true;
+    return src;
+  }
+
+  private lfo(freq: number, depth: number, target: AudioParam): OscillatorNode {
+    const c = this.ctx!;
+    const o = c.createOscillator();
+    o.frequency.value = freq;
+    const g = c.createGain();
+    g.gain.value = depth;
+    o.connect(g).connect(target);
+    o.start();
+    return o;
+  }
+
+  private layer(bus: GainNode, build: (out: GainNode, nodes: AudioScheduledSourceNode[], timers: number[]) => void, level: number) {
+    const c = this.ctx!;
+    const gain = c.createGain();
+    gain.gain.value = 0;
+    gain.gain.setTargetAtTime(level, c.currentTime, 2.5);
+    gain.connect(bus);
+    const nodes: AudioScheduledSourceNode[] = [];
+    const timers: number[] = [];
+    build(gain, nodes, timers);
+    return {
+      gain,
+      stop: () => {
+        nodes.forEach((n) => {
+          try {
+            n.stop();
+          } catch {
+            /* already stopped */
+          }
+        });
+        timers.forEach((t) => clearInterval(t));
+        gain.disconnect();
+      },
+    };
+  }
+
+  /** Terminal: sub drone a hair flat of A, ventilation, distant metal settling. */
+  private synthTerminal(bus: GainNode) {
+    return this.layer(
+      bus,
+      (out, nodes, timers) => {
+        const c = this.ctx!;
+        const lp = c.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 180;
+        lp.Q.value = 0.7;
+        lp.connect(out);
+        nodes.push(this.lfo(0.031, 60, lp.frequency));
+        for (const [f, g] of [[54.6, 0.32], [55.3, 0.28], [82.0, 0.12], [109.1, 0.06]] as const) {
+          const o = c.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          const og = c.createGain();
+          og.gain.value = g;
+          o.connect(og).connect(lp);
+          o.start();
+          nodes.push(o);
+        }
+        const vent = this.noiseSource();
+        const bp = c.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 420;
+        bp.Q.value = 0.6;
+        const vg = c.createGain();
+        vg.gain.value = 0.22;
+        vent.connect(bp).connect(vg).connect(out);
+        vent.start();
+        nodes.push(vent, this.lfo(0.07, 0.08, vg.gain), this.lfo(0.013, 140, bp.frequency));
+        timers.push(window.setInterval(() => Math.random() < 0.35 && this.groan(out), 9000));
+      },
+      0.55,
+    );
+  }
+
+  /** Ritual: a quiet wordless "oo" choir on a cluster that drifts into tune as Assimilation rises. */
+  private synthRitual(bus: GainNode) {
+    return this.layer(
+      bus,
+      (out, nodes, timers) => {
+        const c = this.ctx!;
+        const f1 = c.createBiquadFilter();
+        f1.type = 'bandpass';
+        f1.frequency.value = 320;
+        f1.Q.value = 4;
+        const f2 = c.createBiquadFilter();
+        f2.type = 'bandpass';
+        f2.frequency.value = 800;
+        f2.Q.value = 6;
+        const fg = c.createGain();
+        fg.gain.value = 0.5;
+        f1.connect(out);
+        f2.connect(fg).connect(out);
+        const roots = [146.83, 174.61, 207.65, 220];
+        const voices = roots.map((f, k) => {
+          const o = c.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          // Detune shrinks with stage: the choir synchronises.
+          o.detune.value = (k % 2 ? 1 : -1) * Math.max(2, 18 - this.stage * 3);
+          const g = c.createGain();
+          g.gain.value = 0.05;
+          o.connect(g);
+          g.connect(f1);
+          g.connect(f2);
+          o.start();
+          nodes.push(o, this.lfo(0.05 + k * 0.013, 0.025, g.gain));
+          return o;
+        });
+        // The pulse: a soft low knock every seven seconds, irregular by a few hundred ms.
+        timers.push(
+          window.setInterval(() => {
+            if (Math.random() < 0.8) this.knock(out, 0.12);
+            const chords = [
+              [146.83, 174.61, 207.65, 220],
+              [138.59, 174.61, 196, 233.08],
+              [146.83, 185, 207.65, 246.94],
+            ];
+            const ch = chords[Math.floor(Math.random() * chords.length)];
+            voices.forEach((v, k) => v.frequency.setTargetAtTime(ch[k], c.currentTime, 3));
+          }, 7000),
+        );
+      },
+      0.5,
+    );
+  }
+
+  /** Archive: low strings, slowly unfolding. */
+  private synthArchive(bus: GainNode) {
+    return this.layer(
+      bus,
+      (out, nodes) => {
+        const c = this.ctx!;
+        const lp = c.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 700;
+        lp.connect(out);
+        for (const [f, g] of [[73.42, 0.12], [110, 0.08], [174.61, 0.05], [220.5, 0.03]] as const) {
+          const o = c.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          const og = c.createGain();
+          og.gain.value = g;
+          o.connect(og).connect(lp);
+          o.start();
+          nodes.push(o, this.lfo(0.04 + f / 4000, g * 0.5, og.gain));
+        }
+        nodes.push(this.lfo(0.02, 300, lp.frequency));
+      },
+      0.45,
+    );
+  }
+
+  private updateContainment() {
+    if (!this.ctx) return;
+    const want = this.severity > 0 && this.scene !== 'silent';
+    const id = 'containment-ambient';
+    const asset = audioById(id);
+    const url = assetUrl(asset);
+    if (url) {
+      let el = this.files.get(id);
+      if (want && !el) {
+        el = new Audio(url);
+        el.loop = true;
+        this.files.set(id, el);
+      }
+      if (el) {
+        el.volume = this.fileVolume(id) * (want ? 0.4 + this.severity * 0.6 : 0);
+        if (want) el.play().catch(() => {});
+        else el.pause();
+      }
+      return;
+    }
+    if (want && !this.containment) {
+      this.containment = this.layer(
+        this.buses.ambience,
+        (out, nodes, timers) => {
+          const c = this.ctx!;
+          // Two tones a tritone apart, each beating against a twin.
+          for (const f of [77.78, 78.9, 110, 111.3]) {
+            const o = c.createOscillator();
+            o.type = 'triangle';
+            o.frequency.value = f;
+            const g = c.createGain();
+            g.gain.value = 0.09;
+            o.connect(g).connect(out);
+            o.start();
+            nodes.push(o);
+          }
+          timers.push(window.setInterval(() => Math.random() < 0.5 && this.whisper(out), 11000));
+        },
+        0,
+      );
+    }
+    if (this.containment) {
+      const t = this.ctx.currentTime;
+      this.containment.gain.gain.setTargetAtTime(want ? 0.25 + this.severity * 0.5 : 0, t, 3);
+    }
+  }
+
+  private groan(out: AudioNode) {
+    const c = this.ctx!;
+    const t = c.currentTime;
+    const o = c.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(70 + Math.random() * 40, t);
+    o.frequency.exponentialRampToValueAtTime(30 + Math.random() * 10, t + 4);
+    const f = c.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = 240 + Math.random() * 200;
+    f.Q.value = 12;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.16, t + 1.5);
+    g.gain.linearRampToValueAtTime(0, t + 4.5);
+    o.connect(f).connect(g).connect(out);
+    o.start(t);
+    o.stop(t + 5);
+  }
+
+  private knock(out: AudioNode, level: number) {
+    const c = this.ctx!;
+    const t = c.currentTime + Math.random() * 0.3;
+    const o = c.createOscillator();
+    o.frequency.setValueAtTime(62, t);
+    o.frequency.exponentialRampToValueAtTime(38, t + 0.5);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(level, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    o.connect(g).connect(out);
+    o.start(t);
+    o.stop(t + 1);
+  }
+
+  private whisper(out: AudioNode) {
+    const c = this.ctx!;
+    const t = c.currentTime;
+    const src = this.noiseSource();
+    const hp = c.createBiquadFilter();
+    hp.type = 'bandpass';
+    hp.frequency.value = 2400 + Math.random() * 1600;
+    hp.Q.value = 3;
+    const pan = c.createStereoPanner();
+    pan.pan.value = Math.random() * 2 - 1;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0, t);
+    const dur = 1.2 + Math.random() * 1.5;
+    // Syllable-like flutter.
+    for (let k = 0; k < 6; k++) g.gain.linearRampToValueAtTime(k % 2 ? 0.02 : 0.11, t + (dur * (k + 1)) / 7);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    src.connect(hp).connect(pan).connect(g).connect(out);
+    src.start(t);
+    src.stop(t + dur + 0.1);
+  }
+
+  // ------------------------------------------------------------------ effects
+
+  play(kind: Sfx) {
+    if (!this.settings.enabled || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
+    const fileId = kind === 'complete' ? 'tribute-complete' : kind === 'click' ? 'ui-soft-click' : null;
+    const url = fileId ? assetUrl(audioById(fileId)) : null;
+    if (url && fileId) {
+      const a = new Audio(url);
+      a.volume = this.fileVolume(fileId);
+      a.play().catch(() => {});
+      return;
+    }
+    const c = this.ctx;
+    const t = c.currentTime;
+    const out = this.buses.sfx;
+    const tone = (freq: number, dur: number, level: number, type: OscillatorType = 'sine', at = t) => {
+      const o = c.createOscillator();
+      o.type = type;
+      o.frequency.value = freq;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(level, at + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g).connect(out);
+      o.start(at);
+      o.stop(at + dur + 0.05);
+      return o;
+    };
+    switch (kind) {
+      case 'click':
+        tone(1800, 0.04, 0.05);
+        break;
+      case 'place':
+        tone(660, 0.25, 0.08);
+        tone(1320.5, 0.18, 0.025);
+        break;
+      case 'note':
+        tone(990, 0.08, 0.04);
+        break;
+      case 'erase':
+        tone(330, 0.12, 0.05, 'triangle');
+        break;
+      case 'step': {
+        // Each step climbs a dark scale and wraps: the line counts as it goes.
+        const scale = [0, 1, 3, 5, 6, 8, 10];
+        const semis = scale[this.step % 7] + 12 * Math.floor((this.step % 21) / 7);
+        this.step++;
+        tone(220 * Math.pow(2, semis / 12), 0.22, 0.05);
+        break;
+      }
+      case 'invalid':
+        tone(110, 0.25, 0.08, 'square');
+        tone(116.5, 0.25, 0.05, 'square');
+        break;
+      case 'complete': {
+        this.step = 0;
+        [146.83, 220, 293.66, 349.23, 440].forEach((f, k) => {
+          const o = c.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 500;
+          bp.Q.value = 2;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.06, t + 1.2 + k * 0.15);
+          g.gain.linearRampToValueAtTime(0, t + 5);
+          o.connect(bp).connect(g).connect(out);
+          o.start(t);
+          o.stop(t + 5.2);
+        });
+        tone(73.42, 4, 0.12, 'sine', t + 0.1);
+        break;
+      }
+      case 'unlock':
+        tone(98, 5, 0.12);
+        tone(196.7, 4, 0.05);
+        tone(293.1, 3, 0.03);
+        break;
+      case 'whisper':
+        this.whisper(out);
+        break;
+    }
+  }
+}

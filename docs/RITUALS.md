@@ -1,0 +1,32 @@
+# Adding rituals, puzzles and lore
+
+## A new puzzle type
+
+1. `src/puzzles/<name>/solver.ts`: the rules (an `isSolved` that checks rules, never just compares against a stored answer), an exhaustive `countSolutions(limit)`, and ideally a human-style `rate()`.
+2. Generation: add a section to `scripts/generate-banks.ts` with a fixed seed. Only write puzzles that are proven unique and logically solvable. Label difficulty from what the rater measured.
+3. `src/puzzles/<name>/ritual.ts`: implement the `Ritual` interface in `src/puzzles/types.ts`, which covers metadata, rules and controls text, `initialState`, `restoreState`, `isSolved`, `progress` and `mount`. Digit-entry puzzles can reuse `entry-board.ts`. Path or shading puzzles mount their own board (see `conduit/ritual.ts`).
+4. Register it in `src/puzzles/registry.ts`, add `ritual-<name>` to the asset manifest, and add a card mark in `src/ui/art.ts`.
+5. Add a verification block to `tests/banks.test.ts`.
+
+The catalogue in the brief (Slitherlink, Nonograms, Hitori, Nurikabe, Futoshiki) fits this shape. Nonograms would mount their own board. Futoshiki could reuse the entry board with inequality marks drawn by `drawStatic`.
+
+## More puzzles
+
+Append to a bank with new ids. Never change a shipped puzzle in place: give it a new `v`, because completions are keyed by `id@v`.
+
+## Lore
+
+Add records to `src/content/lore.json`. Ids are permanent once shipped. Unlock rules:
+
+| type | fields | met when |
+|---|---|---|
+| clearance | n | n tributes paid |
+| ritual | ritual, n | n tributes of one ritual |
+| difficulty | difficulty, n | n tributes at that difficulty |
+| native | n | n tributes solved in Native numerals |
+| assimilation | n | contact points ≥ n |
+| condition | condition (`unstable`, `recovered`, `lapsed`) | the player has experienced it |
+
+`{callsign}` and `{CALLSIGN}` are replaced with the player's callsign. `chrono` is days since the Severance and sets the archive order. `asset` names a manifest image.
+
+Narrative chapters can be added the same way: a block of records with higher thresholds, plus new intercom pools in `src/content/intercom.ts`.

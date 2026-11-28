@@ -1,0 +1,131 @@
+// End-to-end checks in a real browser against the built site:
+// solve a Kakuro by tapping, solve a Conduit by dragging, confirm the
+// completion is recorded once, records unlock, and progress survives reload.
+//   npx vite preview --port 4173 & node scripts/e2e.cjs [baseUrl] [shotDir]
+const { chromium } = require('playwright');
+const assert = require('node:assert');
+const tribute = require('../src/content/banks/tribute.json');
+const conduit = require('../src/content/banks/conduit.json');
+const order = require('../src/content/banks/order.json');
+const base = process.argv[2] || 'http://localhost:4173/';
+const shots = process.argv[3];
+
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false });
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  const snap = async (name) => shots && p.screenshot({ path: `${shots}/e2e-${name}.png` });
+
+  // 1. First visit: the featured tribute is an easy Kakuro.
+  await p.goto(base + '#/terminal');
+  await p.waitForSelector('.featured');
+  const feat = await p.textContent('.featured');
+  assert.match(feat, /The Tribute/i, 'first featured tribute should be Kakuro');
+  assert.match(feat, /Easy/, 'first featured tribute should be easy');
+  await p.click('.featured .btn--primary');
+  await p.waitForSelector('.board--kakuro');
+  const hash = await p.evaluate(() => location.hash);
+  const pid = hash.split('/')[3].split('?')[0];
+  const kp = tribute.puzzles.find((x) => x.id === pid);
+  // Tap each white cell, then the digit.
+  for (let i = 0; i < kp.layout.length; i++) {
+    if (kp.layout[i] !== '.') continue;
+    await p.click(`.board [data-i="${i}"]`);
+    await p.click(`.keypad [data-d="${kp.solution[i]}"]`);
+  }
+  await p.waitForSelector('.sheet--complete', { timeout: 5000 });
+  const done = await p.textContent('.sheet--complete');
+  assert.match(done, /Transmission accepted/);
+  assert.match(done, /Record recovered|Records recovered/);
+  assert.match(done, /0 → 1/);
+  await snap('kakuro-complete');
+  await p.click('.sheet--complete .btn:not(.btn--primary)');
+  await p.waitForSelector('.terminal');
+  await snap('terminal-after');
+  const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
+  assert.equal(saved.completions.length, 1, 'one completion recorded');
+  assert.equal(saved.completions[0].eligible, true);
+  assert.ok(saved.unlocked['tr-001'], 'first transmission unlocked');
+  assert.ok(saved.unlocked['ri-tribute'], 'ritual record unlocked');
+
+  // 2. Replaying the same puzzle is practice and does not count twice.
+  await p.goto(base + `#/play/tribute/${pid}`);
+  await p.waitForSelector('.notice');
+  for (let i = 0; i < kp.layout.length; i++) {
+    if (kp.layout[i] !== '.') continue;
+    await p.click(`.board [data-i="${i}"]`);
+    await p.keyboard.press(String(kp.solution[i]));
+  }
+  await p.waitForSelector('.sheet--complete');
+  assert.match(await p.textContent('.sheet--complete'), /Practice/);
+  const saved2 = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
+  assert.equal(saved2.completions.filter((c) => c.eligible).length, 1, 'replay not eligible');
+  await p.keyboard.press('Escape');
+
+  // 3. Conduit by dragging along the solution.
+  const cp = conduit.puzzles.find((x) => x.id === 'conduit-e001');
+  await p.goto(base + '#/play/conduit/conduit-e001');
+  await p.waitForSelector('.board--conduit');
+  await p.waitForTimeout(400);
+  const box = await p.locator('.board--conduit').boundingBox();
+  const at = (i) => ({ x: box.x + ((i % cp.cols) + 0.5) * (box.width / cp.cols), y: box.y + (Math.floor(i / cp.cols) + 0.5) * (box.height / cp.rows) });
+  const start = at(cp.solution[0]);
+  await p.mouse.move(start.x, start.y);
+  await p.mouse.down();
+  for (const c of cp.solution.slice(1)) {
+    const pt = at(c);
+    await p.mouse.move(pt.x, pt.y, { steps: 3 });
+  }
+  await p.mouse.up();
+  await snap('conduit-drawn');
+  await p.waitForSelector('.sheet--complete', { timeout: 5000 });
+  await snap('conduit-complete');
+  await p.keyboard.press('Escape');
+
+  // 4. Sudoku progress survives a reload; conflicts are marked.
+  const sp = order.puzzles.find((x) => x.id === 'order-e001');
+  await p.goto(base + '#/play/order/order-e001');
+  await p.waitForSelector('.board--entry');
+  const empties = [...sp.givens].map((c, i) => (c === '0' ? i : -1)).filter((i) => i >= 0);
+  await p.click(`.board [data-i="${empties[0]}"]`);
+  await p.keyboard.press(sp.solution[empties[0]]);
+  await p.click(`.board [data-i="${empties[1]}"]`);
+  await p.keyboard.press('n');
+  await p.keyboard.press('3');
+  await p.keyboard.press('5');
+  await p.waitForTimeout(400);
+  await p.reload();
+  await p.waitForSelector('.board--entry');
+  const label0 = await p.getAttribute(`.board [data-i="${empties[0]}"]`, 'aria-label');
+  const label1 = await p.getAttribute(`.board [data-i="${empties[1]}"]`, 'aria-label');
+  assert.match(label0, new RegExp(`, ${sp.solution[empties[0]]}$`));
+  assert.match(label1, /notes 3 5/);
+  // A deliberate conflict: place a given's digit in its row.
+  const row0 = empties.find((i) => Math.floor(i / 9) === Math.floor(empties[2] / 9) && i !== empties[2]);
+  const givenInRow = [...sp.givens].find((c, i) => c !== '0' && Math.floor(i / 9) === Math.floor(empties[2] / 9));
+  await p.click(`.board [data-i="${empties[2]}"]`);
+  await p.keyboard.press(givenInRow);
+  assert.ok(await p.locator('.cell--conflict').count() >= 2, 'conflict marked');
+  await p.keyboard.press('Control+z');
+  assert.equal(await p.locator('.cell--conflict').count(), 0, 'undo removes conflict');
+  await snap('sudoku-progress');
+  void row0;
+
+  // 5. Archive shows recovered records and sealed ones.
+  await p.goto(base + '#/archive');
+  await p.waitForSelector('.records');
+  assert.ok((await p.locator('.record-row:not(.record-row--sealed)').count()) >= 3);
+  await p.click('.record-row:not(.record-row--sealed)');
+  await p.waitForSelector('.sheet--record');
+  await p.waitForTimeout(1500);
+  await snap('record');
+
+  console.log(errors.length ? errors : 'e2e passed with no page errors');
+  await b.close();
+  if (errors.length) process.exit(1);
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

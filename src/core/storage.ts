@@ -1,0 +1,257 @@
+// Local persistence. Everything lives in this browser on this device; nothing
+// is synced. Every access is guarded because storage can be missing or throw
+// (private windows, blocked site data, previews). The save is one versioned
+// JSON document, migrated forward on load and cleaned field by field so a
+// damaged save degrades instead of crashing the game.
+
+import type { PlanChange } from './covenant.ts';
+
+export const SCHEMA = 1;
+const KEY = 'nhuum.save.v1';
+
+export type NumeralMode = 'translated' | 'dual' | 'native';
+export type MotionPref = 'auto' | 'on' | 'off';
+export type Atmosphere = 'full' | 'subdued' | 'minimal';
+
+export interface Settings {
+  numerals: NumeralMode;
+  sound: { enabled: boolean; master: number; ambience: number; music: number; sfx: number };
+  reducedMotion: MotionPref;
+  atmosphere: Atmosphere;
+  conflicts: boolean;
+  haptics: boolean;
+  timer: boolean;
+  largeText: boolean;
+}
+
+export interface CompletionRecord {
+  sessionId: string;
+  /** ritual:puzzleId@version */
+  key: string;
+  ritual: string;
+  puzzleId: string;
+  v: number;
+  difficulty: string;
+  at: number;
+  elapsedMs: number;
+  hints: number;
+  numerals: NumeralMode;
+  /** First completion of this puzzle version: the only kind that counts as a tribute. */
+  eligible: boolean;
+  /** Local date key when it was the featured daily tribute. */
+  daily?: string;
+}
+
+export interface SessionSave {
+  sessionId: string;
+  key: string;
+  startedAt: number;
+  elapsedMs: number;
+  hints: number;
+  state: unknown;
+  updatedAt: number;
+}
+
+export interface Save {
+  schema: number;
+  profile: { callsign: string; createdAt: number; onboarded: boolean };
+  settings: Settings;
+  covenant: { changes: PlanChange[] };
+  completions: CompletionRecord[];
+  sessions: Record<string, SessionSave>;
+  unlocked: Record<string, number>;
+  read: Record<string, number>;
+  flags: Record<string, number>;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  numerals: 'dual',
+  sound: { enabled: false, master: 0.8, ambience: 0.7, music: 0.6, sfx: 0.7 },
+  reducedMotion: 'auto',
+  atmosphere: 'full',
+  conflicts: true,
+  haptics: true,
+  timer: true,
+  largeText: false,
+};
+
+export function freshSave(now: number): Save {
+  return {
+    schema: SCHEMA,
+    profile: { callsign: '', createdAt: now, onboarded: false },
+    settings: structuredClone(DEFAULT_SETTINGS),
+    covenant: { changes: [] },
+    completions: [],
+    sessions: {},
+    unlocked: {},
+    read: {},
+    flags: {},
+  };
+}
+
+type Json = Record<string, unknown>;
+const obj = (v: unknown): Json => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Json) : {});
+const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+const unit = (v: unknown, d: number) => Math.max(0, Math.min(1, num(v, d)));
+const bool = (v: unknown, d: boolean) => (typeof v === 'boolean' ? v : d);
+const str = (v: unknown, d: string) => (typeof v === 'string' ? v : d);
+const oneOf = <T extends string>(v: unknown, opts: readonly T[], d: T): T => (opts.includes(v as T) ? (v as T) : d);
+const numRecord = (v: unknown): Record<string, number> => {
+  const out: Record<string, number> = {};
+  for (const [k, x] of Object.entries(obj(v))) if (typeof x === 'number' && Number.isFinite(x)) out[k] = x;
+  return out;
+};
+
+function cleanSettings(v: unknown): Settings {
+  const s = obj(v);
+  const snd = obj(s.sound);
+  const D = DEFAULT_SETTINGS;
+  return {
+    numerals: oneOf(s.numerals, ['translated', 'dual', 'native'] as const, D.numerals),
+    sound: {
+      enabled: bool(snd.enabled, D.sound.enabled),
+      master: unit(snd.master, D.sound.master),
+      ambience: unit(snd.ambience, D.sound.ambience),
+      music: unit(snd.music, D.sound.music),
+      sfx: unit(snd.sfx, D.sound.sfx),
+    },
+    reducedMotion: oneOf(s.reducedMotion, ['auto', 'on', 'off'] as const, D.reducedMotion),
+    atmosphere: oneOf(s.atmosphere, ['full', 'subdued', 'minimal'] as const, D.atmosphere),
+    conflicts: bool(s.conflicts, D.conflicts),
+    haptics: bool(s.haptics, D.haptics),
+    timer: bool(s.timer, D.timer),
+    largeText: bool(s.largeText, D.largeText),
+  };
+}
+
+function cleanPlanChange(v: unknown): PlanChange | null {
+  const c = obj(v);
+  const p = obj(c.plan);
+  if (typeof c.at !== 'number' || typeof c.tz !== 'string') return null;
+  let plan: PlanChange['plan'] | null = null;
+  if (p.kind === 'daily' || p.kind === 'casual' || p.kind === 'paused') plan = { kind: p.kind };
+  else if (p.kind === 'weekly' && Number.isInteger(p.target) && (p.target as number) >= 1 && (p.target as number) <= 7) plan = { kind: 'weekly', target: p.target as number };
+  if (!plan) return null;
+  return { at: c.at, plan, tz: c.tz, requestedAt: typeof c.requestedAt === 'number' ? c.requestedAt : undefined };
+}
+
+function cleanCompletion(v: unknown): CompletionRecord | null {
+  const c = obj(v);
+  if (typeof c.sessionId !== 'string' || typeof c.key !== 'string' || typeof c.at !== 'number') return null;
+  return {
+    sessionId: c.sessionId,
+    key: c.key,
+    ritual: str(c.ritual, ''),
+    puzzleId: str(c.puzzleId, ''),
+    v: num(c.v, 1),
+    difficulty: str(c.difficulty, ''),
+    at: c.at,
+    elapsedMs: Math.max(0, num(c.elapsedMs, 0)),
+    hints: Math.max(0, num(c.hints, 0)),
+    numerals: oneOf(c.numerals, ['translated', 'dual', 'native'] as const, 'dual'),
+    eligible: bool(c.eligible, false),
+    daily: typeof c.daily === 'string' ? c.daily : undefined,
+  };
+}
+
+/** Bring any older or damaged document up to the current schema. */
+export function migrate(raw: unknown, now: number): Save {
+  const r = obj(raw);
+  const base = freshSave(now);
+  // Schema 1 is the first; future versions add steps here, oldest first.
+  const prof = obj(r.profile);
+  const sessions: Record<string, SessionSave> = {};
+  for (const [k, v] of Object.entries(obj(r.sessions))) {
+    const s = obj(v);
+    if (typeof s.sessionId === 'string' && typeof s.key === 'string') {
+      sessions[k] = {
+        sessionId: s.sessionId,
+        key: s.key,
+        startedAt: num(s.startedAt, now),
+        elapsedMs: Math.max(0, num(s.elapsedMs, 0)),
+        hints: Math.max(0, num(s.hints, 0)),
+        state: s.state,
+        updatedAt: num(s.updatedAt, now),
+      };
+    }
+  }
+  return {
+    schema: SCHEMA,
+    profile: {
+      callsign: str(prof.callsign, '').slice(0, 24),
+      createdAt: num(prof.createdAt, base.profile.createdAt),
+      onboarded: bool(prof.onboarded, false),
+    },
+    settings: cleanSettings(r.settings),
+    covenant: { changes: (Array.isArray(obj(r.covenant).changes) ? (obj(r.covenant).changes as unknown[]) : []).map(cleanPlanChange).filter((c): c is PlanChange => !!c) },
+    completions: (Array.isArray(r.completions) ? r.completions : []).map(cleanCompletion).filter((c): c is CompletionRecord => !!c),
+    sessions,
+    unlocked: numRecord(r.unlocked),
+    read: numRecord(r.read),
+    flags: numRecord(r.flags),
+  };
+}
+
+// ------------------------------------------------------------------ the device store
+
+let memory: string | null = null;
+let ephemeral = false;
+export function setEphemeral(on: boolean) {
+  ephemeral = on;
+}
+export const isEphemeral = () => ephemeral;
+
+export function loadSave(now: number): Save {
+  let raw: string | null = null;
+  if (!ephemeral) {
+    try {
+      raw = localStorage.getItem(KEY);
+    } catch {
+      raw = null;
+    }
+  }
+  raw ??= memory;
+  if (!raw) return freshSave(now);
+  try {
+    return migrate(JSON.parse(raw), now);
+  } catch {
+    return freshSave(now);
+  }
+}
+
+/** Returns false when the save reached memory only (storage blocked or full). */
+export function writeSave(save: Save): boolean {
+  const raw = JSON.stringify(save);
+  memory = raw;
+  if (ephemeral) return true;
+  try {
+    localStorage.setItem(KEY, raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function clearSave(): void {
+  memory = null;
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* nothing to clear */
+  }
+}
+
+/** A portable copy of the save, for moving to another device by hand. */
+export function exportSave(save: Save): string {
+  return JSON.stringify({ app: 'nhuum', exportedAt: new Date().toISOString(), save }, null, 1);
+}
+
+export function importSave(text: string, now: number): Save | null {
+  try {
+    const parsed = obj(JSON.parse(text));
+    if (parsed.app !== 'nhuum') return null;
+    return migrate(parsed.save, now);
+  } catch {
+    return null;
+  }
+}

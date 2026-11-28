@@ -1,0 +1,120 @@
+/* Puzzle boards. The board is an opaque, high-contrast panel: no ambient effect
+   ever draws over it, and every state has a non-colour cue too. */
+
+.play__head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 52px; }
+.play__title h1 { font-size: 1.05rem; letter-spacing: 0.14em; }
+.play__title p { margin: 0; font-size: 0.75rem; color: var(--bone-dim); }
+.timer { font-variant-numeric: tabular-nums; color: var(--steel); font-size: 0.9rem; padding-right: 6px; }
+.play__actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+
+.board-wrap { width: 100%; margin: 0 auto; }
+.board-info { min-height: 2.6em; font-size: 0.8rem; color: var(--bone-dim); padding: 4px 2px; display: flex; align-items: center; }
+.runs { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.run { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.run__dir { color: var(--steel); text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.12em; min-width: 4.6em; }
+.run__combos { color: var(--bone); }
+.run__sep { color: var(--steel-dim); }
+.run__total { color: var(--steel); }
+
+.board {
+  --size: min(calc(100vw - 2 * var(--gutter)), 560px, calc((100dvh - 290px) * var(--cols) / var(--rows)));
+  position: relative; width: var(--size); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr); aspect-ratio: var(--cols) / var(--rows);
+  background: var(--board); border: 2px solid var(--line-strong); container-type: inline-size;
+  user-select: none; -webkit-user-select: none; touch-action: none;
+  box-shadow: 0 0 0 1px #000, 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+.board__row { display: contents; }
+.cell {
+  position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0;
+  background: transparent; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  color: var(--bone); font: inherit; font-size: calc(100cqw / var(--cols) * 0.56); line-height: 1; cursor: pointer;
+}
+.cell:focus-visible { outline: none; }
+
+/* Sudoku box edges and alternate boxes */
+.board--entry .cell.box-alt { background: var(--board-alt); }
+.cell.edge-r { border-right: 2px solid var(--line-strong); }
+.cell.edge-b { border-bottom: 2px solid var(--line-strong); }
+.cell--given { color: var(--bone); font-weight: 500; }
+.cell--entry { color: var(--cyan); }
+.cell--peer { background: rgba(111, 194, 200, 0.06) !important; }
+.cell--same { background: rgba(111, 194, 200, 0.14) !important; }
+.cell--selected { background: rgba(111, 194, 200, 0.24) !important; box-shadow: inset 0 0 0 2px var(--cyan); z-index: 1; }
+.cell--revealed { color: #c8b98e; }
+.cell--revealed::before { content: ''; position: absolute; top: 3px; left: 3px; width: 5px; height: 5px; border-top: 1px solid #c8b98e; border-left: 1px solid #c8b98e; }
+.cell--conflict { color: #ff9ea2 !important; background: var(--crimson-soft) !important; }
+.cell--conflict::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 12%; height: 2px; background: var(--crimson-glow); }
+
+/* Notes */
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 92%; height: 92%; }
+.note { display: grid; place-items: center; font-size: calc(100cqw / var(--cols) * 0.24); color: var(--bone-dim); line-height: 1; }
+.note .num--native .glyph { width: 0.95em; height: 0.95em; }
+
+/* Numerals */
+.num { display: inline-flex; align-items: center; justify-content: center; position: relative; line-height: 1; }
+.num__glyphs { display: inline-flex; gap: 0.04em; }
+.glyph { width: 0.9em; height: 0.9em; overflow: visible; color: currentColor; --glyph-stroke: 2.4; }
+.num--board .glyph { width: 0.82em; height: 0.82em; }
+.num--board.num--dual .num__label { position: absolute; right: -0.55em; bottom: -0.5em; font-size: 0.32em; color: var(--steel); font-weight: 400; }
+.num--key .glyph { width: 1em; height: 1em; }
+.num--key.num--dual { flex-direction: column; gap: 2px; }
+.num--key.num--dual .num__label { font-size: 0.55em; color: var(--steel); }
+.num--inline .glyph { width: 0.95em; height: 0.95em; vertical-align: -0.12em; }
+.num--inline.num--dual .num__label { font-size: 0.7em; color: var(--steel); margin-left: 2px; }
+.num--clue .glyph { width: 0.9em; height: 0.9em; --glyph-stroke: 2.8; }
+.cell--given .glyph { --glyph-stroke: 2.8; }
+
+/* Kakuro */
+.board--kakuro { background: #1a1c21; }
+.board--kakuro .cell--entry { background: #1d1f25; }
+.cell.block { background: repeating-linear-gradient(135deg, #0a0a0c 0 3px, #050506 3px 6px) !important; cursor: default; }
+.cell.clue { background: #08090b !important; cursor: default; overflow: hidden; font-size: calc(100cqw / var(--cols) * 0.34); color: var(--bone); }
+.clue__slash { position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 0.7px), var(--line-strong) calc(50% - 0.7px), var(--line-strong) calc(50% + 0.7px), transparent calc(50% + 0.7px)); }
+.clue__down { position: absolute; left: 7%; bottom: 7%; }
+.clue__across { position: absolute; right: 7%; top: 7%; }
+html.large-text .cell.clue { font-size: calc(100cqw / var(--cols) * 0.34); }
+
+/* Keypad and tools */
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.tool { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; background: #121317; border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--bone-dim); }
+.tool:disabled { opacity: 0.4; cursor: default; }
+.tool--on { border-color: var(--cyan); color: var(--cyan); background: #11191a; }
+.tool__icon svg { width: 20px; height: 20px; display: block; }
+.keypad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-top: 8px; }
+.key { min-height: 58px; background: #17181c; border: 1px solid var(--line-strong); border-radius: var(--r); cursor: pointer; font-size: 1.45rem; display: grid; place-items: center; color: var(--bone); padding: 0; }
+.key:active { background: #22242a; }
+.key--spent { opacity: 0.35; background-image: linear-gradient(to top right, transparent 48%, var(--steel-dim) 48%, var(--steel-dim) 52%, transparent 52%); }
+@media (min-width: 560px) { .key { min-height: 62px; font-size: 1.6rem; } }
+
+/* Conduit */
+.board--conduit { background: #0d0e11; }
+.board--conduit .cell { font-size: calc(100cqw / var(--cols) * 0.42); }
+.cell--path.cell--visited { background: rgba(179, 22, 30, 0.13); }
+.cell--path.cell--head { background: rgba(212, 42, 50, 0.24); }
+.cell--path.cell--cursor { box-shadow: inset 0 0 0 2px var(--cyan); }
+.cell.wall-r { border-right: 5px solid var(--bone-dim); }
+.cell.wall-b { border-bottom: 5px solid var(--bone-dim); }
+.checkpoint { position: relative; z-index: 2; display: grid; place-items: center; width: 72%; height: 72%; border-radius: 50%; background: #e8e2d4; color: #0b0c0e; font-weight: 600; box-shadow: 0 0 0 2px #0b0c0e; }
+.checkpoint .glyph { --glyph-stroke: 3; }
+.checkpoint .num--board.num--dual .num__label { color: #3a3c40; right: -0.45em; bottom: -0.45em; font-size: 0.36em; }
+.checkpoint--passed { background: var(--crimson-glow); color: #fff; }
+.checkpoint--passed .num__label { color: #ffd6d6 !important; }
+.checkpoint--next { box-shadow: 0 0 0 2px #0b0c0e, 0 0 0 4px var(--cyan); }
+.conduit__line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.conduit__line polyline { fill: none; stroke: var(--crimson-glow); stroke-width: 0.34; stroke-linecap: round; stroke-linejoin: round; vector-effect: none; opacity: 0.92; filter: drop-shadow(0 0 0.08px rgba(212, 42, 50, 0.9)); }
+.board--solved { border-color: var(--crimson-glow); box-shadow: 0 0 0 1px #000, 0 0 50px rgba(212, 42, 50, 0.35); }
+.board--solved .conduit__line polyline { stroke: #f3d9c9; }
+
+/* A solved board settles: the signal goes quiet. */
+.play--solved .board { transition: box-shadow 1.2s var(--ease-surface), border-color 1.2s; border-color: var(--crimson-glow); box-shadow: 0 0 0 1px #000, 0 0 60px rgba(212, 42, 50, 0.4); }
+.play--solved .cell--entry { color: var(--bone); }
+
+.tools, .play__actions { grid-auto-columns: minmax(0, 1fr); }
+.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.play__actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.keypad { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.tool { min-width: 0; padding: 0 4px; }
+@media (max-width: 380px) {
+  .tool { flex-direction: column; gap: 1px; font-size: 0.7rem; min-height: 48px; }
+}

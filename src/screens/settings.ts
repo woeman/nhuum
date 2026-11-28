@@ -1,0 +1,171 @@
+// Settings: numerals, sound, motion and atmosphere, board aids, covenant,
+// callsign, and local data (export, import, reset).
+
+import type { App } from '../app.ts';
+import { describePlan } from '../core/covenant.ts';
+import { clearSave, exportSave, importSave, isEphemeral, type Atmosphere, type MotionPref } from '../core/storage.ts';
+import { ICONS } from '../ui/art.ts';
+import { covenantSheet, numeralChooser } from '../ui/covenant-sheet.ts';
+import { h } from '../ui/dom.ts';
+import { openSheet, toast } from '../ui/sheet.ts';
+
+function toggle(label: string, on: boolean, change: (v: boolean) => void, note?: string) {
+  const input = h('input', { type: 'checkbox', role: 'switch' }) as HTMLInputElement;
+  input.checked = on;
+  input.addEventListener('change', () => change(input.checked));
+  return h('label', { class: 'setting' }, h('span', { class: 'setting__text' }, h('span', {}, label), note ? h('span', { class: 'small' }, note) : ''), input);
+}
+
+function slider(label: string, value: number, change: (v: number) => void, disabled = false) {
+  const input = h('input', { type: 'range', min: 0, max: 100, step: 5, value: Math.round(value * 100), disabled }) as HTMLInputElement;
+  input.addEventListener('input', () => change(Number(input.value) / 100));
+  return h('label', { class: 'setting setting--slider' }, h('span', {}, label), input);
+}
+
+function select<T extends string>(label: string, value: T, options: Array<[T, string]>, change: (v: T) => void, note?: string) {
+  const sel = h('select', {}) as HTMLSelectElement;
+  for (const [v, t] of options) {
+    const o = h('option', { value: v }, t);
+    if (v === value) o.selected = true;
+    sel.append(o);
+  }
+  sel.addEventListener('change', () => change(sel.value as T));
+  return h('label', { class: 'setting' }, h('span', { class: 'setting__text' }, h('span', {}, label), note ? h('span', { class: 'small' }, note) : ''), sel);
+}
+
+export function settingsScreen(app: App, el: HTMLElement): () => void {
+  const s = app.settings;
+  const screen = h('div', { class: 'screen settings' });
+  screen.append(h('header', { class: 'topbar topbar--plain' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Back', html: ICONS.back, onclick: () => (history.length > 1 ? history.back() : app.go({ name: 'terminal' })) }), h('h1', { class: 'page-title' }, 'Settings'), h('span')));
+
+  screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Numerals'), numeralChooser(app)));
+
+  const sound = h('section', { class: 'panel' }, h('h2', {}, 'Sound'));
+  const snd = () => app.settings.sound;
+  const sliders = h('div', {});
+  const drawSliders = () => {
+    const off = !snd().enabled;
+    sliders.replaceChildren(
+      slider('Master', snd().master, (v) => app.updateSettings({ sound: { ...snd(), master: v } }), off),
+      slider('Ambience', snd().ambience, (v) => app.updateSettings({ sound: { ...snd(), ambience: v } }), off),
+      slider('Music', snd().music, (v) => app.updateSettings({ sound: { ...snd(), music: v } }), off),
+      slider('Effects', snd().sfx, (v) => app.updateSettings({ sound: { ...snd(), sfx: v } }), off),
+    );
+  };
+  sound.append(
+    toggle('Sound', s.sound.enabled, (v) => {
+      app.updateSettings({ sound: { ...snd(), enabled: v } });
+      drawSliders();
+    }, 'Off by default. Headphones recommended. Nothing in the puzzles depends on sound.'),
+    sliders,
+  );
+  drawSliders();
+  screen.append(sound);
+
+  screen.append(
+    h(
+      'section',
+      { class: 'panel' },
+      h('h2', {}, 'Atmosphere and motion'),
+      select<Atmosphere>('Atmosphere', s.atmosphere, [['full', 'Full dread'], ['subdued', 'Subdued'], ['minimal', 'Minimal (plain terminal)']], (v) => app.updateSettings({ atmosphere: v }), 'Static, signals and things in the dark. Never over the puzzle board.'),
+      select<MotionPref>('Reduce motion', s.reducedMotion, [['auto', 'Follow this device'], ['on', 'Reduce motion'], ['off', 'Allow motion']], (v) => app.updateSettings({ reducedMotion: v })),
+    ),
+  );
+
+  screen.append(
+    h(
+      'section',
+      { class: 'panel' },
+      h('h2', {}, 'Board'),
+      toggle('Mark conflicts', s.conflicts, (v) => app.updateSettings({ conflicts: v }), 'Repeated digits and wrong sums are marked with a line as well as colour.'),
+      toggle('Show timer', s.timer, (v) => app.updateSettings({ timer: v })),
+      toggle('Larger text', s.largeText, (v) => app.updateSettings({ largeText: v })),
+      toggle('Vibration', s.haptics, (v) => app.updateSettings({ haptics: v }), 'On phones that support it.'),
+    ),
+  );
+
+  const cov = app.covenant;
+  const callsign = h('input', { type: 'text', maxlength: 24, value: app.save.profile.callsign, placeholder: 'Officer', autocomplete: 'nickname' }) as HTMLInputElement;
+  callsign.addEventListener('change', () => {
+    app.save.profile.callsign = callsign.value.slice(0, 24);
+    app.persist(true);
+    toast('Signed.');
+  });
+  screen.append(
+    h(
+      'section',
+      { class: 'panel' },
+      h('h2', {}, 'Covenant'),
+      h('p', {}, describePlan(cov.pending?.plan ?? cov.plan)),
+      cov.pending ? h('p', { class: 'small' }, 'A change is waiting for the next local midnight.') : '',
+      h('p', { class: 'small' }, `Time zone: ${app.tz.replace(/_/g, ' ')}. Weeks run Monday to Sunday.`),
+      h('button', { class: 'btn', type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, 'Change, pause or end the covenant'),
+      h('label', { class: 'field' }, h('span', {}, 'Callsign'), callsign),
+    ),
+  );
+
+  const data = h('section', { class: 'panel' }, h('h2', {}, 'Your data'));
+  data.append(
+    h('p', { class: 'small' }, isEphemeral() ? 'This session is not being saved (?fresh).' : 'Progress is kept in this browser on this device only. It is not synced. Export a copy to move it.'),
+    h(
+      'div',
+      { class: 'row' },
+      h(
+        'button',
+        {
+          class: 'btn',
+          type: 'button',
+          onclick: () => {
+            const blob = new Blob([exportSave(app.save)], { type: 'application/json' });
+            const a = h('a', { href: URL.createObjectURL(blob), download: `nhuum-save-${new Date().toISOString().slice(0, 10)}.json` });
+            document.body.append(a);
+            a.click();
+            a.remove();
+          },
+        },
+        'Export',
+      ),
+      (() => {
+        const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'import-file' }) as HTMLInputElement;
+        file.addEventListener('change', async () => {
+          const f = file.files?.[0];
+          if (!f) return;
+          const next = importSave(await f.text(), app.now);
+          if (!next) return toast('That file is not a Nhuum save.');
+          app.save = next;
+          app.persist(true);
+          app.refresh();
+          app.applySettings();
+          app.render();
+          toast('Save imported.');
+        });
+        return h('label', { class: 'btn', for: 'import-file' }, 'Import', file);
+      })(),
+      h(
+        'button',
+        {
+          class: 'btn btn--danger',
+          type: 'button',
+          onclick: () => {
+            const input = h('input', { type: 'text', placeholder: 'FORGET', 'aria-label': 'Type FORGET to confirm' }) as HTMLInputElement;
+            const go = h('button', { class: 'btn btn--danger', type: 'button', disabled: true }, 'Erase everything');
+            input.addEventListener('input', () => (go.disabled = input.value.trim().toUpperCase() !== 'FORGET'));
+            const body = h('div', {}, h('p', {}, 'This erases every tribute, record and setting on this device. It cannot be undone. Type FORGET to confirm.'), input, h('div', { class: 'row' }, go));
+            const sheet = openSheet({ title: 'Erase local data?', body });
+            go.addEventListener('click', () => {
+              clearSave();
+              sheet.close();
+              location.hash = '';
+              location.reload();
+            });
+          },
+        },
+        'Reset',
+      ),
+    ),
+  );
+  screen.append(data);
+  screen.append(h('p', { class: 'small credits' }, 'Nhuum · a prototype by The Dismal Studio. Original puzzles, script, story and sound. Version 0.1.'));
+  el.append(screen);
+  return () => {};
+}

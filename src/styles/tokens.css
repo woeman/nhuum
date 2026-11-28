@@ -1,0 +1,39 @@
+/* Nhuum design tokens. Graphite, bone, tarnished steel; crimson for the
+   Constant's signals; restrained cold cyan for ordinary human instruments. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --bg-deep: #050506;
+  --panel: rgba(16, 17, 21, 0.8);
+  --panel-solid: #131418;
+  --board: #0f1013;
+  --board-alt: #15161a;
+  --line: #2a2c31;
+  --line-strong: #6d7178;
+  --steel: #8b9097;
+  --steel-dim: #5f636a;
+  --bone: #e8e2d4;
+  --bone-dim: #b9b3a6;
+  --crimson: #b3161e;
+  --crimson-glow: #d42a32;
+  --crimson-soft: rgba(179, 22, 30, 0.22);
+  --cyan: #6fc2c8;
+  --cyan-soft: rgba(111, 194, 200, 0.16);
+  --ok: #8fbf8f;
+
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-head: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+
+  --r: 2px;
+  --gap: 12px;
+  --gutter: 16px;
+  --tap: 48px;
+  --ease-surface: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sink: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-ui: 280ms;
+  --dur-reveal: 700ms;
+  --breath: 7s;
+  --nav-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}

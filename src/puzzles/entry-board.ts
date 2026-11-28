@@ -1,0 +1,393 @@
+// Shared engine for digit-entry rituals (Sudoku, Kakuro): selection, keypad,
+// notes, erase, undo, hints, keyboard control and conflict marking. Each
+// ritual supplies its geometry, its rules and how to draw non-entry cells.
+
+import type { NumeralMode } from '../core/storage.ts';
+import { numeral } from '../glyphs/numerals.ts';
+import { clear, h } from '../ui/dom.ts';
+import type { BoardController } from './types.ts';
+
+export interface EntryState {
+  values: number[];
+  notes: number[];
+  /** Cells revealed by a hint (drawn differently, never editable afterwards). */
+  revealed: number[];
+  history: Array<Array<[number, number, number]>>; // [cell, prevValue, prevNotes]
+}
+
+export interface EntrySpec {
+  rows: number;
+  cols: number;
+  /** Cells the player can write in. */
+  editable: (i: number) => boolean;
+  /** Fixed given digits (Sudoku). */
+  given: (i: number) => number;
+  solution: readonly number[];
+  conflicts: (values: readonly number[]) => Set<number>;
+  isSolved: (values: readonly number[]) => boolean;
+  /** Cells that share a constraint with i (for highlighting and auto-notes). */
+  peers: (i: number) => number[];
+  /** Draw a non-entry cell (Kakuro clue blocks). */
+  drawStatic?: (cell: HTMLElement, i: number, mode: NumeralMode) => void;
+  /** Extra classes for a cell (box edges). */
+  cellClass?: (i: number) => string;
+  /** A line about the selected cell (Kakuro run sums). */
+  describe?: (i: number, values: readonly number[], mode: NumeralMode) => Node | null;
+  /** Accessible name of a cell's position. */
+  position: (i: number) => string;
+  label: string;
+  boardClass?: string;
+}
+
+export function emptyEntryState(n: number, givens: (i: number) => number): EntryState {
+  return {
+    values: [...Array(n)].map((_, i) => givens(i)),
+    notes: new Array(n).fill(0),
+    revealed: [],
+    history: [],
+  };
+}
+
+export function restoreEntryState(n: number, saved: unknown, given: (i: number) => number, editable: (i: number) => boolean): EntryState | null {
+  const s = saved as Partial<EntryState> | null;
+  if (!s || !Array.isArray(s.values) || s.values.length !== n || !Array.isArray(s.notes) || s.notes.length !== n) return null;
+  const values = s.values.map((v, i) => (given(i) ? given(i) : editable(i) && Number.isInteger(v) && v >= 0 && v <= 9 ? v : 0));
+  const notes = s.notes.map((v, i) => (editable(i) && Number.isInteger(v) ? v & 0x3fe : 0));
+  const revealed = Array.isArray(s.revealed) ? s.revealed.filter((i) => Number.isInteger(i) && editable(i)) : [];
+  const history = Array.isArray(s.history) ? s.history.slice(-200) : [];
+  return { values, notes, revealed, history };
+}
+
+export interface EntryCtx {
+  state: EntryState;
+  numerals: NumeralMode;
+  showConflicts: boolean;
+  onChange(s: EntryState): void;
+  onSolved(s: EntryState): void;
+  onFeedback(kind: 'place' | 'erase' | 'note' | 'invalid' | 'step' | 'select'): void;
+  announce(text: string): void;
+}
+
+export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx): BoardController {
+  const n = spec.rows * spec.cols;
+  let st = ctx.state;
+  let mode = ctx.numerals;
+  let showConflicts = ctx.showConflicts;
+  let notesMode = false;
+  let solved = false;
+  let selected = [...Array(n).keys()].find((i) => spec.editable(i) && !st.values[i]) ?? [...Array(n).keys()].find((i) => spec.editable(i)) ?? 0;
+
+  const root = h('div', { class: 'entry' });
+  const info = h('div', { class: 'board-info', 'aria-live': 'polite' });
+  const board = h('div', {
+    class: `board board--entry ${spec.boardClass ?? ''}`,
+    role: 'grid',
+    'aria-label': spec.label,
+    style: `--rows:${spec.rows};--cols:${spec.cols}`,
+  });
+  const cells: HTMLElement[] = [];
+  for (let r = 0; r < spec.rows; r++) {
+    const row = h('div', { class: 'board__row', role: 'row' });
+    for (let c = 0; c < spec.cols; c++) {
+      const i = r * spec.cols + c;
+      const editable = spec.editable(i);
+      const cell = h(editable ? 'button' : 'div', {
+        class: `cell ${editable ? 'cell--entry' : 'cell--static'} ${spec.given(i) ? 'cell--given' : ''} ${spec.cellClass?.(i) ?? ''}`,
+        role: 'gridcell',
+        'data-i': i,
+        tabindex: editable ? -1 : undefined,
+        type: editable ? 'button' : undefined,
+      });
+      if (editable) {
+        cell.addEventListener('click', () => select(i, true));
+      }
+      cells.push(cell);
+      row.append(cell);
+    }
+    board.append(row);
+  }
+
+  const keypad = h('div', { class: 'keypad', role: 'group', 'aria-label': 'Digits' });
+  const keys: HTMLButtonElement[] = [];
+  for (let d = 1; d <= 9; d++) {
+    const b = h('button', { class: 'key', type: 'button', 'data-d': d, onclick: () => input(d) });
+    keys.push(b);
+    keypad.append(b);
+  }
+  const tools = h('div', { class: 'tools', role: 'group', 'aria-label': 'Tools' });
+  const notesBtn = h('button', { class: 'tool', type: 'button', 'aria-pressed': 'false', onclick: () => toggleNotes() }, h('span', { class: 'tool__icon', html: ICON_NOTES }), h('span', {}, 'Notes'));
+  const eraseBtn = h('button', { class: 'tool', type: 'button', onclick: () => erase() }, h('span', { class: 'tool__icon', html: ICON_ERASE }), h('span', {}, 'Erase'));
+  const undoBtn = h('button', { class: 'tool', type: 'button', onclick: () => undo() }, h('span', { class: 'tool__icon', html: ICON_UNDO }), h('span', {}, 'Undo'));
+  tools.append(notesBtn, eraseBtn, undoBtn);
+  root.append(info, board, tools, keypad);
+  clear(el);
+  el.append(root);
+
+  function drawKeys() {
+    const counts = new Array(10).fill(0);
+    for (let i = 0; i < n; i++) if (spec.editable(i) || spec.given(i)) counts[st.values[i]]++;
+    // A digit is "spent" in Sudoku when it is placed nine times; Kakuro has no such limit.
+    const limit = spec.rows === 9 && spec.cols === 9 && !spec.drawStatic ? 9 : Infinity;
+    keys.forEach((b, k) => {
+      const d = k + 1;
+      clear(b);
+      b.append(numeral(d, mode, { variant: 'key' }));
+      const spent = counts[d] >= limit;
+      b.classList.toggle('key--spent', spent);
+      b.setAttribute('aria-label', `${notesMode ? 'Note' : 'Place'} ${d}${spent ? ', all placed' : ''}`);
+    });
+    notesBtn.setAttribute('aria-pressed', String(notesMode));
+    notesBtn.classList.toggle('tool--on', notesMode);
+    undoBtn.disabled = !st.history.length || solved;
+  }
+
+  function drawCell(i: number, bad: Set<number>) {
+    const cell = cells[i];
+    if (!spec.editable(i)) {
+      if (spec.given(i)) {
+        clear(cell);
+        cell.append(numeral(spec.given(i), mode, { variant: 'board' }));
+        cell.setAttribute('aria-label', `${spec.position(i)}, given ${spec.given(i)}`);
+      } else if (spec.drawStatic) {
+        clear(cell);
+        spec.drawStatic(cell, i, mode);
+      }
+      cell.classList.toggle('cell--conflict', showConflicts && bad.has(i));
+      return;
+    }
+    clear(cell);
+    const v = st.values[i];
+    const revealed = st.revealed.includes(i);
+    if (v) cell.append(numeral(v, mode, { variant: 'board' }));
+    else if (st.notes[i]) {
+      const grid = h('span', { class: 'notes', 'aria-hidden': 'true' });
+      for (let d = 1; d <= 9; d++) {
+        const slot = h('span', { class: 'note' });
+        if (st.notes[i] & (1 << d)) slot.append(numeral(d, mode === 'native' ? 'native' : 'translated', { variant: 'inline' }));
+        grid.append(slot);
+      }
+      cell.append(grid);
+    }
+    const conflict = showConflicts && bad.has(i);
+    cell.classList.toggle('cell--conflict', conflict);
+    cell.classList.toggle('cell--revealed', revealed);
+    cell.classList.toggle('cell--filled', !!v);
+    const noteList = [...Array(9)].map((_, k) => k + 1).filter((d) => st.notes[i] & (1 << d));
+    cell.setAttribute(
+      'aria-label',
+      `${spec.position(i)}, ${v ? v : noteList.length ? `notes ${noteList.join(' ')}` : 'empty'}${conflict ? ', conflicts' : ''}${revealed ? ', revealed' : ''}`,
+    );
+  }
+
+  function draw() {
+    const bad = spec.conflicts(st.values);
+    const selV = st.values[selected];
+    const peers = new Set(spec.peers(selected));
+    for (let i = 0; i < n; i++) {
+      drawCell(i, bad);
+      const cell = cells[i];
+      cell.classList.toggle('cell--selected', i === selected);
+      cell.classList.toggle('cell--peer', peers.has(i));
+      cell.classList.toggle('cell--same', !!selV && st.values[i] === selV && i !== selected);
+      if (spec.editable(i)) cell.tabIndex = i === selected ? 0 : -1;
+      cell.setAttribute('aria-selected', String(i === selected));
+    }
+    clear(info);
+    const d = spec.describe?.(selected, st.values, mode);
+    if (d) info.append(d);
+    drawKeys();
+  }
+
+  function select(i: number, focus = false) {
+    if (i < 0 || i >= n) return;
+    selected = i;
+    draw();
+    if (focus) cells[i].focus({ preventScroll: true });
+    ctx.onFeedback('select');
+  }
+
+  function commit(changes: Array<[number, number, number]>) {
+    if (!changes.length) return;
+    st.history.push(changes);
+    if (st.history.length > 200) st.history.shift();
+    draw();
+    ctx.onChange(st);
+    if (!solved && spec.isSolved(st.values)) {
+      solved = true;
+      draw();
+      ctx.onSolved(st);
+    }
+  }
+
+  function setCell(i: number, value: number, notes: number, changes: Array<[number, number, number]>) {
+    if (st.values[i] === value && st.notes[i] === notes) return;
+    changes.push([i, st.values[i], st.notes[i]]);
+    st.values[i] = value;
+    st.notes[i] = notes;
+  }
+
+  function locked(i: number) {
+    return solved || !spec.editable(i) || st.revealed.includes(i);
+  }
+
+  function input(d: number) {
+    if (locked(selected)) {
+      ctx.onFeedback('invalid');
+      return;
+    }
+    const changes: Array<[number, number, number]> = [];
+    if (notesMode) {
+      if (st.values[selected]) return;
+      setCell(selected, 0, st.notes[selected] ^ (1 << d), changes);
+      ctx.onFeedback('note');
+    } else {
+      const next = st.values[selected] === d ? 0 : d;
+      setCell(selected, next, 0, changes);
+      // Placing a digit clears it from the notes of every cell it constrains.
+      if (next) for (const p of spec.peers(selected)) if (spec.editable(p) && st.notes[p] & (1 << d)) setCell(p, st.values[p], st.notes[p] & ~(1 << d), changes);
+      ctx.onFeedback(next ? 'place' : 'erase');
+      ctx.announce(next ? `${spec.position(selected)}: ${next}` : `${spec.position(selected)} cleared`);
+    }
+    commit(changes);
+  }
+
+  function erase() {
+    if (locked(selected)) return;
+    const changes: Array<[number, number, number]> = [];
+    setCell(selected, 0, 0, changes);
+    ctx.onFeedback('erase');
+    commit(changes);
+  }
+
+  function toggleNotes() {
+    notesMode = !notesMode;
+    drawKeys();
+    ctx.announce(notesMode ? 'Notes on' : 'Notes off');
+  }
+
+  function undo() {
+    if (solved) return;
+    const last = st.history.pop();
+    if (!last) return;
+    for (let k = last.length - 1; k >= 0; k--) {
+      const [i, v, nn] = last[k];
+      st.values[i] = v;
+      st.notes[i] = nn;
+    }
+    draw();
+    ctx.onChange(st);
+    ctx.onFeedback('erase');
+  }
+
+  function hint(): boolean {
+    if (solved) return false;
+    const wrong = (i: number) => spec.editable(i) && st.values[i] !== spec.solution[i];
+    let target = wrong(selected) && !st.revealed.includes(selected) ? selected : -1;
+    if (target < 0) {
+      // The open cell with the fewest possibilities is the most useful one to reveal.
+      let best = Infinity;
+      for (let i = 0; i < n; i++) {
+        if (!wrong(i) || st.revealed.includes(i)) continue;
+        const used = new Set(spec.peers(i).map((p) => st.values[p]));
+        const options = 9 - [...used].filter((x) => x).length;
+        if (options < best) {
+          best = options;
+          target = i;
+        }
+      }
+    }
+    if (target < 0) return false;
+    const changes: Array<[number, number, number]> = [];
+    setCell(target, spec.solution[target], 0, changes);
+    st.revealed.push(target);
+    selected = target;
+    ctx.announce(`Revealed ${spec.position(target)}: ${spec.solution[target]}`);
+    commit(changes);
+    // Revealed cells are permanent, so the hint itself is not undoable.
+    st.history.pop();
+    draw();
+    ctx.onChange(st);
+    return true;
+  }
+
+  function restart() {
+    for (let i = 0; i < n; i++) {
+      if (!spec.editable(i)) continue;
+      st.values[i] = 0;
+      st.notes[i] = 0;
+    }
+    st.revealed = [];
+    st.history = [];
+    solved = false;
+    draw();
+    ctx.onChange(st);
+  }
+
+  function move(dr: number, dc: number) {
+    let r = Math.floor(selected / spec.cols);
+    let c = selected % spec.cols;
+    for (let k = 0; k < Math.max(spec.rows, spec.cols); k++) {
+      r = (r + dr + spec.rows) % spec.rows;
+      c = (c + dc + spec.cols) % spec.cols;
+      const i = r * spec.cols + c;
+      if (spec.editable(i)) return select(i, true);
+    }
+  }
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
+    if (document.querySelector('.sheet[open], dialog[open]')) return;
+    const k = e.key;
+    if ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'z') {
+      e.preventDefault();
+      undo();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-9]$/.test(k)) {
+      e.preventDefault();
+      input(Number(k));
+    } else if (k === 'Backspace' || k === 'Delete' || k === '0') {
+      e.preventDefault();
+      erase();
+    } else if (k === 'n' || k === 'N') {
+      e.preventDefault();
+      toggleNotes();
+    } else if (k === 'ArrowUp') {
+      e.preventDefault();
+      move(-1, 0);
+    } else if (k === 'ArrowDown') {
+      e.preventDefault();
+      move(1, 0);
+    } else if (k === 'ArrowLeft') {
+      e.preventDefault();
+      move(0, -1);
+    } else if (k === 'ArrowRight') {
+      e.preventDefault();
+      move(0, 1);
+    }
+  };
+  window.addEventListener('keydown', onKey);
+  solved = spec.isSolved(st.values);
+  draw();
+
+  return {
+    destroy: () => window.removeEventListener('keydown', onKey),
+    undo,
+    canUndo: () => st.history.length > 0,
+    hint,
+    restart,
+    setNumerals: (m) => {
+      mode = m;
+      draw();
+    },
+    setConflicts: (on) => {
+      showConflicts = on;
+      draw();
+    },
+  };
+}
+
+export const ICON_NOTES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+export const ICON_ERASE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h11 M5 15l9-9 5 5-6 6H9z M10 10l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+export const ICON_UNDO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H4v-5 M4 7a8.5 8.5 0 1 1-1 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';

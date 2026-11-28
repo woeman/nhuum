@@ -1,0 +1,275 @@
+// A puzzle session: header, board, autosave, timer, hints, help, legend and the
+// completion sheet. The board itself belongs to the ritual module.
+
+import type { App, CompletionResult, Route } from '../app.ts';
+import { LORE, personalise } from '../core/progression.ts';
+import { dateKey } from '../core/time.ts';
+import { GLYPHS } from '../glyphs/glyphs.ts';
+import { numeral } from '../glyphs/numerals.ts';
+import { findPuzzle } from '../puzzles/registry.ts';
+import { puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
+import { ICONS } from '../ui/art.ts';
+import { fmtDuration, h } from '../ui/dom.ts';
+import { openSheet, toast } from '../ui/sheet.ts';
+import { recordSheet } from './archive.ts';
+
+const newId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `s${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`);
+
+const ALLOCATION_TEXT: Record<CompletionResult['allocation'], string> = {
+  current: 'Tribute accepted toward your covenant.',
+  'catch-up': 'Tribute accepted. An outstanding obligation has been settled.',
+  extra: 'Tribute accepted. Nothing was owed; it still counts toward clearance.',
+  practice: 'Practice. You have paid this tribute before, so this solve does not count again.',
+};
+
+export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { name: 'play' }>): () => void {
+  const found = findPuzzle(route.ritual, route.puzzle);
+  if (!found) {
+    el.append(h('div', { class: 'screen' }, h('p', {}, 'That tribute could not be found. It may have been withdrawn.'), h('a', { class: 'btn', href: '#/rituals' }, 'Back to rituals')));
+    return () => {};
+  }
+  const { ritual, puzzle } = found;
+  const key = puzzleKey(ritual.id, puzzle);
+  const alreadyPaid = app.progress.solvedKeys.has(key);
+  const todayKey = dateKey(app.now, app.tz);
+  const isDaily = !!route.daily && app.daily().puzzle.id === puzzle.id && app.daily().ritual.id === ritual.id;
+
+  // Session: resume a saved one or start fresh.
+  let saved = app.save.sessions[key];
+  let state = saved ? ritual.restoreState(puzzle, saved.state) : null;
+  if (!saved || !state) {
+    state = ritual.initialState(puzzle);
+    saved = { sessionId: newId(), key, startedAt: app.now, elapsedMs: 0, hints: 0, state, updatedAt: app.now };
+  }
+  const session = saved;
+  let elapsed = session.elapsedMs;
+  let tickFrom = performance.now();
+  let finished = false;
+
+  const screen = h('div', { class: 'screen play' });
+  const timerEl = h('span', { class: 'timer', 'aria-label': 'Elapsed time' });
+  const header = h(
+    'header',
+    { class: 'play__head' },
+    h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Leave (progress is saved)', html: ICONS.back, onclick: () => leave() }),
+    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${ritual.standard} · ${puzzleLabel(puzzle)}${alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
+    app.settings.timer ? timerEl : h('span'),
+  );
+  const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
+  const legend = h('div', { class: 'legend legend--strip', hidden: true, 'aria-label': 'Glyph legend' });
+  for (const g of GLYPHS) legend.append(h('span', { class: 'legend__item' }, numeral(g.value, 'native', { variant: 'key' }), h('span', { class: 'legend__num' }, String(g.value))));
+  const boardWrap = h('div', { class: 'board-wrap' });
+  const actions = h('div', { class: 'play__actions' });
+  const hintBtn = h('button', { class: 'tool', type: 'button', onclick: () => doHint() }, h('span', { class: 'tool__icon', html: ICONS.hint }), h('span', {}, 'Hint'));
+  const legendBtn = h(
+    'button',
+    { class: 'tool', type: 'button', 'aria-pressed': 'false', onclick: () => toggleLegend() },
+    h('span', { class: 'tool__icon', html: ICONS.legend }),
+    h('span', {}, 'Legend'),
+  );
+  const helpBtn = h('button', { class: 'tool', type: 'button', onclick: () => help() }, h('span', { class: 'tool__icon', html: ICONS.help }), h('span', {}, 'Rules'));
+  const restartBtn = h('button', { class: 'tool', type: 'button', onclick: () => restart() }, h('span', { class: 'tool__icon', html: ICONS.restart }), h('span', {}, 'Restart'));
+  actions.append(hintBtn, legendBtn, helpBtn, restartBtn);
+  if (app.settings.numerals === 'translated') legendBtn.hidden = true;
+  screen.append(header, legend, boardWrap, actions, status);
+  if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: you have already paid this tribute. Solving it again will not count twice.'), boardWrap);
+  el.append(screen);
+
+  const persist = () => {
+    if (finished) return;
+    session.elapsedMs = elapsed;
+    session.state = state;
+    session.updatedAt = app.now;
+    app.save.sessions[key] = session;
+    app.persist();
+  };
+
+  const vibrate = (ms: number | number[]) => {
+    if (app.settings.haptics && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(ms);
+      } catch {
+        /* unsupported */
+      }
+    }
+  };
+
+  const board: BoardController = ritual.mount(boardWrap, {
+    puzzle,
+    state,
+    numerals: app.settings.numerals,
+    showConflicts: app.settings.conflicts,
+    reducedMotion: app.reducedMotion,
+    onChange: (s) => {
+      state = s;
+      persist();
+    },
+    onSolved: () => solved(),
+    onFeedback: (kind) => {
+      if (kind === 'invalid') vibrate(30);
+      else if (kind === 'place' || kind === 'step') vibrate(6);
+      app.sound.play(kind === 'select' ? 'click' : kind);
+    },
+    announce: (t) => (status.textContent = t),
+  });
+
+  // A session saved already solved (the page closed mid-celebration) completes now.
+  if (ritual.isSolved(puzzle, state)) setTimeout(() => solved(), 0);
+
+  // Timer: counts only while the page is visible.
+  const tick = () => {
+    const nowT = performance.now();
+    if (!document.hidden && !finished) elapsed += nowT - tickFrom;
+    tickFrom = nowT;
+    timerEl.textContent = fmtDuration(elapsed);
+  };
+  tick();
+  const timer = window.setInterval(() => {
+    tick();
+    if (Math.round(elapsed / 1000) % 10 === 0) persist();
+  }, 1000);
+  const onVis = () => {
+    tickFrom = performance.now();
+    if (document.hidden) persist();
+  };
+  document.addEventListener('visibilitychange', onVis);
+
+  function toggleLegend() {
+    legend.hidden = !legend.hidden;
+    legendBtn.setAttribute('aria-pressed', String(!legend.hidden));
+  }
+
+  function doHint() {
+    if (finished) return;
+    if (board.hint()) {
+      session.hints++;
+      persist();
+      app.sound.play('note');
+    } else toast('Nothing to reveal.');
+  }
+
+  function help() {
+    const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
+    body.append(h('p', { class: 'small' }, 'Hints reveal one correct step. They are noted in your log and never reduce what you earn.'));
+    openSheet({ title: `${ritual.name} · ${ritual.standard}`, body });
+  }
+
+  function restart() {
+    const body = h('div', {}, h('p', {}, 'Clear the board and start this puzzle again? Your timer keeps running.'));
+    const sheet = openSheet({ title: 'Restart?', body });
+    body.append(
+      h(
+        'div',
+        { class: 'row' },
+        h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => sheet.close() }, 'Keep going'),
+        h(
+          'button',
+          {
+            class: 'btn btn--danger',
+            type: 'button',
+            onclick: () => {
+              board.restart();
+              sheet.close();
+            },
+          },
+          'Restart',
+        ),
+      ),
+    );
+  }
+
+  function leave() {
+    persist();
+    app.flush();
+    if (history.length > 1) history.back();
+    else app.go({ name: 'terminal' }, true);
+  }
+
+  function solved() {
+    if (finished) return;
+    tick();
+    finished = true;
+    const result = app.complete(ritual, puzzle, { sessionId: session.sessionId, elapsedMs: elapsed, hints: session.hints, daily: isDaily ? todayKey : undefined });
+    screen.classList.add('play--solved');
+    app.sound.play('complete');
+    vibrate([20, 80, 20]);
+    setTimeout(() => completionSheet(app, result, ritual.id, puzzle), app.reducedMotion ? 0 : 900);
+  }
+
+  return () => {
+    persist();
+    board.destroy();
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', onVis);
+  };
+}
+
+function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }) {
+  const r = res.record;
+  const body = h('div', { class: 'complete' });
+  body.append(
+    h('p', { class: 'complete__head' }, res.allocation === 'practice' ? 'Sequence verified.' : 'Transmission accepted.'),
+    h('p', { class: 'complete__sub' }, res.allocation === 'practice' ? 'The Constant has seen this one before.' : 'Containment has been provisionally restored.'),
+  );
+  const stats = h('dl', { class: 'stats' });
+  const stat = (k: string, v: string) => stats.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
+  stat('Time', fmtDuration(r.elapsedMs));
+  stat('Hints', String(r.hints));
+  stat('Clearance', res.allocation === 'practice' ? String(app.progress.clearance) : `${res.before.clearance} → ${app.progress.clearance}`);
+  if (app.covenant.plan && (app.covenant.plan.kind === 'daily' || app.covenant.plan.kind === 'weekly')) stat('Streak', String(app.covenant.streak));
+  const bound = app.covenant.plan?.kind === 'daily' || app.covenant.plan?.kind === 'weekly';
+  const allocText = res.allocation === 'extra' && !bound ? 'Tribute paid. It counts toward clearance; make a covenant any time to keep a streak.' : ALLOCATION_TEXT[res.allocation];
+  body.append(stats, h('p', { class: 'complete__alloc' }, allocText));
+  if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
+  if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Contact deepened: ${app.progress.stageName}.`));
+  if (res.unlocked.length) {
+    app.sound.play('unlock');
+    const list = h('div', { class: 'unlocks' }, h('p', { class: 'eyebrow' }, res.unlocked.length === 1 ? 'Record recovered' : 'Records recovered'));
+    for (const id of res.unlocked) {
+      const rec = LORE.find((x) => x.id === id);
+      if (!rec) continue;
+      list.append(
+        h(
+          'button',
+          { class: 'unlock', type: 'button', onclick: () => recordSheet(app, id) },
+          h('span', { class: 'unlock__title' }, rec.title),
+          h('span', { class: 'unlock__line' }, personalise(rec.body[0], app.callsign)),
+        ),
+      );
+    }
+    body.append(list);
+  }
+  const next = app.nextPuzzle(ritualId, puzzle as never);
+  const row = h('div', { class: 'row row--stack' });
+  const sheet = openSheet({ title: 'Tribute complete', body, className: 'sheet--complete' });
+  if (next)
+    row.append(
+      h(
+        'button',
+        {
+          class: 'btn btn--primary',
+          type: 'button',
+          onclick: () => {
+            sheet.close();
+            app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id }, true);
+          },
+        },
+        `Next: ${next.ritual.name} · ${puzzleLabel(next.puzzle)}`,
+      ),
+    );
+  row.append(
+    h(
+      'button',
+      {
+        class: 'btn',
+        type: 'button',
+        onclick: () => {
+          sheet.close();
+          app.go({ name: 'terminal' }, true);
+        },
+      },
+      'Return to terminal',
+    ),
+  );
+  body.append(row);
+}
