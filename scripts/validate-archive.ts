@@ -23,7 +23,8 @@ export function readPackages(dir = join(root, 'src/content/archive/packages')): 
 }
 
 export function readManifest(): string {
-  return readFileSync(join(root, 'src/assets/manifest.ts'), 'utf8');
+  // The evidence images are listed in evidence.json and spread into ART.
+  return readFileSync(join(root, 'src/assets/manifest.ts'), 'utf8') + '\n' + readFileSync(join(root, 'src/assets/evidence.json'), 'utf8');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

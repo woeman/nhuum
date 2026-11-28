@@ -37,7 +37,7 @@ const CONDITIONS = ['unstable', 'recovered', 'lapsed'];
 const BEHAVIOURS = ['no-hints', 'late-hour', 'replay', 'streak-gap', 'same-ritual'];
 const METRICS = ['conduit-clean', 'order-steady', 'tribute-swift', 'hard-clean'];
 const FLUENCY = ['dual', 'native', 'dialect'];
-const SOURCES = ['photograph', 'portrait', 'schematic', 'scan', 'still', 'painting'];
+const SOURCES = ['photograph', 'portrait', 'schematic', 'scan', 'still', 'painting', 'survey', 'corrupted'];
 const ART_STATUS = ['wanted', 'placeholder', 'final'];
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const TAPS = /^[0-9]+( [0-9]+)*$/;
@@ -54,6 +54,8 @@ export function manifestIds(src: string): Set<string> {
   const ids = new Set<string>();
   for (const m of src.matchAll(/\bid:\s*'([^']+)'/g)) ids.add(m[1]);
   for (const m of src.matchAll(/\barchive\(\s*'([^']+)'/g)) ids.add(m[1]);
+  // evidence.json entries.
+  for (const m of src.matchAll(/"id":\s*"([^"]+)"/g)) ids.add(m[1]);
   // Template ids such as `glyph-${d}` over [...Array(10)].
   for (const m of src.matchAll(/\bid:\s*`([a-z0-9-]*)\$\{d\}`/g)) for (let d = 0; d < 10; d++) ids.add(`${m[1]}${d}`);
   return ids;
@@ -133,6 +135,10 @@ export function checkArchive(input: CheckInput): CheckResult {
       if (!isInt(raw.chrono)) err(at, 'chrono must be a whole number of days since the Severance');
       if (!isStrArr(raw.body)) err(at, 'body must be a non-empty array of strings');
       if (raw.asset !== undefined && (!isStr(raw.asset) || !assets.has(raw.asset))) err(at, `asset "${String(raw.asset)}" is not in src/assets/manifest.ts`);
+      if (raw.compare !== undefined) {
+        if (!Array.isArray(raw.compare) || raw.compare.length < 2) err(at, 'compare must list at least two asset ids');
+        else for (const c of raw.compare) if (!isStr(c) || !assets.has(c)) err(at, `compare asset "${String(c)}" is not in src/assets/manifest.ts`);
+      }
       if (raw.clip !== undefined && !isStr(raw.clip)) err(at, 'clip must be a clip id');
       checkUnlock(raw, at, err);
       if (raw.chain !== undefined) {

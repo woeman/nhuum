@@ -9,11 +9,13 @@
 //   2. change `status` to 'final' and fill in `provenance`
 //   3. npm run build. The service worker picks it up for offline play.
 
+import EVIDENCE from './evidence.json';
+
 export type AssetStatus = 'placeholder' | 'final';
 
 export interface ArtAsset {
   id: string;
-  kind: 'background' | 'emblem' | 'glyph' | 'portrait' | 'icon' | 'archive';
+  kind: 'background' | 'emblem' | 'glyph' | 'portrait' | 'icon' | 'archive' | 'evidence';
   /** Path under public/ once delivered. */
   path: string;
   status: AssetStatus;
@@ -26,6 +28,20 @@ export interface ArtAsset {
   /** CSS object-position for crops of portrait art (defaults to centre top). */
   focus?: string;
   provenance?: { source: string; prompt?: string; date?: string; licence?: string; notes?: string };
+  /** Recovered evidence only: shown whole (never cropped) so burned-in labels survive. */
+  fit?: 'contain';
+  /** Pixel size of the original, for a stable aspect ratio before load. */
+  w?: number;
+  h?: number;
+  /** Source filename in art/originals/evidence/ (kept for provenance). */
+  file?: string;
+  /** Comparison set this image belongs to (corridor, orrin, crew) and its tab label. */
+  pair?: string;
+  label?: string;
+  /** In-world source line for the caption (Security still, Survey frame...). */
+  caption?: string;
+  /** The Lexicon glyph hidden somewhere in the image (0-9). */
+  glyph?: number;
 }
 
 export interface AudioAsset {
@@ -50,6 +66,27 @@ const archive = (id: string, alt: string): ArtAsset => ({
   fallback: 'Procedural engraved plate (src/fx/plates.ts)',
   spec: 'WebP, about 1200 px on the long side, any aspect ratio; dark, low-key, no text',
 });
+
+const evidence = (): ArtAsset[] =>
+  EVIDENCE.evidence.map((e) => ({
+    id: e.id,
+    kind: 'evidence',
+    path: `art/evidence/${e.id}-{w}.webp`,
+    widths: e.widths,
+    status: 'final',
+    alt: e.alt,
+    fallback: 'Procedural engraved plate (src/fx/plates.ts)',
+    spec: 'WebP 640/1024/full width, never cropped (scripts/make-evidence.py)',
+    fit: 'contain',
+    w: e.w,
+    h: e.h,
+    file: e.file,
+    pair: e.pair,
+    label: e.label,
+    caption: e.source,
+    glyph: e.glyph,
+    provenance: { source: `Nhuum recovered-evidence art, ${e.pack} pack (image generation), supplied by Will`, date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: `${e.source}. Original kept as art/originals/evidence/${e.file}` },
+  }));
 
 export const ART: ArtAsset[] = [
   { id: 'terminal-bg', kind: 'background', path: 'art/constant-terminal-{w}.webp', widths: [640, 1024], status: 'final', alt: 'A communications console under a vast window; beyond it, a black eclipse over a ringed city.', fallback: 'Canvas atmosphere', spec: 'WebP 640/1024 from the original PNG (scripts/make-art.py)', focus: '50% 22%', provenance: { source: 'Nhuum artwork pack 1 (ChatGPT image generation), supplied by Will', date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: 'Original PNG kept in art/originals/06_constant_terminal.png' } },
@@ -83,6 +120,7 @@ export const ART: ArtAsset[] = [
   { id: 'archive-unplanned', kind: 'archive', path: 'art/unmeasured-{w}.webp', widths: [640, 1024], status: 'final', alt: 'A walkway of carved stone runs out over nothing.', fallback: 'Canvas atmosphere', spec: 'WebP 640/1024 from the original PNG (scripts/make-art.py)', focus: '30% 80%', provenance: { source: 'Nhuum artwork pack 1 (ChatGPT image generation), supplied by Will', date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: 'Original PNG kept in art/originals/01_unmeasured.png' } },
   archive('archive-duplicate-chamber', 'This room, again, from behind your own chair.'),
   { id: 'app-icon', kind: 'icon', path: 'art/icon-512.webp', status: 'final', alt: 'Nhuum', fallback: 'n/a', spec: 'PNG 32/64/180/192/512 + maskable 512 from the original (scripts/make-art.py)', provenance: { source: 'Nhuum artwork pack 1 (ChatGPT image generation), supplied by Will', date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: 'Original PNG kept in art/originals/02_app_icon.png' } },
+  ...evidence(),
 ];
 
 export const AUDIO: AudioAsset[] = [

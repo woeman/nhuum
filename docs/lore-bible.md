@@ -180,7 +180,7 @@ Records that conflict, and how to reframe each:
 
 1. **ar-001 Plan fragment: Communications Chamber.** Lind's annotation "It does not want to be found by you yet" addresses the reader. Cut to "Do not look for the second door. It does not want to be found yet." Keep the one-door, two-door contradiction. Retitle "Plan fragment: sheet 7/C" so the room is C-7 and its department stays uncertain.
 2. **tr-003 Third transmission.** Opens "{CALLSIGN}." and says "YOU HAVE BEEN HERE BEFORE", which confirms the Constant knows the player. Reframe: remove the callsign line and add "Terminal note: this transmission was addressed to register entry 640. This terminal cannot determine which holder of that entry it was meant for." Move to Movement 4.
-3. **ph-001 Recovered photograph.** "The posture is yours" asserts identity from no clear speaker. Change to "Terminal note: the posture is consistent with the occupant of this room." Keep 38 names and 39 people. Movement 2 or 4.
+3. **ph-001 Recovered photograph.** "The posture is yours" asserts identity from no clear speaker. Change to "Terminal note: the posture is consistent with the occupant of this room." Superseded Nov 28 by the delivered photograph: eight names, nine people, the ninth faceless at the back (see the New canon log).
 4. **me-003 Biological archive.** Varga says "I think you should not either" to the player. Reframe: "There is a drawer labelled {callsign}. That name is not on my crew list. I have not opened it. I have asked that nobody does." Movement 3. (Do not link the drawer to the roster line; that link belongs to Movement 4.)
 5. **cr-003 Intercom intercept: channel nine.** Hart says "We watch you do it" and "Seventy-five, {callsign}", addressing and watching the player, and promises a fixed unlock count. Reframe as a partly recovered clip from S+052 addressed to "whoever is on nine": keep "it's warm in here" and "everyone who went missing", cut the watching, the callsign and the number promise, end on taps. Movement 3.
 6. **di-006 The second Communications Chamber.** A door opens into a matching room: a view into another space, and a near-confession. Reframe: no door opens. The terminal finds a second session on the internal band, logging tributes signed with the name on register entry 640, dated before the Severance. Keep "Everything is proceeding. They still think I'm answering questions." Who wrote it stays open. Movement 4.
@@ -281,7 +281,7 @@ All portraits and photographs of the cast are records from before the Severance.
 - Never a "from" line, never a portrait, never a speaker.
 - What it is: a second holder of the name on register entry 640, taken, walking the districts. It is counted, it signs forms, it is issued meals and laundry tickets, it taps.
 - Shown only through traces and paperwork: the second session on the internal band, forms signed {callsign} with a district address, a meal ticket for register entry 640, a laundry tag, scuffs matching a shoe size, a chair kept warm, a roster count going from 37 to 38.
-- May appear from Movement 4 only, except the crew photograph's thirty-ninth figure (Movement 2), which must stay faceless.
+- May appear from Movement 4 only, except the crew-room photograph's ninth figure (Movement 2), which must stay faceless.
 - Never confirm it is a copy, the original, or the player. Never let it notice the player. Never describe its face, its eyes or its behaviour beyond what a form records.
 - Sample (Movement 4 roster office): "Register entry 640. Status updated: present. Previous status retained: relocated, voluntary. Both are correct."
 
@@ -326,7 +326,8 @@ Keep this set small and consistent. Use these figures exactly; do not invent nea
 |---|---|---|
 | 38 | the official crew complement; lines on Section C's roster; kneelers worn through; breakfasts served | the number everyone insists on |
 | 37 | Section C present count in Movements 1 to 3 | 38 minus the relocated line |
-| 39 | people in the crew photograph; "Crew complement confirmed: 39" | the extra one, never explained |
+| 39 | "Crew complement confirmed: 39"; the thirty-ninth card, door and call sign | the extra one, never explained |
+| 9 | people in the crew-room photograph, which has eight names on the back | the ninth, faceless, never explained |
 | 041 / 41 | contact bearing; Corridor C's first length (41.2 m); the rank Bearing Forty-One | written "041" for bearings, "41.2" for lengths |
 | 640 | Hook, Seal, Hollow: the most-tapped group; register entry of the "relocated, voluntary" line | never explained; never connected in a single record |
 | 7 | the room C-7; Deck Seven | closed things |
@@ -359,7 +360,7 @@ Murmured lines are shown to everyone by date, regardless of movement. So every M
 
 ### Movement 2: The Voices
 
-- Reveals: the crew and their names, the captain's announcements, the intercom, the first tapping (described by count), channel nine, Hart's disappearance, the rituals, the shared dream, the galley transcript, the crew photograph's thirty-ninth figure, the shutters order.
+- Reveals: the crew and their names, the captain's announcements, the intercom, the first tapping (described by count), channel nine, Hart's disappearance, the rituals, the shared dream, the galley transcript, the crew-room photograph's ninth figure, the shutters order.
 - Sources: crew records S+001 to S+030, intercepts, partly recovered clips, Oyelaran's ritual notes, rambling steps 1 to 4.
 - Withhold: the districts by name (Deck Seven may be "closed"), the census in thousands, the necropolis as a civilisation, the roster name, digit decodes.
 
@@ -401,7 +402,7 @@ A chain of fifteen anonymous fragments found across Movements 2 to 4: steps 1 to
 
 These are intentional. Do not fix them, reconcile them, or explain them. New records may add to them in the same spirit.
 
-1. Crew of 38, but 39 people in the crew photograph, and "Crew complement confirmed: 39" on the intercom.
+1. Crew of 38, but "Crew complement confirmed: 39" on the intercom; and eight names on the back of the crew-room photograph, nine people in it.
 2. A crew of 38, but 4,859 beds occupied and breakfasts eaten, a district of 1,100 cabins built for families, register entries in the hundreds.
 3. Corridor C is 41.2, 44.0, 46 metres and more. Same tape, same hatches.
 4. Plan sheet 7/C shows two doors. The room has one.
@@ -426,7 +427,7 @@ These are intentional. Do not fix them, reconcile them, or explain them. New rec
 - No gore, bodies, wounds or blood.
 - Present-day images show absence: empty chairs, warm cups with a thread of steam, a lamp mid-sway, scuffs on deck plates, a made bed, a door ajar, chalk numbers, a coat on a hook. Never a person, a silhouette in a doorway, or a hand.
 - Portraits and crew photos are pre-Severance records: ID-card portraits, posed group shots, slightly overexposed, dated in the corner. Faces may be shown only in these.
-- The other you is never drawn. The photograph's thirty-ninth figure is turned away.
+- The other you is never drawn. The photograph's ninth figure has no face; the print is not damaged there.
 - Every new image hides one glyph (0 to 9), noted in art.json: scratched on a rail, in chalk, in a pattern of rivets, in a coffee ring. Discoverable, not shouted.
 - No full exterior of the necropolis or the station early. Movement 1 shows the planet only. Partial structure (a strut, a lit edge at the port's corner) from Movement 2 or 3. Never a complete exterior or an edge.
 - No view into other rooms. Images of districts are archive photographs or plates from past expeditions, empty.
@@ -446,7 +447,7 @@ These are intentional. Do not fix them, reconcile them, or explain them. New rec
 
 ### Titles
 
-Sentence case, short, no full stop. Patterns: "Engineering report, Corridor C"; "Captain's announcement: doors"; "Radar log: contact 041"; "District record: the Inner Ocean"; "Ninth Residential Circular, issue 12"; "Roster notice: Section C"; "Rambling, ninth".
+Sentence case, short, no full stop. Patterns: "Engineering report, Corridor C"; "Captain's announcement: doors"; "Radar log: contact 041"; "District record: the Inner Ocean"; "Ninth Residential Circular, issue 14"; "Roster notice: Section C"; "Rambling, ninth".
 
 ### From lines
 
@@ -558,3 +559,14 @@ Later packages append new canon here: one line each, with the package id, what w
 - 001-first-light: station dates disagree, Navigation S+461 and roster office S+388 (tn-006; section 8 item 14).
 - 001-first-light: Lind's sheets 3/C and 7/C (final issue) are dated S+412; on 7/C there is wall between C-6 and C-8 (ls-03, ls-pay).
 - 001-first-light: the fifteen ramblings' places, in order: grille, Corridor C hatch seal, under a Corridor C door, forward mess, Deck Four panel, Ninth Residential laundry, Long Concourse, a kneeler, Inner Ocean shore, sheet 12/D, Tithe Office ledger, Corridor C lamp, outside C-7, under the chair in C-7, the terminal's input buffer.
+
+### Nov 28: recovered evidence images (three art packs)
+
+- 29 recovered images ship as evidence (src/assets/evidence.json; originals and handoffs in art/originals/evidence/). They are records' plates in the Archive only, shown whole so every burned-in label survives, never over a board.
+- The crew-room photograph: PERSONAL PHOTO, CREW ROOM, 07 OCT 1980 on the border. Nine people, eight names on the back. The ninth stands at the back with no face. It has been filed four times (tn-005); each filing has fewer faces, and nobody has been cut from it. Never say who they were or where the faces went.
+- The burned-in timestamps run through a single night, 02:06 to 08:41, across every pack. Never point this out.
+- Camera 04 watches Corridor C (the player's door, and the corridor pair at 01:12:08 and 04:47:19, where one more distant door is shut).
+- Survey frames 088 and 089 of Orrin are one minute apart; 089 has one faint point of light apart from the planet. The record still says "No change." Orrin in evidence is grey-brown, cracked and unlit.
+- Calendar: the photograph (07 Oct 1980) and the schoolroom drawing (Oct. 14, 1980, School District No. 12) are pre-Severance. By that calendar the Severance falls in late October 1980. Never state a date for it.
+- The district circular in evidence is issue 14 (ci-001 retitled to match). The structural office's district plan (Rev 6) belongs to the Ninth Residential (di-001), not to the official deck plan, revision 9, which stays four decks and 38 berths.
+

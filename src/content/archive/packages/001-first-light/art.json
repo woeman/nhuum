@@ -71,6 +71,238 @@
       "glyph": 9,
       "status": "wanted",
       "note": "A pair of issue boots side by side, toes to a wall, on Concourse floor tiles. No feet, no legs. The Crown is in the tread pattern."
+    },
+    {
+      "id": "ev-01-sealed-door-inside",
+      "record": "lb-001",
+      "source": "photograph",
+      "glyph": 0,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movements 1-2 pack. Source file 01_sealed_door_inside.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-02-terminal-keyboard",
+      "record": "tn-001",
+      "source": "photograph",
+      "glyph": 1,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movements 1-2 pack. Source file 02_terminal_keyboard.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-03-player-door-corridor",
+      "record": "bh-08",
+      "source": "still",
+      "glyph": 2,
+      "status": "final",
+      "note": "Security still, Movements 1-2 pack. Source file 03_player_door_corridor.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-04-blacked-out-floorplan",
+      "record": "ls-01",
+      "source": "scan",
+      "glyph": 3,
+      "status": "final",
+      "note": "Scanned document, Movements 1-2 pack. Source file 04_blacked_out_floorplan.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-05-empty-desk-steaming-cup",
+      "record": "rs-01",
+      "source": "still",
+      "glyph": 4,
+      "status": "final",
+      "note": "Security still, Movements 1-2 pack. Source file 05_empty_desk_steaming_cup.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-06-handle-condensation",
+      "record": "au-001",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movements 1-2 pack. Source file 06_handle_condensation.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-07-swinging-lamp-hall",
+      "record": "se-001",
+      "source": "still",
+      "glyph": 6,
+      "status": "final",
+      "note": "Security still, Movements 1-2 pack. Source file 07_swinging_lamp_hall.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-08-scuffs-solid-wall",
+      "record": "tt-04",
+      "source": "photograph",
+      "glyph": 7,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movements 1-2 pack. Source file 08_scuffs_solid_wall.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-09-chair-blank-screen",
+      "record": "rs-02",
+      "source": "still",
+      "glyph": 8,
+      "status": "final",
+      "note": "Security still, Movements 1-2 pack. Source file 09_chair_blank_screen.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-10-bent-vent",
+      "record": "bh-01",
+      "source": "photograph",
+      "glyph": 9,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movements 1-2 pack. Source file 10_bent_vent.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-11-cable-perfect-spiral",
+      "record": "rs-03",
+      "source": "photograph",
+      "glyph": 0,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movements 1-2 pack. Source file 11_cable_perfect_spiral.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-12-roster-name-crossed-out",
+      "record": "ce-001",
+      "source": "scan",
+      "glyph": 1,
+      "status": "final",
+      "note": "Scanned document, Movements 1-2 pack. Source file 12_roster_name_crossed_out.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-13-empty-canteen",
+      "record": "ce-003",
+      "source": "still",
+      "glyph": 2,
+      "status": "final",
+      "note": "Security still, Movement 3 pack. Source file 13_empty_canteen.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-14-laundry-empty-hanger",
+      "record": "lt-001",
+      "source": "photograph",
+      "glyph": 3,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movement 3 pack. Source file 14_laundry_empty_hanger.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-15-untouched-tray-outside-door",
+      "record": "ro-003",
+      "source": "still",
+      "glyph": 4,
+      "status": "final",
+      "note": "Security still, Movement 3 pack. Source file 15_untouched_tray_outside_door.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-16-corridor-change-early",
+      "record": "mt-001",
+      "source": "still",
+      "glyph": 5,
+      "status": "final",
+      "note": "Security still, Movement 3 pack. Source file 16_corridor_change_early.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-17-corridor-change-later",
+      "record": "mt-001",
+      "source": "still",
+      "glyph": 5,
+      "status": "final",
+      "note": "Security still, Movement 3 pack. Source file 17_corridor_change_later.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-18-district-newsletter",
+      "record": "ci-001",
+      "source": "scan",
+      "glyph": 6,
+      "status": "final",
+      "note": "Scanned document, Movement 3 pack. Source file 18_district_newsletter.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-19-child-ship-drawing",
+      "record": "lp-008",
+      "source": "scan",
+      "glyph": 7,
+      "status": "final",
+      "note": "Scanned document, Movement 3 pack. Source file 19_child_ship_drawing.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-20-architect-schematic",
+      "record": "di-001",
+      "source": "scan",
+      "glyph": 8,
+      "status": "final",
+      "note": "Scanned document, Movement 3 pack. Source file 20_architect_schematic.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-21-painted-mirror",
+      "record": "rs-04",
+      "source": "photograph",
+      "glyph": 9,
+      "status": "final",
+      "note": "Maintenance inspection photo, Movement 4 pack. Source file 21_painted_mirror.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-22-orrin-survey-frame-088",
+      "record": "sv-012",
+      "source": "survey",
+      "glyph": 0,
+      "status": "final",
+      "note": "Survey frame, Movement 4 pack. Source file 22_orrin_survey_frame_088.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-23-orrin-survey-frame-089",
+      "record": "sv-012",
+      "source": "survey",
+      "glyph": 0,
+      "status": "final",
+      "note": "Survey frame, Movement 4 pack. Source file 23_orrin_survey_frame_089.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-24-corrupted-archive-image",
+      "record": "mt-002",
+      "source": "corrupted",
+      "glyph": 1,
+      "status": "final",
+      "note": "Corrupted image, Movement 4 pack. Source file 24_corrupted_archive_image.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-25-room-viewport-orrin",
+      "record": "sv-013",
+      "source": "survey",
+      "glyph": 9,
+      "status": "final",
+      "note": "Survey frame, Movement 4 pack. Source file 25_room_viewport_orrin.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-26-personal-photo-crew-b",
+      "record": "ph-001",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Personal photo, Movement 4 and photos pack. Source file 26_personal_photo_crew_B.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-27-personal-photo-crew-c",
+      "record": "tn-005",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Personal photo, Movement 4 and photos pack. Source file 27_personal_photo_crew_C.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-28-personal-photo-crew-d",
+      "record": "tn-005",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Personal photo, Movement 4 and photos pack. Source file 28_personal_photo_crew_D.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-29-personal-photo-crew-late",
+      "record": "tn-005",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Personal photo, Movement 4 and photos pack. Source file 29_personal_photo_crew_late.png. Burned-in labels kept; shown whole, never cropped."
     }
   ]
 }

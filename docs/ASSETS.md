@@ -91,3 +91,15 @@ Not used: PLANET-DARK and CABIN do not line up with the other plates (different 
 ## Status
 
 Artwork pack 1 is installed (above). Remaining art slots (`terminal-bg-alt`, `corridor-bg`, `corridor-bg-figure`, the portraits, ritual icons, glyph redraws and six archive plates) are still placeholders, as are all audio slots. Placeholders are deliberate: the game is complete without them.
+
+## Recovered evidence (Nov 28 2026)
+
+29 images from three art packs (Movements 1–2, Movement 3, Movement 4 and photos). Originals are in `art/originals/evidence/` under their source filenames, with each pack's handoff README. They're listed in `src/assets/evidence.json`, built by `python3 scripts/make-evidence.py` into `public/art/evidence/<id>-<w>.webp`, and spread into `ART` with `kind: 'evidence'`.
+
+- They are shown only as a record's plate in the Archive, never over a puzzle board.
+- They are always shown whole (`fit: 'contain'`, no crop), so burned-in labels, timestamps and handwriting survive at every width. Tap one to see it full screen.
+- A record can name a comparison set with `compare: [ids]`. The images share one frame, and the tabs swap them in place.
+  - The corridor pair is on mt-001.
+  - The Orrin frames 088 and 089 are on sv-012.
+  - The four crew-photo filings are on tn-005.
+- `art.json` in 001-first-light records each image's record, source and hidden glyph.

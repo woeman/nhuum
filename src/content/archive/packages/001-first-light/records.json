@@ -16,7 +16,8 @@
         "Terminal note: this terminal is operating normally. External communications unavailable. The other systems in this room are not responding.",
         "Door plate: C-7. Door panel: no power. Port: Orrin, clear.",
         "One sequence received and paid. Translation is on."
-      ]
+      ],
+      "asset": "ev-02-terminal-keyboard"
     },
     {
       "id": "lb-001",
@@ -30,7 +31,11 @@
         "type": "reach",
         "n": 6
       },
-      "body": ["Stencilled on the inner face of the door: C-7. Below it, painted out: ▒▒▒ ANNEX.", "The paint over the second word is newer than the door."]
+      "body": [
+        "Stencilled on the inner face of the door: C-7. Below it, painted out: ▒▒▒ ANNEX.",
+        "The paint over the second word is newer than the door."
+      ],
+      "asset": "ev-01-sealed-door-inside"
     },
     {
       "id": "lb-002",
@@ -44,7 +49,10 @@
         "type": "reach",
         "n": 12
       },
-      "body": ["Tag tied to the kettle handle: 'Element removed for safety. Do not refill.' Initialled B.T.", "The kettle is half full."]
+      "body": [
+        "Tag tied to the kettle handle: 'Element removed for safety. Do not refill.' Initialled B.T.",
+        "The kettle is half full."
+      ]
     },
     {
       "id": "au-001",
@@ -58,7 +66,11 @@
         "type": "reach",
         "n": 20
       },
-      "body": ["Hull noise, Section C. 22:00: 31 decibels. 23:00: 31. 00:00: 28. Tribute paid 00:14. 00:15: 25.", "Source of noise: outer plating. Source of quiet: not logged."]
+      "body": [
+        "Hull noise, Section C. 22:00: 31 decibels. 23:00: 31. 00:00: 28. Tribute paid 00:14. 00:15: 25.",
+        "Source of noise: outer plating. Source of quiet: not logged."
+      ],
+      "asset": "ev-06-handle-condensation"
     },
     {
       "id": "ra-01",
@@ -77,7 +89,10 @@
         "step": 1,
         "of": 15
       },
-      "body": ["The voices in the grille have stopped talking and started tapping, which is fine. It is easier to sleep to.", "I counted again. Four of them, five."]
+      "body": [
+        "The voices in the grille have stopped talking and started tapping, which is fine. It is easier to sleep to.",
+        "I counted again. Four of them, five."
+      ]
     },
     {
       "id": "ra-02",
@@ -96,7 +111,10 @@
         "step": 2,
         "of": 15
       },
-      "body": ["Somebody walks Corridor C at night and stops outside the same door. Not mine, I think, which is fine.", "I counted the steps again. Forty-one, forty-two."]
+      "body": [
+        "Somebody walks Corridor C at night and stops outside the same door. Not mine, I think, which is fine.",
+        "I counted the steps again. Forty-one, forty-two."
+      ]
     },
     {
       "id": "ra-03",
@@ -115,7 +133,10 @@
         "step": 3,
         "of": 15
       },
-      "body": ["The door is quiet again, which is fine. Somebody left a cup on the other side and it was warm for an hour.", "I counted the hour. Thirty-seven minutes, thirty-eight."]
+      "body": [
+        "The door is quiet again, which is fine. Somebody left a cup on the other side and it was warm for an hour.",
+        "I counted the hour. Thirty-seven minutes, thirty-eight."
+      ]
     },
     {
       "id": "ra-04",
@@ -134,7 +155,10 @@
         "step": 4,
         "of": 15
       },
-      "body": ["They have been finishing each other's sentences since the Severance. Not mine yet, which is fine.", "I counted the chairs again. Thirty-eight, thirty-nine."]
+      "body": [
+        "They have been finishing each other's sentences since the Severance. Not mine yet, which is fine.",
+        "I counted the chairs again. Thirty-eight, thirty-nine."
+      ]
     },
     {
       "id": "ra-05",
@@ -153,7 +177,10 @@
         "step": 5,
         "of": 15
       },
-      "body": ["There is more station behind the panels than in front of them, which is fine.", "I counted the cabins again. Eleven hundred, eleven hundred and one."]
+      "body": [
+        "There is more station behind the panels than in front of them, which is fine.",
+        "I counted the cabins again. Eleven hundred, eleven hundred and one."
+      ]
     },
     {
       "id": "ra-06",
@@ -172,7 +199,10 @@
         "step": 6,
         "of": 15
       },
-      "body": ["My laundry came back folded the way I fold it. I have not sent any laundry, which is fine.", "I counted the shirts again. Two, three."]
+      "body": [
+        "My laundry came back folded the way I fold it. I have not sent any laundry, which is fine.",
+        "I counted the shirts again. Two, three."
+      ]
     },
     {
       "id": "ra-07",
@@ -191,7 +221,10 @@
         "step": 7,
         "of": 15
       },
-      "body": ["Nobody on the Concourse has spoken since the Severance. They tap, which is fine.", "I counted the taps again. Six, then four, then the heavy one."]
+      "body": [
+        "Nobody on the Concourse has spoken since the Severance. They tap, which is fine.",
+        "I counted the taps again. Six, then four, then the heavy one."
+      ]
     },
     {
       "id": "ra-08",
@@ -210,7 +243,10 @@
         "step": 8,
         "of": 15
       },
-      "body": ["I knelt where it was worn, to see why. It was comfortable, which is fine.", "I counted the worn places again. Thirty-eight, thirty-seven."]
+      "body": [
+        "I knelt where it was worn, to see why. It was comfortable, which is fine.",
+        "I counted the worn places again. Thirty-eight, thirty-seven."
+      ]
     },
     {
       "id": "ra-09",
@@ -229,7 +265,10 @@
         "step": 9,
         "of": 15
       },
-      "body": ["The tide came in nine times today, which is fine. It came in nine times yesterday.", "I counted the lights on the bottom again. Ninety, ninety-one."]
+      "body": [
+        "The tide came in nine times today, which is fine. It came in nine times yesterday.",
+        "I counted the lights on the bottom again. Ninety, ninety-one."
+      ]
     },
     {
       "id": "ra-10",
@@ -248,7 +287,10 @@
         "step": 10,
         "of": 15
       },
-      "body": ["Somebody drew my corridor on this sheet before I walked it. They were right, which is fine.", "I counted the junctions again. Seven, eight."]
+      "body": [
+        "Somebody drew my corridor on this sheet before I walked it. They were right, which is fine.",
+        "I counted the junctions again. Seven, eight."
+      ]
     },
     {
       "id": "ra-11",
@@ -267,7 +309,10 @@
         "step": 11,
         "of": 15
       },
-      "body": ["There is a column for where the tributes come from. It is always empty, which is fine.", "I counted the empty lines again. Two hundred, two hundred and one."]
+      "body": [
+        "There is a column for where the tributes come from. It is always empty, which is fine.",
+        "I counted the empty lines again. Two hundred, two hundred and one."
+      ]
     },
     {
       "id": "ra-12",
@@ -286,7 +331,10 @@
         "step": 12,
         "of": 15
       },
-      "body": ["Corridor C is longer than it was before the Severance, which is fine. I walked it twice, once each way.", "I counted the doors again. Seven, eight."]
+      "body": [
+        "Corridor C is longer than it was before the Severance, which is fine. I walked it twice, once each way.",
+        "I counted the doors again. Seven, eight."
+      ]
     },
     {
       "id": "ra-13",
@@ -305,7 +353,10 @@
         "step": 13,
         "of": 15
       },
-      "body": ["I stood outside this door for a long time. It was quiet on the other side, which is fine.", "I counted my breaths again. Thirty-seven, thirty-eight."]
+      "body": [
+        "I stood outside this door for a long time. It was quiet on the other side, which is fine.",
+        "I counted my breaths again. Thirty-seven, thirty-eight."
+      ]
     },
     {
       "id": "ra-14",
@@ -324,7 +375,10 @@
         "step": 14,
         "of": 15
       },
-      "body": ["I have sat here before, I think. The chair knows the shape, which is fine.", "I counted the tributes again. All of them, and one more."]
+      "body": [
+        "I have sat here before, I think. The chair knows the shape, which is fine.",
+        "I counted the tributes again. All of them, and one more."
+      ]
     },
     {
       "id": "ra-15",
@@ -343,7 +397,10 @@
         "step": 15,
         "of": 15
       },
-      "body": ["I have been writing these down for somebody, which is fine. I think it is me.", "I counted again. Fifteen, sixteen."]
+      "body": [
+        "I have been writing these down for somebody, which is fine. I think it is me.",
+        "I counted again. Fifteen, sixteen."
+      ]
     },
     {
       "id": "ra-note",
@@ -357,7 +414,10 @@
         "type": "chain",
         "chain": "ramblings"
       },
-      "body": ["Terminal note: the fifteen fragments share phrasing with input recorded at this terminal. Match: 0.94.", "This terminal has no record of the input being made. Logged."]
+      "body": [
+        "Terminal note: the fifteen fragments share phrasing with input recorded at this terminal. Match: 0.94.",
+        "This terminal has no record of the input being made. Logged."
+      ]
     },
     {
       "id": "tt-01",
@@ -377,7 +437,10 @@
         "step": 1,
         "of": 5
       },
-      "body": ["Hart measured Corridor C while I held the end. 46.3 metres. This does not count as my third time.", "I have written the figure down and I am not discussing it."]
+      "body": [
+        "Hart measured Corridor C while I held the end. 46.3 metres. This does not count as my third time.",
+        "I have written the figure down and I am not discussing it."
+      ]
     },
     {
       "id": "tt-02",
@@ -420,7 +483,10 @@
         "step": 3,
         "of": 5
       },
-      "body": ["Measured the difference. Every extra centimetre is between the forward hatch and the door of C-7.", "None of it is anywhere else. I have marked the door in chalk."]
+      "body": [
+        "Measured the difference. Every extra centimetre is between the forward hatch and the door of C-7.",
+        "None of it is anywhere else. I have marked the door in chalk."
+      ]
     },
     {
       "id": "tt-04",
@@ -440,7 +506,11 @@
         "step": 4,
         "of": 5
       },
-      "body": ["Put the tape across the door of C-7, frame to frame. 0.9 metres.", "Put it across again. 5.8 metres. I took the tape off the door."]
+      "body": [
+        "Put the tape across the door of C-7, frame to frame. 0.9 metres.",
+        "Put it across again. 5.8 metres. I took the tape off the door."
+      ],
+      "asset": "ev-08-scuffs-solid-wall"
     },
     {
       "id": "tt-05",
@@ -460,7 +530,10 @@
         "step": 5,
         "of": 5
       },
-      "body": ["Asked for C-7 to be opened so I could measure from inside. Request returned.", "C-7 is on the relocation list. Not to be opened. Not to be measured."]
+      "body": [
+        "Asked for C-7 to be opened so I could measure from inside. Request returned.",
+        "C-7 is on the relocation list. Not to be opened. Not to be measured."
+      ]
     },
     {
       "id": "tt-pay",
@@ -474,7 +547,11 @@
         "type": "chain",
         "chain": "tolliver-tape"
       },
-      "body": ["One long tape, engineering issue, found in Corridor C, extended. The end runs under the door of C-7.", "The reading at the door is 41.2.", "Not retrieved. Not to be retrieved."]
+      "body": [
+        "One long tape, engineering issue, found in Corridor C, extended. The end runs under the door of C-7.",
+        "The reading at the door is 41.2.",
+        "Not retrieved. Not to be retrieved."
+      ]
     },
     {
       "id": "sc-001",
@@ -501,7 +578,7 @@
       "movement": 3,
       "seq": 450,
       "kind": "newsletter",
-      "title": "Ninth Residential Circular, issue 12",
+      "title": "Ninth Residential Circular, issue 14",
       "from": "Ninth Residential Circular",
       "chrono": 340,
       "unlock": {
@@ -510,7 +587,8 @@
       "body": [
         "The laundry will now run at 03:00 as well as 15:00. Residents are reminded that tapping in the laundry is for scheduling purposes only.",
         "Lost: one child's drawing of the ten figures, in the right order. Found: the same drawing, twice."
-      ]
+      ],
+      "asset": "ev-18-district-newsletter"
     },
     {
       "id": "ti-001",
@@ -525,7 +603,11 @@
         "type": "sequence"
       },
       "clip": "cl-ledger",
-      "body": ["Ledger of tribute received. Column one: date. Column two: ritual. Column three: source.", "Entries this page: 38. Column three: blank, 38 times.", "Clerk's note: the ledger balances."]
+      "body": [
+        "Ledger of tribute received. Column one: date. Column two: ritual. Column three: source.",
+        "Entries this page: 38. Column three: blank, 38 times.",
+        "Clerk's note: the ledger balances."
+      ]
     },
     {
       "id": "st-001",
@@ -579,7 +661,8 @@
         "Beds occupied last night: 9,212. Beds made this morning: 9,212. Breakfasts served: 38.",
         "This figure is not a total. Census pending. Do not recount.",
         "Terminal note: we have filed the figure."
-      ]
+      ],
+      "asset": "ev-13-empty-canteen"
     },
     {
       "id": "mt-001",
@@ -593,7 +676,16 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Corridor C. Length by plan, revision 9: 41.2 m. Length by survey: 58.6 m.", "Hatches: two, as planned. Doors: as planned.", "Plan retained. Survey withdrawn."]
+      "body": [
+        "Corridor C. Length by plan, revision 9: 41.2 m. Length by survey: 58.6 m.",
+        "Hatches: two, as planned. Doors: as planned.",
+        "Plan retained. Survey withdrawn."
+      ],
+      "asset": "ev-16-corridor-change-early",
+      "compare": [
+        "ev-16-corridor-change-early",
+        "ev-17-corridor-change-later"
+      ]
     },
     {
       "id": "ls-01",
@@ -612,7 +704,11 @@
         "step": 1,
         "of": 4
       },
-      "body": ["Revised sheet 12/D attached. It is the same as sheet 12/D.", "I drew it next Thursday."]
+      "body": [
+        "Revised sheet 12/D attached. It is the same as sheet 12/D.",
+        "I drew it next Thursday."
+      ],
+      "asset": "ev-04-blacked-out-floorplan"
     },
     {
       "id": "ls-02",
@@ -631,7 +727,10 @@
         "step": 2,
         "of": 4
       },
-      "body": ["Sheet 14/C attached. Corridor C is longer on it than it is today: 58.6 metres.", "It will be correct by Friday."]
+      "body": [
+        "Sheet 14/C attached. Corridor C is longer on it than it is today: 58.6 metres.",
+        "It will be correct by Friday."
+      ]
     },
     {
       "id": "ls-03",
@@ -650,7 +749,10 @@
         "step": 3,
         "of": 4
       },
-      "body": ["Sheet 3/C, Section C, found in my drawer this morning. In my hand. Dated S+412.", "I do not know where I will be on S+412. The sheet seems to."]
+      "body": [
+        "Sheet 3/C, Section C, found in my drawer this morning. In my hand. Dated S+412.",
+        "I do not know where I will be on S+412. The sheet seems to."
+      ]
     },
     {
       "id": "ls-04",
@@ -669,7 +771,10 @@
         "step": 4,
         "of": 4
       },
-      "body": ["Sheet 9/C. Section C, door by door, C-1 to C-9.", "I left a gap at seven to fill in once I had walked it. I have walked it. The gap is correct."]
+      "body": [
+        "Sheet 9/C. Section C, door by door, C-1 to C-9.",
+        "I left a gap at seven to fill in once I had walked it. I have walked it. The gap is correct."
+      ]
     },
     {
       "id": "ls-pay",
@@ -683,7 +788,10 @@
         "type": "chain",
         "chain": "lind-sheets"
       },
-      "body": ["Plan sheet 7/C, final issue, dated S+412. Corridor C. C-6. C-8. Between them, wall.", "Terminal note: this sheet shows no room at the position of this terminal."]
+      "body": [
+        "Plan sheet 7/C, final issue, dated S+412. Corridor C. C-6. C-8. Between them, wall.",
+        "Terminal note: this sheet shows no room at the position of this terminal."
+      ]
     },
     {
       "id": "ro-002",
@@ -715,7 +823,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["One mug, still warm, set down outside a door that is not on the plan.", "Unclaimed. Still warm."]
+      "body": [
+        "One mug, still warm, set down outside a door that is not on the plan.",
+        "Unclaimed. Still warm."
+      ]
     },
     {
       "id": "ro-003",
@@ -729,7 +840,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Meal ticket, issued and used. Register entry 640. Name: {callsign}.", "Breakfast, 07:00. Plate returned clean. Chair returned to the table."]
+      "body": [
+        "Meal ticket, issued and used. Register entry 640. Name: {callsign}.",
+        "Breakfast, 07:00. Plate returned clean. Chair returned to the table."
+      ],
+      "asset": "ev-15-untouched-tray-outside-door"
     },
     {
       "id": "sc-002",
@@ -743,7 +858,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Revision 9 of the deck plan was drawn from the pre-Severance plan, for crew reassurance.", "It has not been withdrawn. Crew who were reassured by it may remain so."]
+      "body": [
+        "Revision 9 of the deck plan was drawn from the pre-Severance plan, for crew reassurance.",
+        "It has not been withdrawn. Crew who were reassured by it may remain so."
+      ]
     },
     {
       "id": "st-002",
@@ -758,7 +876,10 @@
         "type": "sequence"
       },
       "clip": "cl-two",
-      "body": ["Tapping in Corridor C, recovered through the grille. Two rhythms, in step.", "Terminal note: decoded as 2, three times, from each. This terminal cannot separate them."]
+      "body": [
+        "Tapping in Corridor C, recovered through the grille. Two rhythms, in step.",
+        "Terminal note: decoded as 2, three times, from each. This terminal cannot separate them."
+      ]
     },
     {
       "id": "tn-002",
@@ -772,7 +893,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["The second session on the internal band logged in at 06:59.", "This terminal logged in at 06:59. Correction: 07:00."]
+      "body": [
+        "The second session on the internal band logged in at 06:59.",
+        "This terminal logged in at 06:59. Correction: 07:00."
+      ]
     },
     {
       "id": "ro-004",
@@ -786,7 +910,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Request for relocation, Section C to the districts. Name: {callsign}. Date of request: ▒▒▒.", "Reason: ▒▒▒. Voluntary: yes.", "Signed: {callsign}. Countersigned: {callsign}."]
+      "body": [
+        "Request for relocation, Section C to the districts. Name: {callsign}. Date of request: ▒▒▒.",
+        "Reason: ▒▒▒. Voluntary: yes.",
+        "Signed: {callsign}. Countersigned: {callsign}."
+      ]
     },
     {
       "id": "lp-003",
@@ -800,7 +928,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["One coat, grey, left on the hook outside C-7.", "There is no hook outside C-7. The coat has been returned to it."]
+      "body": [
+        "One coat, grey, left on the hook outside C-7.",
+        "There is no hook outside C-7. The coat has been returned to it."
+      ]
     },
     {
       "id": "ci-002",
@@ -814,7 +945,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Residents are reminded that each cabin is issued one chair.", "Cabin 4/112 has been issued a second chair, at its own request. The request is on file. It was tapped, not written."]
+      "body": [
+        "Residents are reminded that each cabin is issued one chair.",
+        "Cabin 4/112 has been issued a second chair, at its own request. The request is on file. It was tapped, not written."
+      ]
     },
     {
       "id": "ro-006",
@@ -828,7 +962,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["A duplicate of register entry 640 has been reported.", "The office has compared both entries. Neither is the duplicate.", "The report has been filed twice."]
+      "body": [
+        "A duplicate of register entry 640 has been reported.",
+        "The office has compared both entries. Neither is the duplicate.",
+        "The report has been filed twice."
+      ]
     },
     {
       "id": "st-003",
@@ -843,7 +981,10 @@
         "type": "sequence"
       },
       "clip": "cl-concourse",
-      "body": ["Tapping from the Long Concourse, carried on the internal band. Many hands, one rhythm.", "Terminal note: decoded as 38, 38, 39. Logged. The third group was slower."]
+      "body": [
+        "Tapping from the Long Concourse, carried on the internal band. Many hands, one rhythm.",
+        "Terminal note: decoded as 38, 38, 39. Logged. The third group was slower."
+      ]
     },
     {
       "id": "se-003",
@@ -857,7 +998,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Corridor C, 03:14. Scuffs outside C-7.", "C-7 is on the relocation list. Not investigated. Not to be investigated."]
+      "body": [
+        "Corridor C, 03:14. Scuffs outside C-7.",
+        "C-7 is on the relocation list. Not investigated. Not to be investigated."
+      ]
     },
     {
       "id": "ca-004",
@@ -906,7 +1050,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Cabin 4/112, Ninth Residential. Occupant: register entry 640.", "Bed made. Kettle warm. Two chairs, one turned to face the wall.", "Clock agrees with the other clocks."]
+      "body": [
+        "Cabin 4/112, Ninth Residential. Occupant: register entry 640.",
+        "Bed made. Kettle warm. Two chairs, one turned to face the wall.",
+        "Clock agrees with the other clocks."
+      ]
     },
     {
       "id": "ce-004",
@@ -920,7 +1068,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Section C. Present: 38. Present at the last census: 37.", "Difference: 1. Accounted for: yes. Account: not attached."]
+      "body": [
+        "Section C. Present: 38. Present at the last census: 37.",
+        "Difference: 1. Accounted for: yes. Account: not attached."
+      ]
     },
     {
       "id": "lp-002",
@@ -934,7 +1085,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["One pair of boots, size as issued to C-7.", "Found side by side, facing the wall. Left as found."]
+      "body": [
+        "One pair of boots, size as issued to C-7.",
+        "Found side by side, facing the wall. Left as found."
+      ]
     },
     {
       "id": "ci-003",
@@ -948,7 +1102,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["The Concourse lamps will be dimmed between 03:12 and 03:14.", "Residents walking at those times are asked to count their steps aloud. Correction: by tap."]
+      "body": [
+        "The Concourse lamps will be dimmed between 03:12 and 03:14.",
+        "Residents walking at those times are asked to count their steps aloud. Correction: by tap."
+      ]
     },
     {
       "id": "st-004",
@@ -963,7 +1120,10 @@
         "type": "sequence"
       },
       "clip": "cl-bulkhead",
-      "body": ["Tapping inside the bulkhead between C-6 and this room. One heavy, then light.", "Terminal note: decoded as 041, twice. This terminal does not hold a scope."]
+      "body": [
+        "Tapping inside the bulkhead between C-6 and this room. One heavy, then light.",
+        "Terminal note: decoded as 041, twice. This terminal does not hold a scope."
+      ]
     },
     {
       "id": "ro-009",
@@ -977,7 +1137,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Relocation records carry the word 'voluntary'. Crew have asked what it refers to.", "It refers to the record. The record is voluntary.", "No further terminology is available."]
+      "body": [
+        "Relocation records carry the word 'voluntary'. Crew have asked what it refers to.",
+        "It refers to the record. The record is voluntary.",
+        "No further terminology is available."
+      ]
     },
     {
       "id": "tn-004",
@@ -991,7 +1155,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Forms signed {callsign} received on the internal band this period: 14. Signed at this terminal: 0.", "The hand matches the sample this terminal holds. This terminal holds a sample."]
+      "body": [
+        "Forms signed {callsign} received on the internal band this period: 14. Signed at this terminal: 0.",
+        "The hand matches the sample this terminal holds. This terminal holds a sample."
+      ]
     },
     {
       "id": "sv-011",
@@ -1005,7 +1172,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["CONTACT 041. LOGGED 41,906 TIMES.", "SCOPE UNATTENDED AT TIME OF LOG. SCOPE NOW ATTENDED. SCOPE CLEAR.", "Attended by: not logged."]
+      "body": [
+        "CONTACT 041. LOGGED 41,906 TIMES.",
+        "SCOPE UNATTENDED AT TIME OF LOG. SCOPE NOW ATTENDED. SCOPE CLEAR.",
+        "Attended by: not logged."
+      ]
     },
     {
       "id": "ci-004",
@@ -1019,7 +1190,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["The school will be closed on Thursday. All pupils are present.", "The register has been read by tap and is correct. Thirty-eight."]
+      "body": [
+        "The school will be closed on Thursday. All pupils are present.",
+        "The register has been read by tap and is correct. Thirty-eight."
+      ]
     },
     {
       "id": "ro-007",
@@ -1033,7 +1207,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Keys issued to register entry 640: one, to cabin 4/112.", "Keys issued to C-7: none. C-7 does not lock from this side.", "The office has not been told which side it is on."]
+      "body": [
+        "Keys issued to register entry 640: one, to cabin 4/112.",
+        "Keys issued to C-7: none. C-7 does not lock from this side.",
+        "The office has not been told which side it is on."
+      ]
     },
     {
       "id": "me-005",
@@ -1047,7 +1225,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Reported by tap, cabin 4/112: a small room, one chair, one terminal, one door.", "Asked for the number on the door, the resident drew it. It was the same mark."]
+      "body": [
+        "Reported by tap, cabin 4/112: a small room, one chair, one terminal, one door.",
+        "Asked for the number on the door, the resident drew it. It was the same mark."
+      ]
     },
     {
       "id": "ti-002",
@@ -1061,7 +1242,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Entries this page: 38. Column three, source: blank, 37 times.", "Once: ▒▒▒.", "Clerk's note: the ledger balances. It has always balanced."]
+      "body": [
+        "Entries this page: 38. Column three, source: blank, 37 times.",
+        "Once: ▒▒▒.",
+        "Clerk's note: the ledger balances. It has always balanced."
+      ]
     },
     {
       "id": "se-004",
@@ -1075,7 +1260,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Section C, 22:00. One chair outside C-7, warm.", "There is no chair outside C-7. Logged and left."]
+      "body": [
+        "Section C, 22:00. One chair outside C-7, warm.",
+        "There is no chair outside C-7. Logged and left."
+      ]
     },
     {
       "id": "ro-010",
@@ -1089,7 +1277,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Register extract, Section C. Entries 001 to 038 printed in full.", "Entries 039 onward: ▒▒▒. Highest entry: not printed. The paper ran out.", "Entries printed twice: one."]
+      "body": [
+        "Register extract, Section C. Entries 001 to 038 printed in full.",
+        "Entries 039 onward: ▒▒▒. Highest entry: not printed. The paper ran out.",
+        "Entries printed twice: one."
+      ]
     },
     {
       "id": "st-005",
@@ -1104,7 +1296,10 @@
         "type": "sequence"
       },
       "clip": "cl-second",
-      "body": ["Tapping on the internal band, from the second session's address.", "Terminal note: decoded as 1904, twice. The altitude has not changed. This terminal mentions it for completeness."]
+      "body": [
+        "Tapping on the internal band, from the second session's address.",
+        "Terminal note: decoded as 1904, twice. The altitude has not changed. This terminal mentions it for completeness."
+      ]
     },
     {
       "id": "lp-004",
@@ -1118,7 +1313,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["One pencil, worn to the length of a thumb, found at column three.", "Column three is still blank."]
+      "body": [
+        "One pencil, worn to the length of a thumb, found at column three.",
+        "Column three is still blank."
+      ]
     },
     {
       "id": "ci-005",
@@ -1132,7 +1330,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Tribute received this week exceeds tribute sent.", "The Office does not send tribute. The surplus has been entered under column three, source blank."]
+      "body": [
+        "Tribute received this week exceeds tribute sent.",
+        "The Office does not send tribute. The surplus has been entered under column three, source blank."
+      ]
     },
     {
       "id": "hk-001",
@@ -1164,7 +1365,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Accessioned under Rosters. FO, S+477. Item: Section C roster, reissued.", "In the margin, in the same hand: 'I think this one is correct.'"]
+      "body": [
+        "Accessioned under Rosters. FO, S+477. Item: Section C roster, reissued.",
+        "In the margin, in the same hand: 'I think this one is correct.'"
+      ]
     },
     {
       "id": "ce-005",
@@ -1178,7 +1382,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["A recount of Section C was not requested. The recount found 38. It also found 37.", "Both figures were entered. Do not recount.", "Terminal note: present, 038."]
+      "body": [
+        "A recount of Section C was not requested. The recount found 38. It also found 37.",
+        "Both figures were entered. Do not recount.",
+        "Terminal note: present, 038."
+      ]
     },
     {
       "id": "ro-008",
@@ -1193,7 +1401,10 @@
         "type": "sequence"
       },
       "clip": "cl-roll",
-      "body": ["Roll call by tap, 06:00. Thirty-six, thirty-seven, thirty-eight.", "All present. The roll was called twice and agreed with itself."]
+      "body": [
+        "Roll call by tap, 06:00. Thirty-six, thirty-seven, thirty-eight.",
+        "All present. The roll was called twice and agreed with itself."
+      ]
     },
     {
       "id": "ci-006",
@@ -1207,7 +1418,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Would the resident who leaves a light on in 4/112 each night, for someone, please stop.", "Nobody is coming. Housekeeping has asked us to say this kindly."]
+      "body": [
+        "Would the resident who leaves a light on in 4/112 each night, for someone, please stop.",
+        "Nobody is coming. Housekeeping has asked us to say this kindly."
+      ]
     },
     {
       "id": "sv-012",
@@ -1221,7 +1435,15 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Orrin. No weather. No field. No change.", "The instrument has been recalibrated twice this week to confirm there is no change."]
+      "body": [
+        "Orrin. No weather. No field. No change.",
+        "The instrument has been recalibrated twice this week to confirm there is no change."
+      ],
+      "asset": "ev-22-orrin-survey-frame-088",
+      "compare": [
+        "ev-22-orrin-survey-frame-088",
+        "ev-23-orrin-survey-frame-089"
+      ]
     },
     {
       "id": "lp-007",
@@ -1235,7 +1457,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["One key, tagged C-7. Returned to the key board.", "The board had a hook ready for it."]
+      "body": [
+        "One key, tagged C-7. Returned to the key board.",
+        "The board had a hook ready for it."
+      ]
     },
     {
       "id": "mt-002",
@@ -1249,7 +1474,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Junction C/2. Chalk numbers, fresh, in the other script. Hand: matches Cartography records.", "Numbers: correct. Left in place."]
+      "body": [
+        "Junction C/2. Chalk numbers, fresh, in the other script. Hand: matches Cartography records.",
+        "Numbers: correct. Left in place."
+      ],
+      "asset": "ev-24-corrupted-archive-image"
     },
     {
       "id": "tn-005",
@@ -1263,7 +1492,18 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["The thirty-ninth figure in the crew photograph is turned further from the camera than when this terminal first filed it.", "Refiled. Not compared again."]
+      "body": [
+        "The crew-room photograph has been filed four times. It is the same print each time.",
+        "In each filing there are fewer faces. Nobody has been cut from it. The paper is not damaged where they were.",
+        "Refiled. Not compared again."
+      ],
+      "asset": "ev-26-personal-photo-crew-b",
+      "compare": [
+        "ev-26-personal-photo-crew-b",
+        "ev-27-personal-photo-crew-c",
+        "ev-28-personal-photo-crew-d",
+        "ev-29-personal-photo-crew-late"
+      ]
     },
     {
       "id": "ci-007",
@@ -1277,7 +1517,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Walking on the Concourse is now one way.", "Residents who arrive where they started are asked to keep walking."]
+      "body": [
+        "Walking on the Concourse is now one way.",
+        "Residents who arrive where they started are asked to keep walking."
+      ]
     },
     {
       "id": "tr-005",
@@ -1291,7 +1534,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["THE COUNT IS CORRECT.", "Terminal note: addressed to Section C. Section C acknowledged by tap. This terminal did not acknowledge it."]
+      "body": [
+        "THE COUNT IS CORRECT.",
+        "Terminal note: addressed to Section C. Section C acknowledged by tap. This terminal did not acknowledge it."
+      ]
     },
     {
       "id": "tn-006",
@@ -1305,7 +1551,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Station date per Navigation: S+461. Station date per the roster office: S+388.", "This terminal has not chosen between them."]
+      "body": [
+        "Station date per Navigation: S+461. Station date per the roster office: S+388.",
+        "This terminal has not chosen between them."
+      ]
     },
     {
       "id": "lt-001",
@@ -1319,7 +1568,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Laundry tag. Register entry 640. {callsign}. Cabin 4/112.", "Two shirts, grey. Folded the way they were sent."]
+      "body": [
+        "Laundry tag. Register entry 640. {callsign}. Cabin 4/112.",
+        "Two shirts, grey. Folded the way they were sent."
+      ],
+      "asset": "ev-14-laundry-empty-hanger"
     },
     {
       "id": "sv-013",
@@ -1333,7 +1586,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Altitude 1,904 km. Altitude 1,904 km. Altitude 1,904 km.", "Orrin fills ninety-four degrees of the port. Navigation reports no orbital decay."]
+      "body": [
+        "Altitude 1,904 km. Altitude 1,904 km. Altitude 1,904 km.",
+        "Orrin fills ninety-four degrees of the port. Navigation reports no orbital decay."
+      ],
+      "asset": "ev-25-room-viewport-orrin"
     },
     {
       "id": "tn-007",
@@ -1347,7 +1604,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Tribute received. We have forwarded it.", "Hull noise fell 3 decibels."]
+      "body": [
+        "Tribute received. We have forwarded it.",
+        "Hull noise fell 3 decibels."
+      ]
     },
     {
       "id": "ro-012",
@@ -1361,7 +1621,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Section C roster. Lines: 38. Present: 38.", "Next census: pending. Do not recount.", "Previous status retained."]
+      "body": [
+        "Section C roster. Lines: 38. Present: 38.",
+        "Next census: pending. Do not recount.",
+        "Previous status retained."
+      ]
     },
     {
       "id": "au-002",
@@ -1375,7 +1639,10 @@
         "type": "reach",
         "n": 240
       },
-      "body": ["Hull noise, Section C, 00:00 to 06:00: 0 decibels.", "Outer plating: quiet. Inner plating: ▒▒▒."]
+      "body": [
+        "Hull noise, Section C, 00:00 to 06:00: 0 decibels.",
+        "Outer plating: quiet. Inner plating: ▒▒▒."
+      ]
     },
     {
       "id": "me-004",
@@ -1408,7 +1675,11 @@
         "behaviour": "late-hour",
         "n": 1
       },
-      "body": ["03:12. Grille: sound, unplaced. 03:13. Grille: sound, unplaced.", "03:14. Grille: quiet. The quiet was logged as an event."]
+      "body": [
+        "03:12. Grille: sound, unplaced. 03:13. Grille: sound, unplaced.",
+        "03:14. Grille: quiet. The quiet was logged as an event."
+      ],
+      "asset": "ev-10-bent-vent"
     },
     {
       "id": "bh-02",
@@ -1424,7 +1695,10 @@
         "n": 9
       },
       "clip": "cl-nine",
-      "body": ["Channel nine at 03:14. Carrier present. No voice.", "Tapping, by count: three light, eight light. Long pause. Three light, seven light."]
+      "body": [
+        "Channel nine at 03:14. Carrier present. No voice.",
+        "Tapping, by count: three light, eight light. Long pause. Three light, seven light."
+      ]
     },
     {
       "id": "bh-03",
@@ -1439,7 +1713,10 @@
         "behaviour": "late-hour",
         "n": 30
       },
-      "body": ["One lamp, swinging, handed in at 04:10. There is no draught in Corridor C.", "Returned to its hook. Still swinging."]
+      "body": [
+        "One lamp, swinging, handed in at 04:10. There is no draught in Corridor C.",
+        "Returned to its hook. Still swinging."
+      ]
     },
     {
       "id": "bh-04",
@@ -1454,7 +1731,10 @@
         "behaviour": "no-hints",
         "n": 10
       },
-      "body": ["The terminal offers hints. Several of the crew have stopped taking them.", "They say the hint arrives a moment before they would have asked. They would rather not know how it knew."]
+      "body": [
+        "The terminal offers hints. Several of the crew have stopped taking them.",
+        "They say the hint arrives a moment before they would have asked. They would rather not know how it knew."
+      ]
     },
     {
       "id": "bh-05",
@@ -1469,7 +1749,10 @@
         "behaviour": "no-hints",
         "n": 60
       },
-      "body": ["Hints prepared for these sequences: 60. Hints requested: 0.", "The prepared hints have been filed. Several have been opened. Not by this terminal."]
+      "body": [
+        "Hints prepared for these sequences: 60. Hints requested: 0.",
+        "The prepared hints have been filed. Several have been opened. Not by this terminal."
+      ]
     },
     {
       "id": "bh-06",
@@ -1484,7 +1767,10 @@
         "behaviour": "replay",
         "n": 3
       },
-      "body": ["This sequence was paid before. Paid again, it is logged and not forwarded.", "The hull did not change. Nothing changed. This terminal checked twice."]
+      "body": [
+        "This sequence was paid before. Paid again, it is logged and not forwarded.",
+        "The hull did not change. Nothing changed. This terminal checked twice."
+      ]
     },
     {
       "id": "bh-07",
@@ -1500,7 +1786,10 @@
         "n": 25
       },
       "clip": "cl-twice",
-      "body": ["Practice is not tribute. I paid the same Order twice to be sure.", "The second time the lights on Deck Nine did not change. Somebody on Deck Nine tapped twice, and then twice again."]
+      "body": [
+        "Practice is not tribute. I paid the same Order twice to be sure.",
+        "The second time the lights on Deck Nine did not change. Somebody on Deck Nine tapped twice, and then twice again."
+      ]
     },
     {
       "id": "bh-08",
@@ -1515,7 +1804,11 @@
         "behaviour": "streak-gap",
         "n": 1
       },
-      "body": ["C-7. Seven days: no activity at the panel.", "Outer face: one cup set down, warm. Gone by morning."]
+      "body": [
+        "C-7. Seven days: no activity at the panel.",
+        "Outer face: one cup set down, warm. Gone by morning."
+      ],
+      "asset": "ev-03-player-door-corridor"
     },
     {
       "id": "bh-09",
@@ -1530,7 +1823,10 @@
         "behaviour": "streak-gap",
         "n": 3
       },
-      "body": ["The sequences kept arriving while you were away. This terminal kept them.", "Two arrived already solved, in a hand this terminal does not hold. They have not been forwarded."]
+      "body": [
+        "The sequences kept arriving while you were away. This terminal kept them.",
+        "Two arrived already solved, in a hand this terminal does not hold. They have not been forwarded."
+      ]
     },
     {
       "id": "bh-10",
@@ -1545,7 +1841,10 @@
         "behaviour": "same-ritual",
         "n": 9
       },
-      "body": ["Nine of the same ritual in a row, and the ninth is easier. Everyone who has tried it says so.", "I have stopped asking why nine. Nobody else asks."]
+      "body": [
+        "Nine of the same ritual in a row, and the ninth is easier. Everyone who has tried it says so.",
+        "I have stopped asking why nine. Nobody else asks."
+      ]
     },
     {
       "id": "ms-01",
@@ -1560,7 +1859,10 @@
         "metric": "conduit-clean",
         "n": 1
       },
-      "body": ["To heads of department only. When the sequences begin, the Conduit is to be drawn without error.", "Errors carry. This order is not to be filed."]
+      "body": [
+        "To heads of department only. When the sequences begin, the Conduit is to be drawn without error.",
+        "Errors carry. This order is not to be filed."
+      ]
     },
     {
       "id": "ms-02",
@@ -1575,7 +1877,10 @@
         "metric": "conduit-clean",
         "n": 5
       },
-      "body": ["Briefing, 06:00, Captain's day room. Present: 9. Room swept.", "Nobody took notes. These are not notes."]
+      "body": [
+        "Briefing, 06:00, Captain's day room. Present: 9. Room swept.",
+        "Nobody took notes. These are not notes."
+      ]
     },
     {
       "id": "ms-03",
@@ -1608,7 +1913,10 @@
         "metric": "tribute-swift",
         "n": 5
       },
-      "body": ["Tributes paid inside six minutes are to be entered in the second ledger.", "The second ledger is kept by the Captain. Crew are asked not to ask about it."]
+      "body": [
+        "Tributes paid inside six minutes are to be entered in the second ledger.",
+        "The second ledger is kept by the Captain. Crew are asked not to ask about it."
+      ]
     },
     {
       "id": "ms-05",
@@ -1623,7 +1931,10 @@
         "metric": "hard-clean",
         "n": 1
       },
-      "body": ["Tomorrow they will call it the Severance. I have had the word since the posting.", "I have not told the crew. They will have it by breakfast."]
+      "body": [
+        "Tomorrow they will call it the Severance. I have had the word since the posting.",
+        "I have not told the crew. They will have it by breakfast."
+      ]
     },
     {
       "id": "ms-06",
@@ -1638,7 +1949,10 @@
         "metric": "hard-clean",
         "n": 10
       },
-      "body": ["Heads of department. The Captain asks that tomorrow's announcement be received without comment.", "There is no Captain Marrow aboard. Please practise saying it."]
+      "body": [
+        "Heads of department. The Captain asks that tomorrow's announcement be received without comment.",
+        "There is no Captain Marrow aboard. Please practise saying it."
+      ]
     },
     {
       "id": "ms-07",
@@ -1653,7 +1967,10 @@
         "metric": "order-steady",
         "n": 20
       },
-      "body": ["Roll of the upper ranks. Present: 9. Speaking: 9.", "We know what is below. We do not write it down. This is not writing it down."]
+      "body": [
+        "Roll of the upper ranks. Present: 9. Speaking: 9.",
+        "We know what is below. We do not write it down. This is not writing it down."
+      ]
     },
     {
       "id": "ms-08",
@@ -1668,7 +1985,10 @@
         "metric": "tribute-swift",
         "n": 20
       },
-      "body": ["Upper ledger. Tributes paid inside six minutes, carried forward from the second ledger.", "Column three, source: blank. Column four, headed 'for the ranks': blank."]
+      "body": [
+        "Upper ledger. Tributes paid inside six minutes, carried forward from the second ledger.",
+        "Column three, source: blank. Column four, headed 'for the ranks': blank."
+      ]
     },
     {
       "id": "fx-01",
@@ -1683,7 +2003,10 @@
         "tier": "dual",
         "n": 3
       },
-      "body": ["Three tributes paid with both scripts on screen, start to finish.", "This terminal translates the numerals. The other script it only displays."]
+      "body": [
+        "Three tributes paid with both scripts on screen, start to finish.",
+        "This terminal translates the numerals. The other script it only displays."
+      ]
     },
     {
       "id": "fx-02",
@@ -1698,7 +2021,10 @@
         "tier": "dual",
         "n": 15
       },
-      "body": ["The crew keep both scripts on their screens now, ours above, the other below.", "I asked why below. Nobody remembered putting it there."]
+      "body": [
+        "The crew keep both scripts on their screens now, ours above, the other below.",
+        "I asked why below. Nobody remembered putting it there."
+      ]
     },
     {
       "id": "fx-03",
@@ -1713,7 +2039,10 @@
         "tier": "native",
         "n": 30
       },
-      "body": ["Tested twelve crew on our numerals and on the other script. All twelve read the other script faster.", "One read the card before I turned it over. I have not repeated the test."]
+      "body": [
+        "Tested twelve crew on our numerals and on the other script. All twelve read the other script faster.",
+        "One read the card before I turned it over. I have not repeated the test."
+      ]
     },
     {
       "id": "fx-04",
@@ -1728,7 +2057,10 @@
         "tier": "native",
         "n": 75
       },
-      "body": ["Translation last requested 75 tributes ago. It remains available. It always will.", "This terminal has stopped keeping it warm."]
+      "body": [
+        "Translation last requested 75 tributes ago. It remains available. It always will.",
+        "This terminal has stopped keeping it warm."
+      ]
     },
     {
       "id": "fx-05",
@@ -1743,7 +2075,10 @@
         "tier": "dialect",
         "n": 1
       },
-      "body": ["This week the Seal has opened a little further at the foot. Values unchanged.", "The figures are moving; the values are not. I have started dating the Lexicon by the week."]
+      "body": [
+        "This week the Seal has opened a little further at the foot. Values unchanged.",
+        "The figures are moving; the values are not. I have started dating the Lexicon by the week."
+      ]
     },
     {
       "id": "fx-06",
@@ -1758,7 +2093,10 @@
         "tier": "dialect",
         "n": 10
       },
-      "body": ["The chalk numbers at the junctions are in next week's shapes. I checked them against the Lexicon on Monday.", "On Monday the Lexicon caught up."]
+      "body": [
+        "The chalk numbers at the junctions are in next week's shapes. I checked them against the Lexicon on Monday.",
+        "On Monday the Lexicon caught up."
+      ]
     },
     {
       "id": "fx-07",
@@ -1773,7 +2111,10 @@
         "tier": "dialect",
         "n": 30
       },
-      "body": ["This week's shapes were already in this terminal's font table before this week.", "The table was last edited before the Severance. Editor: ▒▒▒."]
+      "body": [
+        "This week's shapes were already in this terminal's font table before this week.",
+        "The table was last edited before the Severance. Editor: ▒▒▒."
+      ]
     },
     {
       "id": "fx-08",
@@ -1788,7 +2129,100 @@
         "tier": "dialect",
         "n": 60
       },
-      "body": ["Accessioned under Lexicon. FO, S+450. Attached: the shapes for next week.", "They are not yet in use. They are already worn."]
+      "body": [
+        "Accessioned under Lexicon. FO, S+450. Attached: the shapes for next week.",
+        "They are not yet in use. They are already worn."
+      ]
+    },
+    {
+      "id": "rs-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 40,
+      "kind": "security",
+      "title": "Security still: Communications, desk 2",
+      "from": "Security, camera log",
+      "chrono": 301,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Still from camera 02. Communications, desk 2. The cup on it is steaming.",
+        "Desk 2 has been unassigned since the Severance. The still is timestamped this morning. Nobody enters or leaves the frame."
+      ],
+      "asset": "ev-05-empty-desk-steaming-cup"
+    },
+    {
+      "id": "rs-02",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 195,
+      "kind": "security",
+      "title": "Security still: the chair",
+      "from": "Security, camera log",
+      "chrono": 303,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A chair faces a screen that is switched off.",
+        "The chair is logged as occupied for eleven minutes. The screen is logged as showing something for the same eleven minutes. Neither entry is supported by the still."
+      ],
+      "asset": "ev-09-chair-blank-screen"
+    },
+    {
+      "id": "rs-03",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 205,
+      "kind": "crew",
+      "title": "Maintenance photo: cable, relay bay",
+      "from": "Engineering, inspection tag",
+      "chrono": 21,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Loose cable found on the deck of the relay bay, lying in a near-perfect spiral. No work order. Photographed, tagged, uncoiled.",
+        "Coiled again by the next inspection. Same turns, same direction. Tag left in place. Not uncoiled a second time."
+      ],
+      "asset": "ev-11-cable-perfect-spiral"
+    },
+    {
+      "id": "lp-008",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 455,
+      "kind": "note",
+      "title": "Schoolroom drawing, recovered",
+      "from": "School District No. 12, archive",
+      "chrono": -7,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A child's drawing of the ship, in wax crayon, dated the week before the Severance. The ship does not fit on the paper. It is drawn past the edge on every side, as if the paper were the wrong size.",
+        "Filed twice. Both copies kept. They are the same drawing, to the crayon stroke."
+      ],
+      "asset": "ev-19-child-ship-drawing"
+    },
+    {
+      "id": "rs-04",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1245,
+      "kind": "crew",
+      "title": "Maintenance photo: washroom 6",
+      "from": "Engineering, inspection tag",
+      "chrono": 496,
+      "unlock": {
+        "type": "sequence"
+      },
+      "asset": "ev-21-painted-mirror",
+      "body": [
+        "Washroom 6. The mirror has been painted over, edge to edge, in hull primer.",
+        "No work order. The paint was dry when found. The brush had been rinsed and put away."
+      ]
     }
   ]
 }

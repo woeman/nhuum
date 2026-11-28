@@ -66,6 +66,8 @@ export interface ArchiveRecord {
   chain?: { id: string; step: number; of: number };
   /** Archive image id in src/assets/manifest.ts. */
   asset?: string;
+  /** Several images of the same view, shown in one frame with tabs to switch between them (in this order). */
+  compare?: string[];
   /** A static clip id (clips.json) played with this record. */
   clip?: string;
   /** Lines; {callsign} is replaced. Use "▒▒▒" for unrecoverable text. */
@@ -103,7 +105,7 @@ export interface ArtItem {
   /** Manifest id. */
   id: string;
   record: string;
-  source: 'photograph' | 'portrait' | 'schematic' | 'scan' | 'still' | 'painting';
+  source: 'photograph' | 'portrait' | 'schematic' | 'scan' | 'still' | 'painting' | 'survey' | 'corrupted';
   /** The glyph hidden somewhere in the image (0–9). */
   glyph: number;
   status: 'wanted' | 'placeholder' | 'final';

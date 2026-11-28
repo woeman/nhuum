@@ -8,7 +8,7 @@ import type { App } from '../app.ts';
 import { CLIPS, RECORDS, type ArchiveRecord, type StaticClip } from '../content/archive/index.ts';
 import { KINDS } from '../content/archive/kinds.ts';
 import { personalise, sealedHint, sequenceQueue } from '../core/progression.ts';
-import { artById, artImage, assetUrl } from '../assets/manifest.ts';
+import { artById, artImage, assetSrcset, assetUrl, type ArtAsset } from '../assets/manifest.ts';
 import { clipDuration, playStaticClip, type ClipPlayback } from '../audio/static-clip.ts';
 import { madText } from '../fx/mad.ts';
 import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
@@ -38,8 +38,85 @@ const PORTRAIT: Array<[RegExp, string]> = [
 /** Records without their own art borrow the painting that fits their kind. */
 const BY_KIND: Record<string, string> = { transmission: 'archive-transmission', intercept: 'archive-transmission', static: 'archive-transmission', survey: 'archive-window', radar: 'archive-window' };
 
+/** One evidence image, never cropped, sized before it loads so nothing jumps. */
+function evidenceImg(a: ArtAsset, sizes: string): HTMLImageElement {
+  const img = h('img', { src: assetUrl(a, 1024) ?? '', alt: a.alt, decoding: 'async', loading: 'lazy' }) as HTMLImageElement;
+  const set = assetSrcset(a);
+  if (set) {
+    img.srcset = set;
+    img.sizes = sizes;
+  }
+  if (a.w && a.h) {
+    img.width = a.w;
+    img.height = a.h;
+  }
+  return img;
+}
+
+/**
+ * Recovered evidence: shown whole, so every burned-in label and timestamp
+ * survives. A comparison set (the same view at different times) shares one
+ * frame; the tabs swap the image in place so the difference is the only thing
+ * that moves. Tapping the frame opens it full screen.
+ */
+function evidencePlate(ids: string[], viewer = false): HTMLElement {
+  const assets = ids.map(artById).filter((a): a is ArtAsset => !!a && !!assetUrl(a));
+  let shown = 0;
+  const a0 = assets[0];
+  const sizes = viewer ? '100vw' : 'min(100vw, 640px)';
+  const stack = h('div', { class: 'evidence__stack' });
+  if (a0.w && a0.h) stack.style.aspectRatio = `${a0.w} / ${a0.h}`;
+  const imgs = assets.map((a, i) => {
+    const img = evidenceImg(a, sizes);
+    img.classList.toggle('is-shown', i === 0);
+    if (i) img.setAttribute('aria-hidden', 'true');
+    stack.append(img);
+    return img;
+  });
+  const fig = h('figure', { class: `plate plate--evidence${viewer ? ' plate--evidence-full' : ''}` });
+  const caption = h('figcaption', { class: 'evidence__caption' });
+  const tabs: HTMLButtonElement[] = [];
+  const show = (i: number) => {
+    shown = i;
+    imgs.forEach((img, k) => {
+      img.classList.toggle('is-shown', k === i);
+      if (k === i) img.removeAttribute('aria-hidden');
+      else img.setAttribute('aria-hidden', 'true');
+    });
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    caption.textContent = [assets[i].caption, assets.length > 1 ? `${i + 1} of ${assets.length}` : ''].filter(Boolean).join(' · ');
+  };
+  if (viewer) fig.append(stack);
+  else
+    fig.append(
+      h('button', { class: 'evidence__open', type: 'button', 'aria-label': 'Look closer', onclick: () => openEvidence(ids, shown) }, stack),
+    );
+  if (assets.length > 1) {
+    const row = h('div', { class: 'evidence__tabs', role: 'tablist', 'aria-label': 'Compare' });
+    assets.forEach((a, i) => {
+      const t = h('button', { class: 'evidence__tab', type: 'button', role: 'tab', onclick: () => show(i) }, a.label ?? String(i + 1)) as HTMLButtonElement;
+      tabs.push(t);
+      row.append(t);
+    });
+    fig.append(row);
+  }
+  fig.append(caption);
+  show(0);
+  (fig as HTMLElement & { show?: (i: number) => void }).show = show;
+  return fig;
+}
+
+function openEvidence(ids: string[], at: number) {
+  const fig = evidencePlate(ids, true) as HTMLElement & { show?: (i: number) => void };
+  fig.show?.(at);
+  const first = artById(ids[at]);
+  openSheet({ title: first?.caption ?? 'Recovered', body: fig, className: 'sheet--evidence' });
+}
+
 /** The record's image: delivered art if it has arrived, else a procedural plate. */
 function plate(rec: ArchiveRecord): HTMLElement {
+  const ev = rec.compare ?? (rec.asset && artById(rec.asset)?.kind === 'evidence' ? [rec.asset] : null);
+  if (ev && ev.every((id) => assetUrl(artById(id)))) return evidencePlate(ev);
   const own = rec.asset ?? PORTRAIT.find(([re]) => re.test(rec.from))?.[1];
   const id = own && assetUrl(artById(own)) ? own : (BY_KIND[rec.kind] ?? own);
   const img = id ? artImage(id, '', 'min(100vw, 640px)') : null;

@@ -127,7 +127,8 @@
         "Ensign Theo Hart did not report for his shift in Communications. His bunk was made. His boots were under it, side by side, facing the wall.",
         "At 03:14 the intercom logged Hart's voice on channel nine reading a sequence of numbers. The sequence matched this morning's tribute.",
         "Hart had not seen this morning's tribute. It had not arrived yet."
-      ]
+      ],
+      "asset": "ev-07-swinging-lamp-hall"
     },
     {
       "id": "tr-002",
@@ -141,7 +142,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["YOU COUNT WELL.", "COUNT FOR US.", "Terminal note: two words of this message did not need translating. You read them before the terminal did."]
+      "body": [
+        "YOU COUNT WELL.",
+        "COUNT FOR US.",
+        "Terminal note: two words of this message did not need translating. You read them before the terminal did."
+      ]
     },
     {
       "id": "ce-001",
@@ -155,7 +160,12 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Crew manifest discrepancy: 4,821.", "Estimated crew complement: 38.", "Beds occupied last night: 4,859. Breakfasts served: 38. Breakfasts eaten: 4,859."]
+      "body": [
+        "Crew manifest discrepancy: 4,821.",
+        "Estimated crew complement: 38.",
+        "Beds occupied last night: 4,859. Breakfasts served: 38. Breakfasts eaten: 4,859."
+      ],
+      "asset": "ev-12-roster-name-crossed-out"
     },
     {
       "id": "di-001",
@@ -169,7 +179,7 @@
       "unlock": {
         "type": "sequence"
       },
-      "asset": "archive-residential",
+      "asset": "ev-20-architect-schematic",
       "body": [
         "Found behind a maintenance panel on Deck Four: a residential district of roughly 1,100 cabins, with a school, a laundry and a small garden of grey ferns.",
         "Every bed is made. Every kettle is warm. The clocks agree with one another and with nothing else.",
@@ -316,12 +326,12 @@
       "unlock": {
         "type": "sequence"
       },
-      "asset": "archive-crew-photo",
+      "asset": "ev-26-personal-photo-crew-b",
       "body": [
-        "A group photograph of the crew in the forward mess, dated two weeks before the Severance. Thirty-eight names are written on the back.",
-        "There are thirty-nine people in the photograph.",
-        "The thirty-ninth is seated at the communications terminal in the background. The face is turned away.",
-        "Terminal note: the posture is consistent with the occupant of this room."
+        "A personal photograph, crew room, the date written on the border before the Severance. Eight names are written on the back.",
+        "There are nine people in the photograph.",
+        "The ninth stands at the back. Where the face should be, the print is pale. It is not damaged there.",
+        "Terminal note: filed with the crew records. Not counted."
       ]
     },
     {
@@ -374,7 +384,11 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["Crew complement: 38. Crew complement: 37. Crew complement: 38.", "Correction applied. The missing crew member has been found inside the count.", "No further correction is necessary."]
+      "body": [
+        "Crew complement: 38. Crew complement: 37. Crew complement: 38.",
+        "Correction applied. The missing crew member has been found inside the count.",
+        "No further correction is necessary."
+      ]
     },
     {
       "id": "di-005",
@@ -445,7 +459,10 @@
       "unlock": {
         "type": "sequence"
       },
-      "body": ["THE QUESTION HAS BEEN TRANSMITTED.", "IT WAS YOU."]
+      "body": [
+        "THE QUESTION HAS BEEN TRANSMITTED.",
+        "IT WAS YOU."
+      ]
     },
     {
       "id": "ri-tribute",
@@ -593,7 +610,11 @@
         "type": "condition",
         "condition": "recovered"
       },
-      "body": ["Transmission accepted. Containment has been provisionally restored.", "The names in the ventilation have stopped. Most of them.", "(recording) Keep answering."]
+      "body": [
+        "Transmission accepted. Containment has been provisionally restored.",
+        "The names in the ventilation have stopped. Most of them.",
+        "(recording) Keep answering."
+      ]
     },
     {
       "id": "cf-lapsed",
@@ -625,7 +646,11 @@
         "type": "reach",
         "n": 100
       },
-      "body": ["Terminal note: during your last tribute the intercom carried tapping on all channels, in unison.", "The taps matched your entries.", "Slightly before you entered them."]
+      "body": [
+        "Terminal note: during your last tribute the intercom carried tapping on all channels, in unison.",
+        "The taps matched your entries.",
+        "Slightly before you entered them."
+      ]
     },
     {
       "id": "sv-001",

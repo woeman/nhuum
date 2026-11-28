@@ -1,0 +1,485 @@
+{
+ "_note": "Recovered evidence images (three art packs, Nov 28 2026). `file` is the source filename in art/originals/evidence/; keep it. Built into public/art/evidence/ by scripts/make-evidence.py, which also fills in w and h. fit: 'contain' always shows the whole image, so burned-in labels, timestamps and handwriting survive at every width.",
+ "evidence": [
+  {
+   "id": "ev-01-sealed-door-inside",
+   "file": "01_sealed_door_inside.png",
+   "pack": "Movements 1-2",
+   "source": "Maintenance inspection photo",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1501,
+   "h": 1047,
+   "alt": "Maintenance inspection photo: a sealed room door, seen from inside. Weld seams, a stencilled plate, the source label burned into the corner.",
+   "widths": [
+    640,
+    1024,
+    1501
+   ]
+  },
+  {
+   "id": "ev-02-terminal-keyboard",
+   "file": "02_terminal_keyboard.png",
+   "pack": "Movements 1-2",
+   "source": "Maintenance inspection photo",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1500,
+   "h": 1049,
+   "alt": "Maintenance inspection photo: a worn terminal keyboard close up, a ruler laid beside it.",
+   "widths": [
+    640,
+    1024,
+    1500
+   ]
+  },
+  {
+   "id": "ev-03-player-door-corridor",
+   "file": "03_player_door_corridor.png",
+   "pack": "Movements 1-2",
+   "source": "Security still",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Security still: a closed cabin door at the end of an empty corridor, camera and time burned in.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-04-blacked-out-floorplan",
+   "file": "04_blacked_out_floorplan.png",
+   "pack": "Movements 1-2",
+   "source": "Scanned document",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Scanned document: a deck floor plan with one room blacked out.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-05-empty-desk-steaming-cup",
+   "file": "05_empty_desk_steaming_cup.png",
+   "pack": "Movements 1-2",
+   "source": "Security still",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Security still: an empty desk under a caged lamp, an enamel cup still steaming.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-06-handle-condensation",
+   "file": "06_handle_condensation.png",
+   "pack": "Movements 1-2",
+   "source": "Maintenance inspection photo",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Maintenance inspection photo: a hatch handle beaded with condensation, flash-lit, a ruler and source label beside it.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-07-swinging-lamp-hall",
+   "file": "07_swinging_lamp_hall.png",
+   "pack": "Movements 1-2",
+   "source": "Security still",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Security still: an empty corridor, a caged lamp caught mid-swing.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-08-scuffs-solid-wall",
+   "file": "08_scuffs_solid_wall.png",
+   "pack": "Movements 1-2",
+   "source": "Maintenance inspection photo",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Maintenance inspection photo: scuff marks on the deck lead straight into a solid bulkhead.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-09-chair-blank-screen",
+   "file": "09_chair_blank_screen.png",
+   "pack": "Movements 1-2",
+   "source": "Security still",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Security still: an empty chair facing a switched-off screen.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-10-bent-vent",
+   "file": "10_bent_vent.png",
+   "pack": "Movements 1-2",
+   "source": "Maintenance inspection photo",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Maintenance inspection photo: a vent grille bent outward from inside, a ruler and source label beside it.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-11-cable-perfect-spiral",
+   "file": "11_cable_perfect_spiral.png",
+   "pack": "Movements 1-2",
+   "source": "Maintenance inspection photo",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Maintenance inspection photo: a loose cable lying on the deck in a near-perfect spiral, tagged, a ruler beside it.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-12-roster-name-crossed-out",
+   "file": "12_roster_name_crossed_out.png",
+   "pack": "Movements 1-2",
+   "source": "Scanned document",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Scanned document: a mess hall roster with one row crossed out and a handwritten note in the margin.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-13-empty-canteen",
+   "file": "13_empty_canteen.png",
+   "pack": "Movement 3",
+   "source": "Security still",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1535,
+   "h": 1025,
+   "alt": "Security still: an empty canteen laid out for hundreds, every chair in place.",
+   "widths": [
+    640,
+    1024,
+    1535
+   ]
+  },
+  {
+   "id": "ev-14-laundry-empty-hanger",
+   "file": "14_laundry_empty_hanger.png",
+   "pack": "Movement 3",
+   "source": "Maintenance inspection photo",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Maintenance inspection photo: an empty laundry rack with a single bent wire hanger.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-15-untouched-tray-outside-door",
+   "file": "15_untouched_tray_outside_door.png",
+   "pack": "Movement 3",
+   "source": "Security still",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Security still: an untouched meal tray on the deck outside a sealed cabin door.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-16-corridor-change-early",
+   "file": "16_corridor_change_early.png",
+   "pack": "Movement 3",
+   "source": "Security still",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "pair": "corridor",
+   "label": "01:12:08",
+   "alt": "Security still: Corridor C at 01:12:08, its row of doors receding.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-17-corridor-change-later",
+   "file": "17_corridor_change_later.png",
+   "pack": "Movement 3",
+   "source": "Security still",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "pair": "corridor",
+   "label": "04:47:19",
+   "alt": "Security still: the same corridor at 04:47:19. One more of the distant doors is shut.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-18-district-newsletter",
+   "file": "18_district_newsletter.png",
+   "pack": "Movement 3",
+   "source": "Scanned document",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1246,
+   "h": 1263,
+   "alt": "Scanned document: a cheerful district newsletter, coffee-stained, with a handwritten note in the margin.",
+   "widths": [
+    640,
+    1024,
+    1246
+   ]
+  },
+  {
+   "id": "ev-19-child-ship-drawing",
+   "file": "19_child_ship_drawing.png",
+   "pack": "Movement 3",
+   "source": "Scanned document",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Scanned document: a child's crayon drawing of the ship, drawn past the edges of the paper.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-20-architect-schematic",
+   "file": "20_architect_schematic.png",
+   "pack": "Movement 3",
+   "source": "Scanned document",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Scanned document: an architect's district schematic, precise and confident.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-21-painted-mirror",
+   "file": "21_painted_mirror.png",
+   "pack": "Movement 4",
+   "source": "Maintenance inspection photo",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "alt": "Maintenance inspection photo: a washroom mirror painted over, a ruler and source label beside it.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-22-orrin-survey-frame-088",
+   "file": "22_orrin_survey_frame_088.png",
+   "pack": "Movement 4",
+   "source": "Survey frame",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "pair": "orrin",
+   "label": "Frame 088",
+   "alt": "Survey frame 088: Orrin, grey-brown, cracked and unlit.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-23-orrin-survey-frame-089",
+   "file": "23_orrin_survey_frame_089.png",
+   "pack": "Movement 4",
+   "source": "Survey frame",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1536,
+   "h": 1024,
+   "pair": "orrin",
+   "label": "Frame 089",
+   "alt": "Survey frame 089: the same view of Orrin. One faint point of light, apart from the planet.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-24-corrupted-archive-image",
+   "file": "24_corrupted_archive_image.png",
+   "pack": "Movement 4",
+   "source": "Corrupted image",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1448,
+   "h": 1086,
+   "alt": "Corrupted image: an empty maintenance passage split by bad scanlines, an archive recovery label across it.",
+   "widths": [
+    640,
+    1024,
+    1448
+   ]
+  },
+  {
+   "id": "ev-25-room-viewport-orrin",
+   "file": "25_room_viewport_orrin.png",
+   "pack": "Movement 4",
+   "source": "Survey frame",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1672,
+   "h": 941,
+   "alt": "Survey frame: Orrin through the communications-room window, dust on the frame, source and time burned in.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
+  },
+  {
+   "id": "ev-26-personal-photo-crew-b",
+   "file": "26_personal_photo_crew_B.png",
+   "pack": "Movement 4 and photos",
+   "source": "Personal photo",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1122,
+   "h": 1402,
+   "pair": "crew",
+   "label": "First filing",
+   "alt": "A faded personal photograph of nine people in a crew room, written on the border. The face of the one at the back is pale and blank.",
+   "widths": [
+    640,
+    1024,
+    1122
+   ]
+  },
+  {
+   "id": "ev-27-personal-photo-crew-c",
+   "file": "27_personal_photo_crew_C.png",
+   "pack": "Movement 4 and photos",
+   "source": "Personal photo",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1122,
+   "h": 1402,
+   "pair": "crew",
+   "label": "Second filing",
+   "alt": "The same photograph of nine people. Another face has begun to pale.",
+   "widths": [
+    640,
+    1024,
+    1122
+   ]
+  },
+  {
+   "id": "ev-28-personal-photo-crew-d",
+   "file": "28_personal_photo_crew_D.png",
+   "pack": "Movement 4 and photos",
+   "source": "Personal photo",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1122,
+   "h": 1402,
+   "pair": "crew",
+   "label": "Third filing",
+   "alt": "The same photograph of nine people. Several faces are paler now.",
+   "widths": [
+    640,
+    1024,
+    1122
+   ]
+  },
+  {
+   "id": "ev-29-personal-photo-crew-late",
+   "file": "29_personal_photo_crew_late.png",
+   "pack": "Movement 4 and photos",
+   "source": "Personal photo",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1122,
+   "h": 1402,
+   "pair": "crew",
+   "label": "Last filing",
+   "alt": "The same photograph of nine people. Most of the faces are gone; the print is not damaged where they were.",
+   "widths": [
+    640,
+    1024,
+    1122
+   ]
+  }
+ ]
+}
