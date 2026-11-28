@@ -1,0 +1,53 @@
+{
+  "logs": [
+    {
+      "id": "d17-lg-01",
+      "title": "After",
+      "unlock": {
+        "type": "tribute",
+        "n": 1300
+      },
+      "body": [
+        "One thousand three hundred. The queue of records has no end that this terminal can find.",
+        "It has stopped looking."
+      ]
+    },
+    {
+      "id": "d17-lg-02",
+      "title": "Away",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 30
+      },
+      "body": [
+        "Thirty days without a tribute. The terminal kept the room warm.",
+        "No heating is fitted."
+      ]
+    },
+    {
+      "id": "d17-lg-03",
+      "title": "Further",
+      "unlock": {
+        "type": "reach",
+        "n": 1600
+      },
+      "body": [
+        "Reach 1,600. The archive has added a shelf.",
+        "There is no shelf. It is full."
+      ]
+    },
+    {
+      "id": "d17-lg-04",
+      "title": "Two thousand",
+      "unlock": {
+        "type": "tribute",
+        "n": 2000
+      },
+      "body": [
+        "Two thousand. The count is not a total.",
+        "The operator's count and the station's have never been the same number. Tonight they are."
+      ]
+    }
+  ]
+}

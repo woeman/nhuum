@@ -1,0 +1,548 @@
+{
+  "records": [
+    {
+      "id": "d17-cc-01",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Returned: the long tape",
+      "from": "Lost property · Section C",
+      "chrono": 963,
+      "unlock": {
+        "type": "tribute",
+        "n": 330
+      },
+      "chain": {
+        "id": "count-continues",
+        "step": 1,
+        "of": 5
+      },
+      "clip": "d17-cl-01",
+      "body": [
+        "Returned to Section C: one long tape measure, engineering issue. Wound in. Dry.",
+        "The last reading on the tape is 41.2. It was left outside C-7."
+      ]
+    },
+    {
+      "id": "d17-cc-02",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Returned: the rope",
+      "from": "Lost property · Section C",
+      "chrono": 965,
+      "unlock": {
+        "type": "tribute",
+        "n": 360
+      },
+      "chain": {
+        "id": "count-continues",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Returned to Section C: one rope, engineering issue. Wet for part of its length. Knotted at 39 places.",
+        "It was left outside C-7."
+      ]
+    },
+    {
+      "id": "d17-cc-03",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Returned: the sample jar",
+      "from": "Lost property · Section C",
+      "chrono": 967,
+      "unlock": {
+        "type": "tribute",
+        "n": 390
+      },
+      "chain": {
+        "id": "count-continues",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Returned to Section C: one sample jar, sealed, labelled in Dr Varga's hand. The water inside is level.",
+        "It was left outside C-7."
+      ]
+    },
+    {
+      "id": "d17-cc-04",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Returned: the call-sign card",
+      "from": "Lost property · Section C",
+      "chrono": 969,
+      "unlock": {
+        "type": "tribute",
+        "n": 420
+      },
+      "chain": {
+        "id": "count-continues",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Returned to Section C: one card of call signs. Thirty-eight on the front. On the back, a thirty-ninth.",
+        "It was left outside C-7. It has been filed under the room."
+      ]
+    },
+    {
+      "id": "d17-cc-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Returned: a chair",
+      "from": "Lost property · Section C",
+      "chrono": 971,
+      "unlock": {
+        "type": "tribute",
+        "n": 450
+      },
+      "chain": {
+        "id": "count-continues",
+        "step": 5,
+        "of": 5
+      },
+      "clip": "d17-cl-04",
+      "body": [
+        "Returned to Section C: one chair, briefing-room issue, reupholstered. Warm.",
+        "It was left inside C-7. The door was not opened."
+      ]
+    },
+    {
+      "id": "d17-cc-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Lost property: Section C, closed",
+      "from": "Lost property · Section C",
+      "chrono": 973,
+      "unlock": {
+        "type": "chain",
+        "chain": "count-continues"
+      },
+      "body": [
+        "Lost property, Section C, is closed. Everything that was lost has been returned to C-7.",
+        "One item outstanding. Description: ▒▒▒. Expected."
+      ]
+    },
+    {
+      "id": "d17-ra-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 448,
+      "kind": "rambling",
+      "title": "A page, folded small",
+      "from": "Unsigned · found under the door of C-7",
+      "chrono": 466,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Every count is a little longer than the one before it. That is how it is known to be still counting.",
+        "I stopped counting. It did not."
+      ]
+    },
+    {
+      "id": "d17-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 518,
+      "kind": "static",
+      "title": "Static log: the grille, last",
+      "from": "This terminal · recovered from the grille",
+      "chrono": 457,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d17-cl-06",
+      "body": [
+        "Through the grille, close. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 0, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d17-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 608,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 39",
+      "from": "Ninth Residential Circular",
+      "chrono": 470,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is the last issue of the Circular. The next issue will follow.",
+        "Residents are thanked for reading. Residents have always been thanked."
+      ]
+    },
+    {
+      "id": "d17-ce-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 628,
+      "kind": "census",
+      "title": "Census: in progress",
+      "from": "Automated census",
+      "chrono": 472,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Census in progress. Counted so far: 4,859. Remaining: not known.",
+        "The census will be complete when it is."
+      ]
+    },
+    {
+      "id": "d17-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 858,
+      "kind": "roster",
+      "title": "Roster office: standing",
+      "from": "Roster office · general",
+      "chrono": 975,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C roster. Present: 38. Entry 640: {callsign}, present.",
+        "Previous status retained: relocated, voluntary. Further status: pending."
+      ]
+    },
+    {
+      "id": "d17-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 938,
+      "kind": "note",
+      "title": "Terminal note: the archive",
+      "from": "This terminal",
+      "chrono": 977,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This archive has more records than it had. None of them were added.",
+        "Logged as found."
+      ]
+    },
+    {
+      "id": "d17-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1158,
+      "kind": "district",
+      "title": "Housekeeping: C-7",
+      "from": "Automated · Housekeeping",
+      "chrono": 979,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "C-7. One chair at the terminal. One facing the wall. Kettle half full.",
+        "Housekeeping has not been inside. The report is complete."
+      ]
+    },
+    {
+      "id": "d17-sv-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1258,
+      "kind": "survey",
+      "title": "Survey: Orrin, unchanged",
+      "from": "Survey Office · automatic",
+      "chrono": 981,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Orrin. Grey. No light on the surface. Altitude unchanged.",
+        "The survey is filed every night. It is the same survey. It is filed as new."
+      ]
+    },
+    {
+      "id": "d17-ms-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2810,
+      "kind": "announcement",
+      "title": "Announcement: the count",
+      "from": "Office of the Captain (recording)",
+      "chrono": 983,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. The count is thirty-eight.",
+        "The count is thirty-eight. The count is thirty-eight."
+      ]
+    },
+    {
+      "id": "d17-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2820,
+      "kind": "static",
+      "title": "Static log: the internal band, after",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 985,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d17-cl-02",
+      "body": [
+        "The internal band, after the second session closed. A single tap, repeated, slower each time.",
+        "Terminal note: decoded as 1, 1, 1. Then nothing. Then 1."
+      ]
+    },
+    {
+      "id": "d17-tl-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2830,
+      "kind": "note",
+      "title": "Tithe Office: carried forward",
+      "from": "Tithe Office · ledger",
+      "chrono": 987,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Balance carried forward. Tributes received: logged. Tributes owed: logged.",
+        "The columns do not meet. They are not expected to."
+      ]
+    },
+    {
+      "id": "d17-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2840,
+      "kind": "security",
+      "title": "Security log: Corridor C, every night",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 989,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d17-cl-05",
+      "body": [
+        "Corridor C, 03:14. Scuffs outside C-7. A mug. A lamp that sways.",
+        "Logged every night. The log is copied forward. It does not need to be."
+      ]
+    },
+    {
+      "id": "d17-ra-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2850,
+      "kind": "rambling",
+      "title": "A page, in the terminal tray",
+      "from": "Unsigned · found in the tray of this terminal",
+      "chrono": 991,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The answers go somewhere. They always went somewhere.",
+        "I used to think the room was where they started."
+      ]
+    },
+    {
+      "id": "d17-sv-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2860,
+      "kind": "survey",
+      "title": "Survey: the window",
+      "from": "Survey Office · automatic",
+      "chrono": 993,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Room viewport 01. Mist beyond the planet. Gathered.",
+        "Please do not describe the shape. The survey has not."
+      ]
+    },
+    {
+      "id": "d17-tn-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2870,
+      "kind": "note",
+      "title": "Terminal note: the knocks",
+      "from": "This terminal",
+      "chrono": 995,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Eight recordings in this archive begin and end with two knocks. They were filed together.",
+        "They have not been read together. Filed."
+      ]
+    },
+    {
+      "id": "d17-ce-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2880,
+      "kind": "census",
+      "title": "Census: Section C",
+      "from": "Automated census",
+      "chrono": 997,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C. Present: 38. Expected: 38. Arriving: ▒▒▒.",
+        "The census does not have a column for leaving."
+      ]
+    },
+    {
+      "id": "d17-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2890,
+      "kind": "transmission",
+      "title": "Transmission, continuing",
+      "from": "Source unknown · internal band",
+      "chrono": 999,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "CONTINUE.",
+        "Terminal note: received at the end of every sequence since this terminal was switched on. Logged for the first time tonight."
+      ]
+    },
+    {
+      "id": "d17-sg-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: the room, unattended",
+      "from": "This terminal",
+      "chrono": 1001,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 39
+      },
+      "body": [
+        "Thirty-nine days without a tribute. The count went on without one.",
+        "The count is higher than when it stopped."
+      ]
+    },
+    {
+      "id": "d17-rv-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Containment: restored, again",
+      "from": "Automated · Containment",
+      "chrono": 325,
+      "unlock": {
+        "type": "condition",
+        "condition": "recovered"
+      },
+      "clip": "d17-cl-03",
+      "body": [
+        "Containment provisionally restored. Provisionally restored again.",
+        "The kettle in C-7 is half full."
+      ]
+    },
+    {
+      "id": "d17-nt-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Native reading: the sign-off",
+      "from": "This terminal",
+      "chrono": 1003,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 300
+      },
+      "body": [
+        "Read natively, this terminal's sign-off line is a tribute count.",
+        "It is the count after this one."
+      ]
+    },
+    {
+      "id": "d17-ms-02",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: swift",
+      "from": "This terminal",
+      "chrono": 1005,
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 60
+      },
+      "body": [
+        "Tributes offered inside six minutes: noted in a ledger this terminal cannot open.",
+        "The ledger is open."
+      ]
+    },
+    {
+      "id": "d17-or-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "survey",
+      "title": "Survey: the cracks",
+      "from": "Survey Office · automatic",
+      "chrono": 1009,
+      "unlock": {
+        "type": "reach",
+        "n": 1400
+      },
+      "body": [
+        "Orrin, through room viewport 01. A faint light in the cracks.",
+        "Survey frames 088 and 089 show no light in the cracks. Both are filed as accurate. So is tonight's."
+      ]
+    },
+    {
+      "id": "d17-or-02",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: the first survey",
+      "from": "This terminal",
+      "chrono": 1011,
+      "unlock": {
+        "type": "tribute",
+        "n": 480
+      },
+      "body": [
+        "The first survey of Orrin records the surface as unlit. Its instruments were checked before and after. Both checks passed.",
+        "This terminal cannot determine which survey is wrong. It has not been asked to."
+      ]
+    },
+    {
+      "id": "d17-rc-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: reach",
+      "from": "This terminal",
+      "chrono": 1007,
+      "unlock": {
+        "type": "reach",
+        "n": 2000
+      },
+      "body": [
+        "Reach recorded tonight: higher than the station.",
+        "The station has been asked to grow. It has."
+      ]
+    }
+  ]
+}

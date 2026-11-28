@@ -1,0 +1,36 @@
+{
+  "notices": [
+    {
+      "id": "d15-no-01",
+      "text": "Residents walking below Deck Four are reminded to take a rope. The rope is reminded to come back."
+    },
+    {
+      "id": "d15-no-02",
+      "text": "Chalk is rationed. Please number only what needs numbering."
+    },
+    {
+      "id": "d15-no-03",
+      "text": "The lift now stops at floors that do not exist. It apologises. It will continue."
+    },
+    {
+      "id": "d15-no-04",
+      "text": "Corridor races are cancelled. The corridor won."
+    },
+    {
+      "id": "d15-no-05",
+      "text": "Door 39 is not accepting visitors. Door 39 is accepting knocks."
+    },
+    {
+      "id": "d15-no-06",
+      "text": "Please do not try to find the end of the corridor. It is busy."
+    },
+    {
+      "id": "d15-no-07",
+      "text": "The stairwell has been recounted and is one step longer. The extra step is fine."
+    },
+    {
+      "id": "d15-no-08",
+      "text": "Maps are now printed on both sides. The second side shows the first side, from below."
+    }
+  ]
+}

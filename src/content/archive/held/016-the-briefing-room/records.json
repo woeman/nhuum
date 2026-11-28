@@ -1,0 +1,519 @@
+{
+  "records": [
+    {
+      "id": "d16-br-01",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: attendance",
+      "from": "Office of the Captain",
+      "chrono": -30,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 10
+      },
+      "chain": {
+        "id": "briefing-room",
+        "step": 1,
+        "of": 5
+      },
+      "clip": "d16-cl-01",
+      "body": [
+        "Briefing, before the Severance. Present: nine. Apologies: none.",
+        "Minutes to be kept by the Captain and read by nobody."
+      ]
+    },
+    {
+      "id": "d16-br-02",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: standing orders",
+      "from": "Office of the Captain",
+      "chrono": -20,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 20
+      },
+      "chain": {
+        "id": "briefing-room",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Standing orders issued to the nine. Order 1: ▒▒▒. Order 2: keep the count.",
+        "Orders 3 to 9 are to be memorised and the paper returned."
+      ]
+    },
+    {
+      "id": "d16-br-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: the word",
+      "from": "Office of the Captain",
+      "chrono": -10,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 30
+      },
+      "chain": {
+        "id": "briefing-room",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "The word for the day it happens is agreed. It is to be used once it has happened.",
+        "The Captain asks that it not be used early. It is minuted as used."
+      ]
+    },
+    {
+      "id": "d16-br-04",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: seating",
+      "from": "Office of the Captain",
+      "chrono": 7,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 40
+      },
+      "chain": {
+        "id": "briefing-room",
+        "step": 4,
+        "of": 5
+      },
+      "clip": "d16-cl-03",
+      "body": [
+        "Briefing, S+007. Present: nine. Chairs set: ten.",
+        "The tenth chair is not to be removed. It is not to be sat in."
+      ]
+    },
+    {
+      "id": "d16-br-05",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: closing",
+      "from": "Office of the Captain",
+      "chrono": 19,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 50
+      },
+      "chain": {
+        "id": "briefing-room",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "Briefing, S+019. Present: nine. Business: none. The nine sat for the length of an Order.",
+        "Adjourned when the lights on Deck Nine steadied."
+      ]
+    },
+    {
+      "id": "d16-br-pay",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Briefing room: inventory",
+      "from": "Stores · upper decks",
+      "chrono": 915,
+      "unlock": {
+        "type": "chain",
+        "chain": "briefing-room"
+      },
+      "body": [
+        "Briefing room. Table: 1. Chairs: 10. Cups: 9, warm. Minute book: present, open.",
+        "The open page is dated tomorrow."
+      ]
+    },
+    {
+      "id": "d16-ms-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 447,
+      "kind": "announcement",
+      "title": "Announcement: the count",
+      "from": "Office of the Captain (recording)",
+      "chrono": 446,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. The count is thirty-eight. The count is kept.",
+        "It is kept by me. It is kept from me."
+      ]
+    },
+    {
+      "id": "d16-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 517,
+      "kind": "static",
+      "title": "Static log: the upper decks",
+      "from": "This terminal · recovered from ▒▒▒",
+      "chrono": 456,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d16-cl-06",
+      "body": [
+        "Recorded on the upper decks, behind a closed door. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 7, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d16-tl-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 607,
+      "kind": "note",
+      "title": "Tithe Office: upper ledger",
+      "from": "Tithe Office · upper ledger",
+      "chrono": 450,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Column \"for the ranks\": this period, 9 entries. Each entry: one tribute.",
+        "The tributes are not drawn from the lower ledger. They are drawn from tomorrow's."
+      ]
+    },
+    {
+      "id": "d16-se-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 627,
+      "kind": "security",
+      "title": "Incident log: the ninth door",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 452,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Upper decks, 03:12. Nine doors closed at once. No one recorded in the corridor.",
+        "Transcribed. Not filed. Transcriptionist's initials: J.K."
+      ]
+    },
+    {
+      "id": "d16-ra-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 857,
+      "kind": "roster",
+      "title": "Rank list: Bearing Forty-One",
+      "from": "Roster office · upper",
+      "chrono": 917,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Rank: Bearing Forty-One. Holder: ▒▒▒. Duties: to face 041.",
+        "Duties discharged daily. The holder has not turned round."
+      ]
+    },
+    {
+      "id": "d16-ra-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 937,
+      "kind": "roster",
+      "title": "Rank list: the other eight",
+      "from": "Roster office · upper",
+      "chrono": 919,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Ranks above the roster: nine. Names of eight are on file. The ninth is on file as a chair.",
+        "The chair has a rank."
+      ]
+    },
+    {
+      "id": "d16-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1157,
+      "kind": "roster",
+      "title": "Roster office: promotion",
+      "from": "Roster office · general",
+      "chrono": 921,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entry 640: considered for the upper ranks. Recommendation: already served.",
+        "Dates of service: before the Severance."
+      ]
+    },
+    {
+      "id": "d16-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1257,
+      "kind": "district",
+      "title": "Housekeeping: the tenth chair",
+      "from": "Automated · Housekeeping",
+      "chrono": 923,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Briefing room. The tenth chair has been reupholstered. It was worn through.",
+        "Nobody sits in it."
+      ]
+    },
+    {
+      "id": "d16-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2710,
+      "kind": "note",
+      "title": "Terminal note: rank",
+      "from": "This terminal",
+      "chrono": 925,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This terminal's operator has reached a rank. The rank has no name on the scale.",
+        "Logged as Ten."
+      ]
+    },
+    {
+      "id": "d16-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2720,
+      "kind": "static",
+      "title": "Static log: the briefing room",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 927,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d16-cl-02",
+      "body": [
+        "The briefing room, after hours. Nine taps, one from each chair, in turn.",
+        "Terminal note: decoded as 1 to 9, then a pause where 10 would be."
+      ]
+    },
+    {
+      "id": "d16-ci-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2730,
+      "kind": "newsletter",
+      "title": "Tithe Office Circular, issue 17",
+      "from": "Tithe Office Circular",
+      "chrono": 929,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The upper ledger is closed for audit. The audit is being carried out by the upper ledger.",
+        "Results will be entered in the column for the ranks."
+      ]
+    },
+    {
+      "id": "d16-ms-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2740,
+      "kind": "announcement",
+      "title": "Minute: the Order",
+      "from": "Office of the Captain",
+      "chrono": -50,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Applicants for the nine are to solve the Order. Those who solve it quickly are to be watched.",
+        "Those who solve it without being shown it are to be kept."
+      ]
+    },
+    {
+      "id": "d16-ms-03",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2750,
+      "kind": "announcement",
+      "title": "Announcement: there are no ranks",
+      "from": "Office of the Captain (recording)",
+      "chrono": 931,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d16-cl-05",
+      "body": [
+        "This is Captain Marrow. There are no ranks above the roster.",
+        "The nine are excused from this announcement."
+      ]
+    },
+    {
+      "id": "d16-jk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2760,
+      "kind": "security",
+      "title": "Transcript: the ninth chair",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 933,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Transcript, briefing room. Speaker: chair nine. Text: ▒▒▒.",
+        "The transcript has a speaker for chair ten. Text: blank. Duration: the length of an Order."
+      ]
+    },
+    {
+      "id": "d16-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2770,
+      "kind": "medical",
+      "title": "Personal effects: an order book",
+      "from": "Personal effects, Capt. A. Marrow",
+      "chrono": -60,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A book of standing orders. Pages 3 to 9 cut out cleanly.",
+        "Page 1 reads ▒▒▒. Page 2 reads: thirty-eight."
+      ]
+    },
+    {
+      "id": "d16-ro-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2780,
+      "kind": "roster",
+      "title": "Roster office: count kept",
+      "from": "Roster office · general",
+      "chrono": 935,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C. Count: 38. Kept by: the Captain. Countersigned: ▒▒▒, for the ranks.",
+        "A note in the margin: \"Kept from him too.\""
+      ]
+    },
+    {
+      "id": "d16-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2790,
+      "kind": "transmission",
+      "title": "Transmission to the nine",
+      "from": "Source unknown · internal band",
+      "chrono": 937,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "NINE. AND ONE.",
+        "Terminal note: received on the upper decks and here. Nowhere between."
+      ]
+    },
+    {
+      "id": "d16-mt-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Terminal note: unprompted",
+      "from": "This terminal",
+      "chrono": 939,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 77
+      },
+      "body": [
+        "Sequences solved with no hints: 77. The terminal had a hint ready for each.",
+        "Logged as kept."
+      ]
+    },
+    {
+      "id": "d16-rv-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Containment: restored, upper decks",
+      "from": "Automated · Containment",
+      "chrono": 324,
+      "unlock": {
+        "type": "condition",
+        "condition": "recovered"
+      },
+      "clip": "d16-cl-04",
+      "body": [
+        "Containment provisionally restored. Upper decks report nine lights steady.",
+        "Section C reports one."
+      ]
+    },
+    {
+      "id": "d16-od-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: the Order, solved",
+      "from": "Office of the Captain",
+      "chrono": 26,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 77
+      },
+      "body": [
+        "Applicant test, S+026. The Order was solved before it was set.",
+        "Applicant not identified. Minuted as passed."
+      ]
+    },
+    {
+      "id": "d16-nt-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Native reading: the minute book",
+      "from": "This terminal",
+      "chrono": 941,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 220
+      },
+      "body": [
+        "The minute book of the nine is written in the other script throughout.",
+        "Read natively, page one is dated before the station."
+      ]
+    },
+    {
+      "id": "d16-rc-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "roster",
+      "title": "Rank list: revised",
+      "from": "Roster office · upper",
+      "chrono": 943,
+      "unlock": {
+        "type": "reach",
+        "n": 1000
+      },
+      "body": [
+        "Ranks above the roster: nine. Revised: nine, and one pending.",
+        "Pending since before the Severance."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "records": [
+    {
+      "id": "d12-hb-01",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "Hymn board",
+      "from": "Cathedral of Sums · hymn board",
+      "chrono": 784,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 60
+      },
+      "chain": {
+        "id": "hymn-board",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Hymn board: 38, 37, 38.",
+        "The hymn books hold this week's tributes, already solved. The board gives the page."
+      ]
+    },
+    {
+      "id": "d12-hb-02",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "Hymn board, a later week",
+      "from": "Cathedral of Sums · hymn board",
+      "chrono": 786,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 80
+      },
+      "chain": {
+        "id": "hymn-board",
+        "step": 2,
+        "of": 5
+      },
+      "clip": "d12-cl-02",
+      "body": [
+        "Hymn board: 041, 041.",
+        "Pages 41 and 41 are the same page. Both copies are worn."
+      ]
+    },
+    {
+      "id": "d12-hb-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "Hymn board: the kneelers",
+      "from": "Cathedral of Sums · hymn board",
+      "chrono": 788,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 100
+      },
+      "chain": {
+        "id": "hymn-board",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Kneelers worn through: 38 places. A thirty-ninth is wearing.",
+        "The board reads 39."
+      ]
+    },
+    {
+      "id": "d12-hb-04",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Hymn board, blank",
+      "from": "Cathedral of Sums · hymn board",
+      "chrono": 790,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 130
+      },
+      "chain": {
+        "id": "hymn-board",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Hymn board: blank. Those attending tapped the numbers in anyway.",
+        "Attendance: not given."
+      ]
+    },
+    {
+      "id": "d12-hb-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Hymn board, this week",
+      "from": "Cathedral of Sums · hymn board",
+      "chrono": 792,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 160
+      },
+      "chain": {
+        "id": "hymn-board",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "Hymn board: the numbers of this morning's tribute, in order, before it was sent.",
+        "The board was set at 03:14."
+      ]
+    },
+    {
+      "id": "d12-hb-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "architecture",
+      "title": "Cathedral of Sums: the wall",
+      "from": "Cathedral of Sums · fabric survey",
+      "chrono": 794,
+      "unlock": {
+        "type": "chain",
+        "chain": "hymn-board"
+      },
+      "clip": "d12-cl-03",
+      "body": [
+        "The wall of script, surveyed row by row. Rows counted: 1,904.",
+        "The highest row is unfinished. The chisel marks are fresh. The last figure cut: ▒▒▒."
+      ]
+    },
+    {
+      "id": "d12-di-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 443,
+      "kind": "district",
+      "title": "District record: the hymn books",
+      "from": "Cartography · P. Lind",
+      "chrono": 34,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Every hymn book in the nave opens at the same page. The page is a solved Order.",
+        "I solved it again to check. My answer was already there, in my handwriting."
+      ]
+    },
+    {
+      "id": "d12-cs-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 513,
+      "kind": "district",
+      "title": "Cathedral of Sums: hours",
+      "from": "Cathedral of Sums",
+      "chrono": 420,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The Cathedral is open at all hours. Silence is observed. Tapping is permitted for the count.",
+        "Visitors are asked not to read the wall aloud."
+      ]
+    },
+    {
+      "id": "d12-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 603,
+      "kind": "static",
+      "title": "Static log: the nave",
+      "from": "This terminal · recovered from ▒▒▒",
+      "chrono": 452,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d12-cl-06",
+      "body": [
+        "Recovered from a long, quiet space. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 041, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d12-lp-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 623,
+      "kind": "note",
+      "title": "Lost property, Cathedral: knee pads",
+      "from": "Lost property · Cathedral of Sums",
+      "chrono": 424,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One pair of knee pads, worn through in two places.",
+        "Left on kneeler 38, where they were found."
+      ]
+    },
+    {
+      "id": "d12-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 853,
+      "kind": "census",
+      "title": "Census: the nave",
+      "from": "Automated census",
+      "chrono": 785,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Attendance at 03:14: 4,859. Seats in the nave: 4,859.",
+        "Seats warm afterwards: all of them, and one standing place."
+      ]
+    },
+    {
+      "id": "d12-cs-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 933,
+      "kind": "district",
+      "title": "Cathedral of Sums: visitors' book",
+      "from": "Cathedral of Sums",
+      "chrono": 787,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Visitors signed in this week: 38 names, one per line.",
+        "Line 39 is signed in the other script. It has been left in the book."
+      ]
+    },
+    {
+      "id": "d12-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1153,
+      "kind": "roster",
+      "title": "Roster office: Cathedral duty",
+      "from": "Roster office · general",
+      "chrono": 789,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entry 640 is listed for Cathedral duty at kneeler 39.",
+        "There is no kneeler 39. Duty logged as done."
+      ]
+    },
+    {
+      "id": "d12-fs-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1253,
+      "kind": "architecture",
+      "title": "Cathedral fabric: the nave",
+      "from": "Cathedral of Sums · fabric survey",
+      "chrono": 791,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Nave length by plan: 300 metres. By survey: 300 metres and the length of one kneeler.",
+        "The kneeler is at the far end. It is new."
+      ]
+    },
+    {
+      "id": "d12-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2310,
+      "kind": "note",
+      "title": "Terminal note: hymn numbers",
+      "from": "This terminal",
+      "chrono": 793,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The hymn board this morning matched this terminal's last tribute, digit for digit.",
+        "The board was set before the tribute was sent. We note the order without comment."
+      ]
+    },
+    {
+      "id": "d12-ci-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2320,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 17",
+      "from": "Long Concourse Circular",
+      "chrono": 795,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents walking to the Cathedral are reminded that it is closer than it was.",
+        "Residents walking away from it are reminded of the same."
+      ]
+    },
+    {
+      "id": "d12-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2330,
+      "kind": "static",
+      "title": "Static log: the wall",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 797,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d12-cl-01",
+      "body": [
+        "Cathedral of Sums, the wall of script. A chisel, then tapping, then a chisel.",
+        "Terminal note: decoded as 1904, then 1905. The second figure has not been cut yet."
+      ]
+    },
+    {
+      "id": "d12-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2340,
+      "kind": "security",
+      "title": "Security log: Cathedral, 03:14",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 799,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d12-cl-05",
+      "body": [
+        "Nave, 03:14. Lamps lit. Every seat warm. No movement.",
+        "Not investigated. The Cathedral is not on the security plan."
+      ]
+    },
+    {
+      "id": "d12-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2350,
+      "kind": "district",
+      "title": "Housekeeping: hymn books",
+      "from": "Automated · Housekeeping",
+      "chrono": 801,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Hymn books collected for cleaning: 4,859, each open at the same page.",
+        "Closed for cleaning. Found open again on the shelf."
+      ]
+    },
+    {
+      "id": "d12-ce-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2360,
+      "kind": "census",
+      "title": "Census: the kneelers",
+      "from": "Automated census",
+      "chrono": 803,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Kneelers worn through: 38. Kneelers wearing: 1.",
+        "Rate of wear on the one: a tribute's worth a day."
+      ]
+    },
+    {
+      "id": "d12-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2370,
+      "kind": "crew",
+      "title": "Personal effects: a hymn book",
+      "from": "Personal effects, Ensign T. Hart",
+      "chrono": 7,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A hymn book from the Cathedral of Sums, found in Hart's berth. Dated before anyone had found the Cathedral.",
+        "On the flyleaf: 'Page 38. Then page 39.'"
+      ]
+    },
+    {
+      "id": "d12-ch-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2380,
+      "kind": "district",
+      "title": "Cathedral of Sums: the chapter",
+      "from": "Cathedral of Sums",
+      "chrono": 805,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Roll of the chapter: nine seats. Seats filled: nine.",
+        "Names: not written down. This is not writing them down."
+      ]
+    },
+    {
+      "id": "d12-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2390,
+      "kind": "transmission",
+      "title": "Transmission during a tribute",
+      "from": "Source unknown · internal band",
+      "chrono": 807,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "SUM CORRECT.",
+        "Terminal note: received during a tribute, before it was complete. It was then completed. The sum was correct."
+      ]
+    },
+    {
+      "id": "d12-bh-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Bell log, 03:14",
+      "from": "Cathedral of Sums · bell log",
+      "chrono": 809,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 45
+      },
+      "clip": "d12-cl-04",
+      "body": [
+        "Bell, 03:14: struck nine times. The Cathedral has no bell.",
+        "The ninth stroke was heavier."
+      ]
+    },
+    {
+      "id": "d12-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "survey",
+      "title": "Hull noise: a lapse",
+      "from": "Automated · Hull monitor",
+      "chrono": 320,
+      "unlock": {
+        "type": "condition",
+        "condition": "lapsed"
+      },
+      "body": [
+        "Covenant lapsed. Hull noise steady.",
+        "Somewhere, one heavy knock every minute, until it stopped."
+      ]
+    },
+    {
+      "id": "d12-fx-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "crew",
+      "title": "On the hymn books",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 29,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 90
+      },
+      "body": [
+        "The hymn books print both scripts, ours on the left.",
+        "In the newer books the left-hand pages are blank."
+      ]
+    },
+    {
+      "id": "d12-ms-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "crew",
+      "title": "Engineering note: under the nave",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 33,
+      "unlock": {
+        "type": "mastery",
+        "metric": "conduit-clean",
+        "n": 30
+      },
+      "body": [
+        "The cable runs under the nave follow the Conduit drawn on its floor.",
+        "The floor was drawn first."
+      ]
+    },
+    {
+      "id": "d12-df-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "district",
+      "title": "Hymn board: hard",
+      "from": "Cathedral of Sums · hymn board",
+      "chrono": 811,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 60
+      },
+      "body": [
+        "The hymn board for hard tributes shows one figure, the Crown, every week.",
+        "Nobody has been seen changing it. It is changed every week."
+      ]
+    }
+  ]
+}

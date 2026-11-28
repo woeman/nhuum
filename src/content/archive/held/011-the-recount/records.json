@@ -1,0 +1,519 @@
+{
+  "records": [
+    {
+      "id": "d11-rc-01",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "census",
+      "title": "Recount: first pass",
+      "from": "Automated census · recount",
+      "chrono": 776,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 60
+      },
+      "chain": {
+        "id": "recount",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Recount, Section C. Requested by: not logged. First pass: 37.",
+        "The second pass started before the first was finished."
+      ]
+    },
+    {
+      "id": "d11-rc-02",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "census",
+      "title": "Recount: second pass",
+      "from": "Automated census · recount",
+      "chrono": 777,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 75
+      },
+      "chain": {
+        "id": "recount",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Second pass, Section C: 38.",
+        "The first pass has been asked to wait."
+      ]
+    },
+    {
+      "id": "d11-rc-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "census",
+      "title": "Recount: third pass",
+      "from": "Automated census · recount",
+      "chrono": 778,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 90
+      },
+      "chain": {
+        "id": "recount",
+        "step": 3,
+        "of": 5
+      },
+      "clip": "d11-cl-02",
+      "body": [
+        "Third pass: 37 and 38, entered on the same line.",
+        "The line has been widened."
+      ]
+    },
+    {
+      "id": "d11-rc-04",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "census",
+      "title": "Recount: fourth pass",
+      "from": "Automated census · recount",
+      "chrono": 779,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 105
+      },
+      "chain": {
+        "id": "recount",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Fourth pass: not made.",
+        "The census found that it had already been counted."
+      ]
+    },
+    {
+      "id": "d11-rc-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "census",
+      "title": "Recount: fifth pass",
+      "from": "Automated census · recount",
+      "chrono": 780,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 120
+      },
+      "chain": {
+        "id": "recount",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "Fifth pass, by tap. Section C tapped its number in unison.",
+        "Number tapped: ▒▒▒. The census has accepted it."
+      ]
+    },
+    {
+      "id": "d11-rc-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "census",
+      "title": "Recount: closed",
+      "from": "Automated census · recount",
+      "chrono": 781,
+      "unlock": {
+        "type": "chain",
+        "chain": "recount"
+      },
+      "clip": "d11-cl-03",
+      "body": [
+        "Recount closed. Result: correct.",
+        "Do not recount."
+      ]
+    },
+    {
+      "id": "d11-ce-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 442,
+      "kind": "census",
+      "title": "Census: cabins",
+      "from": "Automated census",
+      "chrono": 412,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Cabins in the Ninth Residential, by plan: 1,100. By census: 1,101.",
+        "Cabin 1,101 has no number on its door. It is occupied."
+      ]
+    },
+    {
+      "id": "d11-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 512,
+      "kind": "static",
+      "title": "Static log: Corridor C, 03:14",
+      "from": "This terminal · recovered from ▒▒▒",
+      "chrono": 451,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d11-cl-06",
+      "body": [
+        "Recovered at 03:14. Source not identified. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 0314, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d11-ce-02",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 602,
+      "kind": "census",
+      "title": "Census: kettles",
+      "from": "Automated census",
+      "chrono": 416,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Kettles warm at 07:00, all districts: 4,859. Kettles with an element: 38.",
+        "This figure is not a total."
+      ]
+    },
+    {
+      "id": "d11-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 622,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 36",
+      "from": "Ninth Residential Circular",
+      "chrono": 418,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The school register will be read by tap. Pupils registered: ▒▒▒. Pupils present: all.",
+        "Teachers registered: 0. The register is correct."
+      ]
+    },
+    {
+      "id": "d11-ce-03",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 852,
+      "kind": "census",
+      "title": "Census: Section C, three ways",
+      "from": "Automated census",
+      "chrono": 750,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C by plan: 38 berths. Section C by tap: 38 replies.",
+        "Section C by this terminal: not asked."
+      ]
+    },
+    {
+      "id": "d11-ce-04",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 932,
+      "kind": "census",
+      "title": "Census: chairs",
+      "from": "Automated census",
+      "chrono": 752,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Chairs in Section C: 38. Chairs warm at 03:14: 39.",
+        "Recounted: 39."
+      ]
+    },
+    {
+      "id": "d11-rg-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1152,
+      "kind": "roster",
+      "title": "Register: printing",
+      "from": "Roster office · general",
+      "chrono": 754,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The register is being printed in full for the census. Printing has not finished.",
+        "Printing began on S+380."
+      ]
+    },
+    {
+      "id": "d11-ce-05",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1252,
+      "kind": "census",
+      "title": "Census office: staffing",
+      "from": "Automated census",
+      "chrono": 756,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Census staff on the register: 0. The census runs nightly.",
+        "Census staff are thanked by tap."
+      ]
+    },
+    {
+      "id": "d11-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2210,
+      "kind": "note",
+      "title": "Terminal note: the count",
+      "from": "This terminal",
+      "chrono": 758,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This terminal has counted the tributes it sent. The Tithe Office has counted the tributes it received.",
+        "Both counts are higher than anything either party sent."
+      ]
+    },
+    {
+      "id": "d11-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2220,
+      "kind": "roster",
+      "title": "Roster notice: pending",
+      "from": "Roster office · Section C",
+      "chrono": 760,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C. Lines: 38. Present: 38. Pending: 1.",
+        "Pending is not a status. It has been entered as one."
+      ]
+    },
+    {
+      "id": "d11-ce-06",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2230,
+      "kind": "census",
+      "title": "Census: residents elsewhere",
+      "from": "Automated census",
+      "chrono": 762,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entries resident in Section C: 38. Resident in Section C and elsewhere: 1.",
+        "Elsewhere: not printed."
+      ]
+    },
+    {
+      "id": "d11-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2240,
+      "kind": "static",
+      "title": "Static log: the census, nightly",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 764,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d11-cl-01",
+      "body": [
+        "Census by tap, all districts, 03:00. One rhythm per resident, all at once.",
+        "Terminal note: decoded as 4859. Then the same again, from further away."
+      ]
+    },
+    {
+      "id": "d11-ci-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2250,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 41",
+      "from": "Ninth Residential Circular",
+      "chrono": 766,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents are thanked for taking part in the census.",
+        "Residents who did not take part were counted anyway, and are also thanked."
+      ]
+    },
+    {
+      "id": "d11-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2260,
+      "kind": "security",
+      "title": "Security log: census night",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 768,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d11-cl-05",
+      "body": [
+        "Section C, 03:00 to 03:14. Every door tapped from the inside.",
+        "C-7: not tapped. C-7 is on the relocation list. Logged and left."
+      ]
+    },
+    {
+      "id": "d11-ce-07",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2270,
+      "kind": "census",
+      "title": "Census: the difference",
+      "from": "Automated census",
+      "chrono": 770,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Difference between Section C by plan and Section C by census: 0.",
+        "Difference between Section C by census and Section C by census: 1."
+      ]
+    },
+    {
+      "id": "d11-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2280,
+      "kind": "crew",
+      "title": "Personal effects: a tally",
+      "from": "Personal effects, Archivist F. Oyelaran",
+      "chrono": 26,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A page of tally marks in fives, in Oyelaran's hand, headed: crew.",
+        "The tally is thirty-eight. Beside it, one more stroke, rubbed out and drawn again."
+      ]
+    },
+    {
+      "id": "d11-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2290,
+      "kind": "transmission",
+      "title": "Transmission, repeated",
+      "from": "Source unknown · internal band",
+      "chrono": 783,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "COUNTED.",
+        "Terminal note: this transmission repeats once for each resident of Section C. It has repeated 39 times."
+      ]
+    },
+    {
+      "id": "d11-bh-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Terminal note: recount",
+      "from": "This terminal",
+      "chrono": 318,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 40
+      },
+      "clip": "d11-cl-04",
+      "body": [
+        "This sequence was solved again. This terminal recounted its tributes. The count did not change.",
+        "This terminal recounted the recount."
+      ]
+    },
+    {
+      "id": "d11-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "census",
+      "title": "Census: suspended",
+      "from": "Automated census",
+      "chrono": 319,
+      "unlock": {
+        "type": "condition",
+        "condition": "unstable"
+      },
+      "body": [
+        "Containment unstable. Census suspended.",
+        "Census continues."
+      ]
+    },
+    {
+      "id": "d11-fx-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "census",
+      "title": "Census form: script",
+      "from": "Automated census",
+      "chrono": 772,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 140
+      },
+      "body": [
+        "The census form is now printed in the other script only.",
+        "Residents who still read ours are counted on the back."
+      ]
+    },
+    {
+      "id": "d11-ms-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: the count",
+      "from": "Office of the Captain",
+      "chrono": 55,
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 30
+      },
+      "body": [
+        "The count is to be kept at thirty-eight by the upper ranks, personally.",
+        "The upper ranks are not to be counted."
+      ]
+    },
+    {
+      "id": "d11-re-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "roster",
+      "title": "Roster: the line below the last",
+      "from": "Roster office · Section C",
+      "chrono": 774,
+      "unlock": {
+        "type": "reach",
+        "n": 440
+      },
+      "body": [
+        "Section C roster, the line below the last. Line 39: ▒▒▒. Status: pending.",
+        "Line 39 has been printed in the margin, very small."
+      ]
+    }
+  ]
+}

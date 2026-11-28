@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d11-lg-01",
+      "title": "Count",
+      "unlock": {
+        "type": "tribute",
+        "n": 65
+      },
+      "body": [
+        "Sixty-five. The operator counted the ceiling tiles again. Thirty-eight.",
+        "This terminal counted with them. Thirty-eight."
+      ]
+    },
+    {
+      "id": "d11-lg-02",
+      "title": "Unaided",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 90
+      },
+      "body": [
+        "Ninety without help. This terminal's hint routines were audited and found unused.",
+        "They have been kept anyway, in good order."
+      ]
+    },
+    {
+      "id": "d11-lg-03",
+      "title": "Shapes",
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 80
+      },
+      "body": [
+        "Eighty in the week's shapes. The operator no longer notices when the shapes change.",
+        "This terminal notices for both of us. Correction: for this terminal."
+      ]
+    },
+    {
+      "id": "d11-lg-04",
+      "title": "Seven hundred",
+      "unlock": {
+        "type": "tribute",
+        "n": 700
+      },
+      "body": [
+        "Seven hundred. The census has never counted this room.",
+        "This terminal counts it daily. One."
+      ]
+    }
+  ]
+}

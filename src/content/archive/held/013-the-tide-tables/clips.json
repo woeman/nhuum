@@ -1,0 +1,71 @@
+{
+  "clips": [
+    {
+      "id": "d13-cl-01",
+      "taps": "9 9",
+      "lead": 3,
+      "transcript": [
+        "Tide gauge, Inner Ocean, 00:00. ▒▒▒",
+        "[water]",
+        "[tapping: Crown]",
+        "[tapping: Crown]"
+      ]
+    },
+    {
+      "id": "d13-cl-02",
+      "taps": "9 9 9",
+      "lead": 2.5,
+      "transcript": [
+        "Inner Ocean shore, drainage line. ▒▒▒",
+        "[water]",
+        "[tapping: Crown]",
+        "[tapping: Crown]",
+        "[tapping: Crown]"
+      ]
+    },
+    {
+      "id": "d13-cl-03",
+      "taps": "1 0",
+      "lead": 3,
+      "transcript": [
+        "Tide gauge, 03:14. ▒▒▒",
+        "[water, not arriving]",
+        "[tapping: Spine]",
+        "[knock]"
+      ]
+    },
+    {
+      "id": "d13-cl-04",
+      "taps": "3 1 4",
+      "lead": 2.5,
+      "transcript": [
+        "Tide gauge, 03:12 to 03:14. ▒▒▒",
+        "[water, rising]",
+        "[tapping: Fork]",
+        "[tapping: Spine]",
+        "[tapping: Seal]"
+      ]
+    },
+    {
+      "id": "d13-cl-05",
+      "taps": "9",
+      "lead": 3.5,
+      "transcript": [
+        "Inner Ocean shore, 03:14. ▒▒▒",
+        "[water]",
+        "[tapping: Crown, from below the waterline]"
+      ]
+    },
+    {
+      "id": "d13-cl-06",
+      "taps": "0 0 1904 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "Source ▒▒▒. A drainage line, far down.",
+        "[knock, knock]",
+        "[tapping: Spine, Crown, knock, Seal]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

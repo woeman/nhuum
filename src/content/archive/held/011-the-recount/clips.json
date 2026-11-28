@@ -1,0 +1,68 @@
+{
+  "clips": [
+    {
+      "id": "d11-cl-01",
+      "taps": "4859 4859",
+      "lead": 1.5,
+      "transcript": [
+        "Census by tap, all districts, 03:00. ▒▒▒",
+        "[tapping: Seal, Hourglass, Eye, Crown, many hands]",
+        "[the same, further away]"
+      ]
+    },
+    {
+      "id": "d11-cl-02",
+      "taps": "37 38",
+      "lead": 2,
+      "transcript": [
+        "Recount, Section C, third pass. ▒▒▒",
+        "[tapping: Fork, Stair]",
+        "[tapping: Fork, Hourglass]"
+      ]
+    },
+    {
+      "id": "d11-cl-03",
+      "taps": "38 0 38",
+      "lead": 2,
+      "transcript": [
+        "Recount closed. ▒▒▒",
+        "[tapping: Fork, Hourglass]",
+        "[knock]",
+        "[tapping: Fork, Hourglass]"
+      ]
+    },
+    {
+      "id": "d11-cl-04",
+      "taps": "1 1",
+      "lead": 2,
+      "transcript": [
+        "This room. ▒▒▒",
+        "[tapping: Spine]",
+        "[tapping: Spine, again]"
+      ]
+    },
+    {
+      "id": "d11-cl-05",
+      "taps": "4 4 4 4",
+      "lead": 2,
+      "transcript": [
+        "Section C, census night, 03:00. ▒▒▒",
+        "[tapping: Seal, from every door]",
+        "[tapping]",
+        "[tapping]",
+        "[▒▒▒]"
+      ]
+    },
+    {
+      "id": "d11-cl-06",
+      "taps": "0 0 0314 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "03:14. Source ▒▒▒",
+        "[knock, knock]",
+        "[knock, tapping: Fork, Spine, Seal]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

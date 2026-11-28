@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d15-lg-01",
+      "title": "Down",
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 30
+      },
+      "body": [
+        "Thirty hard sequences. The altitude readout dropped a metre after each.",
+        "The scope shows Orrin no closer."
+      ]
+    },
+    {
+      "id": "d15-lg-02",
+      "title": "Thirty-nine",
+      "unlock": {
+        "type": "tribute",
+        "n": 390
+      },
+      "body": [
+        "Three hundred and ninety. The operator has started counting doors on the way to nowhere.",
+        "There are no doors on the way to nowhere. The count is 39."
+      ]
+    },
+    {
+      "id": "d15-lg-03",
+      "title": "Absent",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 3
+      },
+      "body": [
+        "Three days without a tribute. Chalk dust on the keyboard.",
+        "There is no chalk in this room."
+      ]
+    },
+    {
+      "id": "d15-lg-04",
+      "title": "Length",
+      "unlock": {
+        "type": "reach",
+        "n": 1200
+      },
+      "body": [
+        "Reach 1,200. The terminal's logs have been reprinted to fit. They needed a further length.",
+        "It was already there."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "logs": [
+    {
+      "id": "d16-lg-01",
+      "title": "Steady",
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 25
+      },
+      "body": [
+        "Twenty-five steady Orders. The lights on Deck Nine held for each.",
+        "Deck Nine sent a receipt."
+      ]
+    },
+    {
+      "id": "d16-lg-02",
+      "title": "Unshown",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 50
+      },
+      "body": [
+        "Fifty sequences without a hint. The hint buffer is full.",
+        "The terminal is keeping them."
+      ]
+    },
+    {
+      "id": "d16-lg-03",
+      "title": "Kept",
+      "unlock": {
+        "type": "tribute",
+        "n": 640
+      },
+      "body": [
+        "Six hundred and forty. The terminal has stopped rounding the count.",
+        "It is kept exactly."
+      ]
+    },
+    {
+      "id": "d16-lg-04",
+      "title": "Ninety-nine",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 99
+      },
+      "body": [
+        "Ninety-nine Orders. One short of a number the scale does not have.",
+        "The scale has been asked to wait."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "clips": [
+    {
+      "id": "d12-cl-01",
+      "taps": "1904 1905",
+      "lead": 2,
+      "transcript": [
+        "Cathedral of Sums, the wall. ▒▒▒",
+        "[chisel]",
+        "[tapping: Spine, Crown, Hollow, Seal]",
+        "[tapping: Spine, Crown, Hollow, ▒▒▒]",
+        "[chisel]"
+      ]
+    },
+    {
+      "id": "d12-cl-02",
+      "taps": "041 041",
+      "lead": 2,
+      "transcript": [
+        "Hymn board. ▒▒▒",
+        "[knock, tapping: Seal, Spine]",
+        "[knock, tapping: Seal, Spine]"
+      ]
+    },
+    {
+      "id": "d12-cl-03",
+      "taps": "9 0 9",
+      "lead": 3,
+      "transcript": [
+        "Cathedral, fabric survey, the highest row. ▒▒▒",
+        "[tapping: Crown]",
+        "[knock]",
+        "[tapping: Crown]"
+      ]
+    },
+    {
+      "id": "d12-cl-04",
+      "taps": "8 0",
+      "lead": 2,
+      "transcript": [
+        "Cathedral of Sums, 03:14. ▒▒▒",
+        "[struck, eight times, light]",
+        "[struck once, heavy]"
+      ]
+    },
+    {
+      "id": "d12-cl-05",
+      "taps": "39 38",
+      "lead": 2,
+      "transcript": [
+        "Nave, 03:14. ▒▒▒",
+        "[tapping: Fork, Crown, many hands]",
+        "[tapping: Fork, Hourglass]"
+      ]
+    },
+    {
+      "id": "d12-cl-06",
+      "taps": "0 0 041 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "Source ▒▒▒. A long, quiet space.",
+        "[knock, knock]",
+        "[knock, tapping: Seal, Spine]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

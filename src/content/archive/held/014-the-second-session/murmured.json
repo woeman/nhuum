@@ -1,0 +1,57 @@
+{
+  "lines": [
+    {
+      "id": "d14-mu-01",
+      "text": "Two chairs. Two cups. Two hooks."
+    },
+    {
+      "id": "d14-mu-02",
+      "text": "Twin, then Twin. One walks on.",
+      "taps": "2 2"
+    },
+    {
+      "id": "d14-mu-03",
+      "text": "Some of them were early.",
+      "echoes": "d14-ms-02"
+    },
+    {
+      "id": "d14-mu-04",
+      "text": "The other will already have been."
+    },
+    {
+      "id": "d14-mu-05",
+      "text": "Fork, Hourglass. Between knocks.",
+      "taps": "0 38 0"
+    },
+    {
+      "id": "d14-mu-06",
+      "text": "The second drip lands where the first did."
+    },
+    {
+      "id": "d14-mu-07",
+      "text": "One entry ahead."
+    },
+    {
+      "id": "d14-mu-08",
+      "text": "Opened from both sides at once.",
+      "at": "03:14"
+    },
+    {
+      "id": "d14-mu-09",
+      "text": "The warmer chair faces the wall."
+    },
+    {
+      "id": "d14-mu-10",
+      "text": "Logged as new. Both times."
+    },
+    {
+      "id": "d14-mu-11",
+      "text": "A blur. A little to the left."
+    },
+    {
+      "id": "d14-mu-12",
+      "text": "Logged as one opening.",
+      "at": "03:12"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "clips": [
+    {
+      "id": "d15-cl-01",
+      "taps": "1",
+      "lead": 4,
+      "transcript": [
+        "Below Deck Four. ▒▒▒",
+        "[a corridor, long]",
+        "[tapping: Spine, far off]"
+      ]
+    },
+    {
+      "id": "d15-cl-02",
+      "taps": "3 9 3 9",
+      "lead": 2.5,
+      "transcript": [
+        "Grille, C-7. ▒▒▒",
+        "[rope, under strain]",
+        "[tapping: Fork, Crown]",
+        "[tapping: Fork, Crown]"
+      ]
+    },
+    {
+      "id": "d15-cl-03",
+      "taps": "3 9",
+      "lead": 3,
+      "transcript": [
+        "A turn, going down. ▒▒▒",
+        "[chalk]",
+        "[tapping: Fork, Crown]"
+      ]
+    },
+    {
+      "id": "d15-cl-04",
+      "taps": "1",
+      "lead": 3.5,
+      "transcript": [
+        "C-7, containment lapsed. ▒▒▒",
+        "[the floor]",
+        "[tapping: Spine, from below]"
+      ]
+    },
+    {
+      "id": "d15-cl-05",
+      "taps": "3 9",
+      "lead": 3,
+      "transcript": [
+        "Door 39, length ▒▒▒",
+        "[tapping: Fork, Crown]"
+      ]
+    },
+    {
+      "id": "d15-cl-06",
+      "taps": "0 0 39 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "Source ▒▒▒. Below Deck Four.",
+        "[knock, knock]",
+        "[tapping: Fork, Crown]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "notices": [
+    {
+      "id": "d16-no-01",
+      "text": "The briefing room is booked until further notice. Further notice is booked until the briefing room."
+    },
+    {
+      "id": "d16-no-02",
+      "text": "Rank badges are being recalled for polishing. Please do not ask what yours is for."
+    },
+    {
+      "id": "d16-no-03",
+      "text": "The upper decks would like it known that they are not upper. They are simply above."
+    },
+    {
+      "id": "d16-no-04",
+      "text": "Minutes of the last briefing are available on request. The request must be in the minutes."
+    },
+    {
+      "id": "d16-no-05",
+      "text": "A tenth chair has been delivered. Nobody ordered it. It has been put with the others. It fits."
+    },
+    {
+      "id": "d16-no-06",
+      "text": "Promotions this period: none. Demotions: none. Lateral moves: one, and it was very lateral."
+    },
+    {
+      "id": "d16-no-07",
+      "text": "The nine would like to thank everyone for their continued attendance. Attendance is continued."
+    },
+    {
+      "id": "d16-no-08",
+      "text": "Seating at briefings is assigned. Residents who find a chair with no name should leave it that way."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "clips": [
+    {
+      "id": "d10-cl-01",
+      "taps": "1",
+      "lead": 3,
+      "transcript": [
+        "Relay bay. ▒▒▒",
+        "[cable]",
+        "[tapping: Spine]"
+      ]
+    },
+    {
+      "id": "d10-cl-02",
+      "taps": "7",
+      "lead": 3,
+      "transcript": [
+        "Bulkhead 7. ▒▒▒",
+        "[a scuff]",
+        "[tapping: Stair]"
+      ]
+    },
+    {
+      "id": "d10-cl-03",
+      "taps": "3",
+      "lead": 3,
+      "transcript": [
+        "Vent 03. ▒▒▒",
+        "[metal, bent]",
+        "[tapping: Fork]"
+      ]
+    },
+    {
+      "id": "d10-cl-04",
+      "taps": "1 2",
+      "lead": 3,
+      "transcript": [
+        "Hatch 12, 03:42. ▒▒▒",
+        "[condensation]",
+        "[tapping: Spine, Twin]"
+      ]
+    },
+    {
+      "id": "d10-cl-05",
+      "taps": "4",
+      "lead": 3.5,
+      "transcript": [
+        "Camera 02, 03:41. ▒▒▒",
+        "[a cup set down]",
+        "[tapping: Seal]"
+      ]
+    },
+    {
+      "id": "d10-cl-06",
+      "taps": "0 0 0 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "Source ▒▒▒. The inspection band.",
+        "[knock, knock]",
+        "[knock]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

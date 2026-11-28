@@ -1,0 +1,56 @@
+{
+  "lines": [
+    {
+      "id": "d17-mu-01",
+      "text": "It was left outside the room."
+    },
+    {
+      "id": "d17-mu-02",
+      "text": "Wound in. Dry.",
+      "echoes": "d17-cc-01"
+    },
+    {
+      "id": "d17-mu-03",
+      "text": "The water inside is level."
+    },
+    {
+      "id": "d17-mu-04",
+      "text": "Spine. Spine. Spine. Nothing. Spine.",
+      "taps": "1 1 1"
+    },
+    {
+      "id": "d17-mu-05",
+      "text": "The next issue will follow."
+    },
+    {
+      "id": "d17-mu-06",
+      "text": "The census will be complete when it is."
+    },
+    {
+      "id": "d17-mu-07",
+      "text": "The kettle is half full."
+    },
+    {
+      "id": "d17-mu-08",
+      "text": "Copied forward.",
+      "at": "03:14"
+    },
+    {
+      "id": "d17-mu-09",
+      "text": "The answers go somewhere."
+    },
+    {
+      "id": "d17-mu-10",
+      "text": "One item outstanding. Expected."
+    },
+    {
+      "id": "d17-mu-11",
+      "text": "Filed together. Not read together."
+    },
+    {
+      "id": "d17-mu-12",
+      "text": "The count after this one.",
+      "at": "03:12"
+    }
+  ]
+}

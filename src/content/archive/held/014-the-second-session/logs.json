@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d14-lg-01",
+      "title": "Copy",
+      "unlock": {
+        "type": "tribute",
+        "n": 140
+      },
+      "body": [
+        "One hundred and forty. A second log of these entries exists on the internal band.",
+        "It is in this terminal's format. It is not this terminal's."
+      ]
+    },
+    {
+      "id": "d14-lg-02",
+      "title": "Again",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 40
+      },
+      "body": [
+        "Forty sequences offered again. Each time, the answer was already in the input field.",
+        "The operator retyped it anyway."
+      ]
+    },
+    {
+      "id": "d14-lg-03",
+      "title": "Both",
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 200
+      },
+      "body": [
+        "Two hundred readings in both scripts. The terminal has stopped noting which one the operator used.",
+        "The operator has stopped noticing."
+      ]
+    },
+    {
+      "id": "d14-lg-04",
+      "title": "One thousand",
+      "unlock": {
+        "type": "tribute",
+        "n": 1000
+      },
+      "body": [
+        "One thousand. The second session reached one thousand first.",
+        "Its entry is blank."
+      ]
+    }
+  ]
+}

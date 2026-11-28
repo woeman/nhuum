@@ -1,0 +1,67 @@
+{
+  "clips": [
+    {
+      "id": "d16-cl-01",
+      "taps": "9",
+      "lead": 3.5,
+      "transcript": [
+        "Upper decks, behind a door. ▒▒▒",
+        "[a room, large]",
+        "[tapping: Crown]"
+      ]
+    },
+    {
+      "id": "d16-cl-02",
+      "taps": "1 2 3 4 5 6 7 8 9",
+      "lead": 1,
+      "transcript": [
+        "Briefing room, after hours. ▒▒▒",
+        "[nine chairs]",
+        "[tapping: Spine to Crown, in turn]",
+        "[silence where a tenth would be]"
+      ]
+    },
+    {
+      "id": "d16-cl-03",
+      "taps": "7",
+      "lead": 3,
+      "transcript": [
+        "Briefing, S+▒▒▒",
+        "[chairs]",
+        "[tapping: Stair]"
+      ]
+    },
+    {
+      "id": "d16-cl-04",
+      "taps": "9 1",
+      "lead": 3,
+      "transcript": [
+        "Upper decks, containment restored. ▒▒▒",
+        "[hum]",
+        "[tapping: Crown]",
+        "[tapping: Spine, further off]"
+      ]
+    },
+    {
+      "id": "d16-cl-05",
+      "taps": "3 8",
+      "lead": 3,
+      "transcript": [
+        "Office of the Captain, recording. ▒▒▒",
+        "[tape]",
+        "[tapping: Fork, Hourglass]"
+      ]
+    },
+    {
+      "id": "d16-cl-06",
+      "taps": "0 0 7 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "Source ▒▒▒. Upper decks, behind a closed door.",
+        "[knock, knock]",
+        "[tapping: Stair]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

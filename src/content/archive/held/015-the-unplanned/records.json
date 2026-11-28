@@ -1,0 +1,519 @@
+{
+  "records": [
+    {
+      "id": "d15-up-01",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: a corridor not on the plan",
+      "from": "Cartography · P. Lind",
+      "chrono": 40,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 40
+      },
+      "chain": {
+        "id": "unplanned",
+        "step": 1,
+        "of": 5
+      },
+      "clip": "d15-cl-01",
+      "body": [
+        "Below Deck Four there is a corridor on no plan. Its first door is numbered 1.",
+        "I have checked every plan we have. Tolliver checked them again. It is on none of them."
+      ]
+    },
+    {
+      "id": "d15-up-02",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: the numbering",
+      "from": "Cartography · P. Lind",
+      "chrono": 41,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 55
+      },
+      "chain": {
+        "id": "unplanned",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "The doors are numbered in order. 1 to 38 on the first length. Then 39.",
+        "There is no 40. The corridor turns down at 39 and the numbers begin again at 1."
+      ]
+    },
+    {
+      "id": "d15-up-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: the second length",
+      "from": "Cartography · P. Lind",
+      "chrono": 42,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 70
+      },
+      "chain": {
+        "id": "unplanned",
+        "step": 3,
+        "of": 5
+      },
+      "clip": "d15-cl-03",
+      "body": [
+        "Second length: 1 to 38, then 39. It turns down. Third length: the same.",
+        "I marked each turn in chalk. The marks are already there when I arrive."
+      ]
+    },
+    {
+      "id": "d15-up-04",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: the doors",
+      "from": "Cartography · P. Lind",
+      "chrono": 43,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 85
+      },
+      "chain": {
+        "id": "unplanned",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "None of the doors open. Every one is warm. Every one has a plate with no department.",
+        "Behind door 39 on the ninth length, tapping. I did not count it. I wrote it down."
+      ]
+    },
+    {
+      "id": "d15-up-05",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: rope",
+      "from": "Cartography · P. Lind",
+      "chrono": 44,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 100
+      },
+      "chain": {
+        "id": "unplanned",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "I have tied the rope to door 1 of the first length. It goes down as far as I have walked.",
+        "Tomorrow I will walk further. The rope says I already have."
+      ]
+    },
+    {
+      "id": "d15-up-pay",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: the plan, redrawn",
+      "from": "Survey Office · automatic",
+      "chrono": 432,
+      "unlock": {
+        "type": "chain",
+        "chain": "unplanned"
+      },
+      "body": [
+        "The corridor has been added to the plan at Lind's numbers. The plan has run out of paper.",
+        "Sheets ordered: 39. Sheets received: 39. Each shows the same length."
+      ]
+    },
+    {
+      "id": "d15-ch-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 446,
+      "kind": "note",
+      "title": "Chalk: Corridor C",
+      "from": "Unsigned · chalk, in a district corridor",
+      "chrono": 440,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Chalk on the wall of Corridor C, a hand's height above the floor: 39.",
+        "Housekeeping has removed it nine times."
+      ]
+    },
+    {
+      "id": "d15-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 516,
+      "kind": "static",
+      "title": "Static log: below Deck Four",
+      "from": "This terminal · recovered from ▒▒▒",
+      "chrono": 455,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d15-cl-06",
+      "body": [
+        "Recorded below Deck Four, on no band. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 39, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d15-sv-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 606,
+      "kind": "survey",
+      "title": "Survey: Deck Four, depth",
+      "from": "Survey Office · automatic",
+      "chrono": 444,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Depth of the station below Deck Four: greater than the planet's radius.",
+        "The survey has been repeated. It came back from further down."
+      ]
+    },
+    {
+      "id": "d15-to-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 626,
+      "kind": "note",
+      "title": "Engineering note: the tape",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 39,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Lind has borrowed the long tape again. She says it is fine.",
+        "It came back with nothing on it past 39 metres. The numbers are rubbed off."
+      ]
+    },
+    {
+      "id": "d15-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 856,
+      "kind": "census",
+      "title": "Census: the Unplanned",
+      "from": "Automated census",
+      "chrono": 883,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The Unplanned. Residents: not counted. Doors: counted. Total: not a total.",
+        "The census has asked for more doors to be built so it can finish."
+      ]
+    },
+    {
+      "id": "d15-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 936,
+      "kind": "note",
+      "title": "Lost property: one chalk",
+      "from": "Lost property · Long Concourse",
+      "chrono": 885,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One stick of chalk, worn to a thumbnail. Found on the Long Concourse.",
+        "The wear matches 39 numbers written many times."
+      ]
+    },
+    {
+      "id": "d15-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1156,
+      "kind": "roster",
+      "title": "Roster office: transfer down",
+      "from": "Roster office · general",
+      "chrono": 887,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Transfers to the Unplanned this period: 38. Transfers from: 0.",
+        "The roster for the Unplanned has 39 lines. One is blank."
+      ]
+    },
+    {
+      "id": "d15-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1256,
+      "kind": "district",
+      "title": "Housekeeping: the Unplanned",
+      "from": "Automated · Housekeeping",
+      "chrono": 889,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Housekeeping has reached door 39 of the four-hundredth length.",
+        "All doors dusted. Every plate polished. The chalk left as found."
+      ]
+    },
+    {
+      "id": "d15-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2610,
+      "kind": "note",
+      "title": "Terminal note: the plan sheet",
+      "from": "This terminal",
+      "chrono": 891,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Plan sheet 7/C, reprinted at this terminal, shows a corridor below the room.",
+        "The corridor is numbered. This room is door 1."
+      ]
+    },
+    {
+      "id": "d15-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2620,
+      "kind": "static",
+      "title": "Static log: the rope",
+      "from": "This terminal · recovered from the grille",
+      "chrono": 893,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d15-cl-02",
+      "body": [
+        "Through the grille. A rope under strain, then tapping in threes.",
+        "Terminal note: decoded as 3, 9, then 3, 9."
+      ]
+    },
+    {
+      "id": "d15-ci-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2630,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 23",
+      "from": "Long Concourse Circular",
+      "chrono": 895,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The Long Concourse now connects to the Unplanned at its far end.",
+        "The Concourse has always had a far end. It has asked that this be printed."
+      ]
+    },
+    {
+      "id": "d15-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2640,
+      "kind": "security",
+      "title": "Security log: door 39",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 897,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d15-cl-05",
+      "body": [
+        "Door 39, length unknown. Tapping from behind it, 03:12 to 03:14.",
+        "Not investigated. The door is not on the security plan. It is now."
+      ]
+    },
+    {
+      "id": "d15-li-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2650,
+      "kind": "note",
+      "title": "Lind's chalk, again",
+      "from": "Unsigned · chalk, in a district corridor",
+      "chrono": 899,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Chalk outside C-7, in a careful hand: 1.",
+        "Below it, rubbed out and written again: 39."
+      ]
+    },
+    {
+      "id": "d15-sv-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2660,
+      "kind": "survey",
+      "title": "Survey: the turn",
+      "from": "Survey Office · automatic",
+      "chrono": 901,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Each length turns down at door 39. The angle of the turn: 41 degrees.",
+        "The bearing at the bottom of every turn: 041."
+      ]
+    },
+    {
+      "id": "d15-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2670,
+      "kind": "medical",
+      "title": "Personal effects: a tape measure",
+      "from": "Personal effects, Ch. Eng. B. Tolliver",
+      "chrono": -40,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A long tape measure, engineering issue. Signed out before the Severance.",
+        "Signed out again, S+045, by P. Lind. Not returned. Not missed."
+      ]
+    },
+    {
+      "id": "d15-ms-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2680,
+      "kind": "announcement",
+      "title": "Announcement: the corridor",
+      "from": "Office of the Captain (recording)",
+      "chrono": 905,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. There is no corridor below Deck Four.",
+        "Crew are not to number it."
+      ]
+    },
+    {
+      "id": "d15-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2690,
+      "kind": "transmission",
+      "title": "Transmission from further down",
+      "from": "Source unknown · internal band",
+      "chrono": 907,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "FURTHER.",
+        "Terminal note: signal strength rose as it was received. The source is not getting closer."
+      ]
+    },
+    {
+      "id": "d15-sg-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: the gap",
+      "from": "This terminal",
+      "chrono": 909,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 9
+      },
+      "body": [
+        "Nine days without a tribute. The plan sheet gained a length.",
+        "One length for each day."
+      ]
+    },
+    {
+      "id": "d15-lp-02",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Containment: lapsed",
+      "from": "Automated · Containment",
+      "chrono": 323,
+      "unlock": {
+        "type": "condition",
+        "condition": "lapsed"
+      },
+      "clip": "d15-cl-04",
+      "body": [
+        "Containment lapsed. The floor of C-7 feels further from the ceiling.",
+        "Measured. It is not."
+      ]
+    },
+    {
+      "id": "d15-hc-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Terminal note: clean",
+      "from": "This terminal",
+      "chrono": 911,
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 20
+      },
+      "body": [
+        "Hard sequences, solved clean. The operator's answers arrive in chalk-grey on the readout.",
+        "The readout has no grey."
+      ]
+    },
+    {
+      "id": "d15-ri-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Ritual note: descent",
+      "from": "This terminal",
+      "chrono": 913,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 39
+      },
+      "body": [
+        "The ritual, offered thirty-nine times. The terminal's altitude reading fell once for each.",
+        "The room has not moved."
+      ]
+    },
+    {
+      "id": "d15-rc-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "district",
+      "title": "District record: undated",
+      "from": "Cartography · P. Lind",
+      "chrono": 44,
+      "unlock": {
+        "type": "reach",
+        "n": 800
+      },
+      "body": [
+        "Door 39. I have counted the lengths. I have stopped writing the count.",
+        "Something has been counting with me. It is ahead."
+      ]
+    }
+  ]
+}

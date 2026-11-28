@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d13-lg-01",
+      "title": "Medium",
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 25
+      },
+      "body": [
+        "Twenty-five medium sequences. The operator drinks water after each one.",
+        "There is no water supply in this room. The cup is always half full."
+      ]
+    },
+    {
+      "id": "d13-lg-02",
+      "title": "Tide",
+      "unlock": {
+        "type": "tribute",
+        "n": 85
+      },
+      "body": [
+        "Eighty-five. The room's air pressure rises and falls nine times a day.",
+        "The operator has started sitting through the high ones."
+      ]
+    },
+    {
+      "id": "d13-lg-03",
+      "title": "Swift",
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 15
+      },
+      "body": [
+        "Fifteen quick Tributes. The receipts arrived damp.",
+        "Logged. Not dried."
+      ]
+    },
+    {
+      "id": "d13-lg-04",
+      "title": "Nine hundred",
+      "unlock": {
+        "type": "tribute",
+        "n": 900
+      },
+      "body": [
+        "Nine hundred. This terminal's clock has drifted nine seconds a day since it was switched on.",
+        "Every nine days it is exactly right again."
+      ]
+    }
+  ]
+}

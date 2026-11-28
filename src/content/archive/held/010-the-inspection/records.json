@@ -1,0 +1,582 @@
+{
+  "records": [
+    {
+      "id": "d10-in-01",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photograph: sealed door, 02:06",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 300,
+      "unlock": {
+        "type": "tribute",
+        "n": 3
+      },
+      "chain": {
+        "id": "inspection",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Maintenance inspection photo. Sealed room door, from inside. 02:06. A tag and a ruler on the seam.",
+        "The tag reads Room 12. Terminal note: this room is C-7. The seam is continuous."
+      ]
+    },
+    {
+      "id": "d10-in-02",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photograph: keyboard, 02:09",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 301,
+      "unlock": {
+        "type": "tribute",
+        "n": 6
+      },
+      "chain": {
+        "id": "inspection",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Maintenance inspection photo. This terminal's keyboard, with a ruler. 02:09.",
+        "The wear on the keys is measured. The ruler is laid along the zero."
+      ]
+    },
+    {
+      "id": "d10-in-03",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photograph: hatch handle, 03:42",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 302,
+      "unlock": {
+        "type": "tribute",
+        "n": 9
+      },
+      "chain": {
+        "id": "inspection",
+        "step": 3,
+        "of": 5
+      },
+      "clip": "d10-cl-04",
+      "body": [
+        "Maintenance inspection photo. Hatch 12, 03:42. Flash on the handle. Condensation in beads.",
+        "Terminal note: the handle photographed is on the corridor side. The beads are on the inside of it."
+      ]
+    },
+    {
+      "id": "d10-in-04",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photograph: bulkhead, 04:11",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 303,
+      "unlock": {
+        "type": "tribute",
+        "n": 12
+      },
+      "chain": {
+        "id": "inspection",
+        "step": 4,
+        "of": 5
+      },
+      "clip": "d10-cl-02",
+      "body": [
+        "Maintenance inspection photo. Bulkhead 7, 04:11. Scuffs on the floor, leading to the wall.",
+        "The wall is solid. The scuffs do not turn."
+      ]
+    },
+    {
+      "id": "d10-in-05",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photograph: vent, 05:22",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 304,
+      "unlock": {
+        "type": "tribute",
+        "n": 15
+      },
+      "chain": {
+        "id": "inspection",
+        "step": 5,
+        "of": 5
+      },
+      "clip": "d10-cl-03",
+      "body": [
+        "Maintenance inspection photo. Vent 03, 05:22. The grille is bent outward. The ruler gives the bend.",
+        "Vent 03 is not on the plan of this room. It is in the photograph of it."
+      ]
+    },
+    {
+      "id": "d10-in-pay",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photograph: relay bay, 05:39",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 305,
+      "unlock": {
+        "type": "chain",
+        "chain": "inspection"
+      },
+      "clip": "d10-cl-01",
+      "body": [
+        "Maintenance inspection photo. Relay bay, 05:39. A cable laid in a spiral. Tags: RB-3, PWR-07, C-447B.",
+        "Inspector: not recorded. The inspection is logged as ongoing."
+      ]
+    },
+    {
+      "id": "d10-cs-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Security still: Camera 04, 02:14",
+      "from": "Automated · Security (still)",
+      "chrono": 306,
+      "unlock": {
+        "type": "reach",
+        "n": 4
+      },
+      "body": [
+        "Security still, Cam 04, 02:14:08. The door of this room, from the empty corridor. A port at the end shows the planet.",
+        "Terminal note: Camera 04 is Corridor C. Plan 7/C shows no port there."
+      ]
+    },
+    {
+      "id": "d10-cs-02",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "schematic",
+      "title": "Scanned plan: Room 12",
+      "from": "Recovered · scanned document",
+      "chrono": 307,
+      "unlock": {
+        "type": "reach",
+        "n": 8
+      },
+      "body": [
+        "Scanned floor plan, Room 12, 02:21. A stamp. One room blacked out. In pencil: \"Wing B, reverse.\"",
+        "Terminal note: reversed, the blacked-out room is at the position of this terminal."
+      ]
+    },
+    {
+      "id": "d10-cs-03",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Security still: Camera 02, 03:41",
+      "from": "Automated · Security (still)",
+      "chrono": 308,
+      "unlock": {
+        "type": "reach",
+        "n": 12
+      },
+      "clip": "d10-cl-05",
+      "body": [
+        "Security still, Cam 02, 03:41:12. An empty desk. An enamel cup, steaming. A ring on the desk where it was lifted and put back.",
+        "The chair is pushed in."
+      ]
+    },
+    {
+      "id": "d10-cs-04",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Security still: Camera 09, 04:07",
+      "from": "Automated · Security (still)",
+      "chrono": 309,
+      "unlock": {
+        "type": "reach",
+        "n": 16
+      },
+      "body": [
+        "Security still, Cam 09, 04:07:33. An empty corridor. A caged lamp, mid-swing.",
+        "Air movement at Cam 09 at 04:07: none recorded."
+      ]
+    },
+    {
+      "id": "d10-cs-05",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Security still: Camera 03, 05:18",
+      "from": "Automated · Security (still)",
+      "chrono": 310,
+      "unlock": {
+        "type": "reach",
+        "n": 20
+      },
+      "body": [
+        "Security still, Cam 03, 05:18:44. An empty chair facing a blank screen.",
+        "The screen is off. Its reflection is brighter than the room."
+      ]
+    },
+    {
+      "id": "d10-cs-06",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "roster",
+      "title": "Scanned roster: mess hall, shift 6",
+      "from": "Recovered · scanned document",
+      "chrono": 311,
+      "unlock": {
+        "type": "reach",
+        "n": 24
+      },
+      "body": [
+        "Mess hall roster, shift 6, 05:51. Letterhead: Orbital Facility 4. A date stamp in a reckoning the station does not use.",
+        "Row 007 is crossed out and marked Out. Communications is marked Out. In the margin: \"L. off shift.\""
+      ]
+    },
+    {
+      "id": "d10-vp-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "survey",
+      "title": "Survey frame: room viewport 01",
+      "from": "Survey Office · automatic",
+      "chrono": 312,
+      "unlock": {
+        "type": "reach",
+        "n": 27
+      },
+      "body": [
+        "Survey frame, room viewport 01, 08:33:52. Orrin through the window of this room. Dust on the frame.",
+        "Terminal note: this room's window is not on the survey. The frame is."
+      ]
+    },
+    {
+      "id": "d10-or-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 121,
+      "kind": "survey",
+      "title": "Survey frames 088 and 089",
+      "from": "Survey Office · automatic",
+      "chrono": 70,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Survey frames 088 and 089, Orrin, one minute apart. The cracks are the same. The light is the same.",
+        "Frame 089 has one point of light off the planet's edge. Frame 088 does not. No star is catalogued there."
+      ]
+    },
+    {
+      "id": "d10-or-02",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "note",
+      "title": "Terminal note: the window and the frames",
+      "from": "This terminal",
+      "chrono": 73,
+      "unlock": {
+        "type": "tribute",
+        "n": 25
+      },
+      "body": [
+        "The window of this room shows a faint light in Orrin's cracks. Survey frames 088 and 089 show none.",
+        "The frames are older. The window is now."
+      ]
+    },
+    {
+      "id": "d10-cr-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 181,
+      "kind": "photograph",
+      "title": "Recovered image: maintenance passage",
+      "from": "Recovered · corrupted image",
+      "chrono": 72,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Corrupted image, recovered 08:41:16. A maintenance passage. A doorway, dark. One scanline split.",
+        "Recovery is logged as complete. The doorway did not recover."
+      ]
+    },
+    {
+      "id": "d10-ph-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Personal photo: crew room, the back",
+      "from": "Personal effects · unsigned",
+      "chrono": 15,
+      "unlock": {
+        "type": "tribute",
+        "n": 14
+      },
+      "body": [
+        "Personal photo, crew room. Nine people. On the back, eight names in eight hands.",
+        "The ninth line is in the same hand as the first. It is blank."
+      ]
+    },
+    {
+      "id": "d10-ph-02",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Personal photo: the crease",
+      "from": "Personal effects · unsigned",
+      "chrono": 16,
+      "unlock": {
+        "type": "tribute",
+        "n": 22
+      },
+      "body": [
+        "A crease in the lower right corner of the crew photograph. It is in the same place on every print.",
+        "The prints were not made from each other."
+      ]
+    },
+    {
+      "id": "d10-ph-03",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Personal photo: filed again",
+      "from": "Archive · personal effects",
+      "chrono": 17,
+      "unlock": {
+        "type": "tribute",
+        "n": 30
+      },
+      "body": [
+        "The crew photograph, filed again. Faces counted: fewer than when it was filed.",
+        "Filing has been suspended until it stops."
+      ]
+    },
+    {
+      "id": "d10-cn-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 441,
+      "kind": "security",
+      "title": "Security still: Camera 06, the canteen",
+      "from": "Automated · Security (still)",
+      "chrono": 454,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Security still, Cam 06, 06:10:02. A canteen set for hundreds. Trays stacked. Every chair square to its table.",
+        "One chair back has two scratches. It is the only chair turned out."
+      ]
+    },
+    {
+      "id": "d10-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 511,
+      "kind": "static",
+      "title": "Static log: the inspection band",
+      "from": "This terminal · recovered from ▒▒▒",
+      "chrono": 450,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d10-cl-06",
+      "body": [
+        "Recorded on the band the inspection photographs were filed on. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 0, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d10-la-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 601,
+      "kind": "photograph",
+      "title": "Inspection photograph: laundry rack 2",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 458,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Maintenance inspection photo. Laundry rack 2, 06:22. Tag LR-2-17. One wire hanger, bent, on an empty rail.",
+        "Laundry rack 2 holds 1,904 hangers when full. Count on the day: 1."
+      ]
+    },
+    {
+      "id": "d10-tr-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 621,
+      "kind": "security",
+      "title": "Security still: Camera 11, the tray",
+      "from": "Automated · Security (still)",
+      "chrono": 460,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Security still, Cam 11, 06:38:09. A meal tray outside a sealed cabin door. Untouched. A drip from the cup.",
+        "The cabin has no occupant on the census. The tray is collected and replaced each shift."
+      ]
+    },
+    {
+      "id": "d10-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Scanned circular: District Circular 14",
+      "from": "Recovered · scanned document",
+      "chrono": 462,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 45
+      },
+      "body": [
+        "District Circular 14, 06:54. \"District Life on Schedule.\" Supplies secure. Facilities in good order. \"Stable, Served, Together.\"",
+        "In the margin, in pencil: \"post to B-3.\" A coffee ring over the corner. The masthead names the station."
+      ]
+    },
+    {
+      "id": "d10-dr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "photograph",
+      "title": "Scanned drawing: a ship",
+      "from": "Recovered · schoolroom drawing",
+      "chrono": 463,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 45
+      },
+      "body": [
+        "Recovered schoolroom drawing, 07:06. A ship in crayon, three funnels, a row of lit windows. Archive stamp: School District No. 12.",
+        "The ship runs off both edges of the paper. The windows continue on the back."
+      ]
+    },
+    {
+      "id": "d10-dp-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "schematic",
+      "title": "Scanned plan: district plan, revision 6",
+      "from": "Recovered · scanned document",
+      "chrono": 464,
+      "unlock": {
+        "type": "mastery",
+        "metric": "conduit-clean",
+        "n": 25
+      },
+      "body": [
+        "Structural Office district plan, 1:400, revision 6, 07:24. Habitation blocks A to C. At the centre: Sealed Void V-3. \"Do not penetrate.\"",
+        "A note in the margin, initialled R.M.: \"V-3 remains sealed. No change.\" The void is the size of a habitation block."
+      ]
+    },
+    {
+      "id": "d10-mr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "photograph",
+      "title": "Inspection photograph: washroom 6",
+      "from": "Maintenance · inspection photograph",
+      "chrono": 465,
+      "unlock": {
+        "type": "tribute",
+        "n": 60
+      },
+      "body": [
+        "Maintenance inspection photo. Washroom 6, 08:02. Tag W6-4173. The mirror painted over, flaking at one edge.",
+        "Inspection note: painted from the front."
+      ]
+    },
+    {
+      "id": "d10-cc-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 851,
+      "kind": "security",
+      "title": "Security stills: Camera 04, two frames",
+      "from": "Automated · Security (still)",
+      "chrono": 953,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Camera 04, Corridor C. Frames at 01:12:08 and 04:47:19. Between them one further door has shut.",
+        "Corridor C has two hatches. The frames show more doors than that."
+      ]
+    },
+    {
+      "id": "d10-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 931,
+      "kind": "note",
+      "title": "Terminal note: one night",
+      "from": "This terminal",
+      "chrono": 955,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Twenty-nine recovered images. Their burned-in times fall between 02:06 and 08:41, in one night.",
+        "The night is not dated. This terminal has no record of a night that long."
+      ]
+    },
+    {
+      "id": "d10-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1151,
+      "kind": "roster",
+      "title": "Roster office: row 007",
+      "from": "Roster office · general",
+      "chrono": 957,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Mess hall roster, shift 6, row 007: crossed out, marked Out. The row's register entry is 640.",
+        "Status on the register: relocated, voluntary. Status on the roster: Out. Both are filed."
+      ]
+    },
+    {
+      "id": "d10-ph-04",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1251,
+      "kind": "photograph",
+      "title": "Personal photo: the last filing",
+      "from": "Archive · personal effects",
+      "chrono": 959,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The crew photograph, last filing. Faces that can be read: fewer. The crease in the corner: the same.",
+        "The ninth figure is no clearer. It is the only one that has not faded."
+      ]
+    },
+    {
+      "id": "d10-ms-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2110,
+      "kind": "announcement",
+      "title": "Announcement: photography",
+      "from": "Office of the Captain (recording)",
+      "chrono": 961,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. Photography in Section C is suspended.",
+        "The inspection will continue without it."
+      ]
+    }
+  ]
+}

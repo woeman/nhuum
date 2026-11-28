@@ -1,0 +1,519 @@
+{
+  "records": [
+    {
+      "id": "d13-tt-01",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Tide table, Inner Ocean",
+      "from": "Automated · Tide gauge",
+      "chrono": 812,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 40
+      },
+      "chain": {
+        "id": "tide-tables",
+        "step": 1,
+        "of": 5
+      },
+      "clip": "d13-cl-01",
+      "body": [
+        "Tides today: nine. High water every 2 hours 40 minutes, from 00:00.",
+        "Tides yesterday: nine. The times were the same, to the second."
+      ]
+    },
+    {
+      "id": "d13-tt-02",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Tide table: the lights",
+      "from": "Automated · Tide gauge",
+      "chrono": 814,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 60
+      },
+      "chain": {
+        "id": "tide-tables",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Lights on the bottom, counted at low water: 90. At high water: 91.",
+        "The extra light is in the nearest row."
+      ]
+    },
+    {
+      "id": "d13-tt-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Tide table: the gauge",
+      "from": "Automated · Tide gauge",
+      "chrono": 816,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 80
+      },
+      "chain": {
+        "id": "tide-tables",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Depth at the gauge, high water: 41.2 metres. Low water: 41.2 metres.",
+        "The tide is visible at the shore and nowhere on the gauge."
+      ]
+    },
+    {
+      "id": "d13-tt-04",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Tide table: the tenth",
+      "from": "Automated · Tide gauge",
+      "chrono": 818,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 100
+      },
+      "chain": {
+        "id": "tide-tables",
+        "step": 4,
+        "of": 5
+      },
+      "clip": "d13-cl-03",
+      "body": [
+        "A tenth tide was recorded at 03:14. It did not reach the shore.",
+        "It is in the table in pencil."
+      ]
+    },
+    {
+      "id": "d13-tt-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "survey",
+      "title": "Tide table: the far shore",
+      "from": "Automated · Tide gauge",
+      "chrono": 820,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 120
+      },
+      "chain": {
+        "id": "tide-tables",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "Far shore: not reached. Boats sent: 1, S+025. Boats returned: 1, S+▒▒▒.",
+        "The boat came back dry."
+      ]
+    },
+    {
+      "id": "d13-tt-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "survey",
+      "title": "Tide gauge: final reading",
+      "from": "Automated · Tide gauge",
+      "chrono": 822,
+      "unlock": {
+        "type": "chain",
+        "chain": "tide-tables"
+      },
+      "body": [
+        "Final reading of the gauge before it was moved further out.",
+        "Depth: not recorded. The gauge is logged as still reading."
+      ]
+    },
+    {
+      "id": "d13-di-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 444,
+      "kind": "district",
+      "title": "District record: the shore, again",
+      "from": "Cartography · P. Lind",
+      "chrono": 26,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "We went back to the shore with a longer rope. It reached the same distance as the short one.",
+        "The water was warmer. Nobody said so out loud."
+      ]
+    },
+    {
+      "id": "d13-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 514,
+      "kind": "static",
+      "title": "Static log: below the agricultural levels",
+      "from": "This terminal · recovered from ▒▒▒",
+      "chrono": 453,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d13-cl-06",
+      "body": [
+        "Recovered from a drainage line, far down. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 1904, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d13-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 604,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 21",
+      "from": "Ninth Residential Circular",
+      "chrono": 430,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents are reminded that swimming in the Inner Ocean is not permitted.",
+        "Nobody has asked to. The notice is a precaution."
+      ]
+    },
+    {
+      "id": "d13-ag-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 624,
+      "kind": "survey",
+      "title": "Agricultural levels: harvest",
+      "from": "Automated · Agriculture",
+      "chrono": 432,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Grey fern harvested this period: 38 trays. Trays eaten: 4,859.",
+        "The ferns grow back in the order they were cut."
+      ]
+    },
+    {
+      "id": "d13-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 854,
+      "kind": "census",
+      "title": "Census: the shore",
+      "from": "Automated census",
+      "chrono": 813,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents at the shore at low water: 4,859. At high water: 4,859.",
+        "They stand where the water was."
+      ]
+    },
+    {
+      "id": "d13-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 934,
+      "kind": "note",
+      "title": "Lost property, Inner Ocean shore: rope",
+      "from": "Lost property · Inner Ocean",
+      "chrono": 815,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One rope, engineering issue, wet for 41.2 metres of its length.",
+        "The rest is dry. Unclaimed."
+      ]
+    },
+    {
+      "id": "d13-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1154,
+      "kind": "roster",
+      "title": "Roster office: shore duty",
+      "from": "Roster office · general",
+      "chrono": 817,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entry 640 is on shore duty at 03:14.",
+        "Shore duty consists of standing. Duty logged as done."
+      ]
+    },
+    {
+      "id": "d13-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1254,
+      "kind": "district",
+      "title": "Housekeeping: cabin 4/112, boots",
+      "from": "Automated · Housekeeping",
+      "chrono": 819,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Cabin 4/112. Boots by the door, wet to the ankle.",
+        "Water analysed: Inner Ocean. Floor: dry."
+      ]
+    },
+    {
+      "id": "d13-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2410,
+      "kind": "note",
+      "title": "Terminal note: humidity",
+      "from": "This terminal",
+      "chrono": 821,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Humidity in this room rose by 9 per cent, nine times today.",
+        "The intervals match the tide table. This room is not near the water."
+      ]
+    },
+    {
+      "id": "d13-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2420,
+      "kind": "static",
+      "title": "Static log: the Inner Ocean",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 823,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d13-cl-02",
+      "body": [
+        "Inner Ocean shore, through a drainage line. Water, then tapping at three of the tides.",
+        "Terminal note: decoded as 9, three times."
+      ]
+    },
+    {
+      "id": "d13-ci-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2430,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 19",
+      "from": "Long Concourse Circular",
+      "chrono": 825,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The Concourse will be closed at high water.",
+        "The Concourse is not near the water. It will be closed anyway."
+      ]
+    },
+    {
+      "id": "d13-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2440,
+      "kind": "security",
+      "title": "Security log: the shore",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 827,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d13-cl-05",
+      "body": [
+        "Shore, 03:14. Lights on the bottom, in rows. Rows counted: 9.",
+        "Not investigated. The bottom is not on the security plan."
+      ]
+    },
+    {
+      "id": "d13-sv-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2450,
+      "kind": "survey",
+      "title": "Survey: the Inner Ocean",
+      "from": "Survey Office · automatic",
+      "chrono": 829,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Inner Ocean. No wind. No current. Nine tides.",
+        "The instrument has been recalibrated to confirm there is no moon to cause them."
+      ]
+    },
+    {
+      "id": "d13-ce-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2460,
+      "kind": "census",
+      "title": "Census: the lights",
+      "from": "Automated census",
+      "chrono": 831,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Lights on the bottom of the Inner Ocean: 4,859. This figure is not a total.",
+        "The deepest row has not been counted. It is being counted from the other side."
+      ]
+    },
+    {
+      "id": "d13-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2470,
+      "kind": "medical",
+      "title": "Personal effects: a sample jar",
+      "from": "Personal effects, Dr. I. Varga",
+      "chrono": 27,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A sample jar labelled 'Inner Ocean, S+025' in Dr Varga's hand. Sealed.",
+        "The water in the jar rises and falls nine times a day."
+      ]
+    },
+    {
+      "id": "d13-cc-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2480,
+      "kind": "survey",
+      "title": "Calibration certificate: tide gauge",
+      "from": "Survey Office · filed before the Severance",
+      "chrono": -120,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Calibration certificate, tide gauge, Inner Ocean. Issued before the Severance.",
+        "The station had no Inner Ocean on its plans then. The gauge passed."
+      ]
+    },
+    {
+      "id": "d13-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2490,
+      "kind": "transmission",
+      "title": "Transmission at high water",
+      "from": "Source unknown · internal band",
+      "chrono": 839,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "THE WATER IS LEVEL.",
+        "Terminal note: received at high water. Received again at low water. The same."
+      ]
+    },
+    {
+      "id": "d13-bh-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Tide gauge: small hours",
+      "from": "Automated · Tide gauge",
+      "chrono": 833,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 60
+      },
+      "clip": "d13-cl-04",
+      "body": [
+        "03:12. Tide: rising. 03:13. Tide: rising.",
+        "03:14. Tide: neither."
+      ]
+    },
+    {
+      "id": "d13-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Plumbing: restored",
+      "from": "Automated · Plumbing",
+      "chrono": 321,
+      "unlock": {
+        "type": "condition",
+        "condition": "recovered"
+      },
+      "body": [
+        "Containment provisionally restored. Water pressure, Section C: normal.",
+        "A drip at the grille in C-7 stopped at the moment of restoration."
+      ]
+    },
+    {
+      "id": "d13-fx-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "survey",
+      "title": "Tide gauge: readout",
+      "from": "Automated · Tide gauge",
+      "chrono": 835,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 160
+      },
+      "body": [
+        "The tide gauge now reads in the other script. The figures are the same.",
+        "The gauge's own label has changed to match."
+      ]
+    },
+    {
+      "id": "d13-ms-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: the shore",
+      "from": "Office of the Captain",
+      "chrono": 26,
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 30
+      },
+      "body": [
+        "Crew who are quick at the Tribute are not to be sent to the shore.",
+        "They come back quicker than they went."
+      ]
+    },
+    {
+      "id": "d13-rc-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "survey",
+      "title": "Tide recorded in Section C",
+      "from": "Automated · Tide gauge",
+      "chrono": 837,
+      "unlock": {
+        "type": "reach",
+        "n": 500
+      },
+      "body": [
+        "Tide recorded in Section C, 03:14. Height: one step.",
+        "Section C is not near the water. The step is dry."
+      ]
+    }
+  ]
+}

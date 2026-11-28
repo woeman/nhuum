@@ -1,0 +1,514 @@
+{
+  "records": [
+    {
+      "id": "d14-ss-01",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Second session: first entry",
+      "from": "This terminal · internal band",
+      "chrono": 841,
+      "unlock": {
+        "type": "tribute",
+        "n": 130
+      },
+      "chain": {
+        "id": "second-session",
+        "step": 1,
+        "of": 5
+      },
+      "clip": "d14-cl-01",
+      "body": [
+        "A second session is open on the internal band. It logs tributes.",
+        "Its first entry is dated before the Severance. Tribute count: 1."
+      ]
+    },
+    {
+      "id": "d14-ss-02",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Second session: the signature",
+      "from": "This terminal · internal band",
+      "chrono": 843,
+      "unlock": {
+        "type": "tribute",
+        "n": 170
+      },
+      "chain": {
+        "id": "second-session",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Each entry in the second session is signed with the name on register entry 640.",
+        "The signature is typed. Nobody types on this band."
+      ]
+    },
+    {
+      "id": "d14-ss-03",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Second session: the count",
+      "from": "This terminal · internal band",
+      "chrono": 845,
+      "unlock": {
+        "type": "tribute",
+        "n": 210
+      },
+      "chain": {
+        "id": "second-session",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "The second session's tribute count matches this terminal's. It is one entry ahead.",
+        "It has been one entry ahead since it was found."
+      ]
+    },
+    {
+      "id": "d14-ss-04",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Second session: the remark",
+      "from": "This terminal · internal band",
+      "chrono": 847,
+      "unlock": {
+        "type": "tribute",
+        "n": 250
+      },
+      "chain": {
+        "id": "second-session",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "One entry carries a remark. Remark: \"Everything is proceeding. They still think I'm answering questions.\"",
+        "This terminal cannot determine who wrote the remark."
+      ]
+    },
+    {
+      "id": "d14-ss-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Second session: closed",
+      "from": "This terminal · internal band",
+      "chrono": 849,
+      "unlock": {
+        "type": "tribute",
+        "n": 290
+      },
+      "chain": {
+        "id": "second-session",
+        "step": 5,
+        "of": 5
+      },
+      "clip": "d14-cl-04",
+      "body": [
+        "The second session closed at 03:14. Its last entry was a tribute.",
+        "This terminal received the same tribute at 03:14."
+      ]
+    },
+    {
+      "id": "d14-ss-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Second session: reopened",
+      "from": "This terminal · internal band",
+      "chrono": 851,
+      "unlock": {
+        "type": "chain",
+        "chain": "second-session"
+      },
+      "body": [
+        "The second session has reopened. Its first entry is dated before the Severance. Tribute count: 1.",
+        "This terminal cannot determine which session is the copy."
+      ]
+    },
+    {
+      "id": "d14-di-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 445,
+      "kind": "district",
+      "title": "District record: two of everything",
+      "from": "Cartography · P. Lind",
+      "chrono": 30,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Ninth Residential. Every cabin has two chairs, two cups, two hooks by the door.",
+        "One of each is used. I could not tell which. Neither could the cabins."
+      ]
+    },
+    {
+      "id": "d14-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 515,
+      "kind": "static",
+      "title": "Static log: the internal band, idle",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 454,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d14-cl-06",
+      "body": [
+        "The internal band, idle. Two knocks, a group, two knocks.",
+        "Terminal note: decoded as 0, 0, 38, 0, 0. Filed with the others like it."
+      ]
+    },
+    {
+      "id": "d14-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 605,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 23",
+      "from": "Ninth Residential Circular",
+      "chrono": 436,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Pairs of residents are reminded that only one of a pair is to queue at the laundry.",
+        "The other will already have been."
+      ]
+    },
+    {
+      "id": "d14-ms-02",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 625,
+      "kind": "announcement",
+      "title": "Announcement: complement",
+      "from": "Office of the Captain (recording)",
+      "chrono": 438,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. Crew complement is thirty-eight.",
+        "It has always been thirty-eight. Some of them were early."
+      ]
+    },
+    {
+      "id": "d14-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 855,
+      "kind": "roster",
+      "title": "Roster office: duplicate entry",
+      "from": "Roster office · general",
+      "chrono": 853,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entry 640 appears twice in the Section C roster. Both lines read present.",
+        "The duplicate has been removed. It is back."
+      ]
+    },
+    {
+      "id": "d14-mt-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 935,
+      "kind": "note",
+      "title": "Meal ticket, second sitting",
+      "from": "Ninth Residential · canteen",
+      "chrono": 855,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Meal ticket. Register entry 640. Name: {callsign}. Second sitting.",
+        "The first sitting's ticket for the same entry was used an hour earlier."
+      ]
+    },
+    {
+      "id": "d14-la-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1155,
+      "kind": "note",
+      "title": "Laundry: two tags",
+      "from": "Ninth Residential · laundry",
+      "chrono": 857,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Two laundry tags issued to cabin 4/112. Same name. Same size.",
+        "One bundle is worn at the left elbow. The other at the right."
+      ]
+    },
+    {
+      "id": "d14-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1255,
+      "kind": "district",
+      "title": "Housekeeping: cabin 4/112, chairs",
+      "from": "Automated · Housekeeping",
+      "chrono": 859,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Cabin 4/112. Both chairs warm. One faces the wall.",
+        "The one facing the wall is warmer."
+      ]
+    },
+    {
+      "id": "d14-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2510,
+      "kind": "note",
+      "title": "Terminal note: input",
+      "from": "This terminal",
+      "chrono": 861,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Keystrokes logged at this terminal, 03:12: 38. The keyboard was cold.",
+        "Logged as input."
+      ]
+    },
+    {
+      "id": "d14-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2520,
+      "kind": "static",
+      "title": "Static log: Corridor C, two sets",
+      "from": "This terminal · recovered from the grille",
+      "chrono": 863,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d14-cl-02",
+      "body": [
+        "Corridor C. Footsteps, two sets, in step. They stop at the door.",
+        "Terminal note: one set walks on. Decoded as 2, then 2."
+      ]
+    },
+    {
+      "id": "d14-fo-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2530,
+      "kind": "note",
+      "title": "Form: change of address",
+      "from": "Roster office · forms",
+      "chrono": 865,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Change of address. From: C-7. To: cabin 4/112, Ninth Residential. Name: {callsign}.",
+        "A second copy of the same form gives the addresses the other way round."
+      ]
+    },
+    {
+      "id": "d14-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2540,
+      "kind": "security",
+      "title": "Security log: hatch, Corridor C",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 867,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d14-cl-05",
+      "body": [
+        "Hatch, Corridor C, 03:14. Opened from both sides at once.",
+        "Logged as one opening."
+      ]
+    },
+    {
+      "id": "d14-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2550,
+      "kind": "census",
+      "title": "Census: occupancy, C-7",
+      "from": "Automated census",
+      "chrono": 869,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "C-7. Occupancy: 1. Occupancy recorded by the second session: 1.",
+        "Combined occupancy: 1."
+      ]
+    },
+    {
+      "id": "d14-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2560,
+      "kind": "medical",
+      "title": "Personal effects: two photographs",
+      "from": "Personal effects, Dr. I. Varga",
+      "chrono": 29,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Two prints of the crew photograph. Nine people in each. Eight names on the back of each.",
+        "On both, the ninth face is a blur. On one, the blur is a little to the left."
+      ]
+    },
+    {
+      "id": "d14-mi-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2570,
+      "kind": "note",
+      "title": "Minute: the mirror",
+      "from": "Office of the Captain",
+      "chrono": 22,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Mirrors are to be removed from Section C. The reason is minuted as ▒▒▒.",
+        "One mirror is retained in C-7 for shaving."
+      ]
+    },
+    {
+      "id": "d14-sh-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2580,
+      "kind": "note",
+      "title": "Stores: shoes",
+      "from": "Stores · Section C",
+      "chrono": 871,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Boots, Section C issue, drawn: 38 pairs. Sizes: all one size.",
+        "One pair is drawn twice a day."
+      ]
+    },
+    {
+      "id": "d14-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2590,
+      "kind": "transmission",
+      "title": "Transmission to the register entry",
+      "from": "Source unknown · internal band",
+      "chrono": 873,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "TO 640. TO 640.",
+        "Terminal note: addressed twice. This terminal cannot determine whether to two holders or to one, twice."
+      ]
+    },
+    {
+      "id": "d14-rp-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: replays",
+      "from": "This terminal",
+      "chrono": 875,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 140
+      },
+      "body": [
+        "This sequence has been offered before. The second session offered it first.",
+        "Logged in both sessions as new."
+      ]
+    },
+    {
+      "id": "d14-un-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Plumbing: two drips",
+      "from": "Automated · Plumbing",
+      "chrono": 322,
+      "unlock": {
+        "type": "condition",
+        "condition": "unstable"
+      },
+      "clip": "d14-cl-03",
+      "body": [
+        "Containment unstable. Drips at the grille in C-7: two, a moment apart.",
+        "The second drip lands where the first did."
+      ]
+    },
+    {
+      "id": "d14-ra-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Ritual note: the same ritual",
+      "from": "This terminal",
+      "chrono": 877,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "same-ritual",
+        "n": 150
+      },
+      "body": [
+        "The same ritual, offered twice in a row. The second time it was already solved.",
+        "Logged as solved by this terminal."
+      ]
+    },
+    {
+      "id": "d14-dl-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Dual reading",
+      "from": "This terminal",
+      "chrono": 879,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 180
+      },
+      "body": [
+        "Both scripts read the same entry: register entry 640, present.",
+        "Each script reads it as the other's."
+      ]
+    },
+    {
+      "id": "d14-rc-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "roster",
+      "title": "Roster office: count reconciled",
+      "from": "Roster office · general",
+      "chrono": 881,
+      "unlock": {
+        "type": "reach",
+        "n": 650
+      },
+      "body": [
+        "Section C roster reconciled. Present: 38. Counted twice: 1.",
+        "The count stands."
+      ]
+    }
+  ]
+}

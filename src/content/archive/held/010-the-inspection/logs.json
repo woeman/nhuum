@@ -1,0 +1,53 @@
+{
+  "logs": [
+    {
+      "id": "d10-lg-01",
+      "title": "Flash",
+      "unlock": {
+        "type": "tribute",
+        "n": 12
+      },
+      "body": [
+        "Twelve. A flash was logged in this room at 02:06. No camera is installed.",
+        "The operator's pupils were not measured."
+      ]
+    },
+    {
+      "id": "d10-lg-02",
+      "title": "Filed",
+      "unlock": {
+        "type": "reach",
+        "n": 30
+      },
+      "body": [
+        "Thirty. Twelve photographs filed on the inspection band tonight.",
+        "Filed in order. Order not chosen."
+      ]
+    },
+    {
+      "id": "d10-lg-03",
+      "title": "Faded",
+      "unlock": {
+        "type": "tribute",
+        "n": 120
+      },
+      "body": [
+        "One hundred and twenty. The archive copy of the crew photograph has lost another face.",
+        "The terminal's copy has not been touched."
+      ]
+    },
+    {
+      "id": "d10-lg-04",
+      "title": "Twenty-nine",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 29
+      },
+      "body": [
+        "Twenty-nine Tributes. Twenty-nine images recovered.",
+        "The terminal is not drawing a connection. It is noting one."
+      ]
+    }
+  ]
+}

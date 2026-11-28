@@ -1,0 +1,68 @@
+{
+  "clips": [
+    {
+      "id": "d14-cl-01",
+      "taps": "1",
+      "lead": 3.5,
+      "transcript": [
+        "Internal band, session open. ▒▒▒",
+        "[carrier]",
+        "[tapping: Spine]"
+      ]
+    },
+    {
+      "id": "d14-cl-02",
+      "taps": "2 2",
+      "lead": 4,
+      "transcript": [
+        "Corridor C, through the grille. ▒▒▒",
+        "[footsteps, two sets]",
+        "[tapping: Twin]",
+        "[tapping: Twin]"
+      ]
+    },
+    {
+      "id": "d14-cl-03",
+      "taps": "2",
+      "lead": 3,
+      "transcript": [
+        "Grille, C-7. ▒▒▒",
+        "[drip]",
+        "[drip]",
+        "[tapping: Twin]"
+      ]
+    },
+    {
+      "id": "d14-cl-04",
+      "taps": "3 1 4",
+      "lead": 2.5,
+      "transcript": [
+        "Internal band, 03:14. ▒▒▒",
+        "[carrier]",
+        "[tapping: Fork, Spine, Seal]"
+      ]
+    },
+    {
+      "id": "d14-cl-05",
+      "taps": "2 0",
+      "lead": 3,
+      "transcript": [
+        "Hatch, Corridor C, 03:14. ▒▒▒",
+        "[hatch]",
+        "[tapping: Twin]",
+        "[knock, from the other side]"
+      ]
+    },
+    {
+      "id": "d14-cl-06",
+      "taps": "0 0 38 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "Source ▒▒▒. The internal band, idle.",
+        "[knock, knock]",
+        "[tapping: Fork, Hourglass]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

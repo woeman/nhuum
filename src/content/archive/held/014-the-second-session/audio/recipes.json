@@ -1,0 +1,60 @@
+{
+  "recipes": {
+    "d14-cl-01": {
+      "bed": [
+        "carrier",
+        "hiss",
+        "hum"
+      ],
+      "surface": "metal",
+      "distance": 0.3
+    },
+    "d14-cl-02": {
+      "bed": [
+        "steps",
+        "hiss",
+        "vent"
+      ],
+      "surface": "metal",
+      "distance": 0.5,
+      "hands": 2
+    },
+    "d14-cl-03": {
+      "bed": [
+        "water",
+        "hiss",
+        "vent"
+      ],
+      "surface": "metal",
+      "distance": 0.4
+    },
+    "d14-cl-04": {
+      "bed": [
+        "carrier",
+        "hiss",
+        "crackle"
+      ],
+      "surface": "metal",
+      "distance": 0.3,
+      "hands": 2
+    },
+    "d14-cl-05": {
+      "bed": [
+        "creak",
+        "hiss",
+        "vent"
+      ],
+      "surface": "metal",
+      "distance": 0.5
+    },
+    "d14-cl-06": {
+      "bed": [
+        "carrier",
+        "hiss",
+        "hum"
+      ],
+      "surface": "wall",
+      "distance": 0.5
+    }
+  }
+}

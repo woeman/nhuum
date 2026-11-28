@@ -1,0 +1,55 @@
+{
+  "logs": [
+    {
+      "id": "d12-lg-01",
+      "title": "Orders",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 75
+      },
+      "body": [
+        "Seventy-five Orders. The operator hums very quietly while filling the last box.",
+        "The grille hums back, a fifth below. Logged as acoustics."
+      ]
+    },
+    {
+      "id": "d12-lg-02",
+      "title": "03:14, again",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 45
+      },
+      "body": [
+        "Forty-five small-hour sessions. At 03:14 the light in this room dims for nine seconds.",
+        "The operator has started waiting for it."
+      ]
+    },
+    {
+      "id": "d12-lg-03",
+      "title": "The list",
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 20
+      },
+      "body": [
+        "Twenty hard answers without error. The upper ranks kept a list of people who could do this.",
+        "The list's blank line now has a mark in it. Not ink."
+      ]
+    },
+    {
+      "id": "d12-lg-04",
+      "title": "Eight hundred",
+      "unlock": {
+        "type": "tribute",
+        "n": 800
+      },
+      "body": [
+        "Eight hundred. This terminal has begun numbering its own pages.",
+        "Page 800 was already numbered."
+      ]
+    }
+  ]
+}

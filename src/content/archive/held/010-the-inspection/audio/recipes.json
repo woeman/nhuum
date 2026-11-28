@@ -1,0 +1,55 @@
+{
+  "recipes": {
+    "d10-cl-01": {
+      "bed": [
+        "hum60",
+        "hiss",
+        "crackle"
+      ],
+      "surface": "metal",
+      "distance": 0.5
+    },
+    "d10-cl-02": {
+      "bed": [
+        "vent",
+        "hiss"
+      ],
+      "surface": "wall",
+      "distance": 0.6
+    },
+    "d10-cl-03": {
+      "bed": [
+        "vent",
+        "hiss",
+        "creak"
+      ],
+      "surface": "metal",
+      "distance": 0.4
+    },
+    "d10-cl-04": {
+      "bed": [
+        "water",
+        "hiss"
+      ],
+      "surface": "metal",
+      "distance": 0.5
+    },
+    "d10-cl-05": {
+      "bed": [
+        "hum",
+        "hiss"
+      ],
+      "surface": "wood",
+      "distance": 0.5
+    },
+    "d10-cl-06": {
+      "bed": [
+        "hiss",
+        "crackle",
+        "hum"
+      ],
+      "surface": "metal",
+      "distance": 0.5
+    }
+  }
+}

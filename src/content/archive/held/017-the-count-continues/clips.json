@@ -1,0 +1,68 @@
+{
+  "clips": [
+    {
+      "id": "d17-cl-01",
+      "taps": "4 1 2",
+      "lead": 3,
+      "transcript": [
+        "Corridor C, outside C-7. ▒▒▒",
+        "[a tape, winding in]",
+        "[tapping: Seal, Spine, Twin]"
+      ]
+    },
+    {
+      "id": "d17-cl-02",
+      "taps": "1 1 1",
+      "lead": 3,
+      "transcript": [
+        "Internal band, after. ▒▒▒",
+        "[carrier]",
+        "[tapping: Spine]",
+        "[tapping: Spine]",
+        "[tapping: Spine]"
+      ]
+    },
+    {
+      "id": "d17-cl-03",
+      "taps": "1",
+      "lead": 4,
+      "transcript": [
+        "C-7, containment restored. ▒▒▒",
+        "[a kettle, not boiling]",
+        "[tapping: Spine]"
+      ]
+    },
+    {
+      "id": "d17-cl-04",
+      "taps": "1 0",
+      "lead": 3.5,
+      "transcript": [
+        "Inside C-7. ▒▒▒",
+        "[a chair set down]",
+        "[tapping: Spine]",
+        "[knock]"
+      ]
+    },
+    {
+      "id": "d17-cl-05",
+      "taps": "3 1 4",
+      "lead": 3,
+      "transcript": [
+        "Corridor C, 03:14. ▒▒▒",
+        "[a lamp, swaying]",
+        "[tapping: Fork, Spine, Seal]"
+      ]
+    },
+    {
+      "id": "d17-cl-06",
+      "taps": "0 0 0 0 0",
+      "lead": 2.5,
+      "transcript": [
+        "Source: the grille, close.",
+        "[knock, knock]",
+        "[knock]",
+        "[knock, knock]"
+      ]
+    }
+  ]
+}

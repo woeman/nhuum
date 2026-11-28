@@ -1,0 +1,36 @@
+{
+  "notices": [
+    {
+      "id": "d11-no-01",
+      "text": "The census thanks everyone for being counted. The census also thanks everyone else."
+    },
+    {
+      "id": "d11-no-02",
+      "text": "Please do not count the census staff. There are none, and they are very busy."
+    },
+    {
+      "id": "d11-no-03",
+      "text": "Numbers above 38 are to be handed in to the roster office for safe keeping."
+    },
+    {
+      "id": "d11-no-04",
+      "text": "The tally board in the galley has run out of fives."
+    },
+    {
+      "id": "d11-no-05",
+      "text": "Recount cancelled. The first count is fine. The second count is also fine. They are not speaking."
+    },
+    {
+      "id": "d11-no-06",
+      "text": "If you have been counted twice, please tell somebody. Please do not tell yourself."
+    },
+    {
+      "id": "d11-no-07",
+      "text": "Census forms are filled in by tap. Forms filled in by hand will be filled in again, by tap."
+    },
+    {
+      "id": "d11-no-08",
+      "text": "The abacus has been readmitted to the counting room after promising to be modest."
+    }
+  ]
+}
