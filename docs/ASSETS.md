@@ -56,6 +56,8 @@ The six originals are kept untouched in `art/originals/` (in the repo, not deplo
 
 **How the art sets the interface.** The paintings are weathered stone and fog lit by small amber lamps, with red only around the Constant. The interface follows: graphite stone panels with bronze hairlines and amber corner marks; amber for everything you can press (primary buttons, links, tabs, selections, progress); crimson kept for instability, conflicts and the Conduit's path; cold cyan only for the puzzle cursor. Headings carry a faint lamp glow. Scenes fade in over 1.8 s and drift very slowly (a 70 s push-in), the lower part of every screen sinks into shadow so text stays legible, and the canvas layers (fog, rings, tendrils, static) still move over them. The procedural sky and colour layers step back wherever a painting is showing. With reduced motion the scenes and emblem are still; Minimal atmosphere dims them.
 
+**The planet.** Below the paintings, every screen now looks down on a rendered planet with glowing rifts and the Severance rising on its horizon (`src/fx/planet.ts`, no image file). Each painting fades out over the lower third of the screen to reveal it. A painted version could replace it later through a new `planet-bg` slot.
+
 **Readability.** No art sits behind a puzzle board, which stays an opaque panel. Behind the play screen the scene is at 22%, under the board, keypad and tools.
 
 ## Status

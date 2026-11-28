@@ -450,3 +450,10 @@ body::after { opacity: 0.4; }
 
 /* The terminal opens on a window: the eclipse over the city, unobstructed. */
 .terminal__window { height: clamp(90px, 17vh, 170px); pointer-events: none; }
+
+/* The planet below the station: rendered small and blown up, so it is hazy. */
+.planet { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; pointer-events: none; display: block; opacity: 0.95; transition: opacity 1.5s ease; }
+html[data-route='play'] .planet { opacity: 0.55; }
+/* Paintings dissolve toward the bottom of the screen, where the planet takes over. */
+.scene__img { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.35) 58%, transparent 74%); mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.35) 58%, transparent 74%); }
+.scene::after { background: linear-gradient(180deg, rgba(6, 5, 5, 0.1) 0%, rgba(6, 5, 5, 0.3) 40%, rgba(6, 5, 5, 0.12) 62%, rgba(6, 5, 5, 0.25) 100%); }

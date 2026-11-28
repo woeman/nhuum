@@ -2,9 +2,10 @@
 //
 // Layers, back to front: a deep-sky photograph painted once at startup
 // (sky.ts: Milky Way, real star colours, narrowband nebulae, galaxies) and
-// turned slowly by CSS; on this canvas, loud kaleidoscopic colour rendered tiny
+// turned slowly by CSS; the planet below the station (planet.ts) on its own
+// canvas; the painted scene for the screen; on this canvas, loud kaleidoscopic colour rendered tiny
 // and blown up so it is only ever fog; a grey veil drifting over it; drifting
-// emission gas; a distant solar system; a low red core behind the Constant;
+// emission gas; a low red core behind the Constant;
 // the Constant itself, broken rings turning against each other; black
 // tendrils from the screen edges; dust; static; a breathing vignette; and
 // warning light while containment is unstable. Every so often (never during a
@@ -18,19 +19,12 @@
 // manifest says it has arrived.
 
 import { artImage } from '../assets/manifest.ts';
+import { Planet } from './planet.ts';
 import { renderSky } from './sky.ts';
 
 /** Resolution of the psychedelic layer: tiny on purpose, it is drawn many times larger. */
 const PSY = 72;
 
-const PLANETS: { r: number; size: number; c: [number, number, number]; phase: number; ring?: boolean }[] = [
-  { r: 0.22, size: 0.006, c: [190, 175, 160], phase: 0.4 },
-  { r: 0.34, size: 0.009, c: [210, 180, 140], phase: 2.1 },
-  { r: 0.48, size: 0.01, c: [150, 160, 175], phase: 4.0 },
-  { r: 0.64, size: 0.008, c: [190, 130, 100], phase: 1.2 },
-  { r: 0.86, size: 0.019, c: [205, 180, 145], phase: 5.3, ring: true },
-  { r: 1.1, size: 0.014, c: [150, 165, 165], phase: 3.1 },
-];
 
 function hsv(h: number, s: number, v: number): [number, number, number] {
   const i = Math.floor(h * 6);
@@ -88,6 +82,8 @@ export class Atmosphere {
   private attention = { level: 0, target: 0, nextAt: 12 + Math.random() * 10 };
   private figure = { level: 0, x: 0.1, nextAt: 60 + Math.random() * 60, side: 0 };
   private scene: HTMLElement;
+  private planet!: Planet;
+  private planetAt = -1;
   private sceneId = '';
   /** 0..1: how much a painted scene covers the sky, so the far layers can step back. */
   private cover = 0;
@@ -133,7 +129,13 @@ export class Atmosphere {
     this.scene = document.createElement('div');
     this.scene.className = 'scene';
     this.scene.setAttribute('aria-hidden', 'true');
-    host.prepend(this.scene); // under the canvas, over the sky
+    host.prepend(this.scene); // under the canvas, over the planet
+    this.planet = new Planet();
+    host.prepend(this.planet.canvas); // over the sky
+    setTimeout(() => {
+      this.planet.build();
+      this.drawPlanet();
+    }, 60);
     window.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => (document.hidden ? this.stop() : this.start()));
     const look = (e: PointerEvent) => {
@@ -170,6 +172,8 @@ export class Atmosphere {
   }
 
   private resize() {
+    this.planet?.resize();
+    if (this.planet) this.drawPlanet();
     const w = Math.max(1, Math.round(window.innerWidth * this.scale));
     const h = Math.max(1, Math.round(window.innerHeight * this.scale));
     this.canvas.width = w;
@@ -226,6 +230,8 @@ export class Atmosphere {
 
     // The sky is its own canvas underneath; this one starts clear each frame.
     ctx.clearRect(0, 0, W, H);
+    // The planet turns so slowly that a few redraws a second are plenty.
+    if (!dt || t - this.planetAt > 1) this.drawPlanet();
     if (k <= 0) return;
     // During a puzzle the world is still there, but quieter.
     const kq = k * (s.focus ? 0.55 : 1);
@@ -238,7 +244,6 @@ export class Atmosphere {
     this.drawPsyche(W, H, t, far, s.stage, s.severity);
     this.drawFog(W, H, t, k);
     this.drawNebula(W, H, t, far, s.severity, s.stage);
-    this.drawSolarSystem(W, H, t, kq * (1 - this.cover * 0.75));
 
     // Attention events: the rings align and something looks out.
     if (!s.reducedMotion && dt) {
@@ -343,7 +348,7 @@ export class Atmosphere {
     // Static.
     const staticAmt = (0.05 + s.severity * 0.22 + (s.lapsed ? 0.06 : 0) + att * 0.05) * k;
     if (dt || s.reducedMotion) {
-      this.refreshNoise(0.5);
+      if (!dt || (this.noiseTick = (this.noiseTick + 1) % 3) === 0) this.refreshNoise(0.5);
       ctx.globalAlpha = staticAmt * 0.35;
       ctx.globalCompositeOperation = 'lighter';
       const pat = ctx.createPattern(this.noise, 'repeat');
@@ -450,6 +455,16 @@ export class Atmosphere {
   private drawPsyche(W: number, H: number, t: number, k: number, stage: number, severity: number) {
     const img = this.psyImg;
     if (!img) return;
+    // It changes slowly: recompute the pattern about eight times a second, but draw it every frame.
+    if (t - this.psyAt >= 0.12 || this.psyAt < 0) this.renderPsyche(img, t);
+    this.blitPsyche(W, H, t, k, stage, severity);
+  }
+
+  private psyAt = -1;
+  private noiseTick = 0;
+
+  private renderPsyche(img: ImageData, t: number) {
+    this.psyAt = t;
     const d = img.data;
     const seg = 6;
     for (let y = 0; y < PSY; y++) {
@@ -486,6 +501,9 @@ export class Atmosphere {
     mid.drawImage(this.psy, -1.5, -0.5, PSY * 2, PSY * 2);
     mid.globalCompositeOperation = 'source-over';
     mid.globalAlpha = 1;
+  }
+
+  private blitPsyche(W: number, H: number, t: number, k: number, stage: number, severity: number) {
     const ctx = this.ctx;
     const D = Math.max(W, H) * 1.55;
     ctx.save();
@@ -514,56 +532,10 @@ export class Atmosphere {
     ctx.restore();
   }
 
-  /** A distant star with its planets, seen at an angle, turning far too slowly to notice. */
-  private drawSolarSystem(W: number, H: number, t: number, k: number) {
-    const ctx = this.ctx;
-    const m = Math.min(W, H);
-    const sx = W * 0.28 + this.sway.x * W * 0.01;
-    const sy = H * 0.7 + this.sway.y * H * 0.01;
-    const Rm = m * 0.5;
-    const tilt = 0.3;
-    const plane = -0.32;
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(plane);
-    const sun = ctx.createRadialGradient(0, 0, 0, 0, 0, Rm * 0.16);
-    sun.addColorStop(0, `rgba(255, 250, 230, ${0.95 * k})`);
-    sun.addColorStop(0.12, `rgba(255, 200, 120, ${0.75 * k})`);
-    sun.addColorStop(0.4, `rgba(255, 120, 60, ${0.22 * k})`);
-    sun.addColorStop(1, 'rgba(255, 90, 40, 0)');
-    ctx.fillStyle = sun;
-    ctx.fillRect(-Rm * 0.16, -Rm * 0.16, Rm * 0.32, Rm * 0.32);
-    ctx.lineWidth = Math.max(0.6, this.scale);
-    for (const p of PLANETS) {
-      const rr = p.r * Rm;
-      ctx.strokeStyle = `rgba(220, 200, 170, ${0.1 * k})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rr, rr * tilt, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      const ang = p.phase + t * 0.05 / p.r ** 1.5;
-      const px = Math.cos(ang) * rr;
-      const py = Math.sin(ang) * rr * tilt;
-      const ps = Math.max(1, p.size * m);
-      // Lit from the star.
-      const lx = -Math.cos(ang) * ps * 0.5;
-      const ly = -Math.sin(ang) * ps * 0.5 * tilt;
-      const body = ctx.createRadialGradient(px + lx, py + ly, ps * 0.1, px, py, ps);
-      body.addColorStop(0, `rgba(${p.c[0]}, ${p.c[1]}, ${p.c[2]}, ${0.95 * k})`);
-      body.addColorStop(1, `rgba(${p.c[0] * 0.15}, ${p.c[1] * 0.15}, ${p.c[2] * 0.2}, ${0.9 * k})`);
-      ctx.fillStyle = body;
-      ctx.beginPath();
-      ctx.arc(px, py, ps, 0, Math.PI * 2);
-      ctx.fill();
-      if (p.ring) {
-        ctx.strokeStyle = `rgba(230, 210, 170, ${0.55 * k})`;
-        ctx.lineWidth = Math.max(0.6, ps * 0.22);
-        ctx.beginPath();
-        ctx.ellipse(px, py, ps * 2.1, ps * 0.55, -0.25, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.lineWidth = Math.max(0.6, this.scale);
-      }
-    }
-    ctx.restore();
+  private drawPlanet() {
+    this.planetAt = this.t;
+    const s = this.state;
+    this.planet.draw(this.t + 600, { stage: s.stage, severity: s.severity, k: s.intensity <= 0 ? 0.5 : 1 });
   }
 
   /** Each cloud is drawn twice, drifting against itself, so its shapes keep re-forming. */
