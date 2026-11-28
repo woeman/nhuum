@@ -460,7 +460,7 @@ html[data-route='play'] .planet { opacity: 0.55; }
 
 /* The station window is the whole view on the Terminal: no planet beneath it,
    the console in the foreground stays, and only the very bottom darkens. */
-html[data-scene='window-bg'] .scene__img { -webkit-mask-image: none; mask-image: none; }
-html[data-scene='window-bg'] .planet { opacity: 0; }
-html[data-scene='window-bg'] .scene::after { background: linear-gradient(180deg, rgba(6, 5, 5, 0.05) 0%, rgba(6, 5, 5, 0.2) 45%, rgba(6, 5, 5, 0.45) 80%, rgba(6, 5, 5, 0.7) 100%); }
+html[data-scene='window-bg'] .scene__img, html[data-scene='violet-window-bg'] .scene__img { -webkit-mask-image: none; mask-image: none; }
+html[data-scene='window-bg'] .planet, html[data-scene='violet-window-bg'] .planet { opacity: 0; }
+html[data-scene='window-bg'] .scene::after, html[data-scene='violet-window-bg'] .scene::after { background: linear-gradient(180deg, rgba(6, 5, 5, 0.05) 0%, rgba(6, 5, 5, 0.2) 45%, rgba(6, 5, 5, 0.45) 80%, rgba(6, 5, 5, 0.7) 100%); }
 .scene__live { object-fit: initial; }

@@ -233,7 +233,7 @@ export class Atmosphere {
     // The sky is its own canvas underneath; this one starts clear each frame.
     ctx.clearRect(0, 0, W, H);
     // The planet turns so slowly that a few redraws a second are plenty.
-    if (!dt || t - this.planetAt > 1) this.drawPlanet();
+    if ((!dt || t - this.planetAt > 1) && this.cover < 0.9) this.drawPlanet();
     // The painting breathes (lamps, rifts, smoke, consoles). Quiet during a puzzle.
     if (this.live && (!s.focus || !dt)) this.live.draw(t, k, s.reducedMotion);
     if (k <= 0) return;
@@ -245,9 +245,12 @@ export class Atmosphere {
     }
     // Far back: loud colour, then fog over it, then drifting emission gas.
     const far = kq * (1 - this.cover * 0.55);
-    this.drawPsyche(W, H, t, far, s.stage, s.severity);
-    this.drawFog(W, H, t, k);
-    this.drawNebula(W, H, t, far, s.severity, s.stage);
+    // A painting that fills the whole view hides the far layers: skip them.
+    if (this.cover < 0.9) {
+      this.drawPsyche(W, H, t, far, s.stage, s.severity);
+      this.drawFog(W, H, t, k);
+      this.drawNebula(W, H, t, far, s.severity, s.stage);
+    }
 
     // Attention events: the rings align and something looks out.
     if (!s.reducedMotion && dt) {
@@ -413,7 +416,9 @@ export class Atmosphere {
     }
     this.live = null;
     if (!id) return;
-    const img = artImage(id, 'scene__img', '100vw');
+    // Scenes are cropped to cover the screen, so a wide painting needs its width at the screen's height.
+    const wide = (artById(id)?.widths ?? []).some((w) => w > 1100);
+    const img = artImage(id, 'scene__img', wide ? 'max(100vw, 178vh)' : 'max(100vw, 67vh)');
     if (!img) {
       this.cover = 0;
       return;

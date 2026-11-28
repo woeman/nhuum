@@ -25,12 +25,13 @@ for src, name in SCENES.items():
         im.resize((w, h), Image.LANCZOS).save(f'public/art/{name}-{w}.webp', quality=80, method=6)
 
 # Landscape art: limited by its height, so it ships at full width for tall phones.
-LANDSCAPE = {'07_station_window': 'station-window'}
+LANDSCAPE = {'07_station_window': 'station-window', '08_station_window_violet': 'violet-window'}
 for src, name in LANDSCAPE.items():
     im = Image.open(f'{SRC}/{src}.png').convert('RGB')
     for w in (960, im.width):
         h = round(im.height * w / im.width)
-        im.resize((w, h), Image.LANCZOS).save(f'public/art/{name}-{w if w != im.width else 1672}.webp', quality=80, method=6)
+        # Dark scenes band easily, so these keep a higher quality.
+        im.resize((w, h), Image.LANCZOS).save(f'public/art/{name}-{w if w != im.width else 1672}.webp', quality=90, method=6)
 
 icon = Image.open(f'{SRC}/02_app_icon.png').convert('RGB')
 for size, name in [(192, 'icon-192.png'), (512, 'icon-512.png'), (180, 'apple-touch-icon.png'), (32, 'favicon-32.png'), (64, 'favicon-64.png')]:
