@@ -16,6 +16,16 @@ import { openSheet, toast } from '../ui/sheet.ts';
 import { firstRite } from '../ui/first-rite.ts';
 import { recordSheet } from './archive.ts';
 
+/** Results lines shown this session, newest last, so a run of solves does not repeat. */
+const RECENT_LINES: string[] = [];
+
+function nextLine(key: string, movement: number, condition: Parameters<typeof solveLine>[2]): string {
+  const line = solveLine(key, movement, condition, RECENT_LINES);
+  RECENT_LINES.push(line);
+  if (RECENT_LINES.length > 8) RECENT_LINES.shift();
+  return line;
+}
+
 const newId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `s${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`);
 
 const ALLOCATION_TEXT: Record<CompletionResult['allocation'], string> = {
@@ -255,7 +265,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
     banner ?? '',
     h('p', { class: 'complete__head' }, res.allocation === 'practice' ? 'Sequence verified.' : 'Transmission accepted.'),
     // The line varies with Movement and covenant state, fixed per puzzle key (src/content/solve-lines.json).
-    h('p', { class: 'complete__sub' }, res.allocation === 'practice' ? 'The Constant has seen this one before.' : solveLine(r.key, app.progress.movement, app.covenant.condition)),
+    h('p', { class: 'complete__sub' }, res.allocation === 'practice' ? 'The Constant has seen this one before.' : nextLine(r.key, app.progress.movement, app.covenant.condition)),
   );
   const stats = h('dl', { class: 'stats' });
   const stat = (k: string, v: string) => stats.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
@@ -264,7 +274,8 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   stat('Clearance', res.allocation === 'practice' ? String(app.progress.clearance) : `${res.before.clearance} → ${app.progress.clearance}`);
   if (app.covenant.plan && (app.covenant.plan.kind === 'daily' || app.covenant.plan.kind === 'weekly')) stat('Streak', String(app.covenant.streak));
   const bound = app.covenant.plan?.kind === 'daily' || app.covenant.plan?.kind === 'weekly';
-  const allocText = res.allocation === 'extra' && !bound ? 'Tribute received. It counts toward clearance; make a covenant any time to keep a streak.' : ALLOCATION_TEXT[res.allocation];
+  // The covenant explainer only for the first few tributes; after that, a nod.
+  const allocText = res.allocation === 'extra' && !bound ? (res.before.clearance < 3 ? 'Tribute received. It counts toward clearance; make a covenant any time to keep a streak.' : 'Tribute received. Counted toward clearance.') : ALLOCATION_TEXT[res.allocation];
   body.append(stats, h('p', { class: 'complete__alloc' }, allocText));
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
   if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach: ${app.progress.stageName}.`));

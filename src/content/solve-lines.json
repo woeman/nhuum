@@ -8,7 +8,15 @@
       "Cabin pressure nominal. The kettle has stopped ticking.",
       "Filed under routine. Initialled by nobody.",
       "Line quiet. Lamp 3 steady.",
-      "Accepted at the terminal. The room is the same size as before."
+      "Accepted at the terminal. The room is the same size as before.",
+      "Received. The door did not move. This is the correct result.",
+      "Counted. The terminal has nothing further to add.",
+      "Accepted. Please do not knock back.",
+      "Logged at 00:00 and again at 00:00.",
+      "Received. The tapping skipped a beat, politely.",
+      "Filed. A light came on somewhere and decided against it.",
+      "Accepted. Your chair has been noted as occupied.",
+      "Received. The grille exhaled. Air quality unchanged."
     ],
     "2": [
       "Received. Someone down the corridor stopped tapping.",
@@ -17,7 +25,15 @@
       "Filed. A second copy was requested from Room 7.",
       "Hull noise down. Tolliver would have wanted a form for that.",
       "Quiet on the band. Whoever was counting has lost their place.",
-      "Received. The roster has not been told."
+      "Received. The roster has not been told.",
+      "Received. Channel nine went quiet to listen.",
+      "Logged. Kessler's camera turned toward the door, then away.",
+      "Filed in the drawer Oyelaran never opens.",
+      "Accepted. Varga has prescribed more of the same.",
+      "Received. The captain's chair has been dusted. Again.",
+      "Logged. Somebody signed for it in a hand nobody owns.",
+      "Received. Hart's call sign was heard. Hart was not.",
+      "Filed. The galley lights flickered in agreement."
     ],
     "3": [
       "Received in triplicate. Two copies are unaccounted for.",
@@ -26,7 +42,15 @@
       "Filed. The newsletter will not mention it.",
       "Hull noise down 2% across the section. Other sections not reporting.",
       "Accepted. The scope is always clear when someone is watching.",
-      "Received. Lamps steady from here to the far quarter."
+      "Received. Lamps steady from here to the far quarter.",
+      "Received. The district clocks agree with you, and with nothing else.",
+      "Logged at the Tithe Office. The queue is long and silent.",
+      "Filed. Corridor C is two metres longer this evening.",
+      "Accepted. The children's drawing has been updated.",
+      "Received. 4,859 breakfasts. 38 plates. Filed anyway.",
+      "Logged. The beds were made before you finished.",
+      "Accepted. The newsletter calls this a good week.",
+      "Received. Nobody in the Ninth Residential looked up."
     ],
     "4": [
       "Received. The handwriting on the receipt is yours.",
@@ -34,7 +58,15 @@
       "Filed. Nobody asked who sent it. Nobody needed to.",
       "Acknowledged. Your door was quiet. Good.",
       "Received twice. One of you may disregard this notice.",
-      "Accepted. The count is correct as of whoever is reading."
+      "Accepted. The count is correct as of whoever is reading.",
+      "Received. You were already on the list.",
+      "Logged. The room has been resized to fit you.",
+      "Filed under C-7. C-7 is not on the plan.",
+      "Accepted. The other terminal sends its regards.",
+      "Received. Your reflection has been asked to wait outside.",
+      "Logged. The count continues without you, and with you.",
+      "Accepted. One more face remembered. Not whose.",
+      "Received. Do you hear it too, or only now?"
     ]
   },
   "covenant": {
@@ -43,28 +75,40 @@
       "Tribute recorded. The ledger balances.",
       "Within tolerance. No further action.",
       "Kept. The night shift will not be woken.",
-      "Seal holding. Signed off without comment."
+      "Seal holding. Signed off without comment.",
+      "Held. The lamps have stopped asking.",
+      "Balanced. The ledger closes its eyes.",
+      "Steady. Even the walls are bored."
     ],
     "unstable": [
-      "Part payment noted. The balance is still outstanding.",
+      "Part of the tribute noted. The rest is still owed.",
       "Received. The arrears have been made aware.",
       "Logged. Containment remains provisional.",
-      "Payment noted. The hull is listening for the rest.",
-      "Accepted on account. Please do not let it lapse."
+      "Offering noted. The hull is listening for the rest.",
+      "Accepted on account. Please do not let it lapse.",
+      "Received. The lights are deciding how red to be.",
+      "Logged. Containment is listening for footsteps.",
+      "Accepted. The hull counts what is missing."
     ],
     "lapsed": [
       "Received after the deadline. Filed regardless.",
       "Logged. A new page has been opened in the ledger.",
       "Late tribute noted. Nobody is in trouble. Nobody is anywhere.",
       "Accepted. The old seal has been swept up.",
-      "Received. Containment restarts from a clean sheet."
+      "Received. Containment restarts from a clean sheet.",
+      "Received. The broken seal was filed under misc.",
+      "Logged. The ledger pretends this is the first page.",
+      "Accepted. Something sighed and started again."
     ],
     "none": [
       "Unscheduled tribute. Accepted all the same.",
       "Received without a covenant. Nobody minds.",
       "Logged as voluntary.",
       "Accepted. No rhythm on file, and no questions on file.",
-      "Received. The terminal does not keep appointments."
+      "Received. The terminal does not keep appointments.",
+      "Received. Freelance worship has been noted.",
+      "Logged. No covenant. No complaint. No witnesses.",
+      "Accepted. The terminal does not ask why. Yet."
     ]
   }
 }

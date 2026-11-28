@@ -226,8 +226,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       h(
         'div',
         { class: 'premise__text' },
-        h('p', {}, 'You woke here. The door does not open. Your head aches and you do not know your name. Through the walls, something is tapping in numbers.'),
-        h('p', {}, 'One terminal still answers. It asks for numbers. Solve what it gives you: each answer is a tribute, and the Constant is appeased by it. While it is appeased, the room stays quiet, and the terminal gives back what it remembers.'),
+        h('p', {}, 'You woke here: no name, a headache, a door that does not open. Did you try knocking? Something in the walls knocked back. In numbers.'),
+        h('p', {}, 'One terminal still answers. It wants numbers, put in their proper places. Solve what it sends. Each answer is a tribute, and each tribute appeases the Constant. Appeases it into what, exactly? Quiet, so far.'),
+        h('p', {}, 'While it is appeased, the room keeps still and the terminal gives back what it remembers. Is that a fair trade? Nobody asked you. Nobody knows to.'),
         !app.save.profile.onboarded ? h('button', { class: 'link', type: 'button', onclick: () => setupSheet(app, () => app.render()) }, 'Choose your callsign (optional)') : '',
       ),
     );

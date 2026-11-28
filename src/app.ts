@@ -4,7 +4,9 @@
 import { Sound } from './audio/engine.ts';
 import { evaluate, requestPlan, type CovenantState, type Plan } from './core/covenant.ts';
 import { dailyPick } from './core/daily.ts';
-import { computeProgress, updateUnlocks, type Progress } from './core/progression.ts';
+import { computeProgress, LORE, updateUnlocks, type Progress } from './core/progression.ts';
+
+const LORE_IDS = new Set(LORE.map((r) => r.id));
 import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } from './core/storage.ts';
 import { dateKey, deviceTimeZone, systemClock, zoned, type Clock } from './core/time.ts';
 import { Atmosphere } from './fx/atmosphere.ts';
@@ -347,7 +349,8 @@ export class App {
 
   private renderNav() {
     clear(this.nav);
-    const unread = Object.keys(this.save.unlocked).filter((id) => !this.save.read[id]).length;
+    // Only archive records count; terminal logs latch into `unlocked` too but live in the Log.
+    const unread = Object.keys(this.save.unlocked).filter((id) => !this.save.read[id] && LORE_IDS.has(id)).length;
     const tabs: Array<[Route['name'], string, string]> = [
       ['terminal', 'Terminal', ICONS.terminal],
       ['rituals', 'Rituals', ICONS.rituals],

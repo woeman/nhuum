@@ -159,7 +159,7 @@ html[data-motion='reduced'] * { animation: none !important; transition: none !im
 /* Bottom navigation */
 .tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: center;
-  background: rgba(8, 8, 10, 0.94); border-top: 1px solid var(--line); padding-bottom: var(--safe-b);
+  background: #08080a; border-top: 1px solid var(--line); padding-bottom: var(--safe-b);
 }
 .tabs[hidden] { display: none; }
 /* The hidden attribute always wins over a component's display rule (the covenant stepper showed through it). */
@@ -181,7 +181,7 @@ html[data-motion='reduced'] * { animation: none !important; transition: none !im
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sink { to { transform: translateY(40px); opacity: 0; } }
 .sheet__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 10px 18px; background: #101114; border-bottom: 1px solid var(--line); z-index: 1; }
-.sheet__title { font-size: 1rem; }
+.sheet__title { font-size: 1.35rem; letter-spacing: 0.06em; }
 .sheet__body { padding: 14px 18px calc(22px + var(--safe-b)); }
 @media (min-width: 700px) { .sheet { margin: auto; border-radius: 6px; border-bottom: 1px solid var(--line-strong); } }
 
@@ -516,7 +516,7 @@ html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__met
 .hero { padding: 18px 18px 16px; border-color: var(--bronze-line-strong); background-image: linear-gradient(180deg, rgba(38, 31, 26, 0.92), rgba(15, 13, 12, 0.94) 60%); }
 .hero__head { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; }
 .hero__art .ritual-art { width: 52px; height: 52px; color: var(--amber); filter: drop-shadow(0 0 8px rgba(215, 154, 82, 0.4)); }
-.hero h2 { font-size: 1.2rem; margin: 2px 0 3px; color: var(--bone); }
+.hero h2 { font-size: 1.6rem; margin: 2px 0 3px; color: var(--bone); }
 .hero__kind { margin: 0; font-family: var(--font-mono); font-size: 0.95rem !important; color: var(--amber-hi); letter-spacing: 0.02em; }
 .btn--hero {
   display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 16px;
@@ -563,32 +563,35 @@ html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__met
 @media (max-width: 360px) { .tile__label { font-size: 0.56rem; } .tiles { gap: 6px; } }
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Typewriter type. Headings, labels and archive text in Courier Prime, like
-   station paperwork run through a 1970s office typewriter; VT323 phosphor
+   Hostile type. Headings and labels in a condensed military stencil (Big
+   Shoulders Stencil Display); reading text in Special Elite, a worn,
+   ink-bitten typewriter; VT323 phosphor
    only for the instruments (readout, crew counter, record stamps); Plex stays
    on the puzzle board, keypad and controls, where legibility matters most.
    ─────────────────────────────────────────────────────────────────────────── */
-h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .record-row__title, .complete__head, .unlock__title, .tile__label, .tagline, .sheet__title {
-  font-family: var(--font-term); font-weight: 700;
+h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .complete__head, .unlock__title, .sheet__title {
+  font-family: var(--font-head); font-weight: 800; text-transform: uppercase;
 }
-.record-row__title, .tagline { font-weight: 400; }
-.eyebrow, .containment__label, .tab__label, .stats dt, .steps li, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag {
-  font-family: var(--font-term);
+.record-row__title, .tile__label, .tagline { font-family: var(--font-term); font-weight: 400; }
+.eyebrow, .containment__label, .tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag {
+  font-family: var(--font-head); font-weight: 700; text-transform: uppercase;
 }
-.eyebrow, .containment__label { font-size: 0.8rem; letter-spacing: 0.14em; }
-.tab__label { font-size: 0.74rem; letter-spacing: 0.12em; }
-h2 { font-size: 1.08rem; letter-spacing: 0.1em; }
-.wordmark { font-size: 1.45rem; letter-spacing: 0.32em; }
-.page-title { font-size: 1.2rem; letter-spacing: 0.22em; }
-.containment__word { font-size: 1.9rem; letter-spacing: 0.08em; }
+.steps li { font-family: var(--font-term); }
+.eyebrow, .containment__label { font-size: 0.98rem; letter-spacing: 0.16em; }
+.tab__label { font-size: 0.9rem; letter-spacing: 0.14em; }
+.filter, .choice__label { font-size: 0.95rem; letter-spacing: 0.08em; }
+h2 { font-size: 1.4rem; letter-spacing: 0.08em; line-height: 1.1; }
+.wordmark { font-size: 1.9rem; letter-spacing: 0.3em; }
+.page-title { font-size: 1.6rem; letter-spacing: 0.16em; line-height: 1.05; }
+.containment__word { font-size: 2.4rem; letter-spacing: 0.06em; }
 .record-row__title { font-size: 0.9rem; letter-spacing: 0.06em; }
 .transmission__title, .unlock__title { letter-spacing: 0.08em; }
-.complete__head { font-size: 1.4rem; letter-spacing: 0.1em; }
+.complete__head { font-size: 1.9rem; letter-spacing: 0.06em; line-height: 1.05; }
 .tile__label { font-size: 0.74rem; letter-spacing: 0.06em; }
 .tagline { font-size: 0.72rem; letter-spacing: 0.14em; }
-.containment__title { font-size: 0.95rem !important; letter-spacing: 0.08em !important; }
+.containment__title { font-size: 1.25rem !important; letter-spacing: 0.08em !important; }
 @media (min-width: 420px) { .tagline { font-size: 0.8rem; letter-spacing: 0.18em; } }
-@media (max-width: 380px) { .containment__word { font-size: 1.6rem; } .wordmark { letter-spacing: 0.24em; } .tile__label { font-size: 0.66rem; } }
+@media (max-width: 380px) { .containment__word { font-size: 2rem; } .wordmark { letter-spacing: 0.22em; } .tile__label { font-size: 0.66rem; } }
 /* Archive and reading copy: terminal type, a touch larger than Plex for the
    same legibility. The play screen keeps Plex. */
 html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout),

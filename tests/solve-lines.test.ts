@@ -3,10 +3,10 @@ import pool from '../src/content/solve-lines.json';
 import { solveLine } from '../src/content/solve-lines.ts';
 
 describe('solve lines', () => {
-  it('has 5 to 8 lines per bucket, in the house voice', () => {
+  it('has 5 to 16 lines per bucket, in the house voice', () => {
     for (const lines of [...Object.values(pool.movement), ...Object.values(pool.covenant)]) {
       expect(lines.length).toBeGreaterThanOrEqual(5);
-      expect(lines.length).toBeLessThanOrEqual(8);
+      expect(lines.length).toBeLessThanOrEqual(16);
       for (const l of lines) {
         expect(l).not.toMatch(/!/);
         expect(l).not.toMatch(/\b(god|demon)\b/i);
@@ -24,5 +24,17 @@ describe('solve lines', () => {
     for (const l of seen) expect(allowed.has(l)).toBe(true);
     expect(seen.size).toBeGreaterThan(6);
     expect(solveLine('x', 99, 'dormant')).toBeTruthy();
+  });
+});
+
+describe('solve lines across a session', () => {
+  it('never repeats within the recent window', () => {
+    const recent: string[] = [];
+    for (let i = 0; i < 40; i++) {
+      const line = solveLine(`tribute:k-${i}@1`, 1, 'none', recent);
+      expect(recent).not.toContain(line);
+      recent.push(line);
+      if (recent.length > 8) recent.shift();
+    }
   });
 });

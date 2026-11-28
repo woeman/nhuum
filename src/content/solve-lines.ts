@@ -20,10 +20,19 @@ function fnv(s: string): number {
   return h >>> 0;
 }
 
-/** One line for this puzzle, from its movement's lines plus its covenant state's lines. */
-export function solveLine(key: string, movement: number, condition: Condition): string {
+/**
+ * One line for this puzzle, from its movement's lines plus its covenant state's
+ * lines. Pass the lines shown recently and the pick steps past them, so a run
+ * of solves never repeats itself within that window.
+ */
+export function solveLine(key: string, movement: number, condition: Condition, recent: readonly string[] = []): string {
   const m = String(Math.max(1, Math.min(4, Math.floor(movement) || 1))) as '1' | '2' | '3' | '4';
   const bucket = covenantBucket(condition);
   const lines = [...pool.movement[m], ...pool.covenant[bucket]];
-  return lines[fnv(`${key}|${m}|${bucket}`) % lines.length];
+  const at = fnv(`${key}|${m}|${bucket}`) % lines.length;
+  for (let k = 0; k < lines.length; k++) {
+    const line = lines[(at + k * 7) % lines.length];
+    if (!recent.includes(line)) return line;
+  }
+  return lines[at];
 }

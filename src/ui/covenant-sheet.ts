@@ -61,7 +61,7 @@ export function covenantSheet(app: App, onDone?: () => void) {
   let tz = app.tz;
 
   const body = h('div', { class: 'covenant' });
-  const intro = h('p', { class: 'lede' }, 'The Constant asks for tribute. You decide how often. Every rhythm is valid; none is ranked against another.');
+  const intro = h('p', { class: 'lede' }, 'The Constant asks for tribute. You decide how often. It does not care which rhythm you choose. It cares when you break it.');
   const options = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': 'Covenant' });
   const opts: Array<[Choice, string, string]> = [
     ['daily', 'Daily', 'One tribute every day'],
