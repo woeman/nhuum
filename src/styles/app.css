@@ -639,3 +639,4 @@ h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete_
 .setting__text { min-width: 0; flex: 1; }
 .mad__word { display: inline-block; white-space: nowrap; }
 .puzzle-grid__more { grid-column: 1 / -1; min-height: 44px; justify-self: center; }
+.premise-hook { margin: -6px 4px 14px; text-align: center; font-family: var(--font-term); font-size: 0.9rem; line-height: 1.5; color: var(--bone); text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 2px #000; text-wrap: balance; }

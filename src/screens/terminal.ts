@@ -117,6 +117,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
 
   // The tagline, set into the bottom of the window.
   screen.append(h('div', { class: 'tagline' }, 'The debt must be paid in numbers.'));
+  // Before the first tribute, one line of why above the fold (the full premise sits lower down).
+  if (!app.save.completions.length) screen.append(h('p', { class: 'premise-hook' }, 'A sealed room. A terminal. Something in the walls, counting. Solve what it sends and it stays quiet. Why would you stop?'));
 
   // 1. Today's puzzle: the one thing to do.
   const daily = app.daily();
