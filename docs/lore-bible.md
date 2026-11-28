@@ -570,3 +570,4 @@ Later packages append new canon here: one line each, with the package id, what w
 - Calendar: the photograph (07 Oct 1980) and the schoolroom drawing (Oct. 14, 1980, School District No. 12) are pre-Severance. By that calendar the Severance falls in late October 1980. Never state a date for it.
 - The district circular in evidence is issue 14 (ci-001 retitled to match). The structural office's district plan (Rev 6) belongs to the Ninth Residential (di-001), not to the official deck plan, revision 9, which stays four decks and 38 berths.
 
+- Orrin's light (Will, Nov 28): the live observation window shows a faint glow in Orrin's cracks; the survey frames (088, 089, the viewport frame) and the survey records show it unlit. This is deliberate. Either the planet has changed since the frames, or the first survey record is false. Never resolve which. Never call the glow fire, lava or life.
