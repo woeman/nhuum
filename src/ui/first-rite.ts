@@ -40,6 +40,17 @@ const NOTE: Record<string, { voice: string; example: string; caption: string }> 
       <circle cx="89.5" cy="89.5" r="10" fill="#0b0a09"/><text x="89.5" y="94.5" font-size="13" fill="currentColor" stroke="none" text-anchor="middle">3</text></svg>`,
     caption: 'Start at 1, pass 2, end at 3, and fill every square on the way. Drag, or tap neighbouring squares.',
   },
+  precedence: {
+    voice: 'Terminal note: a small grid has arrived with its own chain of command. Every row and column holds each number once. Some numbers outrank their neighbours.',
+    // Three cells: 1 < ? < 3 forces 2.
+    example: `<svg viewBox="0 0 170 52" width="170" height="52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="2" y="2" width="48" height="48"/><rect x="60" y="2" width="48" height="48"/><rect x="118" y="2" width="48" height="48"/>
+      <path d="M57 20 L53 26 L57 32 M115 20 L111 26 L115 32" stroke-width="1.8"/>
+      <text x="26" y="34" font-size="20" fill="currentColor" stroke="none" text-anchor="middle">1</text>
+      <text x="84" y="34" font-size="20" fill="currentColor" stroke="none" text-anchor="middle" opacity="0.55">2</text>
+      <text x="142" y="34" font-size="20" fill="currentColor" stroke="none" text-anchor="middle">3</text></svg>`,
+    caption: 'Each sign points at the smaller number. 1 is less than the middle, the middle is less than 3: so the middle is 2.',
+  },
 };
 
 /** Shows the first-run lesson for a ritual if it has not been shown yet. Returns true if it opened. */

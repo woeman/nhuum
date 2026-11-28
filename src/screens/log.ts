@@ -8,7 +8,7 @@ import { describePlan } from '../core/covenant.ts';
 import { LOGS } from '../content/archive/index.ts';
 import { MOVEMENTS, REACH_STAGES, meets, sealedHint, type LoreRecord } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
-import { RITUALS } from '../puzzles/registry.ts';
+import { RITUALS, ritualById } from '../puzzles/registry.ts';
 import { DIFFICULTIES } from '../puzzles/types.ts';
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
@@ -209,7 +209,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
         'ul',
         { class: 'completions' },
         ...recs.map((r) => {
-          const ritual = RITUALS.find((x) => x.id === r.ritual);
+          const ritual = ritualById(r.ritual);
           const alloc = r.eligible ? (c.allocations[r.sessionId] ?? 'extra') : 'practice';
           const tag = { current: 'tribute', 'catch-up': 'catch-up', extra: 'extra', practice: 'practice' }[alloc];
           return h(

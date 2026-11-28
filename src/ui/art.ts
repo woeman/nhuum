@@ -36,6 +36,11 @@ export const RITUAL_ART: Record<string, string> = {
     '0 0 48 48',
     'ritual-art',
   ),
+  precedence: svg(
+    '<rect x="6" y="6" width="36" height="36"/><path d="M18 6v36M30 6v36M6 18h36M6 30h36" stroke-width="1"/><path d="M20 10l-4 2l4 2M28 34l4 2l-4 2M10 28l2-4l2 4" stroke-width="1.6"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/>',
+    '0 0 48 48',
+    'ritual-art',
+  ),
   conduit: svg(
     '<path d="M10 10h10v10H10v10h20V10h8v28H10" stroke-width="2.4"/><circle cx="10" cy="10" r="3.5" fill="currentColor" stroke="none"/><circle cx="10" cy="38" r="3.5"/>',
     '0 0 48 48',
