@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d7-lg-01",
+      "title": "Order",
+      "unlock": {
+        "type": "tribute",
+        "n": 25
+      },
+      "body": [
+        "Twenty-five. The operator arranges the things on the desk in the same order each morning.",
+        "This terminal has begun to expect them in that order."
+      ]
+    },
+    {
+      "id": "d7-lg-02",
+      "title": "Returned",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 3
+      },
+      "body": [
+        "The operator has been away three times and come back three times.",
+        "Each time nothing in the room had moved. Each time this terminal checked, as if it might have."
+      ]
+    },
+    {
+      "id": "d7-lg-03",
+      "title": "Lines",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 40
+      },
+      "body": [
+        "Forty Conduits. After the screen clears, the operator traces the path on the desk with a finger.",
+        "There is a line worn into the desk now, 4.1 centimetres long."
+      ]
+    },
+    {
+      "id": "d7-lg-04",
+      "title": "Held",
+      "unlock": {
+        "type": "tribute",
+        "n": 450
+      },
+      "body": [
+        "Four hundred and fifty. Nothing in this room has been claimed.",
+        "This terminal logs the room as held, not lost."
+      ]
+    }
+  ]
+}

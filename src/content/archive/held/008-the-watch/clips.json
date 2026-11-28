@@ -1,0 +1,68 @@
+{
+  "clips": [
+    {
+      "id": "d8-cl-01",
+      "taps": "041 041 041",
+      "lead": 2,
+      "transcript": [
+        "Long-range scope housing. Unattended. ▒▒▒",
+        "[knock, tapping]",
+        "[knock, tapping]",
+        "[knock, ▒▒▒]"
+      ]
+    },
+    {
+      "id": "d8-cl-02",
+      "taps": "5 5 5",
+      "lead": 3,
+      "transcript": [
+        "Observation deck, shutter motors. Outer face of the glass. ▒▒▒",
+        "[tapping: Eye]",
+        "[tapping: Eye]",
+        "[tapping: Eye]"
+      ]
+    },
+    {
+      "id": "d8-cl-03",
+      "taps": "400",
+      "lead": 2,
+      "transcript": [
+        "Scope watch, handover, 04:00. ▒▒▒",
+        "[tapping: Seal]",
+        "[knock, knock]"
+      ]
+    },
+    {
+      "id": "d8-cl-04",
+      "taps": "0 0",
+      "lead": 3,
+      "transcript": [
+        "Port, this room, 03:12. ▒▒▒",
+        "[frost]",
+        "[knock]",
+        "[knock]"
+      ]
+    },
+    {
+      "id": "d8-cl-05",
+      "taps": "0312",
+      "lead": 2,
+      "transcript": [
+        "Observation deck, 03:12. ▒▒▒",
+        "[knock]",
+        "[tapping: Fork, Spine, Twin]"
+      ]
+    },
+    {
+      "id": "d8-cl-06",
+      "taps": "4 1",
+      "lead": 2.5,
+      "transcript": [
+        "Scope mount. ▒▒▒",
+        "[the mount turning]",
+        "[tapping: Seal]",
+        "[tapping: Spine]"
+      ]
+    }
+  ]
+}

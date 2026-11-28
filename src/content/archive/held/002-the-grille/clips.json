@@ -1,0 +1,65 @@
+{
+  "clips": [
+    {
+      "id": "d2-cl-01",
+      "taps": "7 7 7",
+      "lead": 2,
+      "transcript": [
+        "Duct, Deck Four. ▒▒▒ airflow.",
+        "[tapping]",
+        "[tapping, further down]",
+        "[tapping, further]"
+      ]
+    },
+    {
+      "id": "d2-cl-02",
+      "taps": "38 38",
+      "transcript": [
+        "Ventilation grille, this room, 03:14.",
+        "[tapping: Fork, Hourglass]",
+        "[tapping: Fork, ▒▒▒, a second hand behind it]"
+      ]
+    },
+    {
+      "id": "d2-cl-03",
+      "taps": "041",
+      "lead": 3,
+      "transcript": [
+        "Duct C/7, inspection camera, audio. Cable out: ▒▒▒ metres.",
+        "[hiss]",
+        "[knock, tapping]",
+        "[hiss]"
+      ]
+    },
+    {
+      "id": "d2-cl-04",
+      "taps": "2 2",
+      "transcript": [
+        "Grille, this room. ▒▒▒",
+        "[tapping]",
+        "[tapping, the same]"
+      ]
+    },
+    {
+      "id": "d2-cl-05",
+      "taps": "9 9 9",
+      "transcript": [
+        "Ventilation, all grilles, Section C. ▒▒▒",
+        "[hiss, rising]",
+        "[tapping]",
+        "[tapping]",
+        "[tapping, ▒▒▒ hands]"
+      ]
+    },
+    {
+      "id": "d2-cl-06",
+      "taps": "0314",
+      "lead": 2.5,
+      "transcript": [
+        "Work order 0460. Acknowledgement line. ▒▒▒",
+        "[knock]",
+        "[tapping: Fork, Spine, Seal]"
+      ]
+    }
+  ]
+}

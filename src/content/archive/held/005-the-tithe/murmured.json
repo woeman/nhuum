@@ -1,0 +1,59 @@
+{
+  "lines": [
+    {
+      "id": "d5-mu-01",
+      "text": "Nothing to offer? Queue anyway."
+    },
+    {
+      "id": "d5-mu-02",
+      "text": "Column three is blank again."
+    },
+    {
+      "id": "d5-mu-03",
+      "text": "Fork, Stair. Fork, Hourglass.",
+      "taps": "37 38"
+    },
+    {
+      "id": "d5-mu-04",
+      "text": "Received, not given. Received, not given."
+    },
+    {
+      "id": "d5-mu-05",
+      "text": "Somebody stamped it. The stamp has no handle.",
+      "echoes": "d5-lp-01"
+    },
+    {
+      "id": "d5-mu-06",
+      "text": "Open from three until fourteen past.",
+      "at": "02:58"
+    },
+    {
+      "id": "d5-mu-07",
+      "text": "The hull went quiet. Write the time down.",
+      "echoes": "d5-oy-01"
+    },
+    {
+      "id": "d5-mu-08",
+      "text": "Hollow. Just the one.",
+      "at": "03:14",
+      "taps": "0"
+    },
+    {
+      "id": "d5-mu-09",
+      "text": "Our lists agree. Do not tell him."
+    },
+    {
+      "id": "d5-mu-10",
+      "text": "Every chair warm. Sweep again."
+    },
+    {
+      "id": "d5-mu-11",
+      "text": "It balances. It has always balanced."
+    },
+    {
+      "id": "d5-mu-12",
+      "text": "Hook, Spine, Eye. Fork. Hollow.",
+      "taps": "615 3 0"
+    }
+  ]
+}

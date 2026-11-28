@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d3-lg-01",
+      "title": "Listening",
+      "unlock": {
+        "type": "tribute",
+        "n": 4
+      },
+      "body": [
+        "The intercom panel in this room is dead. The operator listened at it anyway, for two minutes.",
+        "This terminal listened too. Two minutes of nothing, logged as two minutes."
+      ]
+    },
+    {
+      "id": "d3-lg-02",
+      "title": "Sums",
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 25
+      },
+      "body": [
+        "Twenty-five Tributes. The operator mutters the totals before entering them. No sound reaches the grille.",
+        "Correction: almost no sound."
+      ]
+    },
+    {
+      "id": "d3-lg-03",
+      "title": "Both lines",
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 50
+      },
+      "body": [
+        "Fifty answers with both scripts on screen. The operator's eyes go to the lower line first now.",
+        "Logged. The upper line is still there."
+      ]
+    },
+    {
+      "id": "d3-lg-04",
+      "title": "Desk",
+      "unlock": {
+        "type": "tribute",
+        "n": 175
+      },
+      "body": [
+        "One hundred and seventy-five. The operator knocks once on the desk before each session.",
+        "Logged as Hollow. Logged as habit."
+      ]
+    }
+  ]
+}

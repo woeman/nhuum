@@ -1,0 +1,58 @@
+{
+  "lines": [
+    {
+      "id": "d7-mu-01",
+      "text": "Stop looking for it. It is being kept.",
+      "echoes": "d7-ca-01"
+    },
+    {
+      "id": "d7-mu-02",
+      "text": "Somebody handed in a warm mug again."
+    },
+    {
+      "id": "d7-mu-03",
+      "text": "Stair. Hollow. Stair.",
+      "taps": "7 0 7"
+    },
+    {
+      "id": "d7-mu-04",
+      "text": "Leave it where it was found. They come back for it."
+    },
+    {
+      "id": "d7-mu-05",
+      "text": "Nothing claimed. Nothing lost. Nothing missing."
+    },
+    {
+      "id": "d7-mu-06",
+      "text": "Two cups this time. Both warm.",
+      "at": "06:10",
+      "echoes": "d7-bh-01"
+    },
+    {
+      "id": "d7-mu-07",
+      "text": "Whose blanket? It is folded the right way."
+    },
+    {
+      "id": "d7-mu-08",
+      "text": "Fork, Stair. Then Spine.",
+      "taps": "37 1"
+    },
+    {
+      "id": "d7-mu-09",
+      "text": "It fits the door. It fits another door too."
+    },
+    {
+      "id": "d7-mu-10",
+      "text": "Tag it in both. Ours on top."
+    },
+    {
+      "id": "d7-mu-11",
+      "text": "Stair, Seal, Spine.",
+      "taps": "7 4 1"
+    },
+    {
+      "id": "d7-mu-12",
+      "text": "Returned to the room it came from. Do not ask which."
+    }
+  ]
+}

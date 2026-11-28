@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d5-lg-01",
+      "title": "Ten",
+      "unlock": {
+        "type": "tribute",
+        "n": 10
+      },
+      "body": [
+        "Ten answers. The operator now counts under their breath while the terminal wakes.",
+        "This terminal takes the same time to wake each morning. The count is correct."
+      ]
+    },
+    {
+      "id": "d5-lg-02",
+      "title": "Quick",
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 8
+      },
+      "body": [
+        "Eight quick Tributes. A receipt for each arrived on the internal band before this terminal sent it.",
+        "Filed in order of arrival. The order is wrong."
+      ]
+    },
+    {
+      "id": "d5-lg-03",
+      "title": "Twelve in a row",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "same-ritual",
+        "n": 12
+      },
+      "body": [
+        "Twelve of the same ritual in a row. After the ninth, the wall stopped tapping and stayed quiet.",
+        "Logged as listening. Correction: logged as quiet."
+      ]
+    },
+    {
+      "id": "d5-lg-04",
+      "title": "Account",
+      "unlock": {
+        "type": "tribute",
+        "n": 350
+      },
+      "body": [
+        "Three hundred and fifty. This terminal keeps no account of what it has sent. The Tithe Office does.",
+        "The two have never been compared. This terminal would prefer that they are not."
+      ]
+    }
+  ]
+}

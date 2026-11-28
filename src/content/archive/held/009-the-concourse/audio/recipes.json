@@ -1,0 +1,60 @@
+{
+  "recipes": {
+    "d9-cl-01": {
+      "bed": [
+        "steps",
+        "drone",
+        "hiss"
+      ],
+      "surface": "wall",
+      "distance": 0.5,
+      "hands": 5
+    },
+    "d9-cl-02": {
+      "bed": [
+        "steps",
+        "hiss",
+        "crackle"
+      ],
+      "surface": "metal",
+      "distance": 0.4
+    },
+    "d9-cl-03": {
+      "bed": [
+        "wind",
+        "drone",
+        "hiss"
+      ],
+      "surface": "wall",
+      "distance": 0.8
+    },
+    "d9-cl-04": {
+      "bed": [
+        "steps",
+        "vent",
+        "hiss"
+      ],
+      "surface": "metal",
+      "distance": 0.3
+    },
+    "d9-cl-05": {
+      "bed": [
+        "hum",
+        "drone",
+        "hiss"
+      ],
+      "surface": "wall",
+      "distance": 0.5,
+      "hands": 3
+    },
+    "d9-cl-06": {
+      "bed": [
+        "creak",
+        "thuds",
+        "vent"
+      ],
+      "surface": "metal",
+      "distance": 0.3
+    }
+  }
+}

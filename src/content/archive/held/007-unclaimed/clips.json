@@ -1,0 +1,68 @@
+{
+  "clips": [
+    {
+      "id": "d7-cl-01",
+      "taps": "7 0 7",
+      "lead": 2,
+      "transcript": [
+        "Lost property, shelf 7. Box marked Corridor C. ▒▒▒",
+        "[tapping: Stair]",
+        "[knock]",
+        "[tapping: Stair]"
+      ]
+    },
+    {
+      "id": "d7-cl-02",
+      "taps": "3 8 0",
+      "lead": 2,
+      "transcript": [
+        "Shelf 7, the box. ▒▒▒",
+        "[tapping: Fork]",
+        "[tapping: Hourglass]",
+        "[something set down]"
+      ]
+    },
+    {
+      "id": "d7-cl-03",
+      "taps": "4 0",
+      "lead": 3,
+      "transcript": [
+        "Corridor C, a door. ▒▒▒",
+        "[tapping: Seal]",
+        "[knock]"
+      ]
+    },
+    {
+      "id": "d7-cl-04",
+      "taps": "2",
+      "lead": 3,
+      "transcript": [
+        "Door panel, C-7, outer face. ▒▒▒",
+        "[hiss]",
+        "[tapping, twice]",
+        "[hiss]"
+      ]
+    },
+    {
+      "id": "d7-cl-05",
+      "taps": "7 4 1",
+      "lead": 2,
+      "transcript": [
+        "Lost property office, 03:14. ▒▒▒",
+        "[tapping: Stair]",
+        "[tapping: Seal]",
+        "[tapping: Spine]"
+      ]
+    },
+    {
+      "id": "d7-cl-06",
+      "taps": "37 1",
+      "lead": 2,
+      "transcript": [
+        "Security, lost property shelf. ▒▒▒",
+        "[tapping: Fork, Stair]",
+        "[tapping: Spine]"
+      ]
+    }
+  ]
+}

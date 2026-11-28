@@ -1,0 +1,53 @@
+{
+  "logs": [
+    {
+      "id": "d2-lg-01",
+      "title": "Air",
+      "unlock": {
+        "type": "tribute",
+        "n": 2
+      },
+      "body": [
+        "Grille sound during the session: present. Airflow: nil.",
+        "The operator looked at the grille twice. Nothing was there to look at, twice."
+      ]
+    },
+    {
+      "id": "d2-lg-02",
+      "title": "Small hours, again",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 10
+      },
+      "body": [
+        "Ten sessions after midnight. The grille goes quiet when the operator sits down and resumes when they stand.",
+        "Logged as courtesy."
+      ]
+    },
+    {
+      "id": "d2-lg-03",
+      "title": "Reach: breath",
+      "unlock": {
+        "type": "reach",
+        "n": 60
+      },
+      "body": [
+        "During the last session the operator's breathing slowed to match the hull. Four seconds in, four out.",
+        "The hull was first."
+      ]
+    },
+    {
+      "id": "d2-lg-04",
+      "title": "Filter",
+      "unlock": {
+        "type": "tribute",
+        "n": 150
+      },
+      "body": [
+        "One hundred and fifty. The air filter in this room has never been changed. It is clean.",
+        "This terminal does not ask what it is filtering out."
+      ]
+    }
+  ]
+}

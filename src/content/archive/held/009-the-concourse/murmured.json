@@ -1,0 +1,61 @@
+{
+  "lines": [
+    {
+      "id": "d9-mu-01",
+      "text": "Walk in the corridor. Not along it.",
+      "echoes": "d9-ca-01"
+    },
+    {
+      "id": "d9-mu-02",
+      "text": "Back where we started. Not where we started.",
+      "echoes": "d9-se-01"
+    },
+    {
+      "id": "d9-mu-03",
+      "text": "Crown, Crown, Crown, Crown.",
+      "taps": "9 9 9 9"
+    },
+    {
+      "id": "d9-mu-04",
+      "text": "Lamps every 41.2 metres. Stop counting at the fourth."
+    },
+    {
+      "id": "d9-mu-05",
+      "text": "The footsteps stopped outside. Then went away.",
+      "at": "03:14",
+      "echoes": "d9-cf-01"
+    },
+    {
+      "id": "d9-mu-06",
+      "text": "Seal, Spine. Twin.",
+      "taps": "41 2"
+    },
+    {
+      "id": "d9-mu-07",
+      "text": "Keep walking. It is one way now."
+    },
+    {
+      "id": "d9-mu-08",
+      "text": "The step counter is still going. Nobody is wearing it."
+    },
+    {
+      "id": "d9-mu-09",
+      "text": "If it comes back longer, it is not mine.",
+      "echoes": "d9-pe-01"
+    },
+    {
+      "id": "d9-mu-10",
+      "text": "Benches warm all the way along."
+    },
+    {
+      "id": "d9-mu-11",
+      "text": "Stair. Then nothing arrived.",
+      "at": "03:14",
+      "taps": "7"
+    },
+    {
+      "id": "d9-mu-12",
+      "text": "Do not notice. It is kinder."
+    }
+  ]
+}

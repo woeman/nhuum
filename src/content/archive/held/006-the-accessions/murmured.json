@@ -1,0 +1,57 @@
+{
+  "lines": [
+    {
+      "id": "d6-mu-01",
+      "text": "Stamp it twice. Once on paper.",
+      "echoes": "d6-oy-01"
+    },
+    {
+      "id": "d6-mu-02",
+      "text": "Who stamped this? It is dated tomorrow."
+    },
+    {
+      "id": "d6-mu-03",
+      "text": "Fork, Spine. Fork, Spine.",
+      "taps": "31 31"
+    },
+    {
+      "id": "d6-mu-04",
+      "text": "Filed. Filed again. Neither is the original."
+    },
+    {
+      "id": "d6-mu-05",
+      "text": "Keep everything. In good order. Forever."
+    },
+    {
+      "id": "d6-mu-06",
+      "text": "Bay thirty-eight. There is more behind it."
+    },
+    {
+      "id": "d6-mu-07",
+      "text": "Her hand. Her stamp. Not this week."
+    },
+    {
+      "id": "d6-mu-08",
+      "text": "The glasses are on the register again.",
+      "at": "07:30"
+    },
+    {
+      "id": "d6-mu-09",
+      "text": "Spine, Crown, Hollow, Seal.",
+      "taps": "1904"
+    },
+    {
+      "id": "d6-mu-10",
+      "text": "Nothing is lost here. That is the trouble."
+    },
+    {
+      "id": "d6-mu-11",
+      "text": "Accessioned as a courtesy. Nobody asked."
+    },
+    {
+      "id": "d6-mu-12",
+      "text": "The card is blank. It goes first.",
+      "echoes": "d6-pe-01"
+    }
+  ]
+}

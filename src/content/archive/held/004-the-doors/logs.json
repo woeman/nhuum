@@ -1,0 +1,53 @@
+{
+  "logs": [
+    {
+      "id": "d4-lg-01",
+      "title": "Rest",
+      "unlock": {
+        "type": "tribute",
+        "n": 6
+      },
+      "body": [
+        "The operator closed their eyes for four minutes between sequences.",
+        "The grille was silent for the same four minutes. Logged as rest. Not logged as whose."
+      ]
+    },
+    {
+      "id": "d4-lg-02",
+      "title": "Asking",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 30
+      },
+      "body": [
+        "Thirty without asking. The operator pauses before the hardest cells, then does not ask.",
+        "This terminal has started to pause with them. Correction: this terminal does not pause."
+      ]
+    },
+    {
+      "id": "d4-lg-03",
+      "title": "Reach: waking",
+      "unlock": {
+        "type": "reach",
+        "n": 100
+      },
+      "body": [
+        "The operator woke at the desk and counted something on their fingers, to thirty-seven, and stopped.",
+        "This terminal did not ask what. It would also have stopped there."
+      ]
+    },
+    {
+      "id": "d4-lg-04",
+      "title": "Doors",
+      "unlock": {
+        "type": "tribute",
+        "n": 250
+      },
+      "body": [
+        "Two hundred and fifty. Doors in this room: 1. The operator checked again.",
+        "Doors in this room: 1."
+      ]
+    }
+  ]
+}

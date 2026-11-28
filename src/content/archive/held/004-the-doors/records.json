@@ -1,0 +1,503 @@
+{
+  "records": [
+    {
+      "id": "d4-vd-01",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "medical",
+      "title": "Consultation: the doors",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 3,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 12
+      },
+      "chain": {
+        "id": "varga-doors",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Patient describes a long room of numbered doors. She counted them on her fingers for me, to thirty-seven, and stopped.",
+        "I asked why she stopped. She said the next one was not hers to count."
+      ]
+    },
+    {
+      "id": "d4-vd-02",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "medical",
+      "title": "Consultation: the doors, second",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 7,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 18
+      },
+      "chain": {
+        "id": "varga-doors",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Second patient. The same room. He counted thirty-eight and was pleased with himself.",
+        "He asked if the last door was mine. I said I do not dream. That is true, as of today."
+      ]
+    },
+    {
+      "id": "d4-vd-03",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "medical",
+      "title": "Consultation: the doors, by tap",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 15,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 26
+      },
+      "chain": {
+        "id": "varga-doors",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Third patient counted the doors by tapping on the arm of the chair. Three light, then eight light. Twice.",
+        "I have stopped writing the patients' names. They asked me to."
+      ]
+    },
+    {
+      "id": "d4-vd-04",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "medical",
+      "title": "Consultations this week",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 24,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 35
+      },
+      "chain": {
+        "id": "varga-doors",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Patients this week: nine. The same room, all nine. They agree on the number of doors.",
+        "They do not agree on which one is open. Each says it is the one beside theirs."
+      ]
+    },
+    {
+      "id": "d4-vd-05",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "medical",
+      "title": "Personal log: the dream",
+      "from": "Dr. Ilse Varga · personal log",
+      "chrono": 38,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "order",
+        "n": 50
+      },
+      "chain": {
+        "id": "varga-doors",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "I had the dream. I counted the doors slowly, the way I tell patients to.",
+        "There was one more than they said. It had no number. It was the one I was standing in front of."
+      ]
+    },
+    {
+      "id": "d4-vd-pay",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "medical",
+      "title": "Reported dream: aggregate",
+      "from": "Medical · automated",
+      "chrono": 562,
+      "unlock": {
+        "type": "chain",
+        "chain": "varga-doors"
+      },
+      "clip": "d4-cl-03",
+      "body": [
+        "Reported dream, all reports by tap since S+001: ▒▒▒.",
+        "Doors counted, median: 38. Doors with no number: 1, in every report.",
+        "The unnumbered door is described as closed. Side not recorded."
+      ]
+    },
+    {
+      "id": "d4-me-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 104,
+      "kind": "medical",
+      "title": "Medical note: sleep",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 6,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The crew are sleeping well since the Severance, and longer. Nine hours, on average.",
+        "Nobody reports waking in the night. Several report being counted."
+      ]
+    },
+    {
+      "id": "d4-ca-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 164,
+      "kind": "announcement",
+      "title": "Captain's announcement: dreams",
+      "from": "Captain Ansel Marrow",
+      "chrono": 11,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. Crew are asked not to discuss their dreams in the galley.",
+        "Medical will hear them. Medical is aware that there is only one. Thank you."
+      ]
+    },
+    {
+      "id": "d4-di-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 404,
+      "kind": "district",
+      "title": "District record: the school",
+      "from": "Cartography · P. Lind",
+      "chrono": 14,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The school in the Ninth Residential has thirty-eight desks in each room. Every desk has a drawing inside its lid.",
+        "Every drawing is of the same corridor of doors. In some of them, one door is coloured in."
+      ]
+    },
+    {
+      "id": "d4-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 474,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 17",
+      "from": "Ninth Residential Circular",
+      "chrono": 348,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents are reminded that the dream is not to be discussed at breakfast.",
+        "It may be discussed at the laundry, at 03:00, by tap."
+      ]
+    },
+    {
+      "id": "d4-ce-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 564,
+      "kind": "census",
+      "title": "Census: sleep",
+      "from": "Automated census",
+      "chrono": 372,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d4-cl-02",
+      "body": [
+        "Residents asleep at 03:14: 4,859. Residents dreaming: 4,859.",
+        "Residents awake: not counted. Census pending."
+      ]
+    },
+    {
+      "id": "d4-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 764,
+      "kind": "note",
+      "title": "Lost property, Medical: door number",
+      "from": "Lost property · Medical",
+      "chrono": 563,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One brass door number, 7, with its screws. Found in the drawer that holds the dream log.",
+        "No door aboard is missing a 7. Unclaimed."
+      ]
+    },
+    {
+      "id": "d4-wl-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1004,
+      "kind": "medical",
+      "title": "Medical log: the waking list",
+      "from": "Medical · automated",
+      "chrono": 565,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents reporting that they have woken: 0 this period.",
+        "Residents on the waking list: 1. Name: ▒▒▒. The list was not compiled by Medical."
+      ]
+    },
+    {
+      "id": "d4-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1510,
+      "kind": "roster",
+      "title": "Roster office: beds",
+      "from": "Roster office · general",
+      "chrono": 567,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entries are reminded that each cabin is issued one bed.",
+        "Register entry 640 has been issued two. Both are made each morning. Neither is logged as slept in."
+      ]
+    },
+    {
+      "id": "d4-st-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1520,
+      "kind": "static",
+      "title": "Static log: the consulting room",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 569,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d4-cl-01",
+      "body": [
+        "Consulting room, Medical. Tapping on the desk, slow, the way a patient is asked to describe something.",
+        "Terminal note: decoded as 38, then 1. Logged."
+      ]
+    },
+    {
+      "id": "d4-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1530,
+      "kind": "note",
+      "title": "Terminal note: sleep",
+      "from": "This terminal",
+      "chrono": 571,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The operator of this terminal has not been logged asleep. This terminal is not fitted to log sleep.",
+        "It holds a figure for it anyway: 0.000 hours."
+      ]
+    },
+    {
+      "id": "d4-ci-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1540,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 27",
+      "from": "Ninth Residential Circular",
+      "chrono": 573,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents who dream of a small room with one chair are asked to stop.",
+        "The room is not in the Ninth Residential. Residents are asked not to go looking for it."
+      ]
+    },
+    {
+      "id": "d4-ce-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1550,
+      "kind": "census",
+      "title": "Census: doors",
+      "from": "Automated census",
+      "chrono": 575,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d4-cl-06",
+      "body": [
+        "Doors in Section C, by plan: 9. By survey: 9. By residents' dreams: 10.",
+        "The tenth is entered as pending."
+      ]
+    },
+    {
+      "id": "d4-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1560,
+      "kind": "security",
+      "title": "Security log: Medical, a drawer",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 577,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d4-cl-04",
+      "body": [
+        "Biological archive, 03:14. Drawer opened. Drawer closed. No access logged.",
+        "Drawer label: ▒▒▒. Not investigated."
+      ]
+    },
+    {
+      "id": "d4-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1570,
+      "kind": "medical",
+      "title": "Housekeeping: the dream log",
+      "from": "Automated · Housekeeping",
+      "chrono": 579,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Medical's dream log, volume 9, shelved beside volumes 1 to 8.",
+        "Every volume is the same thickness. Every page is the same page."
+      ]
+    },
+    {
+      "id": "d4-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1580,
+      "kind": "medical",
+      "title": "Personal effects: notebook",
+      "from": "Personal effects, Dr. I. Varga",
+      "chrono": 59,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A notebook in Dr Varga's hand. Thirty-eight pages, one door drawn on each.",
+        "On the thirty-ninth page a door is drawn in another hand. It is drawn ajar."
+      ]
+    },
+    {
+      "id": "d4-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1590,
+      "kind": "transmission",
+      "title": "Transmission, 03:14",
+      "from": "Source unknown · internal band",
+      "chrono": 581,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "THE DOORS ARE COUNTED. ONE IS NOT.",
+        "Terminal note: this arrived while the operator was away from the terminal. It was marked as read."
+      ]
+    },
+    {
+      "id": "d4-bh-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "medical",
+      "title": "Personal log: after midnight",
+      "from": "Dr. Ilse Varga · personal log",
+      "chrono": 20,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 15
+      },
+      "clip": "d4-cl-05",
+      "body": [
+        "Every patient who comes in after midnight sits in the chair nearest the door.",
+        "The chairs are put back every morning. Nobody admits to moving them."
+      ]
+    },
+    {
+      "id": "d4-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "medical",
+      "title": "Medical: lapse",
+      "from": "Medical · automated",
+      "chrono": 309,
+      "unlock": {
+        "type": "condition",
+        "condition": "lapsed"
+      },
+      "body": [
+        "Covenant lapsed. Medical reports no change in the crew's sleep.",
+        "Medical reports one change, and has not said what."
+      ]
+    },
+    {
+      "id": "d4-fx-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "medical",
+      "title": "Medical note: drawing the doors",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 30,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 20
+      },
+      "body": [
+        "Patients who draw the door numbers from the dream now draw them in the other script.",
+        "The shapes are this week's. Last week they drew last week's."
+      ]
+    },
+    {
+      "id": "d4-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "medical",
+      "title": "Medical standard: posting",
+      "from": "Office of the Captain · filed before the Severance",
+      "chrono": -200,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 10
+      },
+      "body": [
+        "Crew posted to the Unmeasured are to be asked about the dream before departure.",
+        "Crew who have the dream are posted. Crew who do not are posted with a note."
+      ]
+    },
+    {
+      "id": "d4-rc-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "medical",
+      "title": "Dream report, unsolicited",
+      "from": "Medical · automated",
+      "chrono": 380,
+      "unlock": {
+        "type": "reach",
+        "n": 160
+      },
+      "body": [
+        "A dream report was received at 03:14 on a form that has not been printed since the Severance.",
+        "The handwriting is this terminal's typeface."
+      ]
+    }
+  ]
+}

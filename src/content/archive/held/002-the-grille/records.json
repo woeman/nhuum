@@ -1,0 +1,494 @@
+{
+  "records": [
+    {
+      "id": "d2-wo-01",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "note",
+      "title": "Work order 0412: grille, C-7",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 4,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 2
+      },
+      "chain": {
+        "id": "grille-orders",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Work order 0412. Grille, C-7. Complaint: noise.",
+        "Inspected 22:10. Fan stopped, isolator off. Noise present. Closed: no fault found."
+      ]
+    },
+    {
+      "id": "d2-wo-02",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "note",
+      "title": "Work order 0419: grille, C-7",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 7,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 6
+      },
+      "chain": {
+        "id": "grille-orders",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Work order 0419. Grille, C-7. Complaint: draught.",
+        "There is no airflow on this branch. The duct was capped at fit-out.",
+        "Ribbons tied across the grille move. Closed: ribbons removed."
+      ]
+    },
+    {
+      "id": "d2-wo-03",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "note",
+      "title": "Work order 0433: grille, C-7",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 11,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 12
+      },
+      "chain": {
+        "id": "grille-orders",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Work order 0433. Grille, C-7. Complaint: tapping.",
+        "Duct opened at the junction. Dust undisturbed for its whole length, 4.1 metres. Tapping continued while the duct was open.",
+        "Closed: duct refitted. Eleven screws out, eleven in."
+      ]
+    },
+    {
+      "id": "d2-wo-04",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "note",
+      "title": "Work order 0451: grille, C-7",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 18,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 20
+      },
+      "chain": {
+        "id": "grille-orders",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Work order 0451. Grille, C-7. Complaint: none.",
+        "Raised by the grille's own fault monitor. The grille has no fault monitor.",
+        "Closed: monitor not found."
+      ]
+    },
+    {
+      "id": "d2-wo-05",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "note",
+      "title": "Work order 0460: grille, C-7",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 26,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 33
+      },
+      "chain": {
+        "id": "grille-orders",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "Work order 0460. Grille, C-7. Complainant: ▒▒▒.",
+        "I have closed this order four times. It is open again this morning, in my handwriting.",
+        "I am leaving it open."
+      ]
+    },
+    {
+      "id": "d2-wo-pay",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Work order 0460, still open",
+      "from": "Automated · Maintenance",
+      "chrono": 512,
+      "unlock": {
+        "type": "chain",
+        "chain": "grille-orders"
+      },
+      "clip": "d2-cl-06",
+      "body": [
+        "Work order 0460. Grille, C-7. Status: open. Days open: ▒▒▒.",
+        "Assigned to: Chief Engineer B. Tolliver. Acknowledged nightly at 03:14. Acknowledged by: not logged.",
+        "No further action."
+      ]
+    },
+    {
+      "id": "d2-au-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 102,
+      "kind": "survey",
+      "title": "Hull noise log: two faces",
+      "from": "Automated · Hull monitor",
+      "chrono": 14,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Tribute received 08:10. Hull noise, outer plating, 08:12: 25 decibels.",
+        "Hull noise, inner plating, 08:12: 25 decibels.",
+        "The inner plating is not next to anything."
+      ]
+    },
+    {
+      "id": "d2-me-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 162,
+      "kind": "medical",
+      "title": "Medical note: hearing",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 15,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Three crew report hearing the hull at night. Audiometry normal in all three.",
+        "I asked each of them to tap what they heard on my desk. All three tapped the same.",
+        "I did not join in."
+      ]
+    },
+    {
+      "id": "d2-vs-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 402,
+      "kind": "survey",
+      "title": "Ventilation survey: Deck Four",
+      "from": "Automated · Ventilation",
+      "chrono": 360,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Ducts surveyed, Deck Four: 212. Ducts on plan: 38.",
+        "Airflow in every duct: towards Section C."
+      ]
+    },
+    {
+      "id": "d2-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 472,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 14",
+      "from": "Ninth Residential Circular",
+      "chrono": 344,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents are asked not to speak into the ventilation. The ventilation is for air and scheduling.",
+        "Messages left in the ducts will be delivered in the usual way."
+      ]
+    },
+    {
+      "id": "d2-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 562,
+      "kind": "static",
+      "title": "Static log: Deck Four ducts",
+      "from": "This terminal · recovered from the ventilation",
+      "chrono": 362,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d2-cl-01",
+      "body": [
+        "Recovered from a duct on Deck Four. Airflow, then tapping, three times, each further down the duct.",
+        "Terminal note: decoded as 7, 7, 7. Logged with the others."
+      ]
+    },
+    {
+      "id": "d2-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 762,
+      "kind": "note",
+      "title": "Lost property, Corridor C: screw",
+      "from": "Lost property · Corridor C",
+      "chrono": 515,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One screw, grille pattern, found on the deck outside C-7. Thread clean.",
+        "The plan shows the grille in C-7 with eleven screws. Eleven are logged as fitted.",
+        "Unclaimed."
+      ]
+    },
+    {
+      "id": "d2-vn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1002,
+      "kind": "note",
+      "title": "Ventilation log: Section C, night",
+      "from": "Automated · Ventilation",
+      "chrono": 517,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Airflow, Section C, 00:00 to 06:00: nil.",
+        "Grille C-7. Airflow: nil. Sound: present. Direction of sound: both."
+      ]
+    },
+    {
+      "id": "d2-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1310,
+      "kind": "roster",
+      "title": "Roster notice: ventilation",
+      "from": "Roster office · Section C",
+      "chrono": 520,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C. Residents are reminded that the grilles carry sound both ways.",
+        "Residents with nothing to say are thanked for it."
+      ]
+    },
+    {
+      "id": "d2-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1320,
+      "kind": "static",
+      "title": "Static log: the grille, two hands",
+      "from": "This terminal · recovered from the grille",
+      "chrono": 522,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d2-cl-02",
+      "body": [
+        "Recovered from the ventilation grille. Two rhythms, one a little behind the other.",
+        "Terminal note: decoded as 38 and 38. The second hand was late both times, by the same amount."
+      ]
+    },
+    {
+      "id": "d2-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1330,
+      "kind": "note",
+      "title": "Terminal note: air filter",
+      "from": "This terminal",
+      "chrono": 524,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Air filter, this room. Last changed: S+▒▒▒. Condition: clean.",
+        "This terminal did not request a change. Correction: this terminal has no record of requesting one."
+      ]
+    },
+    {
+      "id": "d2-ci-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1340,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 4",
+      "from": "Long Concourse Circular",
+      "chrono": 526,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The Concourse fans will be switched off for the census. Residents may hear the walls move air without them.",
+        "This is scheduled. It has always been scheduled."
+      ]
+    },
+    {
+      "id": "d2-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1350,
+      "kind": "census",
+      "title": "Census: breaths",
+      "from": "Automated census",
+      "chrono": 528,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C, 03:00. Breathing sampled through the grilles: 38 sources.",
+        "C-7 not sampled. C-7 is on the relocation list. Sources: 38."
+      ]
+    },
+    {
+      "id": "d2-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1360,
+      "kind": "security",
+      "title": "Security log: Corridor C, grilles",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 530,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Corridor C, 03:14. Grille of C-6: quiet. Grille of C-8: quiet.",
+        "Between them: logged as quiet. Corrected to wall."
+      ]
+    },
+    {
+      "id": "d2-mt-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1370,
+      "kind": "architecture",
+      "title": "Maintenance log: duct C/7",
+      "from": "Automated · Maintenance",
+      "chrono": 532,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d2-cl-03",
+      "body": [
+        "Duct C/7. Length on plan: 4.1 metres.",
+        "Inspection camera sent in on its cable. Cable run out: 41.0 metres. Camera still in the duct.",
+        "Duct resealed. Camera not recovered. Camera audio: hiss, and ▒▒▒."
+      ]
+    },
+    {
+      "id": "d2-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1380,
+      "kind": "district",
+      "title": "Housekeeping: cabin 4/112, grille",
+      "from": "Automated · Housekeeping",
+      "chrono": 534,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Cabin 4/112. Grille dusted. Grille found covered from inside with a sheet of paper.",
+        "On the paper, in pencil: 4,859 short strokes, in fives. Paper returned to the grille."
+      ]
+    },
+    {
+      "id": "d2-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1390,
+      "kind": "transmission",
+      "title": "Transmission, unnumbered",
+      "from": "Source unknown · ventilation band",
+      "chrono": 536,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "THE AIR HAS BEEN COUNTED.",
+        "Terminal note: this arrived on the ventilation band. This terminal has no ventilation band. It has been added to the list of bands."
+      ]
+    },
+    {
+      "id": "d2-bh-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "static",
+      "title": "Ventilation log: the same minute",
+      "from": "Automated · Ventilation",
+      "chrono": 304,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 6
+      },
+      "clip": "d2-cl-04",
+      "body": [
+        "Grille, C-7. The same sound as yesterday, at the same minute.",
+        "Logged once. It was already logged."
+      ]
+    },
+    {
+      "id": "d2-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Containment: ventilation",
+      "from": "Automated · Ventilation",
+      "chrono": 305,
+      "unlock": {
+        "type": "condition",
+        "condition": "unstable"
+      },
+      "clip": "d2-cl-05",
+      "body": [
+        "Containment unstable. Grilles, Section C: sound rising.",
+        "Sound logged in the ventilation, line by line. Lines: 38."
+      ]
+    },
+    {
+      "id": "d2-fx-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "On the grilles",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 23,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 30
+      },
+      "body": [
+        "The crew keep a legend taped beside each grille now, both scripts.",
+        "The tapping is easier to follow with it there. Nobody admits to following it."
+      ]
+    },
+    {
+      "id": "d2-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Commissioning note: ducts",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": -12,
+      "unlock": {
+        "type": "mastery",
+        "metric": "conduit-clean",
+        "n": 12
+      },
+      "body": [
+        "The ducts were laid along the cable runs, at the Survey Office's request. No reason was given.",
+        "The request came on a drawing of a single line through every chamber. I did not have a word for it then."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "records": [
+    {
+      "id": "d7-un-01",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Lost property: a kettle element",
+      "from": "Lost property · Engineering",
+      "chrono": 650,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 45
+      },
+      "chain": {
+        "id": "unclaimed",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "One kettle element, removed for safety, tagged B.T.",
+        "Handed in by: not logged. The kettle it belongs to is still half full."
+      ]
+    },
+    {
+      "id": "d7-un-02",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Lost property: a blanket",
+      "from": "Lost property · Section C",
+      "chrono": 652,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 60
+      },
+      "chain": {
+        "id": "unclaimed",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "One blanket, grey, folded the way the bunk in C-7 is made on the plan.",
+        "Handed in folded. Still folded."
+      ]
+    },
+    {
+      "id": "d7-un-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Lost property: a crank handle",
+      "from": "Lost property · Corridor C",
+      "chrono": 655,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 75
+      },
+      "chain": {
+        "id": "unclaimed",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "One crank handle for a port shutter. It fits the port in C-7.",
+        "The port in C-7 has no shutter. Unclaimed."
+      ]
+    },
+    {
+      "id": "d7-un-04",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Lost property: a key",
+      "from": "Lost property · Corridor C",
+      "chrono": 658,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 95
+      },
+      "chain": {
+        "id": "unclaimed",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "One key from a terminal keyboard, worn smooth. The glyph on it: Hook.",
+        "Every keyboard on the plan is complete. Unclaimed."
+      ]
+    },
+    {
+      "id": "d7-un-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Lost property: a chair",
+      "from": "Lost property · Long Concourse",
+      "chrono": 661,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 120
+      },
+      "chain": {
+        "id": "unclaimed",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "One chair, found on the Long Concourse, facing a wall.",
+        "Seat warm. There is no wall on the Long Concourse at that point."
+      ]
+    },
+    {
+      "id": "d7-un-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Lost property: returned",
+      "from": "Lost property · Corridor C",
+      "chrono": 664,
+      "unlock": {
+        "type": "chain",
+        "chain": "unclaimed"
+      },
+      "clip": "d7-cl-03",
+      "body": [
+        "Unclaimed items from Corridor C have been returned to the room they came from.",
+        "The room does not open. The items have been returned."
+      ]
+    },
+    {
+      "id": "d7-se-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 107,
+      "kind": "security",
+      "title": "Security log: lost property",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 14,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d7-cl-06",
+      "body": [
+        "Lost property handed in this week: 38 items. Claimed: 37.",
+        "The unclaimed item is a mug. It is warm. It has been warm since Monday."
+      ]
+    },
+    {
+      "id": "d7-ca-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 167,
+      "kind": "announcement",
+      "title": "Captain's announcement: lost property",
+      "from": "Captain Ansel Marrow",
+      "chrono": 18,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. Crew who have lost something are asked to stop looking for it.",
+        "It is being kept. Thank you."
+      ]
+    },
+    {
+      "id": "d7-lp-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 407,
+      "kind": "district",
+      "title": "Lost property office, Ninth Residential",
+      "from": "Lost property · Ninth Residential",
+      "chrono": 390,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Items held: ▒▒▒. Items claimed since the Severance: 0.",
+        "Residents are reminded that nothing they have lost is lost."
+      ]
+    },
+    {
+      "id": "d7-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 477,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 5",
+      "from": "Long Concourse Circular",
+      "chrono": 392,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Lost property found on the Concourse should be left where it was found.",
+        "It will be collected by whoever left it, on their way back."
+      ]
+    },
+    {
+      "id": "d7-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 567,
+      "kind": "static",
+      "title": "Static log: lost property, shelf 7",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 394,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d7-cl-01",
+      "body": [
+        "Lost property office, shelf 7. Tapping from inside a box marked Corridor C.",
+        "Terminal note: decoded as 7, 0, 7. The box was not opened."
+      ]
+    },
+    {
+      "id": "d7-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 767,
+      "kind": "roster",
+      "title": "Roster office: claims",
+      "from": "Roster office · general",
+      "chrono": 667,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Claims for lost property by register entry 640: 0. Items held in the name of register entry 640: 9.",
+        "The items have been claimed on its behalf."
+      ]
+    },
+    {
+      "id": "d7-lp-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1007,
+      "kind": "note",
+      "title": "Lost property, Ninth Residential: door plate",
+      "from": "Lost property · Ninth Residential",
+      "chrono": 669,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One door plate, stencilled C-7.",
+        "There is no C-7 in the Ninth Residential. The plate fits the door of cabin 4/112."
+      ]
+    },
+    {
+      "id": "d7-lp-03",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1810,
+      "kind": "note",
+      "title": "Lost property, Corridor C: pencil",
+      "from": "Lost property · Corridor C",
+      "chrono": 671,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One pencil, Cartography issue, sharpened. Found at junction C/2 beside fresh chalk.",
+        "The chalk is correct. The pencil is unclaimed."
+      ]
+    },
+    {
+      "id": "d7-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1820,
+      "kind": "note",
+      "title": "Terminal note: inventory",
+      "from": "This terminal",
+      "chrono": 673,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Inventory of this room against plan sheet 7/C: terminal, chair, bunk, panel, grille, kettle, port.",
+        "All present. One item extra: ▒▒▒. This terminal cannot identify it from here."
+      ]
+    },
+    {
+      "id": "d7-ci-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1830,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 33",
+      "from": "Ninth Residential Circular",
+      "chrono": 675,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents who find their own belongings in lost property are asked not to claim them.",
+        "They have been lost by somebody else."
+      ]
+    },
+    {
+      "id": "d7-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1840,
+      "kind": "static",
+      "title": "Static log: the box marked Corridor C",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 677,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d7-cl-02",
+      "body": [
+        "Shelf 7, the box marked Corridor C. Tapping, then something set down inside the box.",
+        "Terminal note: decoded as 3, 8, 0. The box was weighed. It weighs what it did."
+      ]
+    },
+    {
+      "id": "d7-se-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1850,
+      "kind": "security",
+      "title": "Security log: lost property office",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 679,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d7-cl-05",
+      "body": [
+        "Lost property office, 03:14. Shelf 7 rearranged. Nothing missing. Nothing added.",
+        "Order on the shelf: as on the plan of C-7."
+      ]
+    },
+    {
+      "id": "d7-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1860,
+      "kind": "district",
+      "title": "Housekeeping: cabin 4/112, a cup",
+      "from": "Automated · Housekeeping",
+      "chrono": 681,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Cabin 4/112. One cup on the table, warm.",
+        "The same cup is logged in lost property, Corridor C, at the same time. Both entries are correct."
+      ]
+    },
+    {
+      "id": "d7-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1870,
+      "kind": "census",
+      "title": "Census: belongings",
+      "from": "Automated census",
+      "chrono": 683,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Belongings registered, Section C: 37 sets. Belongings held in lost property for Section C: 1 set.",
+        "Total: 38. The total was not requested."
+      ]
+    },
+    {
+      "id": "d7-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1880,
+      "kind": "security",
+      "title": "Personal effects: pocket notebook",
+      "from": "Personal effects, Security Chief J. Kessler",
+      "chrono": 50,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A pocket notebook. Every page lists items found in Corridor C, with times.",
+        "The last page lists the contents of C-7, with times. Nobody had been into C-7."
+      ]
+    },
+    {
+      "id": "d7-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1890,
+      "kind": "transmission",
+      "title": "Transmission, unclaimed",
+      "from": "Source unknown · internal band",
+      "chrono": 685,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "NOTHING IS LOST.",
+        "Terminal note: received at 03:14 and filed under lost property by an automatic rule this terminal does not have."
+      ]
+    },
+    {
+      "id": "d7-bh-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Door log: C-7, twice",
+      "from": "Automated · Door monitor",
+      "chrono": 313,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 2
+      },
+      "clip": "d7-cl-04",
+      "body": [
+        "C-7. Seven days without activity at the panel. Twice now.",
+        "Outer face: two cups set down this time. Both warm. Gone by morning."
+      ]
+    },
+    {
+      "id": "d7-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Lost property: a lapse",
+      "from": "Lost property · Corridor C",
+      "chrono": 314,
+      "unlock": {
+        "type": "condition",
+        "condition": "lapsed"
+      },
+      "body": [
+        "Covenant lapsed. Lost property reports nothing lost.",
+        "One item found outside C-7. It has been left where it is."
+      ]
+    },
+    {
+      "id": "d7-fx-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Lost property: tags",
+      "from": "Lost property · Long Concourse",
+      "chrono": 396,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 60
+      },
+      "body": [
+        "Lost property tags are now written in both scripts, ours above.",
+        "Items tagged in the other script alone are claimed sooner. Nobody is seen claiming them."
+      ]
+    },
+    {
+      "id": "d7-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Engineering note: a lost cable run",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 29,
+      "unlock": {
+        "type": "mastery",
+        "metric": "conduit-clean",
+        "n": 20
+      },
+      "body": [
+        "A cable run on Deck Four is missing. The cable is still carrying current.",
+        "I have reported the run as lost property. Lost property has accepted it."
+      ]
+    },
+    {
+      "id": "d7-df-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "medical",
+      "title": "Lost property, Medical: a lamp",
+      "from": "Lost property · Medical",
+      "chrono": 398,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "easy",
+        "n": 40
+      },
+      "body": [
+        "One reading lamp, lit, found on the floor of an empty consulting room.",
+        "Unplugged. Still lit. Unclaimed."
+      ]
+    }
+  ]
+}

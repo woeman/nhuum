@@ -1,0 +1,45 @@
+# Held archive drops
+
+Unreleased living-archive packages. Same format as `../packages/` (see `docs/living-archive.md`), but **nothing here ships**: `src/content/archive/index.ts` only globs `./packages/*/`, so held drops are never loaded, never unlock and never reach players.
+
+| Drop | Theme | Chain (unlock) |
+|---|---|---|
+| `002-the-grille` | the C-7 ventilation grille, air | `grille-orders` (late-hour tributes) |
+| `003-channel-nine` | Hart's radio desk, channel nine | `radio-desk` (Kakuro tributes) |
+| `004-the-doors` | the shared dream of numbered doors | `varga-doors` (Order tributes) |
+| `005-the-tithe` | the Tithe Office ledger | `tithe-ledger` (reach) |
+| `006-the-accessions` | the archive and the FO stamp | `fo-stamps` (Native tributes) |
+| `007-unclaimed` | lost property that matches C-7 | `unclaimed` (Conduit tributes) |
+| `008-the-watch` | the scope watch, contact 041, the port | `scope-rota` (no-hint tributes) |
+| `009-the-concourse` | the Long Concourse signposts | `concourse-signs` (tribute counts) |
+
+Each drop: about 27 records (16 in the sequence queue, a 5-step chain and its payoff, 5 sealed by other rules), 12 Murmured lines, 6 static clips, 8 notices, 4 terminal logs, `CANON.md` (canon check plus the lines to append to the bible's New canon log) and `CHANGELOG.md`. Ids carry the drop prefix (`d2-`, `d3-`, ...), so they never collide with shipped ids.
+
+## Sequence slots
+
+New sequence records never tie with the shipped queue (whose seqs are multiples of 10). Drop *k* uses Movement 2 seqs `100+k` and `160+k`, Movement 3 `400+k`, `470+k`, `560+k`, Movement 4 gap slots `760+k` and `1000+k`, and nine Movement 4 records after the shipped queue at `1300 + 100(k−2) + 10..90`. Release them in number order so the tail of the queue stays in order.
+
+## Validate
+
+```
+node --experimental-strip-types scripts/validate-held.ts        # shipped + every held drop
+node --experimental-strip-types scripts/validate-held.ts 004    # shipped + held drops up to 004
+```
+
+## Audio
+
+Every clip still plays through the in-browser synthesis from its `taps` (`src/audio/static-clip.ts`). Each drop also carries rendered files in `audio/` (`<clip-id>.ogg`, `<clip-id>.mp3`, mono, 22.05 kHz, about 30 to 60 KB each): pure synthesised noise and taps, no recordings, no voices. `audio/recipes.json` says what each clip's bed is made of (hiss, vent, hum, carrier, water, pages, creak, thuds, steps, rattle, tone, wind, drone), the tapping surface, distance and number of hands. Nothing in the app references these files yet; they are ready if the clips ever play from files, or for trailers and socials.
+
+```
+python3 scripts/render-clips.py [drop-dir ...]   # needs numpy and ffmpeg; deterministic
+python3 scripts/decode-clips.py [drop-dir ...]   # listens to the .ogg and .mp3 and checks the taps decode back
+```
+
+The tap timing is identical to `tapSchedule()`: a digit d is d light taps 0.16 s apart, Hollow (0) is one heavy low knock, 0.6 s between digits, 1.4 s between groups.
+
+## Releasing a drop
+
+1. `git mv src/content/archive/held/NNN-name src/content/archive/packages/NNN-name`
+2. The loader and validator ignore subfolders, so `audio/` can travel with it. Copy the files to `public/` only if the app starts playing clips from files.
+3. Append the drop's "New canon" lines from its `CANON.md` to the New canon log in `docs/lore-bible.md`.
+4. `npm run archive`, `npm test`, `npm run build`, ship as an ordinary update. Never announce it.

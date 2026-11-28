@@ -1,0 +1,68 @@
+{
+  "clips": [
+    {
+      "id": "d9-cl-01",
+      "taps": "9 9 9 9",
+      "lead": 4,
+      "transcript": [
+        "Long Concourse, 03:12. ▒▒▒",
+        "[footsteps, in step]",
+        "[tapping: Crown]",
+        "[tapping: Crown, ▒▒▒ hands]"
+      ]
+    },
+    {
+      "id": "d9-cl-02",
+      "taps": "7",
+      "lead": 5,
+      "transcript": [
+        "Long Concourse, lamps up. ▒▒▒",
+        "[one set of footsteps]",
+        "[tapping: Stair]",
+        "[hiss]"
+      ]
+    },
+    {
+      "id": "d9-cl-03",
+      "taps": "41 2",
+      "lead": 2.5,
+      "transcript": [
+        "Sign survey, recall acknowledged. From further along. ▒▒▒",
+        "[tapping: Seal, Spine]",
+        "[tapping: Twin]"
+      ]
+    },
+    {
+      "id": "d9-cl-04",
+      "taps": "1 2",
+      "lead": 4.5,
+      "transcript": [
+        "Corridor C, 03:12, outside C-7. ▒▒▒",
+        "[footsteps, stopping]",
+        "[tapping: Spine]",
+        "[tapping: Twin]"
+      ]
+    },
+    {
+      "id": "d9-cl-05",
+      "taps": "0312 0314",
+      "lead": 2,
+      "transcript": [
+        "Long Concourse, lamps dimmed. ▒▒▒",
+        "[knock, tapping: Fork, Spine, Twin]",
+        "[knock, tapping: Fork, Spine, Seal]"
+      ]
+    },
+    {
+      "id": "d9-cl-06",
+      "taps": "44",
+      "lead": 3,
+      "transcript": [
+        "Forward hatch, Corridor C. ▒▒▒",
+        "[the hatch]",
+        "[tapping: Seal, Seal]",
+        "[hatch closed]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "notices": [
+    {
+      "id": "d7-no-01",
+      "text": "Lost property now holds more property than the station does. Please lose things more carefully."
+    },
+    {
+      "id": "d7-no-02",
+      "text": "Found: one shadow, slightly worn, answers to nothing. Collect from lost property during daylight, if any."
+    },
+    {
+      "id": "d7-no-03",
+      "text": "Unclaimed items will be kept for thirty days, and then kept forever."
+    },
+    {
+      "id": "d7-no-04",
+      "text": "Lost: one left glove. Found: one right glove. They have met and are getting on well."
+    },
+    {
+      "id": "d7-no-05",
+      "text": "Please stop handing in the corridor. The corridor is not lost. The corridor knows exactly where it is."
+    },
+    {
+      "id": "d7-no-06",
+      "text": "Lost property has lost the lost property book. If you find it, it is in lost property."
+    },
+    {
+      "id": "d7-no-07",
+      "text": "Found on the Concourse: a hat, still warm, still nodding. Please collect it before it agrees to anything."
+    },
+    {
+      "id": "d7-no-08",
+      "text": "The box marked Corridor C is not to be shaken. It shakes back."
+    }
+  ]
+}

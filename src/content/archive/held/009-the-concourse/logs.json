@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d9-lg-01",
+      "title": "Fifty",
+      "unlock": {
+        "type": "tribute",
+        "n": 50
+      },
+      "body": [
+        "Fifty. The operator walks the length of the room between sessions. Three steps each way.",
+        "Logged as three. One walk was four."
+      ]
+    },
+    {
+      "id": "d9-lg-02",
+      "title": "Away, five",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 5
+      },
+      "body": [
+        "Five long absences. During the last, footsteps stopped outside the door at 03:12 each night.",
+        "They left at 03:14. This terminal did not log them as visitors."
+      ]
+    },
+    {
+      "id": "d9-lg-03",
+      "title": "Pace",
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 25
+      },
+      "body": [
+        "Twenty-five Orders in a run, each at the same pace. The footsteps on the Concourse keep that pace.",
+        "This terminal is not on the Concourse circuit. It has the pace anyway."
+      ]
+    },
+    {
+      "id": "d9-lg-04",
+      "title": "Six hundred",
+      "unlock": {
+        "type": "tribute",
+        "n": 600
+      },
+      "body": [
+        "Six hundred. The door of this room has not opened. The door has not been tried.",
+        "Correction: tried once, gently, from the other side. Not opened."
+      ]
+    }
+  ]
+}

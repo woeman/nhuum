@@ -1,0 +1,66 @@
+{
+  "clips": [
+    {
+      "id": "d5-cl-01",
+      "taps": "37 38",
+      "lead": 2,
+      "transcript": [
+        "Tithe Office, counting room. ▒▒▒",
+        "[tapping: Fork, Stair]",
+        "[pages]",
+        "[tapping: Fork, ▒▒▒]"
+      ]
+    },
+    {
+      "id": "d5-cl-02",
+      "taps": "615 3 0",
+      "transcript": [
+        "Tithe Office, 03:14. Ledger, one line. ▒▒▒",
+        "[tapping: Hook, Spine, Eye]",
+        "[tapping: Fork]",
+        "[knock]"
+      ]
+    },
+    {
+      "id": "d5-cl-03",
+      "taps": "0",
+      "lead": 4,
+      "transcript": [
+        "Tithe Office, audit. ▒▒▒",
+        "[hiss]",
+        "[knock]",
+        "[hiss]"
+      ]
+    },
+    {
+      "id": "d5-cl-04",
+      "taps": "9 9",
+      "transcript": [
+        "Lost property, Tithe Office. ▒▒▒",
+        "[stamp]",
+        "[tapping: Crown]",
+        "[tapping: Crown]"
+      ]
+    },
+    {
+      "id": "d5-cl-05",
+      "taps": "38",
+      "lead": 2.5,
+      "transcript": [
+        "Tithe Office, counter. ▒▒▒ chairs.",
+        "[creak]",
+        "[tapping: Fork, Hourglass]",
+        "[creak]"
+      ]
+    },
+    {
+      "id": "d5-cl-06",
+      "taps": "1 1 1 1 1",
+      "transcript": [
+        "Hull, Section C. ▒▒▒",
+        "[hull noise, rising]",
+        "[tapping: Spine, Spine, Spine, ▒▒▒]"
+      ]
+    }
+  ]
+}

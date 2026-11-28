@@ -1,0 +1,60 @@
+{
+  "lines": [
+    {
+      "id": "d4-mu-01",
+      "text": "Count the doors slowly. Do not count on the way."
+    },
+    {
+      "id": "d4-mu-02",
+      "text": "Thirty-seven doors. The next one was not mine.",
+      "echoes": "d4-vd-01"
+    },
+    {
+      "id": "d4-mu-03",
+      "text": "Which one is open? The one beside yours."
+    },
+    {
+      "id": "d4-mu-04",
+      "text": "Nine hours again. Nobody woke.",
+      "at": "06:00"
+    },
+    {
+      "id": "d4-mu-05",
+      "text": "Hourglass. Hourglass. Then nothing for a long time.",
+      "taps": "8 8"
+    },
+    {
+      "id": "d4-mu-06",
+      "text": "Not at breakfast. Never at breakfast."
+    },
+    {
+      "id": "d4-mu-07",
+      "text": "Fork, Hourglass. Then Spine.",
+      "taps": "38 1"
+    },
+    {
+      "id": "d4-mu-08",
+      "text": "Somebody sat in the chair by the door again.",
+      "at": "01:20"
+    },
+    {
+      "id": "d4-mu-09",
+      "text": "There was one more door than they said.",
+      "echoes": "d4-vd-05"
+    },
+    {
+      "id": "d4-mu-10",
+      "text": "No number on it. Just the door."
+    },
+    {
+      "id": "d4-mu-11",
+      "text": "Medical will hear them. There is only one.",
+      "echoes": "d4-ca-01"
+    },
+    {
+      "id": "d4-mu-12",
+      "text": "Hollow. Then a door. Then Hollow.",
+      "taps": "0 0"
+    }
+  ]
+}

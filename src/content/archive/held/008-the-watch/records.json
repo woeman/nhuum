@@ -1,0 +1,502 @@
+{
+  "records": [
+    {
+      "id": "d8-sw-01",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "radar",
+      "title": "Scope watch rota",
+      "from": "Navigation · scope watch rota",
+      "chrono": 10,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 8
+      },
+      "chain": {
+        "id": "scope-rota",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Scope watch rota from today. Watches of one hour, round the clock. Watchkeepers: ▒▒▒.",
+        "Purpose of the watch: to watch."
+      ]
+    },
+    {
+      "id": "d8-sw-02",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "radar",
+      "title": "Scope watch: first week",
+      "from": "Navigation · scope watch rota",
+      "chrono": 12,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 16
+      },
+      "chain": {
+        "id": "scope-rota",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "First week of the watch. Contacts logged while watched: 0. Contacts logged between watches: 0.",
+        "The watches have been arranged so that there is no between."
+      ]
+    },
+    {
+      "id": "d8-sw-03",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "radar",
+      "title": "Scope watch: the handover",
+      "from": "Navigation · scope watch rota",
+      "chrono": 17,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 24
+      },
+      "chain": {
+        "id": "scope-rota",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Contact 041 was logged at 04:00:00, at the handover. Both watchkeepers were looking at each other.",
+        "Handovers will now be made facing the scope."
+      ]
+    },
+    {
+      "id": "d8-sw-04",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "radar",
+      "title": "Scope watch: blinking",
+      "from": "Navigation · scope watch rota",
+      "chrono": 23,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 36
+      },
+      "chain": {
+        "id": "scope-rota",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Contact 041 logged 214 times this week, each time during a blink.",
+        "Watchkeepers are reminded that blinking is permitted. It is logged."
+      ]
+    },
+    {
+      "id": "d8-sw-05",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Captain's order: the watch",
+      "from": "Captain Ansel Marrow",
+      "chrono": 30,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 48
+      },
+      "chain": {
+        "id": "scope-rota",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "The scope watch is stood down. Thank you all.",
+        "It does not matter whether we watch. It matters that we were seen to."
+      ]
+    },
+    {
+      "id": "d8-sw-pay",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "radar",
+      "title": "Scope watch rota, current",
+      "from": "Navigation · automatic",
+      "chrono": 690,
+      "unlock": {
+        "type": "chain",
+        "chain": "scope-rota"
+      },
+      "clip": "d8-cl-03",
+      "body": [
+        "Scope watch rota, current. Watches of one hour, round the clock. Watchkeepers: 38.",
+        "Contacts logged this period: ▒▒▒. Watchkeepers present at the scope: not logged."
+      ]
+    },
+    {
+      "id": "d8-tb-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 108,
+      "kind": "crew",
+      "title": "Engineering note: the glass",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 9,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Measured the glass in the observation deck. 38 millimetres thick.",
+        "The planet is closer to it than it was. I measured the glass again. It is still 38 millimetres."
+      ]
+    },
+    {
+      "id": "d8-se-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 168,
+      "kind": "security",
+      "title": "Security log: observation deck",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 16,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Observation deck, 03:12. Shutters open, as ordered. Two chairs. One warm.",
+        "Nobody on the deck at 03:12. Logged and left."
+      ]
+    },
+    {
+      "id": "d8-sv-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 408,
+      "kind": "survey",
+      "title": "Survey: the fissure, two instruments",
+      "from": "Survey Office · automatic",
+      "chrono": 400,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Fissure, 3,000 km. Brightness: rising, by the scope. Brightness: falling, by the port.",
+        "Both instruments are correct. Calibration withdrawn."
+      ]
+    },
+    {
+      "id": "d8-di-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 478,
+      "kind": "district",
+      "title": "District record: the Observatory log",
+      "from": "Cartography · P. Lind",
+      "chrono": 19,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The great instrument's log book was open on its desk. The last entries are times, one a minute, for nine days.",
+        "Beside every time, one word: still."
+      ]
+    },
+    {
+      "id": "d8-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 568,
+      "kind": "static",
+      "title": "Static log: the scope housing",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 402,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d8-cl-01",
+      "body": [
+        "Long-range scope housing. Tapping on the casing while unattended.",
+        "Terminal note: decoded as 041, three times. The scope was clear each time it was checked."
+      ]
+    },
+    {
+      "id": "d8-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 768,
+      "kind": "note",
+      "title": "Lost property, observation deck: lens cap",
+      "from": "Lost property · observation deck",
+      "chrono": 691,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One lens cap, long-range scope.",
+        "The scope's cap is fitted. The scope has one cap. Unclaimed."
+      ]
+    },
+    {
+      "id": "d8-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1008,
+      "kind": "roster",
+      "title": "Roster office: watch duty",
+      "from": "Roster office · general",
+      "chrono": 693,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entry 640 is on the scope watch rota, 03:00 to 04:00, nightly.",
+        "Attendance: logged as present. Contacts logged on that watch: 0."
+      ]
+    },
+    {
+      "id": "d8-rd-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1910,
+      "kind": "radar",
+      "title": "Radar log: contact 041, a bearing",
+      "from": "Long-range scope · automatic log",
+      "chrono": 695,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "CONTACT 041. LOGGED 88,212 TIMES. RANGE: NO RETURN.",
+        "BEARING OF THIS TERMINAL FROM THE SCOPE: 041."
+      ]
+    },
+    {
+      "id": "d8-sv-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1920,
+      "kind": "survey",
+      "title": "Altitude log, automatic",
+      "from": "Navigation · automatic",
+      "chrono": 697,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Altitude 1,904 km. Orrin fills 97 degrees of the port.",
+        "Navigation reports no orbital decay. Navigation has been asked to stop reporting."
+      ]
+    },
+    {
+      "id": "d8-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1930,
+      "kind": "note",
+      "title": "Terminal note: the port",
+      "from": "This terminal",
+      "chrono": 699,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The port in this room faces Orrin. It has always faced Orrin.",
+        "The station has turned 41 times since this terminal was switched on. The port has not."
+      ]
+    },
+    {
+      "id": "d8-ci-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1940,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 13",
+      "from": "Long Concourse Circular",
+      "chrono": 701,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents are reminded that the Concourse has no windows.",
+        "Residents who have seen the planet from the Concourse are asked to say which window."
+      ]
+    },
+    {
+      "id": "d8-se-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1950,
+      "kind": "security",
+      "title": "Security log: observation deck, 03:12",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 703,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d8-cl-05",
+      "body": [
+        "Observation deck, 03:12. Shutters open. Two chairs. Both warm.",
+        "Not investigated. Shutters left open, as ordered."
+      ]
+    },
+    {
+      "id": "d8-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1960,
+      "kind": "static",
+      "title": "Static log: the observation glass",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 705,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d8-cl-02",
+      "body": [
+        "Observation deck, through the shutter motors. Tapping on the glass, from the outer face.",
+        "Terminal note: decoded as 5, 5, 5. The outer face of the glass is in vacuum."
+      ]
+    },
+    {
+      "id": "d8-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1970,
+      "kind": "census",
+      "title": "Census: windows",
+      "from": "Automated census",
+      "chrono": 707,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Windows aboard, by plan: 2. Residents at a window at 03:12: 4,859.",
+        "This figure is not a total."
+      ]
+    },
+    {
+      "id": "d8-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1980,
+      "kind": "crew",
+      "title": "Personal effects: a sketch",
+      "from": "Personal effects, Ensign T. Hart",
+      "chrono": -14,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A pencil sketch of the view from the observation deck, signed T.H., dated before the Severance.",
+        "The planet in the sketch fills the window. On the day it is dated, it filled a corner."
+      ]
+    },
+    {
+      "id": "d8-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1990,
+      "kind": "transmission",
+      "title": "Transmission, bearing 041",
+      "from": "Source unknown · long range",
+      "chrono": 709,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "MEASURED.",
+        "Terminal note: received at bearing 041. This terminal has no long-range receiver. Logged as local."
+      ]
+    },
+    {
+      "id": "d8-bh-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "survey",
+      "title": "Port log: 03:12",
+      "from": "Automated · Hull monitor",
+      "chrono": 315,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 7
+      },
+      "clip": "d8-cl-04",
+      "body": [
+        "Port, C-7, 03:12. Outer face of the glass: frost. Inner face: frost.",
+        "There is no moisture on either side. Logged."
+      ]
+    },
+    {
+      "id": "d8-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "radar",
+      "title": "Radar log: unstable",
+      "from": "Long-range scope · automatic log",
+      "chrono": 316,
+      "unlock": {
+        "type": "condition",
+        "condition": "unstable"
+      },
+      "body": [
+        "CONTAINMENT UNSTABLE. CONTACT 041 LOGGED CONTINUOUSLY.",
+        "SCOPE UNATTENDED. SCOPE STAYS UNATTENDED."
+      ]
+    },
+    {
+      "id": "d8-fx-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "survey",
+      "title": "Navigation note: the readout",
+      "from": "Navigation · Cartographer Petra Lind",
+      "chrono": 22,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 20
+      },
+      "body": [
+        "The scope readout has started showing bearings in the other script. I did not change the setting.",
+        "It still shows 041. I can read it either way now."
+      ]
+    },
+    {
+      "id": "d8-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Private log: the orbit",
+      "from": "Captain Ansel Marrow",
+      "chrono": -60,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 15
+      },
+      "body": [
+        "The Survey Office asks that the station be put in orbit at 1,904 kilometres and kept there.",
+        "It will be kept there. Whatever the instruments say, it will be kept there."
+      ]
+    },
+    {
+      "id": "d8-rc-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "radar",
+      "title": "Radar log: by hand",
+      "from": "Long-range scope · automatic log",
+      "chrono": 711,
+      "unlock": {
+        "type": "reach",
+        "n": 300
+      },
+      "clip": "d8-cl-06",
+      "body": [
+        "SCOPE TURNED TO BEARING 041 BY HAND.",
+        "HAND: NOT LOGGED. THE SCOPE HAS NO HANDLE."
+      ]
+    }
+  ]
+}

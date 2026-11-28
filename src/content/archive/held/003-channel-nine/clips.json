@@ -1,0 +1,67 @@
+{
+  "clips": [
+    {
+      "id": "d3-cl-01",
+      "taps": "1 2 3 4 5 6 7",
+      "lead": 1.5,
+      "transcript": [
+        "Channel nine, 08:00. Carrier. ▒▒▒",
+        "[tapping, slow]",
+        "[tapping: Spine, Twin, Fork, Seal, ▒▒▒]",
+        "[carrier]"
+      ]
+    },
+    {
+      "id": "d3-cl-02",
+      "taps": "9 9 9 0",
+      "transcript": [
+        "Channel nine, 03:14. Carrier present. No voice.",
+        "[tapping: Crown, Crown, Crown]",
+        "[knock, on wood]"
+      ]
+    },
+    {
+      "id": "d3-cl-03",
+      "taps": "9 9",
+      "lead": 2,
+      "transcript": [
+        "Radio desk, automatic log. Channel nine. ▒▒▒",
+        "[tapping]",
+        "[tapping, signing off]"
+      ]
+    },
+    {
+      "id": "d3-cl-04",
+      "taps": "39 39",
+      "lead": 2.5,
+      "transcript": [
+        "Channel nine, 03:14. ▒▒▒ carrier.",
+        "[tapping: Fork, Crown]",
+        "[tapping: Fork, ▒▒▒]"
+      ]
+    },
+    {
+      "id": "d3-cl-05",
+      "taps": "4 4",
+      "lead": 2,
+      "transcript": [
+        "Outbound, channel nine, 03:14. Origin: Section C, ▒▒▒",
+        "[tapping: Seal]",
+        "[long pause]",
+        "[tapping: Seal]"
+      ]
+    },
+    {
+      "id": "d3-cl-06",
+      "taps": "2 2 2 2",
+      "lead": 1.5,
+      "transcript": [
+        "Headset earpiece, lead unplugged. ▒▒▒",
+        "[tapping, very small]",
+        "[tapping]",
+        "[tapping]",
+        "[tapping]"
+      ]
+    }
+  ]
+}

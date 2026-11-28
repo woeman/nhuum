@@ -1,0 +1,36 @@
+{
+  "notices": [
+    {
+      "id": "d8-no-01",
+      "text": "The observation deck is closed for cleaning. The window is being cleaned from both sides. We only sent one cleaner."
+    },
+    {
+      "id": "d8-no-02",
+      "text": "Please stop waving at the planet. It has started to wave back, and it is very large."
+    },
+    {
+      "id": "d8-no-03",
+      "text": "Stargazing night is cancelled. All the stars were accounted for and nobody needed to look."
+    },
+    {
+      "id": "d8-no-04",
+      "text": "The scope's lens cap is lost. The scope's lens cap is also fitted. Please return whichever one you have."
+    },
+    {
+      "id": "d8-no-05",
+      "text": "Reminder: do not tap on the glass. Not everyone tapping on it is inside."
+    },
+    {
+      "id": "d8-no-06",
+      "text": "Navigation would like it known that we are not falling. We are being very still, very quickly."
+    },
+    {
+      "id": "d8-no-07",
+      "text": "Binoculars are available from stores. They only show things that are already closer."
+    },
+    {
+      "id": "d8-no-08",
+      "text": "The blink rota is now in effect. Please blink at your allotted time and not before."
+    }
+  ]
+}

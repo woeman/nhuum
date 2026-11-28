@@ -1,0 +1,503 @@
+{
+  "records": [
+    {
+      "id": "d3-rd-01",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "crew",
+      "title": "Radio desk, 22:00",
+      "from": "Ensign Theo Hart · radio desk log",
+      "chrono": -30,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 3
+      },
+      "chain": {
+        "id": "radio-desk",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Radio desk, 22:00. Nothing on long range. Nothing on short range.",
+        "Practised the call signs alphabetically, then backwards, to stay awake. Logging it so nobody thinks I was asleep."
+      ]
+    },
+    {
+      "id": "d3-rd-02",
+      "tier": "chain",
+      "movement": 1,
+      "kind": "crew",
+      "title": "Radio desk, 22:00, again",
+      "from": "Ensign Theo Hart · radio desk log",
+      "chrono": -21,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 8
+      },
+      "chain": {
+        "id": "radio-desk",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Radio desk, 22:00. Long range: a carrier at bearing 041. No traffic. Gone when I looked at the scope.",
+        "Told the Captain. He said to log it and leave it. Logged it. Leaving it."
+      ]
+    },
+    {
+      "id": "d3-rd-03",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Radio desk, 22:00, something on nine",
+      "from": "Ensign Theo Hart · radio desk log",
+      "chrono": -9,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 14
+      },
+      "chain": {
+        "id": "radio-desk",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Radio desk, 22:00. Something on nine, which is ours, so I said hello.",
+        "Nothing back except a sort of tapping. Probably the heaters. Logging it so nobody thinks I made it up."
+      ]
+    },
+    {
+      "id": "d3-rd-04",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Radio desk, 22:00, nine again",
+      "from": "Ensign Theo Hart · radio desk log",
+      "chrono": -1,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 21
+      },
+      "chain": {
+        "id": "radio-desk",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Radio desk, 22:00. Nine again. Tapping, I am sure now. I tapped back once, to be friendly.",
+        "It stopped. Then it did my one back to me, which is fair."
+      ]
+    },
+    {
+      "id": "d3-rd-05",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Radio desk, 03:10",
+      "from": "Ensign Theo Hart · radio desk log",
+      "chrono": 8,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "tribute",
+        "n": 30
+      },
+      "chain": {
+        "id": "radio-desk",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "Radio desk, 03:10. Could not sleep, so I am on early. Nine is busy tonight. Lots of them.",
+        "I am going to stay on until 03:14 in case it is somebody's birthday."
+      ]
+    },
+    {
+      "id": "d3-rd-pay",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "intercept",
+      "title": "Radio desk log, continued",
+      "from": "Communications · radio desk (automatic)",
+      "chrono": 540,
+      "unlock": {
+        "type": "chain",
+        "chain": "radio-desk"
+      },
+      "clip": "d3-cl-03",
+      "body": [
+        "Radio desk, 22:00. Nothing on long range. Nothing on short range. Something on nine.",
+        "Entries continue nightly in this format. Operator: not logged. Signed off: 03:14."
+      ]
+    },
+    {
+      "id": "d3-ix-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 103,
+      "kind": "intercept",
+      "title": "Intercom log: channel nine",
+      "from": "Communications · automatic log",
+      "chrono": 10,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d3-cl-04",
+      "body": [
+        "Channel nine, 03:14. Carrier present. Operator absent.",
+        "Logged as quiet. Corrected to tapping at 03:15, by ▒▒▒."
+      ]
+    },
+    {
+      "id": "d3-se-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 163,
+      "kind": "security",
+      "title": "Security log: Communications",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 12,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Communications, 03:14. Desk unattended. Headset warm. Channel selector on nine.",
+        "Selector returned to one. Selector found on nine at 03:20. Logged and left."
+      ]
+    },
+    {
+      "id": "d3-cs-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 403,
+      "kind": "survey",
+      "title": "Switchboard survey: channels",
+      "from": "Automated · Communications",
+      "chrono": 365,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Internal channels on the switchboard: 1 to 12. Internal channels carrying traffic: 1 to ▒▒▒.",
+        "Highest channel heard: not logged. The switchboard display stops at nine."
+      ]
+    },
+    {
+      "id": "d3-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 473,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 16",
+      "from": "Ninth Residential Circular",
+      "chrono": 346,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The school intercom will be tuned to nine for the morning register.",
+        "Pupils who hear a name are reminded that it is probably not theirs."
+      ]
+    },
+    {
+      "id": "d3-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 563,
+      "kind": "static",
+      "title": "Static log: the morning register",
+      "from": "This terminal · channel nine",
+      "chrono": 368,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d3-cl-01",
+      "body": [
+        "Channel nine, 08:00. Carrier, then tapping in a slow, even order, one group per pause.",
+        "Terminal note: decoded as 1 to 7. Then nothing. Eight and nine were not called."
+      ]
+    },
+    {
+      "id": "d3-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 763,
+      "kind": "note",
+      "title": "Lost property, Communications: headset",
+      "from": "Lost property · Communications",
+      "chrono": 541,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d3-cl-06",
+      "body": [
+        "One headset, warm, found on the desk in Communications with its lead unplugged.",
+        "The earpiece is tapping. Unplugged."
+      ]
+    },
+    {
+      "id": "d3-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1003,
+      "kind": "roster",
+      "title": "Roster office: channel allocation",
+      "from": "Roster office · general",
+      "chrono": 543,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Channel nine is allocated to register entries in the 600s, between 03:00 and 04:00.",
+        "Residents outside that range are asked not to listen. Listening is logged."
+      ]
+    },
+    {
+      "id": "d3-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1410,
+      "kind": "static",
+      "title": "Static log: channel nine, 03:14",
+      "from": "This terminal · channel nine",
+      "chrono": 545,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d3-cl-02",
+      "body": [
+        "Channel nine, 03:14. Carrier present. No voice.",
+        "Terminal note: decoded as 9, 9, 9, then a single heavy knock, as if on a desk."
+      ]
+    },
+    {
+      "id": "d3-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1420,
+      "kind": "security",
+      "title": "Housekeeping: Communications berth 2, log book",
+      "from": "Automated · Housekeeping",
+      "chrono": 547,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Communications berth 2. One radio log book, open at S+009, page written to the bottom.",
+        "The page has been turned since. The next page is ruled and blank, and dated."
+      ]
+    },
+    {
+      "id": "d3-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1430,
+      "kind": "note",
+      "title": "Terminal note: channel nine",
+      "from": "This terminal",
+      "chrono": 549,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This terminal can receive channel nine. It has not been asked to.",
+        "It has been receiving it since 03:14. Correction: since this terminal was switched on."
+      ]
+    },
+    {
+      "id": "d3-ci-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1440,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 9",
+      "from": "Long Concourse Circular",
+      "chrono": 551,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Concourse announcements will now be made on channel nine and not spoken.",
+        "Residents are thanked for their silence, which has been noted."
+      ]
+    },
+    {
+      "id": "d3-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1450,
+      "kind": "census",
+      "title": "Census: sets tuned",
+      "from": "Automated census",
+      "chrono": 553,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Channel nine, 03:14. Sets tuned: 4,859. This figure is not a total.",
+        "Sets tuned in Section C: 38. Sets issued to Section C: 37."
+      ]
+    },
+    {
+      "id": "d3-se-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1460,
+      "kind": "security",
+      "title": "Security log: Communications, 03:14",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 555,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Communications, 03:14. Desk unattended. Chair warm. Selector on nine.",
+        "Not investigated. Selector left on nine."
+      ]
+    },
+    {
+      "id": "d3-tx-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1470,
+      "kind": "intercept",
+      "title": "Transmission log: channel nine, outbound",
+      "from": "Communications · automatic log",
+      "chrono": 557,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d3-cl-05",
+      "body": [
+        "Outbound on channel nine, 03:14: one carrier, tapping, no voice.",
+        "Origin: Section C. Origin, more exactly: ▒▒▒."
+      ]
+    },
+    {
+      "id": "d3-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1480,
+      "kind": "crew",
+      "title": "Personal effects: call-sign card",
+      "from": "Personal effects, Ensign T. Hart",
+      "chrono": -40,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A card of call signs in Hart's handwriting, in alphabetical order. Thirty-eight signs.",
+        "On the back, in pencil, a thirty-ninth in the other script. The card is dated before the Severance."
+      ]
+    },
+    {
+      "id": "d3-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1490,
+      "kind": "transmission",
+      "title": "Transmission on nine",
+      "from": "Source unknown · channel nine",
+      "chrono": 559,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "NINE IS OPEN.",
+        "Terminal note: received on channel nine at 03:14. This terminal does not transmit on nine. The log shows an acknowledgement sent."
+      ]
+    },
+    {
+      "id": "d3-bh-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Intercom panel: fault",
+      "from": "Automated · Intercom",
+      "chrono": 306,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 4
+      },
+      "body": [
+        "Intercom panel, C-7: dead. 03:14: panel light on for nine seconds.",
+        "Panel dead again. The light was logged as a fault."
+      ]
+    },
+    {
+      "id": "d3-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "announcement",
+      "title": "Intercom restored",
+      "from": "Automated · Intercom",
+      "chrono": 307,
+      "unlock": {
+        "type": "condition",
+        "condition": "recovered"
+      },
+      "body": [
+        "Containment provisionally restored. Intercom traffic, all channels: none.",
+        "(recording) All channels clear. Please keep the channels clear."
+      ]
+    },
+    {
+      "id": "d3-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "Security memo: nights",
+      "from": "Security Chief Juno Kessler",
+      "chrono": -5,
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 5
+      },
+      "body": [
+        "Ensign Hart is to be kept on nights. He is good on nights.",
+        "He is not to be told why. He would tell everybody, nicely."
+      ]
+    },
+    {
+      "id": "d3-fx-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "crew",
+      "title": "On listening in the script",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 30,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 50
+      },
+      "body": [
+        "The tapping on nine is quicker to read than the intercom is to speak. Several crew have stopped waiting for the words.",
+        "I have not. I write the words down when they come. They come less."
+      ]
+    },
+    {
+      "id": "d3-df-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "intercept",
+      "title": "Channel nine: ahead of time",
+      "from": "Communications · automatic log",
+      "chrono": 16,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "medium",
+        "n": 15
+      },
+      "body": [
+        "Channel nine carried a sequence at 03:14, in full, before it arrived at this terminal.",
+        "It was solved on nine. The tribute arrived here anyway, unsolved."
+      ]
+    }
+  ]
+}

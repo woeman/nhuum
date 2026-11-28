@@ -1,0 +1,499 @@
+{
+  "records": [
+    {
+      "id": "d5-tl-01",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "Tithe Office: ledger, page nine",
+      "from": "Tithe Office",
+      "chrono": 590,
+      "unlock": {
+        "type": "reach",
+        "n": 130
+      },
+      "chain": {
+        "id": "tithe-ledger",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Entries this page: 38. Column three, source: blank, 38 times.",
+        "Clerk's note: column three has been ruled wider. Nothing has been entered in the extra width."
+      ]
+    },
+    {
+      "id": "d5-tl-02",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "Tithe Office: ledger, page 41",
+      "from": "Tithe Office",
+      "chrono": 593,
+      "unlock": {
+        "type": "reach",
+        "n": 170
+      },
+      "chain": {
+        "id": "tithe-ledger",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Entries: 38. Ritual column: Tribute, Order, Conduit, in no order.",
+        "Clerk's note: one entry is in pencil. The Office does not issue pencils."
+      ]
+    },
+    {
+      "id": "d5-tl-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "district",
+      "title": "Tithe Office: ledger, page 112",
+      "from": "Tithe Office",
+      "chrono": 596,
+      "unlock": {
+        "type": "reach",
+        "n": 210
+      },
+      "chain": {
+        "id": "tithe-ledger",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Entries: 38. Column three: blank, 38 times. Column one: S+596, 38 times.",
+        "Clerk's note: every entry on this page was received in the same minute."
+      ]
+    },
+    {
+      "id": "d5-tl-04",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Tithe Office: ledger, page 1,904",
+      "from": "Tithe Office",
+      "chrono": 599,
+      "unlock": {
+        "type": "reach",
+        "n": 260
+      },
+      "chain": {
+        "id": "tithe-ledger",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Entries: 38. Column three: blank.",
+        "Clerk's note: the ledger has 1,904 pages. It had 1,903 yesterday. The new page is not at the end."
+      ]
+    },
+    {
+      "id": "d5-tl-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Tithe Office: ledger, the last page",
+      "from": "Tithe Office",
+      "chrono": 602,
+      "unlock": {
+        "type": "reach",
+        "n": 320
+      },
+      "chain": {
+        "id": "tithe-ledger",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "The last page is ruled and headed. Column three has been filled in, in advance, for every line.",
+        "The entries are not yet legible. The clerk has been asked not to hold the page to the light."
+      ]
+    },
+    {
+      "id": "d5-tl-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Tithe Office: audit",
+      "from": "Tithe Office · audit",
+      "chrono": 605,
+      "unlock": {
+        "type": "chain",
+        "chain": "tithe-ledger"
+      },
+      "clip": "d5-cl-03",
+      "body": [
+        "Tribute received against tribute recorded. Difference: 0.",
+        "Tribute recorded against tribute sent. Tribute sent: not a column.",
+        "The audit balances. The auditor has been thanked and relocated."
+      ]
+    },
+    {
+      "id": "d5-oy-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 105,
+      "kind": "crew",
+      "title": "On tribute received",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 9,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The hull goes quiet each time a tribute is offered. I have begun keeping a list of the times.",
+        "Tolliver keeps his own list. Our lists agree. Neither of us has said so to the other."
+      ]
+    },
+    {
+      "id": "d5-ca-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 165,
+      "kind": "announcement",
+      "title": "Captain's announcement: accounts",
+      "from": "Captain Ansel Marrow",
+      "chrono": 13,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. Heads of department will keep an account of tributes offered by their departments.",
+        "Departments with nothing to enter will enter nothing, carefully. That is all."
+      ]
+    },
+    {
+      "id": "d5-ti-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 405,
+      "kind": "district",
+      "title": "Tithe Office: hours",
+      "from": "Tithe Office",
+      "chrono": 352,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The Tithe Office is open from 03:00 to 03:14.",
+        "Residents with nothing to offer are welcome to queue."
+      ]
+    },
+    {
+      "id": "d5-ce-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 475,
+      "kind": "census",
+      "title": "Census: the queue",
+      "from": "Automated census",
+      "chrono": 354,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents queued at the Tithe Office, 03:00: 4,859. Residents served by 03:14: 4,859.",
+        "Counter staff: 1. Counter staff on the register: 0."
+      ]
+    },
+    {
+      "id": "d5-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 565,
+      "kind": "static",
+      "title": "Static log: the counting room",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 374,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d5-cl-01",
+      "body": [
+        "Tithe Office, counting room. Tapping, then pages turned, then tapping.",
+        "Terminal note: decoded as 37, then 38. The pages were not decoded."
+      ]
+    },
+    {
+      "id": "d5-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 765,
+      "kind": "note",
+      "title": "Lost property, Tithe Office: stamp",
+      "from": "Lost property · Tithe Office",
+      "chrono": 607,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d5-cl-04",
+      "body": [
+        "One rubber stamp, ink still wet. Impression: a Crown on its side.",
+        "The stamp has no handle. Unclaimed."
+      ]
+    },
+    {
+      "id": "d5-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1005,
+      "kind": "roster",
+      "title": "Roster office: exemptions",
+      "from": "Roster office · general",
+      "chrono": 609,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entries exempt from tithe this period: 1. Entry: ▒▒▒. Reason: already received.",
+        "No further exemptions are expected."
+      ]
+    },
+    {
+      "id": "d5-ci-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1610,
+      "kind": "newsletter",
+      "title": "Tithe Office Circular, issue 2",
+      "from": "Tithe Office Circular",
+      "chrono": 611,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents are reminded that tribute is received, not given.",
+        "The distinction is the Office's. Residents need not hold it."
+      ]
+    },
+    {
+      "id": "d5-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1620,
+      "kind": "note",
+      "title": "Terminal note: receipts",
+      "from": "This terminal",
+      "chrono": 613,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This terminal has sent every tribute it received. Receipts held: 0.",
+        "The Tithe Office holds a receipt for each. We have not asked how."
+      ]
+    },
+    {
+      "id": "d5-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1630,
+      "kind": "static",
+      "title": "Static log: a ledger line",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 615,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d5-cl-02",
+      "body": [
+        "Tithe Office, 03:14. One line of the ledger read out by tap, column by column.",
+        "Terminal note: decoded as 615, 3, 0. Date, ritual, source."
+      ]
+    },
+    {
+      "id": "d5-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1640,
+      "kind": "security",
+      "title": "Security log: Tithe Office",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 617,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Tithe Office, 03:14. Counter unattended. Queue logged as present, and silent.",
+        "Counter attended at 03:15. Queue logged as gone. Logged and left."
+      ]
+    },
+    {
+      "id": "d5-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1650,
+      "kind": "district",
+      "title": "Housekeeping: the counter",
+      "from": "Automated · Housekeeping",
+      "chrono": 619,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d5-cl-05",
+      "body": [
+        "Tithe Office swept. Thirty-eight chairs at the counter. Every chair warm.",
+        "Swept again. Every chair warm."
+      ]
+    },
+    {
+      "id": "d5-ce-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1660,
+      "kind": "census",
+      "title": "Census: tribute",
+      "from": "Automated census",
+      "chrono": 621,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Tribute received this period, all districts: ▒▒▒. Tribute offered this period, all districts: 0.",
+        "The figures have been entered in separate ledgers so that they do not meet."
+      ]
+    },
+    {
+      "id": "d5-sh-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1670,
+      "kind": "schematic",
+      "title": "Sheet 22/T",
+      "from": "Cartography · P. Lind",
+      "chrono": 42,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Sheet 22/T, the Tithe Office. Counter, counting room, and a door marked Source.",
+        "I have not been to the Tithe Office. Nobody has heard of it. The sheet is dated S+600."
+      ]
+    },
+    {
+      "id": "d5-ti-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1680,
+      "kind": "district",
+      "title": "Tithe Office: the door marked Source",
+      "from": "Tithe Office",
+      "chrono": 623,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The door marked Source is kept locked. Its key is kept on the far side of the door marked Source.",
+        "No further enquiries."
+      ]
+    },
+    {
+      "id": "d5-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1690,
+      "kind": "transmission",
+      "title": "Transmission, with a tribute",
+      "from": "Source unknown · internal band",
+      "chrono": 625,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "RECEIVED.",
+        "Terminal note: this reply arrived 0.000 seconds after the tribute was sent, and 0.000 seconds before. This terminal has filed both."
+      ]
+    },
+    {
+      "id": "d5-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "announcement",
+      "title": "Minute: the second ledger, a correction",
+      "from": "Office of the Captain",
+      "chrono": 5,
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 10
+      },
+      "body": [
+        "Tributes offered inside six minutes are entered in the second ledger. Tributes inside three are entered in neither.",
+        "Crew are asked not to ask where those go."
+      ]
+    },
+    {
+      "id": "d5-bh-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "On offering the same",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 21,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "same-ritual",
+        "n": 12
+      },
+      "body": [
+        "Twelve of one ritual in a row, and the hull stays quiet for longer each time.",
+        "Tolliver says that is not how hulls work. He has stopped saying it near the hull."
+      ]
+    },
+    {
+      "id": "d5-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Containment: accounts",
+      "from": "Automated · Containment",
+      "chrono": 310,
+      "unlock": {
+        "type": "condition",
+        "condition": "unstable"
+      },
+      "clip": "d5-cl-06",
+      "body": [
+        "Containment unstable. A tribute is outstanding.",
+        "Hull noise rising. Accounts are being kept."
+      ]
+    },
+    {
+      "id": "d5-fx-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Tithe Office: counter slip",
+      "from": "Tithe Office · counter slip",
+      "chrono": 377,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 100
+      },
+      "body": [
+        "Counter slip, filled in by tap and transcribed: one tribute, received entirely in the other script.",
+        "Stamped. Filed under fluent. The Office had no file called fluent until today."
+      ]
+    },
+    {
+      "id": "d5-df-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Tithe Office: the hard column",
+      "from": "Tithe Office",
+      "chrono": 380,
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 30
+      },
+      "body": [
+        "A column has been added to the ledger for hard tributes. It is headed with a mark the clerk cannot read.",
+        "The clerk has copied the mark onto the door of the Office, to be safe."
+      ]
+    }
+  ]
+}

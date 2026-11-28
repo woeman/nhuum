@@ -1,0 +1,497 @@
+{
+  "records": [
+    {
+      "id": "d9-cs-01",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Concourse sign survey: post 1",
+      "from": "Automated · Maintenance",
+      "chrono": 733,
+      "unlock": {
+        "type": "tribute",
+        "n": 130
+      },
+      "chain": {
+        "id": "concourse-signs",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Signpost 1, Long Concourse. Arms: Section C, 41.2 m. Ninth Residential, ▒▒▒.",
+        "The arm to Section C points back the way the survey came."
+      ]
+    },
+    {
+      "id": "d9-cs-02",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Concourse sign survey: post 9",
+      "from": "Automated · Maintenance",
+      "chrono": 734,
+      "unlock": {
+        "type": "tribute",
+        "n": 150
+      },
+      "chain": {
+        "id": "concourse-signs",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Signpost 9. Arms: Section C, 41.2 m. Tithe Office, ▒▒▒.",
+        "Distance to Section C unchanged since post 1. The survey has walked 2.4 km."
+      ]
+    },
+    {
+      "id": "d9-cs-03",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Concourse sign survey: post 38",
+      "from": "Automated · Maintenance",
+      "chrono": 736,
+      "unlock": {
+        "type": "tribute",
+        "n": 170
+      },
+      "chain": {
+        "id": "concourse-signs",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Signpost 38. Arms: Section C, 41.2 m. Cabin 4/112, 41.2 m.",
+        "Both arms point the same way."
+      ]
+    },
+    {
+      "id": "d9-cs-04",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Concourse sign survey: a worn post",
+      "from": "Automated · Maintenance",
+      "chrono": 737,
+      "unlock": {
+        "type": "tribute",
+        "n": 190
+      },
+      "chain": {
+        "id": "concourse-signs",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Signpost, number worn away. One arm only: C-7. No distance given.",
+        "The arm points at the floor."
+      ]
+    },
+    {
+      "id": "d9-cs-05",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Concourse sign survey: no further posts",
+      "from": "Automated · Maintenance",
+      "chrono": 739,
+      "unlock": {
+        "type": "tribute",
+        "n": 210
+      },
+      "chain": {
+        "id": "concourse-signs",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "No further signposts found. The Concourse continues.",
+        "The survey has been recalled. The recall was acknowledged by tap, from further along."
+      ]
+    },
+    {
+      "id": "d9-cs-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "district",
+      "title": "Concourse sign survey: report",
+      "from": "Automated · Maintenance",
+      "chrono": 741,
+      "unlock": {
+        "type": "chain",
+        "chain": "concourse-signs"
+      },
+      "clip": "d9-cl-03",
+      "body": [
+        "Signposts surveyed: 38, and one unnumbered. Distance to Section C on every post: 41.2 m.",
+        "Length of the Long Concourse: not given. It is not to be given."
+      ]
+    },
+    {
+      "id": "d9-se-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 109,
+      "kind": "security",
+      "title": "Security log: walking",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 19,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Crew are walking the corridors at night, in step. Nobody has organised it.",
+        "I walked with them for a while to see where they went. Back to where they started, which is not where they started."
+      ]
+    },
+    {
+      "id": "d9-ca-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 169,
+      "kind": "announcement",
+      "title": "Captain's announcement: walking",
+      "from": "Captain Ansel Marrow",
+      "chrono": 23,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. Crew are asked to walk in the corridors, not along them.",
+        "I am told there is a difference. Thank you."
+      ]
+    },
+    {
+      "id": "d9-ro-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 409,
+      "kind": "roster",
+      "title": "Roster transfer: the Long Concourse, again",
+      "from": "Roster office · Section C",
+      "chrono": 404,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Transfers this period, Section C to the Long Concourse: 6. Transfers back: 0.",
+        "Section C. Present: 37. Census pending."
+      ]
+    },
+    {
+      "id": "d9-di-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 479,
+      "kind": "district",
+      "title": "District record: the Long Concourse",
+      "from": "Cartography · P. Lind",
+      "chrono": 44,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A thoroughfare, very wide, with lamps every 41.2 metres. I walked it for a day and did not reach a junction.",
+        "I have drawn it as a straight line. It is the only straight line I have drawn that I do not trust."
+      ]
+    },
+    {
+      "id": "d9-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 569,
+      "kind": "static",
+      "title": "Static log: the Concourse, in step",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 406,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d9-cl-01",
+      "body": [
+        "Long Concourse, 03:12. Footsteps in step, then tapping in step.",
+        "Terminal note: decoded as 9, four times. The footsteps were not decoded."
+      ]
+    },
+    {
+      "id": "d9-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 769,
+      "kind": "note",
+      "title": "Lost property, Long Concourse: step counter",
+      "from": "Lost property · Long Concourse",
+      "chrono": 713,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One step counter, mechanical, reading 41,200.",
+        "The counter has no wearer. It is still counting."
+      ]
+    },
+    {
+      "id": "d9-ro-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1009,
+      "kind": "roster",
+      "title": "Roster office: route",
+      "from": "Roster office · general",
+      "chrono": 715,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entry 640 walks the Long Concourse nightly, outward. Return journeys logged: 0.",
+        "Present at breakfast: yes."
+      ]
+    },
+    {
+      "id": "d9-ci-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2010,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 15",
+      "from": "Long Concourse Circular",
+      "chrono": 717,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The Concourse will be lengthened overnight. Residents walking it at the time will not notice.",
+        "Residents are thanked for not noticing."
+      ]
+    },
+    {
+      "id": "d9-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2020,
+      "kind": "note",
+      "title": "Terminal note: the corridor",
+      "from": "This terminal",
+      "chrono": 719,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Corridor C, by this terminal's latest reading: 61.3 metres.",
+        "This terminal has no instrument for Corridor C. It has a reading anyway."
+      ]
+    },
+    {
+      "id": "d9-se-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2030,
+      "kind": "security",
+      "title": "Security log: Long Concourse, 03:12",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 721,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d9-cl-05",
+      "body": [
+        "Long Concourse, 03:12. Lamps dimmed, as scheduled. Footsteps logged: 4,859 pairs.",
+        "Not investigated. Lamps up at 03:14."
+      ]
+    },
+    {
+      "id": "d9-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2040,
+      "kind": "census",
+      "title": "Census: walkers",
+      "from": "Automated census",
+      "chrono": 723,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Residents walking the Concourse at 03:12: all. Residents arriving: none.",
+        "Residents who arrived where they started: counted separately. Count not printed."
+      ]
+    },
+    {
+      "id": "d9-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2050,
+      "kind": "static",
+      "title": "Static log: the Concourse, one set",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 725,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d9-cl-02",
+      "body": [
+        "Long Concourse, after the lamps went up. One set of footsteps, walking towards Section C. Then tapping.",
+        "Terminal note: decoded as 7. The footsteps did not arrive."
+      ]
+    },
+    {
+      "id": "d9-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2060,
+      "kind": "district",
+      "title": "Housekeeping: Concourse benches",
+      "from": "Automated · Housekeeping",
+      "chrono": 727,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Benches swept, Long Concourse, posts 1 to 38. Every bench warm.",
+        "Bench 39 not swept. There is no post 39."
+      ]
+    },
+    {
+      "id": "d9-mt-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2070,
+      "kind": "architecture",
+      "title": "Maintenance log: Corridor C, forward hatch",
+      "from": "Automated · Maintenance",
+      "chrono": 729,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d9-cl-06",
+      "body": [
+        "Forward hatch, Corridor C, opened for the sign survey. Beyond it, by survey: the Long Concourse.",
+        "Beyond it, by plan: Corridor B. The survey went through. The hatch was closed behind it."
+      ]
+    },
+    {
+      "id": "d9-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2080,
+      "kind": "crew",
+      "title": "Personal effects: the tape case",
+      "from": "Personal effects, Chief Engineer B. Tolliver",
+      "chrono": 31,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The empty case of Tolliver's long tape, engineering issue. The tape is not in it.",
+        "Inside the lid, in his hand: 'If it comes back longer, it is not mine.'"
+      ]
+    },
+    {
+      "id": "d9-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 2090,
+      "kind": "transmission",
+      "title": "Transmission, from further along",
+      "from": "Source unknown · internal band",
+      "chrono": 743,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "KEEP WALKING.",
+        "Terminal note: addressed to the Long Concourse. Acknowledged by tap from 38 posts. This terminal did not acknowledge it."
+      ]
+    },
+    {
+      "id": "d9-bh-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Engineering note: a run of eighteen",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 20,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "same-ritual",
+        "n": 18
+      },
+      "body": [
+        "Measured Corridor C eighteen times, one after another. The figure rose by 0.1 metres each time.",
+        "I stopped at eighteen. It did not."
+      ]
+    },
+    {
+      "id": "d9-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Door log: footsteps",
+      "from": "Automated · Door monitor",
+      "chrono": 317,
+      "unlock": {
+        "type": "condition",
+        "condition": "recovered"
+      },
+      "clip": "d9-cl-04",
+      "body": [
+        "Containment provisionally restored. Corridor C, 03:12: footsteps outside C-7, stopping.",
+        "Footsteps resumed at 03:14, going away. Logged."
+      ]
+    },
+    {
+      "id": "d9-fx-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular: signage",
+      "from": "Long Concourse Circular",
+      "chrono": 410,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 60
+      },
+      "body": [
+        "Concourse signs are repainted each week in that week's shapes.",
+        "Residents who can still read last week's signs are walking in last week."
+      ]
+    },
+    {
+      "id": "d9-ms-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "announcement",
+      "title": "Minute: quick walkers",
+      "from": "Office of the Captain",
+      "chrono": 33,
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 25
+      },
+      "body": [
+        "Crew who complete the Tribute inside six minutes are to be excused corridor duty.",
+        "They are needed somewhere longer."
+      ]
+    },
+    {
+      "id": "d9-rc-01",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "roster",
+      "title": "Roster notice: on the Concourse",
+      "from": "Roster office · Section C",
+      "chrono": 745,
+      "unlock": {
+        "type": "reach",
+        "n": 380
+      },
+      "body": [
+        "Section C roster. Lines: 38. Present: 38. On the Concourse: 1.",
+        "The figures agree. The roster office has asked them not to."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "lines": [
+    {
+      "id": "d3-mu-01",
+      "text": "Radio desk, 22:00. Nothing on long range.",
+      "at": "22:00"
+    },
+    {
+      "id": "d3-mu-02",
+      "text": "Somebody left the selector on nine again."
+    },
+    {
+      "id": "d3-mu-03",
+      "text": "Crown, Crown. Then the desk.",
+      "at": "03:14",
+      "taps": "9 9 0"
+    },
+    {
+      "id": "d3-mu-04",
+      "text": "Spine, Twin, Fork, Seal. Slowly, like a register.",
+      "taps": "1 2 3 4"
+    },
+    {
+      "id": "d3-mu-05",
+      "text": "Do not tap back. It only taps back.",
+      "echoes": "d3-rd-04"
+    },
+    {
+      "id": "d3-mu-06",
+      "text": "Headset is warm. Nobody is on."
+    },
+    {
+      "id": "d3-mu-07",
+      "text": "Is it somebody's birthday? It is busy tonight.",
+      "at": "03:10",
+      "echoes": "d3-rd-05"
+    },
+    {
+      "id": "d3-mu-08",
+      "text": "Channels one to twelve. Only nine is busy."
+    },
+    {
+      "id": "d3-mu-09",
+      "text": "Fork, Crown. Fork, Crown.",
+      "taps": "39 39"
+    },
+    {
+      "id": "d3-mu-10",
+      "text": "Leave it on nine. It is easier than turning it back."
+    },
+    {
+      "id": "d3-mu-11",
+      "text": "The carrier is there. The voice is not."
+    },
+    {
+      "id": "d3-mu-12",
+      "text": "Logging it so nobody thinks I made it up.",
+      "echoes": "d3-rd-03"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d8-lg-01",
+      "title": "Port",
+      "unlock": {
+        "type": "tribute",
+        "n": 35
+      },
+      "body": [
+        "Thirty-five. The operator looked out of the port for nine minutes.",
+        "The planet filled the same share of the glass at the end as at the start. Logged as unusual."
+      ]
+    },
+    {
+      "id": "d8-lg-02",
+      "title": "03:12",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 20
+      },
+      "body": [
+        "Twenty sessions in the small hours. On four of them, frost on the port at 03:12.",
+        "The operator touched the glass each time. The frost was on the inside."
+      ]
+    },
+    {
+      "id": "d8-lg-03",
+      "title": "Hard, fifty",
+      "unlock": {
+        "type": "difficulty",
+        "difficulty": "hard",
+        "n": 50
+      },
+      "body": [
+        "Fifty hard answers. During each one, contact 041 was not logged.",
+        "This terminal is not on the scope's circuit. It checked anyway."
+      ]
+    },
+    {
+      "id": "d8-lg-04",
+      "title": "Five hundred",
+      "unlock": {
+        "type": "tribute",
+        "n": 500
+      },
+      "body": [
+        "Five hundred. Altitude 1,904 km. The operator has not asked about the altitude for some time.",
+        "This terminal has stopped preparing the answer."
+      ]
+    }
+  ]
+}

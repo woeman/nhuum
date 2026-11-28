@@ -1,0 +1,36 @@
+{
+  "notices": [
+    {
+      "id": "d3-no-01",
+      "text": "The radio desk reminds crew that channel nine is not a request line. Requests have been played anyway."
+    },
+    {
+      "id": "d3-no-02",
+      "text": "The galley intercom has been asked to stop finishing announcements before they are made."
+    },
+    {
+      "id": "d3-no-03",
+      "text": "Found: one headset, still listening. It will be returned when it stops."
+    },
+    {
+      "id": "d3-no-04",
+      "text": "Crew may not use channel nine to order soup. The soup has heard enough."
+    },
+    {
+      "id": "d3-no-05",
+      "text": "The switchboard has twelve channels. It has asked for a thirteenth. The request was made on nine."
+    },
+    {
+      "id": "d3-no-06",
+      "text": "Please do not wish the carrier wave a happy birthday. We have checked every day. It is never its birthday."
+    },
+    {
+      "id": "d3-no-07",
+      "text": "Static is not a substitute for conversation. Static has been told and is taking it well."
+    },
+    {
+      "id": "d3-no-08",
+      "text": "The talk-back button now only talks back. Engineering is aware and has nothing to add."
+    }
+  ]
+}

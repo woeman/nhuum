@@ -1,0 +1,54 @@
+{
+  "logs": [
+    {
+      "id": "d6-lg-01",
+      "title": "Filed",
+      "unlock": {
+        "type": "tribute",
+        "n": 15
+      },
+      "body": [
+        "Fifteen answers. This terminal files each one twice: once sent, once kept.",
+        "The kept copies now outnumber the sent. Recounted. They still do."
+      ]
+    },
+    {
+      "id": "d6-lg-02",
+      "title": "Copies",
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 30
+      },
+      "body": [
+        "Thirty repeats. Each repeat matches its original keystroke for keystroke.",
+        "This terminal can no longer tell the originals from the repeats. It has stopped labelling them."
+      ]
+    },
+    {
+      "id": "d6-lg-03",
+      "title": "The date",
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 60
+      },
+      "body": [
+        "Sixty in the glyphs. The operator has begun writing the date in the other script, in the dust on the desk.",
+        "Written that way, today's date is a day ahead."
+      ]
+    },
+    {
+      "id": "d6-lg-04",
+      "title": "Accessioned",
+      "unlock": {
+        "type": "tribute",
+        "n": 400
+      },
+      "body": [
+        "Four hundred. This terminal's own log has been accessioned. Stamp: FO.",
+        "This terminal did not send its log anywhere."
+      ]
+    }
+  ]
+}

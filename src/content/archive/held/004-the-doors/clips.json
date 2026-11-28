@@ -1,0 +1,66 @@
+{
+  "clips": [
+    {
+      "id": "d4-cl-01",
+      "taps": "38 1",
+      "lead": 2,
+      "transcript": [
+        "Consulting room, Medical. ▒▒▒",
+        "[tapping, on wood, slow]",
+        "[tapping: Spine]"
+      ]
+    },
+    {
+      "id": "d4-cl-02",
+      "taps": "8 8 8",
+      "lead": 2.5,
+      "transcript": [
+        "Ninth Residential, 03:14, all cabins. ▒▒▒",
+        "[hiss]",
+        "[tapping: Hourglass]",
+        "[tapping: Hourglass, ▒▒▒]"
+      ]
+    },
+    {
+      "id": "d4-cl-03",
+      "taps": "38 0",
+      "transcript": [
+        "Reports by tap, aggregate. ▒▒▒",
+        "[tapping: Fork, Hourglass]",
+        "[knock]"
+      ]
+    },
+    {
+      "id": "d4-cl-04",
+      "taps": "4 0 4",
+      "lead": 3,
+      "transcript": [
+        "Biological archive, 03:14. ▒▒▒",
+        "[tapping: Seal]",
+        "[knock]",
+        "[tapping: Seal]"
+      ]
+    },
+    {
+      "id": "d4-cl-05",
+      "taps": "1 1 1",
+      "transcript": [
+        "Medical, after midnight. ▒▒▒",
+        "[creak]",
+        "[tapping: Spine]",
+        "[tapping: Spine]",
+        "[tapping: ▒▒▒]"
+      ]
+    },
+    {
+      "id": "d4-cl-06",
+      "taps": "9 10",
+      "lead": 2,
+      "transcript": [
+        "Section C, doors. ▒▒▒",
+        "[tapping: Crown]",
+        "[tapping: Spine, Hollow]"
+      ]
+    }
+  ]
+}

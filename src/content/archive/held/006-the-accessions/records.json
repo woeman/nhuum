@@ -1,0 +1,503 @@
+{
+  "records": [
+    {
+      "id": "d6-fo-01",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "note",
+      "title": "Accession slip: one cup",
+      "from": "Archive · accession slip",
+      "chrono": 120,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 15
+      },
+      "chain": {
+        "id": "fo-stamps",
+        "step": 1,
+        "of": 5
+      },
+      "body": [
+        "Accessioned under Objects. FO, S+120. Item: one cup, enamel, from Corridor C.",
+        "Condition on accession: warm. Condition this morning: warm."
+      ]
+    },
+    {
+      "id": "d6-fo-02",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "note",
+      "title": "Accession slip: a length of tape",
+      "from": "Archive · accession slip",
+      "chrono": 201,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 30
+      },
+      "chain": {
+        "id": "fo-stamps",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Accessioned under Engineering. FO, S+201. Item: a cutting from an engineering tape, 0.9 metres long.",
+        "Marked at both ends: 41.2."
+      ]
+    },
+    {
+      "id": "d6-fo-03",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Accession slip: a hymn book",
+      "from": "Archive · accession slip",
+      "chrono": 260,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 45
+      },
+      "chain": {
+        "id": "fo-stamps",
+        "step": 3,
+        "of": 5
+      },
+      "body": [
+        "Accessioned under Rituals. FO, S+260. Item: one hymn book, Cathedral of Sums.",
+        "Contents: this week's tributes, solved. The week is not stated."
+      ]
+    },
+    {
+      "id": "d6-fo-04",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Accession slip: the register",
+      "from": "Archive · accession slip",
+      "chrono": 333,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 65
+      },
+      "chain": {
+        "id": "fo-stamps",
+        "step": 4,
+        "of": 5
+      },
+      "body": [
+        "Accessioned under Accessions. FO, S+333. Item: the accession register, volumes 1 to 4.",
+        "Volume 5 accessioned with it. Volume 5 has not been written."
+      ]
+    },
+    {
+      "id": "d6-fo-05",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Accession slip: an ink pad",
+      "from": "Archive · accession slip",
+      "chrono": 366,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 90
+      },
+      "chain": {
+        "id": "fo-stamps",
+        "step": 5,
+        "of": 5
+      },
+      "body": [
+        "Accessioned under Stationery. FO, S+▒▒▒. Item: one stamp pad, the ink still wet.",
+        "The stamp itself was not found. The slip is stamped."
+      ]
+    },
+    {
+      "id": "d6-fo-pay",
+      "tier": "chain",
+      "movement": 3,
+      "kind": "note",
+      "title": "Accession register: the hand",
+      "from": "Archive · accession register",
+      "chrono": 630,
+      "unlock": {
+        "type": "chain",
+        "chain": "fo-stamps"
+      },
+      "clip": "d6-cl-03",
+      "body": [
+        "Accessions this period: 38. Stamped FO: 38.",
+        "Archivist on duty: ▒▒▒. Archivist on the register: Femi Oyelaran, signed entries ending S+031.",
+        "Both are correct."
+      ]
+    },
+    {
+      "id": "d6-oy-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 106,
+      "kind": "crew",
+      "title": "Archive: accessioning twice",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 4,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Accessioned under Rituals: the first sequence, as received.",
+        "I accession everything twice now, once on paper and once from memory. The paper copy is the one that changes."
+      ]
+    },
+    {
+      "id": "d6-oy-02",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 166,
+      "kind": "crew",
+      "title": "Archive: additions",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 28,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "There are items in the archive I did not accession. They are in my hand, with my stamp.",
+        "I have started dating my stamp each morning so that I will know. It has not helped."
+      ]
+    },
+    {
+      "id": "d6-as-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 406,
+      "kind": "survey",
+      "title": "Archive survey: shelving",
+      "from": "Automated · Archive",
+      "chrono": 382,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Archive shelving, by plan: 38 bays. By survey: 38 bays, and a further run behind bay 38.",
+        "Further run: not surveyed. It is labelled in the other script, correctly."
+      ]
+    },
+    {
+      "id": "d6-ci-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 476,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 18",
+      "from": "Ninth Residential Circular",
+      "chrono": 350,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The library will now accession residents' belongings on request.",
+        "Residents who have not requested it have been accessioned as a courtesy."
+      ]
+    },
+    {
+      "id": "d6-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 566,
+      "kind": "static",
+      "title": "Static log: the stacks",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 384,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d6-cl-01",
+      "body": [
+        "Archive, bay 38. A stamp, then tapping, then a stamp.",
+        "Terminal note: decoded as 31, twice. Logged."
+      ]
+    },
+    {
+      "id": "d6-lp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 766,
+      "kind": "note",
+      "title": "Lost property, Archive: reading glasses",
+      "from": "Lost property · Archive",
+      "chrono": 631,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "One pair of reading glasses, folded on an open register.",
+        "Lenses clean. The register is open at today's page. Today's page is filled in."
+      ]
+    },
+    {
+      "id": "d6-ro-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1006,
+      "kind": "roster",
+      "title": "Roster office: accession of entries",
+      "from": "Roster office · general",
+      "chrono": 633,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Register entries may now be accessioned. Accessioned entries are kept in good order and are not recounted.",
+        "Entries accessioned this period: 1. Stamp: FO."
+      ]
+    },
+    {
+      "id": "d6-tn-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1710,
+      "kind": "note",
+      "title": "Terminal note: a stamp ahead",
+      "from": "This terminal",
+      "chrono": 635,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This record carries an accession stamp: FO, S+635. This terminal recovered it on S+634.",
+        "The stamp is a day ahead. This terminal has been advised not to wait for it."
+      ]
+    },
+    {
+      "id": "d6-ac-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1720,
+      "kind": "note",
+      "title": "Accession slip: plan sheet 7/C",
+      "from": "Archive · accession slip",
+      "chrono": 637,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Accessioned under Plans. FO, S+637. Item: plan sheet 7/C, an earlier issue. Shows C-7 with two doors.",
+        "In the margin, in the same hand: 'Both doors are correct.'"
+      ]
+    },
+    {
+      "id": "d6-ci-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1730,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 11",
+      "from": "Long Concourse Circular",
+      "chrono": 639,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Concourse lost property and the Archive have merged.",
+        "Items lost on the Concourse will now be kept forever, in good order."
+      ]
+    },
+    {
+      "id": "d6-ce-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1740,
+      "kind": "census",
+      "title": "Census: the Archive",
+      "from": "Automated census",
+      "chrono": 641,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Items in the Archive: ▒▒▒. Items accessioned: the same. Items accessioned twice: 1.",
+        "The duplicate cannot be told apart from its original."
+      ]
+    },
+    {
+      "id": "d6-st-02",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1750,
+      "kind": "static",
+      "title": "Static log: the reading room",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 643,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d6-cl-02",
+      "body": [
+        "Archive reading room, 03:12. Pages turned at reading pace, then tapping. Nobody signed in.",
+        "Terminal note: decoded as 1904. The reading room had no copy of the altitude log. It has one now."
+      ]
+    },
+    {
+      "id": "d6-se-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1760,
+      "kind": "security",
+      "title": "Security log: Archive, bay 38",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 645,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d6-cl-05",
+      "body": [
+        "Archive, 03:14. Bay 38 unlocked. The further run behind bay 38 lit.",
+        "Not entered. Lights off at 03:15, switched from inside the run."
+      ]
+    },
+    {
+      "id": "d6-hk-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1770,
+      "kind": "note",
+      "title": "Housekeeping: the archivist's desk",
+      "from": "Automated · Housekeeping",
+      "chrono": 647,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "d6-cl-06",
+      "body": [
+        "Archivist's desk dusted. Stamp pad wet. Chair warm. Date stamp set to tomorrow.",
+        "Date stamp reset. Date stamp set to tomorrow."
+      ]
+    },
+    {
+      "id": "d6-pe-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1780,
+      "kind": "crew",
+      "title": "Personal effects: card index",
+      "from": "Personal effects, Archivist F. Oyelaran",
+      "chrono": 30,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "A card index in Oyelaran's hand. One card for each member of the crew. Thirty-eight cards.",
+        "A thirty-ninth card is blank, and filed first."
+      ]
+    },
+    {
+      "id": "d6-tr-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1790,
+      "kind": "transmission",
+      "title": "Transmission, accessioned",
+      "from": "Source unknown · internal band",
+      "chrono": 649,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "FILED.",
+        "Terminal note: this transmission arrived with an accession stamp. The stamp is dated before it was sent."
+      ]
+    },
+    {
+      "id": "d6-bh-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Terminal note: copies",
+      "from": "This terminal",
+      "chrono": 311,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 15
+      },
+      "clip": "d6-cl-04",
+      "body": [
+        "This sequence has been solved here before. The second copy has been filed beside the first.",
+        "Neither is marked as the original."
+      ]
+    },
+    {
+      "id": "d6-cf-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Accession slip: containment",
+      "from": "Archive · accession slip",
+      "chrono": 312,
+      "unlock": {
+        "type": "condition",
+        "condition": "recovered"
+      },
+      "body": [
+        "Accessioned under Containment. Item: one restoration of containment, provisional.",
+        "Condition: good. Stamp: ▒▒▒."
+      ]
+    },
+    {
+      "id": "d6-fx-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Terminal note: the Lexicon, dated",
+      "from": "This terminal",
+      "chrono": 386,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 40
+      },
+      "body": [
+        "The Lexicon now has a page for each week's shapes. Pages this period: ▒▒▒.",
+        "Every page carries the stamp FO. The newest is stamped next week."
+      ]
+    },
+    {
+      "id": "d6-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "announcement",
+      "title": "Minute: the Archivist's stamp",
+      "from": "Office of the Captain",
+      "chrono": 40,
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 15
+      },
+      "body": [
+        "The Archivist's stamp is to be honoured on any record that carries it, whatever its date.",
+        "Crew are not to ask the Archivist about dates."
+      ]
+    },
+    {
+      "id": "d6-rc-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Accession slip: a chair",
+      "from": "Archive · accession slip",
+      "chrono": 388,
+      "unlock": {
+        "type": "reach",
+        "n": 200
+      },
+      "body": [
+        "Accessioned under Furniture. FO, S+388. Item: one chair, from C-7.",
+        "The chair was not removed from C-7. It is held in both places, in good order."
+      ]
+    }
+  ]
+}

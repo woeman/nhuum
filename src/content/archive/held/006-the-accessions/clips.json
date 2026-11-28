@@ -1,0 +1,66 @@
+{
+  "clips": [
+    {
+      "id": "d6-cl-01",
+      "taps": "31 31",
+      "lead": 2,
+      "transcript": [
+        "Archive, bay 38. ▒▒▒",
+        "[stamp]",
+        "[tapping: Fork, Spine]",
+        "[tapping: Fork, Spine]",
+        "[stamp]"
+      ]
+    },
+    {
+      "id": "d6-cl-02",
+      "taps": "1904",
+      "lead": 3,
+      "transcript": [
+        "Archive reading room, 03:12. ▒▒▒",
+        "[pages]",
+        "[tapping: Spine, Crown, Hollow, Seal]"
+      ]
+    },
+    {
+      "id": "d6-cl-03",
+      "taps": "31 0",
+      "lead": 2,
+      "transcript": [
+        "Accession register. ▒▒▒",
+        "[tapping: Fork, Spine]",
+        "[knock]"
+      ]
+    },
+    {
+      "id": "d6-cl-04",
+      "taps": "22",
+      "lead": 2,
+      "transcript": [
+        "This room, copy of a solve. ▒▒▒",
+        "[tapping: Twin, Twin]"
+      ]
+    },
+    {
+      "id": "d6-cl-05",
+      "taps": "38 39",
+      "lead": 2.5,
+      "transcript": [
+        "Archive, 03:14, behind bay 38. ▒▒▒",
+        "[tapping: Fork, Hourglass]",
+        "[tapping: Fork, Crown]"
+      ]
+    },
+    {
+      "id": "d6-cl-06",
+      "taps": "4 4 4",
+      "transcript": [
+        "Archivist's desk. ▒▒▒",
+        "[stamp]",
+        "[tapping: Seal]",
+        "[tapping: Seal]",
+        "[tapping: Seal]"
+      ]
+    }
+  ]
+}

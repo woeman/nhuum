@@ -1,0 +1,36 @@
+{
+  "notices": [
+    {
+      "id": "d5-no-01",
+      "text": "The Tithe Office reminds crew that it is not a shop. It is also not a bank. It is also not open."
+    },
+    {
+      "id": "d5-no-02",
+      "text": "Coins found in the hull plating should be handed in. The Unmeasured does not use coins. They are being counted anyway."
+    },
+    {
+      "id": "d5-no-03",
+      "text": "The counting room has run out of numbers. Please use your own until the delivery arrives."
+    },
+    {
+      "id": "d5-no-04",
+      "text": "Lost: the receipt for everything. If found, it is not yours. Return it unread."
+    },
+    {
+      "id": "d5-no-05",
+      "text": "Queueing practice at 03:00. Bring nothing. Wait well."
+    },
+    {
+      "id": "d5-no-06",
+      "text": "The abacus in the counting room has been confiscated for showing off."
+    },
+    {
+      "id": "d5-no-07",
+      "text": "Accounts thanks whoever balanced the books overnight. Accounts did not have any books."
+    },
+    {
+      "id": "d5-no-08",
+      "text": "Please stop leaving IOUs at the Tithe Office. They have all been cashed."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "lines": [
+    {
+      "id": "d8-mu-01",
+      "text": "Face the scope for the handover. Not each other.",
+      "at": "04:00",
+      "echoes": "d8-sw-03"
+    },
+    {
+      "id": "d8-mu-02",
+      "text": "Blinking is permitted. It is logged.",
+      "echoes": "d8-sw-04"
+    },
+    {
+      "id": "d8-mu-03",
+      "text": "Hollow, Seal, Spine. Three times.",
+      "taps": "041 041 041"
+    },
+    {
+      "id": "d8-mu-04",
+      "text": "The glass is still thirty-eight millimetres."
+    },
+    {
+      "id": "d8-mu-05",
+      "text": "Frost on both sides. There is no water.",
+      "at": "03:12"
+    },
+    {
+      "id": "d8-mu-06",
+      "text": "Eye. Eye. Eye. From the outside.",
+      "taps": "5 5 5"
+    },
+    {
+      "id": "d8-mu-07",
+      "text": "It does not matter whether we watch.",
+      "echoes": "d8-sw-05"
+    },
+    {
+      "id": "d8-mu-08",
+      "text": "Which window? There is only the one."
+    },
+    {
+      "id": "d8-mu-09",
+      "text": "Seal, Hollow, Hollow. Handover.",
+      "at": "04:00",
+      "taps": "400"
+    },
+    {
+      "id": "d8-mu-10",
+      "text": "The port has not turned. The station has."
+    },
+    {
+      "id": "d8-mu-11",
+      "text": "Still. Still. Still."
+    },
+    {
+      "id": "d8-mu-12",
+      "text": "Kept at 1,904. Whatever they say.",
+      "echoes": "d8-ms-01"
+    }
+  ]
+}
