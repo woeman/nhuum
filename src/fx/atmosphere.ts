@@ -1,23 +1,46 @@
 // The world behind the glass: a slow canvas drawn under the interface.
 //
-// Layers, back to front: a dark chamber gradient; a slow, churning nebula of
-// bruised crimson, violet and sick teal (two copies of each cloud drift
-// against each other, so the shapes keep re-forming); a low red core behind
-// the Constant; the Constant itself, as concentric broken rings turning
-// against each other, with a faint bloom; black tendrils that reach in from
-// the edges of the screen and writhe; eyes that open in the dark margins and
-// follow your touch; drifting dust; signal static; a breathing vignette; and
-// warning light when containment is unstable. Every so often (never during a
-// puzzle) the rings come into alignment and something looks out through
-// them, and at higher Assimilation figures stand at the edge of the static.
+// Layers, back to front: a deep-sky photograph painted once at startup
+// (sky.ts: Milky Way, real star colours, narrowband nebulae, galaxies) and
+// turned slowly by CSS; on this canvas, loud kaleidoscopic colour rendered tiny
+// and blown up so it is only ever fog; a grey veil drifting over it; drifting
+// emission gas; a distant solar system; a low red core behind the Constant;
+// the Constant itself, broken rings turning against each other; black
+// tendrils from the screen edges; dust; static; a breathing vignette; and
+// warning light while containment is unstable. Every so often (never during a
+// puzzle) the rings swing into line toward your last touch and the core
+// brightens, and at higher Assimilation figures stand at the edge of the static.
 //
 // Rules it keeps: nothing here sits over the puzzle board (the board is an
 // opaque panel above this canvas); nothing flashes (all changes take seconds);
 // with reduced motion it draws one still frame; it stops when the tab is
-// hidden. Final background artwork (terminal-bg) is drawn underneath when the
+// hidden. Final background artwork (terminal-bg) is drawn over the sky when the
 // manifest says it has arrived.
 
 import { artById, assetUrl } from '../assets/manifest.ts';
+import { renderSky } from './sky.ts';
+
+/** Resolution of the psychedelic layer: tiny on purpose, it is drawn many times larger. */
+const PSY = 72;
+
+const PLANETS: { r: number; size: number; c: [number, number, number]; phase: number; ring?: boolean }[] = [
+  { r: 0.22, size: 0.006, c: [200, 170, 150], phase: 0.4 },
+  { r: 0.34, size: 0.009, c: [230, 190, 120], phase: 2.1 },
+  { r: 0.48, size: 0.01, c: [90, 150, 230], phase: 4.0 },
+  { r: 0.64, size: 0.008, c: [220, 110, 80], phase: 1.2 },
+  { r: 0.86, size: 0.019, c: [220, 180, 130], phase: 5.3, ring: true },
+  { r: 1.1, size: 0.014, c: [120, 200, 210], phase: 3.1 },
+];
+
+function hsv(h: number, s: number, v: number): [number, number, number] {
+  const i = Math.floor(h * 6);
+  const f = h * 6 - i;
+  const p = v * (1 - s);
+  const q = v * (1 - f * s);
+  const u = v * (1 - (1 - f) * s);
+  const [r, g, b] = [[v, u, p], [q, v, p], [p, v, u], [p, q, v], [u, p, v], [v, p, q]][((i % 6) + 6) % 6];
+  return [r * 255, g * 255, b * 255];
+}
 
 export interface AtmosphereState {
   /** 0 stable … 1 at the grace deadline. */
@@ -30,18 +53,6 @@ export interface AtmosphereState {
   /** A puzzle is on screen: keep the world quiet. */
   focus: boolean;
   lapsed: boolean;
-}
-
-interface Eye {
-  x: number;
-  y: number;
-  size: number;
-  level: number;
-  /** Seconds left visible; then it fades out. */
-  life: number;
-  /** Time of the next blink. */
-  blinkAt: number;
-  blink: number;
 }
 
 interface Tendril {
@@ -77,10 +88,13 @@ export class Atmosphere {
   private attention = { level: 0, target: 0, nextAt: 12 + Math.random() * 10 };
   private figure = { level: 0, x: 0.1, nextAt: 60 + Math.random() * 60, side: 0 };
   private bg: HTMLImageElement | null = null;
-  private scale = 0.5;
+  private scale = 0.6;
   private clouds: HTMLCanvasElement[] = [];
-  private eyes: Eye[] = [];
-  private nextEyeAt = 4 + Math.random() * 4;
+  private fog: HTMLCanvasElement | null = null;
+  private sky: HTMLCanvasElement | null = null;
+  private psy = document.createElement('canvas');
+  private psyMid = document.createElement('canvas');
+  private psyImg: ImageData | null = null;
   private tendrils: Tendril[] = [];
   /** How far the tendrils have reached in, 0..1; they withdraw during a puzzle. */
   private reach = 0;
@@ -93,17 +107,24 @@ export class Atmosphere {
     this.canvas.className = 'atmosphere';
     this.canvas.setAttribute('aria-hidden', 'true');
     host.prepend(this.canvas);
-    this.ctx = this.canvas.getContext('2d', { alpha: false })!;
+    this.ctx = this.canvas.getContext('2d')!;
+    this.psy.width = this.psy.height = PSY;
+    this.psyMid.width = this.psyMid.height = PSY * 2;
+    this.psyImg = this.psy.getContext('2d')!.createImageData(PSY, PSY);
+    // Paint the sky after first render so the interface appears at once.
+    setTimeout(() => this.paintSky(host), 30);
     this.noise = document.createElement('canvas');
     this.noise.width = 128;
     this.noise.height = 128;
     for (let k = 0; k < 70; k++) this.motes.push(this.mote(true));
-    // Bruised crimson, violet, and a sick deep teal.
+    // Drifting emission (hydrogen red, oxygen teal, violet), and a grey fog veil
+    // that keeps everything behind it distant.
     this.clouds = [
-      cloud(1, [150, 18, 30]),
-      cloud(2, [110, 36, 170]),
-      cloud(3, [26, 130, 120]),
+      cloud(1, [200, 30, 70]),
+      cloud(2, [130, 50, 200]),
+      cloud(3, [30, 170, 170]),
     ];
+    this.fog = cloud(4, [26, 24, 38]);
     this.tendrils = makeTendrils();
     const url = assetUrl(artById('terminal-bg'));
     if (url) {
@@ -129,6 +150,7 @@ export class Atmosphere {
   set(next: Partial<AtmosphereState>) {
     const motionChanged = next.reducedMotion !== undefined && next.reducedMotion !== this.state.reducedMotion;
     this.state = { ...this.state, ...next };
+    this.applySkyStyle();
     if (motionChanged) {
       this.stop();
       this.start();
@@ -201,13 +223,8 @@ export class Atmosphere {
     this.t += dt;
     const t = this.t;
 
-    // Chamber.
-    const g = ctx.createRadialGradient(W * 0.5, H * 0.3, 0, W * 0.5, H * 0.45, Math.max(W, H) * 0.9);
-    g.addColorStop(0, '#15161a');
-    g.addColorStop(0.55, '#0b0c0f');
-    g.addColorStop(1, '#040405');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    // The sky is its own canvas underneath; this one starts clear each frame.
+    ctx.clearRect(0, 0, W, H);
     if (this.bg) {
       const r = Math.max(W / this.bg.width, H / this.bg.height);
       ctx.globalAlpha = 0.55;
@@ -221,7 +238,11 @@ export class Atmosphere {
       this.sway.x += (this.sway.tx - this.sway.x) * Math.min(1, dt * 0.4);
       this.sway.y += (this.sway.ty - this.sway.y) * Math.min(1, dt * 0.4);
     }
+    // Far back: loud colour, then fog over it, then drifting emission gas.
+    this.drawPsyche(W, H, t, kq, s.stage, s.severity);
+    this.drawFog(W, H, t, k);
     this.drawNebula(W, H, t, kq, s.severity, s.stage);
+    this.drawSolarSystem(W, H, t, kq);
 
     // Attention events: the rings align and something looks out.
     if (!s.reducedMotion && dt) {
@@ -285,34 +306,14 @@ export class Atmosphere {
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
-    // The eye, only during attention: an iris of the innermost rings, a vertical pupil.
-    if (att > 0.02) {
-      const ex = cx + (this.gaze.x - 0.5) * W * 0.04;
-      const ey = cy + (this.gaze.y - 0.35) * H * 0.03;
-      const ir = R * 0.16;
-      const iris = ctx.createRadialGradient(ex, ey, ir * 0.1, ex, ey, ir * 1.4);
-      iris.addColorStop(0, `rgba(120, 20, 24, ${0.0 * att})`);
-      iris.addColorStop(0.45, `rgba(150, 26, 30, ${0.32 * att * k})`);
-      iris.addColorStop(1, 'rgba(150, 26, 30, 0)');
-      ctx.fillStyle = iris;
-      ctx.beginPath();
-      ctx.arc(ex, ey, ir * 1.4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = `rgba(2, 2, 3, ${0.92 * att})`;
-      ctx.beginPath();
-      ctx.ellipse(ex, ey, ir * 0.12 * (1 + s.severity * 0.6), ir * 0.8, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
     ctx.restore();
 
     // Tendrils reach in from the edges; they withdraw while you play.
     if (dt) {
-      const want = s.focus ? 0.12 : Math.min(1, 0.5 + s.stage * 0.09 + s.severity * 0.3 + att * 0.15);
+      const want = s.focus ? 0.1 : Math.min(1, 0.3 + s.stage * 0.1 + s.severity * 0.3 + att * 0.15);
       this.reach += (want - this.reach) * Math.min(1, dt * 0.08);
-    } else if (!this.reach) this.reach = s.focus ? 0.12 : 0.5 + s.stage * 0.09;
+    } else if (!this.reach) this.reach = s.focus ? 0.1 : 0.3 + s.stage * 0.1;
     this.drawTendrils(W, H, t, kq);
-    if (!s.reducedMotion) this.updateEyes(dt, t, s);
-    this.drawEyes(W, H, k);
 
     // Dust.
     ctx.fillStyle = `rgba(220, 210, 190, ${0.22 * k})`;
@@ -377,7 +378,7 @@ export class Atmosphere {
       const beat = s.reducedMotion ? 0 : Math.exp(-(((ph - 0.05) / 0.06) ** 2)) + 0.6 * Math.exp(-(((ph - 0.2) / 0.06) ** 2));
       const v = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * (0.42 - beat * 0.04), W * 0.5, H * 0.45, Math.max(W, H) * 0.78);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, `rgba(${Math.round(12 + s.severity * 30)}, 0, 2, ${(0.5 + beat * 0.12) * Math.max(0.5, k)})`);
+      v.addColorStop(1, `rgba(${Math.round(12 + s.severity * 30)}, 0, 2, ${(0.42 + beat * 0.1) * Math.max(0.5, k)})`);
       ctx.fillStyle = v;
       ctx.fillRect(0, 0, W, H);
     }
@@ -394,6 +395,156 @@ export class Atmosphere {
     }
   }
 
+  private paintSky(host: HTMLElement) {
+    const side = Math.hypot(window.innerWidth, window.innerHeight) * 1.04;
+    const ratio = Math.min(2, Math.max(1, window.devicePixelRatio || 1) * 0.75);
+    try {
+      const sky = renderSky(side * ratio);
+      sky.className = 'atmosphere-sky';
+      sky.setAttribute('aria-hidden', 'true');
+      sky.style.width = sky.style.height = `${side}px`;
+      sky.style.marginLeft = sky.style.marginTop = `${-side / 2}px`;
+      // Clipped by a fixed frame so the oversized, turning sky never widens the page.
+      const frame = document.createElement('div');
+      frame.className = 'atmosphere-sky-frame';
+      frame.setAttribute('aria-hidden', 'true');
+      frame.append(sky);
+      host.prepend(frame);
+      this.sky = sky;
+      this.applySkyStyle();
+      requestAnimationFrame(() => sky.classList.add('atmosphere-sky--on'));
+    } catch {
+      /* the sky is decoration */
+    }
+  }
+
+  private applySkyStyle() {
+    if (!this.sky) return;
+    const s = this.state;
+    this.sky.style.setProperty('--sky-opacity', String(s.intensity <= 0 ? 0.35 : 0.45 + s.intensity * 0.55 * (s.focus ? 0.8 : 1)));
+    this.sky.classList.toggle('atmosphere-sky--still', s.reducedMotion);
+  }
+
+  /** Psychedelic colour, kaleidoscopic and slowly folding, rendered tiny and blown up huge so it is all fog. */
+  private drawPsyche(W: number, H: number, t: number, k: number, stage: number, severity: number) {
+    const img = this.psyImg;
+    if (!img) return;
+    const d = img.data;
+    const seg = 6;
+    for (let y = 0; y < PSY; y++) {
+      for (let x = 0; x < PSY; x++) {
+        const u = (x / PSY - 0.5) * 2;
+        const v = (y / PSY - 0.5) * 2;
+        const r = Math.hypot(u, v);
+        const a0 = Math.atan2(v, u) / (Math.PI * 2) * seg + t * 0.012;
+        const a = Math.abs((a0 - Math.floor(a0)) - 0.5) * (Math.PI * 2 / seg);
+        const px = r * Math.cos(a);
+        const py = r * Math.sin(a);
+        const w1 = Math.sin(px * 3.6 + t * 0.21) + Math.sin(py * 4.4 - t * 0.17) + Math.sin((px + py) * 2.6 + Math.sin(r * 3.2 - t * 0.3) * 1.6);
+        const w2 = Math.sin(r * 6.5 - t * 0.45 + w1 * 1.1);
+        const hue = (w1 * 0.09 + r * 0.4 + t * 0.018) % 1;
+        const light = (0.5 + 0.5 * w2) ** 1.8 * Math.max(0, 1 - r * 0.9) ** 1.1;
+        const [R, G, B] = hsv(hue < 0 ? hue + 1 : hue, 1, light);
+        const i = (y * PSY + x) * 4;
+        d[i] = R;
+        d[i + 1] = G;
+        d[i + 2] = B;
+        d[i + 3] = 255;
+      }
+    }
+    this.psy.getContext('2d')!.putImageData(img, 0, 0);
+    // Upscale in two soft steps (half-pixel offsets average neighbours) so no blocks show.
+    const mid = this.psyMid.getContext('2d')!;
+    mid.imageSmoothingEnabled = true;
+    mid.clearRect(0, 0, PSY * 2, PSY * 2);
+    mid.globalAlpha = 0.5;
+    mid.drawImage(this.psy, 0, 0, PSY * 2, PSY * 2);
+    mid.globalCompositeOperation = 'lighter';
+    mid.globalAlpha = 0.25;
+    mid.drawImage(this.psy, 1.5, 0.5, PSY * 2, PSY * 2);
+    mid.drawImage(this.psy, -1.5, -0.5, PSY * 2, PSY * 2);
+    mid.globalCompositeOperation = 'source-over';
+    mid.globalAlpha = 1;
+    const ctx = this.ctx;
+    const D = Math.max(W, H) * 1.55;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = Math.min(0.46, k * (0.24 + stage * 0.04 + severity * 0.08));
+    ctx.translate(W * 0.5 + this.sway.x * W * 0.02, H * 0.3 + this.sway.y * H * 0.02);
+    ctx.rotate(t * 0.006);
+    ctx.drawImage(this.psyMid, -D / 2, -D / 2, D, D);
+    ctx.restore();
+  }
+
+  /** A grey veil drifting over the far layers. */
+  private drawFog(W: number, H: number, t: number, k: number) {
+    if (!this.fog) return;
+    const ctx = this.ctx;
+    const D = Math.hypot(W, H) * 1.5;
+    ctx.save();
+    for (let j = 0; j < 2; j++) {
+      const dir = j ? 1 : -1;
+      ctx.globalAlpha = 0.32 * Math.min(1, k + 0.2);
+      ctx.setTransform(1, 0, 0, 1, W / 2 + Math.cos(t * 0.017 * dir + j) * W * 0.15, H * 0.4 + Math.sin(t * 0.013 * dir) * H * 0.08);
+      ctx.rotate(t * 0.004 * dir + j * 2);
+      ctx.drawImage(this.fog, -D / 2, -D / 2, D, D);
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.restore();
+  }
+
+  /** A distant star with its planets, seen at an angle, turning far too slowly to notice. */
+  private drawSolarSystem(W: number, H: number, t: number, k: number) {
+    const ctx = this.ctx;
+    const m = Math.min(W, H);
+    const sx = W * 0.28 + this.sway.x * W * 0.01;
+    const sy = H * 0.7 + this.sway.y * H * 0.01;
+    const Rm = m * 0.5;
+    const tilt = 0.3;
+    const plane = -0.32;
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(plane);
+    const sun = ctx.createRadialGradient(0, 0, 0, 0, 0, Rm * 0.16);
+    sun.addColorStop(0, `rgba(255, 250, 230, ${0.95 * k})`);
+    sun.addColorStop(0.12, `rgba(255, 200, 120, ${0.75 * k})`);
+    sun.addColorStop(0.4, `rgba(255, 120, 60, ${0.22 * k})`);
+    sun.addColorStop(1, 'rgba(255, 90, 40, 0)');
+    ctx.fillStyle = sun;
+    ctx.fillRect(-Rm * 0.16, -Rm * 0.16, Rm * 0.32, Rm * 0.32);
+    ctx.lineWidth = Math.max(0.6, this.scale);
+    for (const p of PLANETS) {
+      const rr = p.r * Rm;
+      ctx.strokeStyle = `rgba(190, 190, 255, ${0.13 * k})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rr, rr * tilt, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      const ang = p.phase + t * 0.05 / p.r ** 1.5;
+      const px = Math.cos(ang) * rr;
+      const py = Math.sin(ang) * rr * tilt;
+      const ps = Math.max(1, p.size * m);
+      // Lit from the star.
+      const lx = -Math.cos(ang) * ps * 0.5;
+      const ly = -Math.sin(ang) * ps * 0.5 * tilt;
+      const body = ctx.createRadialGradient(px + lx, py + ly, ps * 0.1, px, py, ps);
+      body.addColorStop(0, `rgba(${p.c[0]}, ${p.c[1]}, ${p.c[2]}, ${0.95 * k})`);
+      body.addColorStop(1, `rgba(${p.c[0] * 0.15}, ${p.c[1] * 0.15}, ${p.c[2] * 0.2}, ${0.9 * k})`);
+      ctx.fillStyle = body;
+      ctx.beginPath();
+      ctx.arc(px, py, ps, 0, Math.PI * 2);
+      ctx.fill();
+      if (p.ring) {
+        ctx.strokeStyle = `rgba(230, 210, 170, ${0.55 * k})`;
+        ctx.lineWidth = Math.max(0.6, ps * 0.22);
+        ctx.beginPath();
+        ctx.ellipse(px, py, ps * 2.1, ps * 0.55, -0.25, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.lineWidth = Math.max(0.6, this.scale);
+      }
+    }
+    ctx.restore();
+  }
+
   /** Each cloud is drawn twice, drifting against itself, so its shapes keep re-forming. */
   private drawNebula(W: number, H: number, t: number, k: number, severity: number, stage: number) {
     const ctx = this.ctx;
@@ -407,8 +558,8 @@ export class Atmosphere {
         const ox = Math.cos(a) * W * 0.14 + this.sway.x * W * 0.025 * (i + 1);
         const oy = Math.sin(a * 0.8) * H * 0.09 + this.sway.y * H * 0.025 * (i + 1);
         const pulse = 0.7 + 0.3 * Math.sin(t * 0.12 + i * 2 + j * 3);
-        const boost = i === 0 ? severity * 0.5 : i === 1 ? stage * 0.04 : 0;
-        ctx.globalAlpha = Math.min(1, k * (0.5 + boost) * pulse);
+        const boost = i === 0 ? severity * 0.22 : i === 1 ? stage * 0.03 : 0;
+        ctx.globalAlpha = Math.min(1, k * (0.26 + boost) * pulse);
         ctx.setTransform(1, 0, 0, 1, W / 2 + ox, H * 0.38 + oy);
         ctx.rotate(t * 0.005 * dir * (i + 1) + i * 1.9 + j * 2.4);
         ctx.drawImage(c, -D / 2, -D / 2, D, D);
@@ -451,78 +602,6 @@ export class Atmosphere {
       }
     }
     ctx.restore();
-  }
-
-  private updateEyes(dt: number, t: number, s: AtmosphereState) {
-    if (!dt) return;
-    const max = Math.min(8, 2 + s.stage + Math.ceil(s.severity * 3));
-    if (!s.focus && t > this.nextEyeAt && this.eyes.length < max) {
-      const side = Math.random() < 0.5;
-      const x = side ? 0.03 + Math.random() * 0.15 : 0.82 + Math.random() * 0.15;
-      const y = 0.12 + Math.random() * 0.82;
-      const size = 0.014 + Math.random() * 0.02;
-      const life = 5 + Math.random() * 7;
-      const blinkAt = t + 1.5 + Math.random() * 3;
-      this.eyes.push({ x, y, size, level: 0, life, blinkAt, blink: -1 });
-      // Sometimes they come in pairs.
-      if (Math.random() < 0.45) this.eyes.push({ x: x + (side ? 1 : -1) * size * 2.4, y: y + (Math.random() - 0.5) * 0.004, size, level: 0, life, blinkAt, blink: -1 });
-      this.nextEyeAt = t + Math.max(2, 9 - s.stage * 1.2 - s.severity * 4) + Math.random() * 6;
-    }
-    for (const e of this.eyes) {
-      e.life -= dt;
-      if (s.focus) e.life = Math.min(e.life, 0);
-      e.level += ((e.life > 0 ? 1 : 0) - e.level) * Math.min(1, dt * 0.5);
-      if (e.blink < 0 && t > e.blinkAt) e.blink = 0;
-      if (e.blink >= 0) {
-        e.blink += dt / 0.45;
-        if (e.blink >= 1) {
-          e.blink = -1;
-          e.blinkAt = t + 2.5 + Math.random() * 4;
-        }
-      }
-    }
-    this.eyes = this.eyes.filter((e) => e.life > 0 || e.level > 0.01);
-  }
-
-  private drawEyes(W: number, H: number, k: number) {
-    const ctx = this.ctx;
-    const m = Math.min(W, H);
-    for (const e of this.eyes) {
-      const a = e.level * k;
-      if (a < 0.01) continue;
-      const open = e.blink >= 0 ? 1 - Math.sin(Math.PI * e.blink) : 1;
-      const x = e.x * W;
-      const y = e.y * H;
-      const w = e.size * m * 2;
-      const hh = w * 0.42 * open * Math.min(1, e.level * 1.4);
-      const halo = ctx.createRadialGradient(x, y, 0, x, y, w * 2.2);
-      halo.addColorStop(0, `rgba(190, 40, 30, ${0.22 * a})`);
-      halo.addColorStop(1, 'rgba(190, 40, 30, 0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(x - w * 2.2, y - w * 2.2, w * 4.4, w * 4.4);
-      if (hh < 0.3) continue;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x - w, y);
-      ctx.quadraticCurveTo(x, y - hh * 2, x + w, y);
-      ctx.quadraticCurveTo(x, y + hh * 2, x - w, y);
-      ctx.closePath();
-      ctx.clip();
-      const iris = ctx.createRadialGradient(x, y, 0, x, y, w);
-      iris.addColorStop(0, `rgba(240, 200, 110, ${0.85 * a})`);
-      iris.addColorStop(0.55, `rgba(200, 90, 40, ${0.7 * a})`);
-      iris.addColorStop(1, `rgba(90, 10, 10, ${0.6 * a})`);
-      ctx.fillStyle = iris;
-      ctx.fillRect(x - w, y - w, w * 2, w * 2);
-      // The pupil follows the last place you touched.
-      const px = x + (this.gaze.x * W - x) / W * w * 0.9;
-      const py = y + (this.gaze.y * H - y) / H * hh * 0.8;
-      ctx.fillStyle = `rgba(0, 0, 0, ${0.95 * a})`;
-      ctx.beginPath();
-      ctx.ellipse(px, py, w * 0.12, w * 0.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
   }
 
   /** A tall, thin standing shape: head, shoulders, nothing more. Too tall. */

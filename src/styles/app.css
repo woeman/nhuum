@@ -331,7 +331,7 @@ h1, h2, .transmission__title, .record-row__title, .unlock__title { filter: url(#
 /* Puzzle screen: keep the play heading plain enough to read at a glance. */
 .play__title h1 { filter: none; font-size: 1.25rem; letter-spacing: 0.08em; }
 /* Let the world show through the glass a little more. */
-:root { --panel: rgba(14, 14, 19, 0.72); }
+:root { --panel: rgba(12, 12, 18, 0.66); }
 body::before { background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.55) 100%); }
 html[data-atmosphere='minimal'] h1, html[data-atmosphere='minimal'] h2, html[data-atmosphere='minimal'] .wordmark,
 html[data-atmosphere='minimal'] .page-title, html[data-atmosphere='minimal'] .containment__word { filter: none; }
@@ -339,3 +339,10 @@ html[data-atmosphere='minimal'] .page-title, html[data-atmosphere='minimal'] .co
 /* Narrative copy comes off the typewriter too; labels, numbers and controls stay in Plex. */
 html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label) { font-family: var(--font-type); letter-spacing: 0.01em; }
 .wordmark { font-size: 1.7rem; letter-spacing: 0.22em; white-space: nowrap; }
+
+/* The deep sky: painted once, turned very slowly (a full turn takes an hour). */
+.atmosphere-sky-frame { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.atmosphere-sky { position: absolute; left: 50%; top: 50%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2.5s ease; animation: sky-turn 3600s linear infinite; will-change: transform; }
+.atmosphere-sky--on { opacity: var(--sky-opacity, 1); }
+.atmosphere-sky--still { animation: none; }
+@keyframes sky-turn { to { transform: rotate(360deg); } }
