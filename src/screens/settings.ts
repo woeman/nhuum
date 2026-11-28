@@ -38,7 +38,7 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
   const screen = h('div', { class: 'screen settings' });
   screen.append(h('header', { class: 'topbar topbar--plain' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Back', html: ICONS.back, onclick: () => (history.length > 1 ? history.back() : app.go({ name: 'terminal' })) }), h('h1', { class: 'page-title' }, 'Settings'), h('span')));
 
-  screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Numerals'), numeralChooser(app)));
+  screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Numerals'), numeralChooser(app, undefined, { dialect: true })));
 
   const sound = h('section', { class: 'panel' }, h('h2', {}, 'Sound'));
   const snd = () => app.settings.sound;

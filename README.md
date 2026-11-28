@@ -48,8 +48,8 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 | `src/puzzles/entry-board.ts` | Shared digit-entry engine (selection, notes, undo, hints, keyboard) |
 | `src/puzzles/registry.ts` | The list of rituals. New puzzle types are added here |
 | `src/content/banks/*.json` | Verified puzzle banks (stable ids, versioned) |
-| `src/content/lore.json` | Archive records and their unlock rules |
-| `src/content/intercom.ts` | Intercom lines by stage and condition |
+| `src/content/archive/packages/*/` | The living archive: records, murmured lines, clips, art, dialects (see docs/living-archive.md) |
+| `src/content/murmured.ts` | The daily Murmured line (pool in `src/content/archive/packages/*/murmured.json`) |
 | `src/core/covenant.ts` | Tribute Covenant and grace period state machine |
 | `src/core/progression.ts` | Mastery, clearance, assimilation, unlocks |
 | `src/core/storage.ts` | Versioned local save, migration, export and import |

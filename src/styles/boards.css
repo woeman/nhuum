@@ -49,7 +49,7 @@
 /* Notes */
 .notes { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 92%; height: 92%; }
 .note { display: grid; place-items: center; font-size: calc(100cqw / var(--cols) * 0.24); color: var(--bone-dim); line-height: 1; }
-.note .num--native .glyph { width: 0.95em; height: 0.95em; }
+.note .num--native .glyph, .note .num--dialect .glyph { width: 0.95em; height: 0.95em; }
 
 /* Numerals */
 .num { display: inline-flex; align-items: center; justify-content: center; position: relative; line-height: 1; }
@@ -88,23 +88,25 @@ html.large-text .cell.clue { font-size: calc(100cqw / var(--cols) * 0.34); }
 @media (min-width: 560px) { .key { min-height: 62px; font-size: 1.6rem; } }
 
 /* Conduit */
-.board--conduit { background: #0d0e11; }
+.board--conduit { background: #0d0e11; --conduit: #96673d; --conduit-hi: #b8834f; --conduit-glow: rgba(150, 103, 61, 0.5); }
 .board--conduit .cell { font-size: calc(100cqw / var(--cols) * 0.42); }
-.cell--path.cell--visited { background: rgba(179, 22, 30, 0.13); }
-.cell--path.cell--head { background: rgba(212, 42, 50, 0.24); }
+.cell--path.cell--visited { background: rgba(181, 128, 76, 0.1); }
+.cell--path.cell--head { background: rgba(207, 154, 98, 0.2); }
 .cell--path.cell--cursor { box-shadow: inset 0 0 0 2px var(--cyan); }
 .cell.wall-r { border-right: 5px solid var(--bone-dim); }
 .cell.wall-b { border-bottom: 5px solid var(--bone-dim); }
 .checkpoint { position: relative; z-index: 2; display: grid; place-items: center; width: 72%; height: 72%; border-radius: 50%; background: #e8e2d4; color: #0b0c0e; font-weight: 600; box-shadow: 0 0 0 2px #0b0c0e; }
 .checkpoint .glyph { --glyph-stroke: 3; }
 .checkpoint .num--board.num--dual .num__label { color: #3a3c40; right: -0.45em; bottom: -0.45em; font-size: 0.36em; }
-.checkpoint--passed { background: var(--crimson-glow); color: #fff; }
-.checkpoint--passed .num__label { color: #ffd6d6 !important; }
+.checkpoint--passed { background: var(--conduit); color: #140d07; }
+.checkpoint--passed .num__label { color: #3a2512 !important; }
 .checkpoint--next { box-shadow: 0 0 0 2px #0b0c0e, 0 0 0 4px var(--cyan); }
 .conduit__line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
-.conduit__line polyline { fill: none; stroke: var(--crimson-glow); stroke-width: 0.34; stroke-linecap: round; stroke-linejoin: round; vector-effect: none; opacity: 0.92; filter: drop-shadow(0 0 0.08px rgba(212, 42, 50, 0.9)); }
+.conduit__line polyline { fill: none; stroke: var(--conduit); stroke-width: 0.34; stroke-linecap: round; stroke-linejoin: round; vector-effect: none; opacity: 0.85; filter: drop-shadow(0 0 0.06px var(--conduit-glow)); }
 .board--solved { border-color: var(--crimson-glow); box-shadow: 0 0 0 1px #000, 0 0 50px rgba(212, 42, 50, 0.35); }
-.board--solved .conduit__line polyline { stroke: #f3d9c9; }
+.board--solved .conduit__line polyline { stroke: #e6c9a4; }
+/* Conduit settles in copper, not crimson: red is kept for the cabin lamps. */
+.board--conduit.board--solved, .play--solved .board.board--conduit { border-color: var(--conduit); box-shadow: 0 0 0 1px #000, 0 0 40px rgba(181, 128, 76, 0.25); }
 
 /* A solved board settles: the signal goes quiet. */
 .play--solved .board { transition: box-shadow 1.2s var(--ease-surface), border-color 1.2s; border-color: var(--crimson-glow); box-shadow: 0 0 0 1px #000, 0 0 60px rgba(212, 42, 50, 0.4); }

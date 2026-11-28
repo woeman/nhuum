@@ -1,11 +1,11 @@
 // The communications terminal: containment state, covenant progress, the
-// featured tribute, the latest transmission and the intercom.
+// featured tribute, the tribute picker, the latest record and Murmured.
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { LORE, personalise } from '../core/progression.ts';
-import { formatDateTime, zoned } from '../core/time.ts';
-import { intercomPool } from '../content/intercom.ts';
+import { LORE, nextSequenceIn, personalise } from '../core/progression.ts';
+import { formatDateTime } from '../core/time.ts';
+import { murmuredFor } from '../content/murmured.ts';
 import { madText } from '../fx/mad.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 import { puzzleKey, puzzleLabel } from '../puzzles/types.ts';
@@ -13,6 +13,7 @@ import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
 import { artImage } from '../assets/manifest.ts';
 import { covenantSheet, setupSheet } from '../ui/covenant-sheet.ts';
 import { h } from '../ui/dom.ts';
+import { toast } from '../ui/sheet.ts';
 import { recordSheet } from './archive.ts';
 
 const STATUS: Record<string, { word: string; line: string }> = {
@@ -24,12 +25,50 @@ const STATUS: Record<string, { word: string; line: string }> = {
   lapsed: { word: 'Breached', line: 'Your rhythm lapsed. Your records are safe; your next puzzle starts a new streak.' },
 };
 
-function crewCount(app: App): string {
-  const st = app.progress.stage;
-  if (st >= 4) return '4,859';
-  if (st >= 3) return Math.random() < 0.5 ? '39' : '38';
-  if (st >= 2 && Math.random() < 0.25) return '39';
-  return '38';
+/**
+ * The Crew counter: Section C's roster headcount as the roster office reports
+ * it to this terminal (lore bible section 12). Tapping it reads the roster
+ * line. Never explained.
+ */
+function crewCounter(app: App): HTMLElement {
+  const m = app.progress.movement;
+  const count = m >= 4 ? '38' : '37';
+  const pending = m === 3;
+  const line =
+    m >= 4
+      ? personalise('Section C roster. Present: 38. Entry 640: {callsign}, present. Previous status retained: relocated, voluntary.', app.callsign)
+      : pending
+        ? 'Section C roster. Present: 37. Census pending. Do not recount.'
+        : 'Section C roster. Lines: 38. Present: 37. Entry 640: ▒▒▒, relocated, voluntary.';
+  const b = h(
+    'button',
+    {
+      class: `topbar__crew${pending ? ' topbar__crew--pending' : ''}`,
+      type: 'button',
+      'aria-label': `Crew ${count}${pending ? ', census pending' : ''}. Section C roster`,
+      onclick: () => toast(line, 6000),
+    },
+    h('span', { class: 'k' }, 'Crew'),
+    h('span', { class: 'v' }, count, pending ? h('span', { class: 'topbar__crew-mark', 'aria-hidden': 'true' }, '*') : ''),
+  );
+  // Keyboard focus reads it too; a pointer tap is handled by the click.
+  b.addEventListener('focus', () => {
+    if (b.matches(':focus-visible')) toast(line, 6000);
+  });
+  return b;
+}
+
+/** Where one tap on a ritual's icon goes: its unfinished puzzle, today's if it is today's, else its next unpaid. */
+function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']>): { route: Parameters<App['go']>[0]; resume: boolean } {
+  const open = Object.values(app.save.sessions)
+    .filter((s) => s.key.split(':')[0] === ritualId)
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .map((s) => s.key.split(':')[1].split('@')[0])
+    .find((pid) => !!RITUALS.find((r) => r.id === ritualId)?.puzzles.some((p) => p.id === pid));
+  if (open) return { route: { name: 'play', ritual: ritualId, puzzle: open, daily: daily.ritual.id === ritualId && daily.puzzle.id === open && !daily.solved ? true : undefined }, resume: true };
+  if (daily.ritual.id === ritualId && !daily.solved) return { route: { name: 'play', ritual: ritualId, puzzle: daily.puzzle.id, daily: true }, resume: false };
+  const next = app.nextPuzzle(ritualId);
+  return next ? { route: { name: 'play', ritual: ritualId, puzzle: next.puzzle.id }, resume: false } : { route: { name: 'rituals', ritual: ritualId }, resume: false };
 }
 
 function untilText(ms: number): string {
@@ -54,7 +93,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     'header',
     { class: 'topbar' },
     h('div', { class: 'topbar__brand' }, emblem(), title),
-    h('div', { class: 'topbar__crew', 'aria-label': 'Crew aboard' }, h('span', { class: 'k' }, 'Crew'), h('span', { class: 'v' }, crewCount(app))),
+    crewCounter(app),
     soundToggle(app),
     h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
   );
@@ -122,6 +161,35 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   }
   screen.append(hero);
 
+  // The tribute picker: the three rituals, one tap each, straight into a puzzle.
+  const picker = h('nav', { class: 'picker', 'aria-label': 'Pay a tribute' });
+  picker.append(h('div', { class: 'picker__head' }, h('span', { class: 'eyebrow' }, 'Pay a tribute'), h('a', { class: 'picker__all', href: '#/rituals' }, 'All puzzles')));
+  const row = h('div', { class: 'picker__row' });
+  for (const r of RITUALS) {
+    const { route, resume } = ritualTarget(app, r.id, daily);
+    const all = route.name === 'rituals';
+    row.append(
+      h(
+        'button',
+        {
+          class: `picker__btn${resume ? ' picker__btn--open' : ''}`,
+          type: 'button',
+          'data-ritual': r.id,
+          'aria-label': `${resume ? 'Continue' : all ? 'Browse' : 'Play'} ${r.name} (${r.standard})`,
+          onclick: () => {
+            app.sound.play('click');
+            app.go(route);
+          },
+        },
+        h('span', { class: 'picker__icon', html: RITUAL_ART[r.id] ?? '' }),
+        h('span', { class: 'picker__name' }, r.name),
+        h('span', { class: 'picker__sub' }, resume ? 'Continue' : r.standard),
+      ),
+    );
+  }
+  picker.append(row);
+  screen.append(picker);
+
   // An unfinished puzzle from before.
   const others = Object.values(app.save.sessions)
     .filter((s) => s.key !== key)
@@ -145,19 +213,17 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     }
   }
 
-  // 2. The premise, in two plain sentences, for anyone new.
+  // 2. The premise, in plain sentences, for anyone new. Only the room, the
+  // terminal and the voices: nothing about the station's size (no exterior art).
   const fresh = app.save.completions.length < 3;
   if (fresh) {
-    const intro = h('section', { class: 'panel premise', 'aria-label': 'About Nhuum' });
-    const art = artImage('exterior-bg', 'premise__art', 'min(100vw, 640px)');
-    if (art) art.alt = 'The Unmeasured, seen from outside.';
+    const intro = h('section', { class: 'panel premise premise--room', 'aria-label': 'About Nhuum' });
     intro.append(
-      art ?? '',
       h(
         'div',
         { class: 'premise__text' },
-        h('p', {}, 'You keep the radio on The Unmeasured, a vast station that may be a ship, a city, or something else entirely.'),
-        h('p', {}, 'Since the Severance, a signal has been sending numbers. Every puzzle you solve answers it, and recovers a little more of what happened here.'),
+        h('p', {}, 'You wake in a sealed room with a headache and no memory. One terminal still works. Through the walls, someone is talking.'),
+        h('p', {}, 'The terminal receives numbers. Every puzzle you solve is paid back as tribute, and recovers a little more of what happened here.'),
         !app.save.profile.onboarded ? h('button', { class: 'link', type: 'button', onclick: () => setupSheet(app, () => app.render()) }, 'Choose your callsign (optional)') : '',
       ),
     );
@@ -166,9 +232,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
 
   // 3. Everything else, one tap away.
   const unread = Object.keys(app.save.unlocked).filter((id) => !app.save.read[id]).length;
-  const nextRecord = LORE.filter((r) => r.unlock.type === 'clearance' && (r.unlock.n ?? 0) > prog.clearance).sort((a, b) => (a.unlock.n ?? 0) - (b.unlock.n ?? 0))[0];
-  const toNext = nextRecord ? (nextRecord.unlock.n ?? 0) - prog.clearance : 0;
-  const tile = (route: 'rituals' | 'log' | 'archive', icon: string, label: string, sub: string, badge = '') =>
+  // The main story opens one record at the first tribute, then one every third (null: the queue is dry for now).
+  const toNext = nextSequenceIn(prog, app.save);
+  const tile = (route: 'log' | 'archive', icon: string, label: string, sub: string, badge = '') =>
     h(
       'a',
       {
@@ -188,9 +254,14 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   screen.append(
     h(
       'nav',
-      { class: 'tiles', 'aria-label': 'More' },
-      tile('rituals', ICONS.rituals, 'All puzzles', 'Kakuro, Sudoku, Conduit'),
-      tile('archive', ICONS.archive, 'Story records', unread ? `${unread} new` : nextRecord ? `Next in ${toNext} ${toNext === 1 ? 'solve' : 'solves'}` : 'All recovered', unread ? String(unread) : ''),
+      { class: 'tiles tiles--two', 'aria-label': 'More' },
+      tile(
+        'archive',
+        ICONS.archive,
+        'Story records',
+        unread ? `${unread} new` : toNext !== null ? `Next in ${toNext} ${toNext === 1 ? 'solve' : 'solves'}` : 'All recovered',
+        unread ? String(unread) : '',
+      ),
       tile('log', ICONS.log, 'Your progress', prog.clearance ? `${prog.clearance} solved` : 'Streaks and times'),
     ),
   );
@@ -247,7 +318,14 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
         deadline ? h('p', {}, `Catch up within ${untilText(deadline - now)} to keep your streak (by ${formatDateTime(deadline, tz)}).`) : h('p', {}, 'Grace clock paused.'),
         h('p', { class: 'small' }, 'Nothing is ever taken away: puzzles, records and progress stay yours.'),
       );
-      const meter = h('div', { class: 'meter meter--grace', role: 'meter', 'aria-label': 'Grace period used', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(cov.severity * 100) });
+      const meter = h('div', {
+        class: 'meter meter--grace',
+        role: 'meter',
+        'aria-label': 'Grace period used',
+        'aria-valuemin': 0,
+        'aria-valuemax': 100,
+        'aria-valuenow': Math.round(cov.severity * 100),
+      });
       meter.append(h('span', { style: `width:${Math.round(cov.severity * 100)}%` }));
       lines.append(meter);
     } else lines.append(h('p', {}, st.line));
@@ -255,7 +333,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       const c = cov.current;
       const label = c.kind === 'daily' ? 'Today' : 'This week';
       const done = c.credited >= c.need;
-      lines.append(h('p', { class: done ? 'ok' : '' }, `${label}: ${Math.min(c.credited, c.need)} of ${c.need} puzzle${c.need === 1 ? '' : 's'}${done ? ' done.' : `. Closes in ${untilText(c.end - now)}.`}`));
+      lines.append(
+        h('p', { class: done ? 'ok' : '' }, `${label}: ${Math.min(c.credited, c.need)} of ${c.need} puzzle${c.need === 1 ? '' : 's'}${done ? ' done.' : `. Closes in ${untilText(c.end - now)}.`}`),
+      );
       const pips = h('div', { class: 'pips', 'aria-hidden': 'true' });
       for (let k = 0; k < c.need; k++) pips.append(h('span', { class: k < c.credited ? 'on' : '' }));
       lines.append(pips);
@@ -276,24 +356,20 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   if (urgent) hero.after(panel);
   else screen.append(panel);
 
-  // The quiet strip at the bottom: instruments and intercom.
+  // The quiet strip at the bottom: instruments, then the day's overheard line.
+  // One line per local date, the same for everyone (src/content/murmured.ts).
   screen.append(readout);
-  const intercom = h('div', { class: 'intercom', role: 'status', 'aria-live': 'off' }, h('span', { class: 'intercom__tag' }, 'Intercom'));
-  const line = h('span', { class: 'intercom__line' });
-  intercom.append(line);
-  screen.append(intercom);
-  const hour = zoned(now, tz).hh;
-  const pool = intercomPool(prog.stage, cov.condition, hour);
-  let idx = Math.floor(Math.random() * pool.length);
-  const say = () => {
-    idx = (idx + 1 + Math.floor(Math.random() * 3)) % pool.length;
-    line.classList.remove('intercom__line--on');
-    void line.offsetWidth;
-    line.textContent = personalise(pool[idx], app.callsign);
-    line.classList.add('intercom__line--on');
-  };
-  say();
-  const timer = window.setInterval(say, 9000);
+  const heard = murmuredFor(daily.key);
+  if (heard) {
+    screen.append(
+      h(
+        'p',
+        { class: 'murmured', 'aria-label': `Murmured at ${heard.at}: ${heard.line.text}` },
+        h('span', { class: 'murmured__tag', 'aria-hidden': 'true' }, 'Murmured', h('span', { class: 'murmured__dot' }, ' · '), h('time', { class: 'murmured__at' }, heard.at)),
+        h('span', { class: 'murmured__line', 'aria-hidden': 'true' }, heard.line.text),
+      ),
+    );
+  }
 
   // Someone else at the terminal: after a long idle, a line appears (not during a puzzle).
   let idle = 0;
@@ -305,7 +381,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const idleTimer = window.setInterval(() => {
     idle += 5;
     if (idle === 45 && app.settings.atmosphere !== 'minimal') {
-      const lines = ['Someone else is using this terminal.', 'You stopped. We did not.', 'Still counting?', `${app.callsign}, the other chair is occupied.`];
+      // Absence, never a person and never addressed to the player.
+      const lines = ['The chair is warm.', 'Something in the grille counted to nine and stopped.', 'Terminal note: input received while idle. None recorded.', 'The lamp in the corridor is swaying.'];
       presence.textContent = lines[Math.floor(Math.random() * lines.length)];
       presence.classList.add('presence--on');
       app.sound.play('whisper');
@@ -315,7 +392,6 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
 
   el.append(screen);
   return () => {
-    clearInterval(timer);
     clearInterval(idleTimer);
     clearInterval(readTimer);
     window.removeEventListener('pointerdown', bump);

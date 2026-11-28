@@ -1,9 +1,11 @@
-// The performance log: lifetime totals, covenant history, mastery by ritual
-// and difficulty, and every completed puzzle. No rankings between cadences.
+// The performance log: Reach (the main tracker), Clearance rank, lifetime
+// totals, fluency, the upper ranks' metrics once any is met, covenant history,
+// mastery by ritual and difficulty, and every completed puzzle. No rankings
+// between cadences.
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { STAGES } from '../core/progression.ts';
+import { MOVEMENTS, REACH_STAGES } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 import { DIFFICULTIES } from '../puzzles/types.ts';
@@ -27,15 +29,47 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const c = app.covenant;
   const tz = app.tz;
   const screen = h('div', { class: 'screen log' });
-  screen.append(h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'Log'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })));
+  screen.append(
+    h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'Log'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })),
+  );
+
+  // Reach: how far it reaches into you. Stages reached keep their line; the next stays unnamed.
+  const st = REACH_STAGES[p.stage];
+  const next = REACH_STAGES[p.stage + 1];
+  const frac = next ? (p.reach - st.at) / (next.at - st.at) : 1;
+  const reach = h(
+    'section',
+    { class: 'panel reach' },
+    h('p', { class: 'eyebrow' }, 'Reach'),
+    h('h2', { class: 'reach__stage' }, st.name),
+    h('p', { class: 'reach__line' }, st.line),
+    h(
+      'div',
+      { class: 'meter', role: 'meter', 'aria-label': 'Reach to the next stage', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(frac * 100)) },
+      h('span', { style: `width:${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` }),
+    ),
+    h('p', { class: 'small' }, next ? `Reach ${p.reach}. Next stage at ${next.at}.` : `Reach ${p.reach}. There is no further stage on record.`),
+  );
+  if (p.stage > 0)
+    reach.append(h('ol', { class: 'reach__stages' }, ...REACH_STAGES.slice(0, p.stage).map((x) => h('li', {}, h('span', { class: 'reach__name' }, x.name), h('span', { class: 'small' }, x.line)))));
+  screen.append(reach);
+
+  // Clearance rank.
+  const rank = h('section', { class: 'panel' }, h('h2', {}, 'Clearance'));
+  const rdl = h('dl', { class: 'stats stats--grid' });
+  const rstat = (k: string, v: string) => rdl.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
+  rstat('Rank', p.rank.name);
+  rstat('Tributes paid', String(p.clearance));
+  rstat('Movement', MOVEMENTS[p.movement - 1]?.name ?? '');
+  rstat('Next rank', p.rank.nextAt === null ? 'None on record' : `${p.rank.nextAt - p.clearance} more`);
+  rank.append(rdl, h('p', { class: 'small' }, p.rank.nextName ? `Next: ${p.rank.nextName}, at ${p.rank.nextAt} tributes.` : 'The ranks end here.'));
+  screen.append(rank);
 
   const totals = h('section', { class: 'panel' }, h('h2', {}, 'Lifetime'));
   const dl = h('dl', { class: 'stats stats--grid' });
   const stat = (k: string, v: string) => dl.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
-  stat('Tributes paid', String(p.clearance));
   stat('Practice solves', String(p.replays));
-  stat('Native solves', String(p.native));
-  stat('Contact', `${STAGES[p.stage].name} (${p.assimilation})`);
+  stat('Without hints', String(p.behaviour['no-hints']));
   stat('Current streak', String(c.streak));
   stat('Best streak', String(c.best));
   stat('Windows kept', String(c.kept));
@@ -43,7 +77,36 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   totals.append(dl, h('p', { class: 'small' }, `Covenant: ${describePlan(c.plan)}. Streaks count windows of your own chosen rhythm; they are never compared with other rhythms.`));
   screen.append(totals);
 
-  const mastery = h('section', { class: 'panel' }, h('h2', {}, 'Mastery'));
+  // Fluency: pure-mode tributes. Higher tiers count toward lower ones.
+  const flu = h('section', { class: 'panel' }, h('h2', {}, 'Fluency'));
+  const fdl = h('dl', { class: 'stats stats--grid stats--three' });
+  for (const [k, v] of [
+    ['Dual', p.fluency.dual],
+    ['Native', p.fluency.native],
+    ['Dialect', p.fluency.dialect],
+  ] as const)
+    fdl.append(h('div', {}, h('dt', {}, k), h('dd', {}, String(v))));
+  flu.append(fdl, h('p', { class: 'small' }, 'A tribute counts only if the numerals never changed during the solve. Native counts toward Dual; Dialect toward both.'));
+  screen.append(flu);
+
+  // The upper ranks: hidden until any of their metrics has been met once.
+  if (app.save.flags['seen:mastery']) {
+    const m = p.masteryMetrics;
+    const up = h('section', { class: 'panel' }, h('h2', {}, 'Upper ranks'));
+    const udl = h('dl', { class: 'stats stats--grid' });
+    const ustat = (k: string, v: number) => udl.append(h('div', {}, h('dt', {}, k), h('dd', {}, String(v))));
+    ustat('Clean Conduits', m['conduit-clean']);
+    ustat('Steady Order run', m['order-steady']);
+    ustat('Swift Tributes', m['tribute-swift']);
+    ustat('Clean hard tributes', m['hard-clean']);
+    up.append(
+      udl,
+      h('p', { class: 'small' }, 'Kept for the upper ranks. Medium or hard, no hints, no wrong moves; steady means within a quarter of your usual Order time; swift means under six minutes.'),
+    );
+    screen.append(up);
+  }
+
+  const mastery = h('section', { class: 'panel' }, h('h2', {}, 'By ritual'));
   const table = h('table', { class: 'mastery' });
   table.append(h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Ritual'), ...DIFFICULTIES.map((d) => h('th', { scope: 'col' }, d[0].toUpperCase() + d.slice(1))))));
   const tb = h('tbody');
@@ -69,14 +132,26 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   screen.append(mastery);
 
   const hist = h('section', { class: 'panel' }, h('h2', {}, 'Covenant history'));
-  const events = c.history.filter((e) => e.kind !== 'kept').slice(-20).reverse();
+  const events = c.history
+    .filter((e) => e.kind !== 'kept')
+    .slice(-20)
+    .reverse();
   if (events.length) {
     hist.append(
       h(
         'ul',
         { class: 'events' },
         ...events.map((e) =>
-          h('li', { class: `event event--${e.kind}` }, h('span', { class: 'event__what' }, `${EVENT_TEXT[e.kind] ?? e.kind}${e.plan ? `: ${describePlan(e.plan)}` : ''}${e.window ? ` (${e.window})` : ''}${e.arrears ? ` · owed ${e.arrears}` : ''}`), h('span', { class: 'event__when' }, formatDateTime(e.at, tz))),
+          h(
+            'li',
+            { class: `event event--${e.kind}` },
+            h(
+              'span',
+              { class: 'event__what' },
+              `${EVENT_TEXT[e.kind] ?? e.kind}${e.plan ? `: ${describePlan(e.plan)}` : ''}${e.window ? ` (${e.window})` : ''}${e.arrears ? ` · owed ${e.arrears}` : ''}`,
+            ),
+            h('span', { class: 'event__when' }, formatDateTime(e.at, tz)),
+          ),
         ),
       ),
     );
@@ -92,13 +167,17 @@ export function logScreen(app: App, el: HTMLElement): () => void {
         { class: 'completions' },
         ...recs.map((r) => {
           const ritual = RITUALS.find((x) => x.id === r.ritual);
-          const alloc = r.eligible ? c.allocations[r.sessionId] ?? 'extra' : 'practice';
+          const alloc = r.eligible ? (c.allocations[r.sessionId] ?? 'extra') : 'practice';
           const tag = { current: 'tribute', 'catch-up': 'catch-up', extra: 'extra', practice: 'practice' }[alloc];
           return h(
             'li',
             {},
             h('span', { class: 'c__name' }, `${ritual?.name ?? r.ritual} · ${r.difficulty} ${Number(r.puzzleId.slice(-3))}`),
-            h('span', { class: 'c__meta' }, `${formatDateTime(r.at, tz)} · ${fmtDuration(r.elapsedMs)}${r.hints ? ` · ${r.hints} hint${r.hints === 1 ? '' : 's'}` : ''} · ${tag}${r.daily ? ' · daily' : ''}`),
+            h(
+              'span',
+              { class: 'c__meta' },
+              `${formatDateTime(r.at, tz)} · ${fmtDuration(r.elapsedMs)}${r.hints ? ` · ${r.hints} hint${r.hints === 1 ? '' : 's'}` : ''} · ${tag}${r.daily ? ' · daily' : ''}`,
+            ),
           );
         }),
       ),

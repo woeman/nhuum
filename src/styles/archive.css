@@ -1,0 +1,115 @@
+/* Archive screen: chain marks, the quiet sealed line, static clips. */
+
+.record-row__side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+.record-row__chain {
+  font-family: var(--font-term);
+  font-size: 0.72rem;
+  color: var(--steel);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.record-row__clip svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  color: var(--steel-dim);
+}
+.archive__quiet {
+  list-style: none;
+  color: var(--steel-dim);
+  font-size: 0.8rem;
+  padding: 10px 10px 4px;
+  font-style: italic;
+}
+
+/* Static clip: a play control, a thin progress line and the partial transcript. */
+.clip {
+  margin: 4px 0 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+}
+.clip__btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  color: var(--bone);
+  font: inherit;
+  font-family: var(--font-term);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.clip__btn[aria-pressed='true'] {
+  border-color: var(--bone-dim);
+}
+.clip__btn:focus-visible {
+  outline: 2px solid var(--bone-dim);
+  outline-offset: 2px;
+}
+.clip__icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.clip__label {
+  flex: 1;
+  text-align: left;
+}
+.clip__time {
+  color: var(--steel);
+  font-variant-numeric: tabular-nums;
+}
+.clip__track {
+  display: block;
+  height: 2px;
+  margin: 8px 0 0;
+  background: var(--line);
+  overflow: hidden;
+}
+.clip__bar {
+  display: block;
+  height: 100%;
+  background: var(--bone-dim);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.clip__note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--steel);
+}
+.clip__note:empty {
+  display: none;
+}
+.clip__head {
+  margin: 12px 0 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.clip__transcript {
+  font-family: var(--font-type);
+}
+.clip__line {
+  margin: 0 0 0.5em;
+  line-height: 1.6;
+  color: var(--bone-dim);
+}
+.clip__lost {
+  color: var(--steel-dim);
+  letter-spacing: -0.02em;
+}

@@ -163,7 +163,7 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
       const grid = h('span', { class: 'notes', 'aria-hidden': 'true' });
       for (let d = 1; d <= 9; d++) {
         const slot = h('span', { class: 'note' });
-        if (st.notes[i] & (1 << d)) slot.append(numeral(d, mode === 'native' ? 'native' : 'translated', { variant: 'inline' }));
+        if (st.notes[i] & (1 << d)) slot.append(numeral(d, mode === 'native' || mode === 'dialect' ? mode : 'translated', { variant: 'inline' }));
         grid.append(slot);
       }
       cell.append(grid);

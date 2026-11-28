@@ -1,0 +1,70 @@
+{
+  "_note": "Results-panel lines after a solve. Picked deterministically per puzzle key from the movement bucket plus the covenant bucket. House voice: overheard paperwork. Never describe the Constant; no exclamation marks.",
+  "movement": {
+    "1": [
+      "Received.",
+      "Terminal clean. Hull noise down 2%.",
+      "Logged. Nobody asked who sent it.",
+      "Cabin pressure nominal. The kettle has stopped ticking.",
+      "Filed under routine. Initialled by nobody.",
+      "Line quiet. Lamp 3 steady.",
+      "Accepted at the terminal. The room is the same size as before."
+    ],
+    "2": [
+      "Received. Someone down the corridor stopped tapping.",
+      "Logged. The intercom clicked once and thought better of it.",
+      "Acknowledged at Lind's desk. Lind's desk is empty.",
+      "Filed. A second copy was requested from Room 7.",
+      "Hull noise down. Tolliver would have wanted a form for that.",
+      "Quiet on the band. Whoever was counting has lost their place.",
+      "Received. The roster has not been told."
+    ],
+    "3": [
+      "Received in triplicate. Two copies are unaccounted for.",
+      "Logged against District 9. District 9 did not reply.",
+      "Census office notified. The census office is closed until further notice.",
+      "Filed. The newsletter will not mention it.",
+      "Hull noise down 2% across the section. Other sections not reporting.",
+      "Accepted. The scope is always clear when someone is watching.",
+      "Received. Lamps steady from here to the far quarter."
+    ],
+    "4": [
+      "Received. The handwriting on the receipt is yours.",
+      "Logged under your name. The other entry under your name agrees.",
+      "Filed. Nobody asked who sent it. Nobody needed to.",
+      "Acknowledged. Your door was quiet. Good.",
+      "Received twice. One of you may disregard this notice.",
+      "Accepted. The count is correct as of whoever is reading."
+    ]
+  },
+  "covenant": {
+    "stable": [
+      "Containment steady. Continue as you were.",
+      "Tribute recorded. The ledger balances.",
+      "Within tolerance. No further action.",
+      "Kept. The night shift will not be woken.",
+      "Seal holding. Signed off without comment."
+    ],
+    "unstable": [
+      "Part payment noted. The balance is still outstanding.",
+      "Received. The arrears have been made aware.",
+      "Logged. Containment remains provisional.",
+      "Payment noted. The hull is listening for the rest.",
+      "Accepted on account. Please do not let it lapse."
+    ],
+    "lapsed": [
+      "Received after the deadline. Filed regardless.",
+      "Logged. A new page has been opened in the ledger.",
+      "Late tribute noted. Nobody is in trouble. Nobody is anywhere.",
+      "Accepted. The old seal has been swept up.",
+      "Received. Containment restarts from a clean sheet."
+    ],
+    "none": [
+      "Unscheduled tribute. Accepted all the same.",
+      "Received without a covenant. Nobody minds.",
+      "Logged as voluntary.",
+      "Accepted. No rhythm on file, and no questions on file.",
+      "Received. The terminal does not keep appointments."
+    ]
+  }
+}

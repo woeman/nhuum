@@ -1,0 +1,64 @@
+{
+  "clips": [
+    {
+      "id": "cl-nine",
+      "taps": "38 37",
+      "lead": 2,
+      "transcript": ["Channel nine, 03:14. ▒▒▒ carrier, no voice.", "[tapping]", "[long pause]", "[tapping]"]
+    },
+    {
+      "id": "cl-twice",
+      "taps": "2 2",
+      "transcript": ["Deck Nine, through the galley intercom. ▒▒▒", "[tapping]", "[tapping]"]
+    },
+    {
+      "id": "cl-hart-052",
+      "taps": "39 39",
+      "lead": 2.5,
+      "transcript": ["— is it on? It's on. Hi. It's Theo. ▒▒▒", "▒▒▒ it's warm in here ▒▒▒ everyone's here.", "We're just counting. ▒▒▒", "[tapping]", "[tapping]"]
+    },
+    {
+      "id": "cl-grille",
+      "taps": "640",
+      "lead": 2,
+      "transcript": ["Ventilation grille, Corridor C side, 03:14. ▒▒▒", "[hiss]", "[tapping, six, four, knock]"]
+    },
+    {
+      "id": "cl-ledger",
+      "taps": "38 38 38",
+      "transcript": ["Tithe Office, counting room. ▒▒▒ no speech.", "[tapping]", "[pages turned]", "[tapping]"]
+    },
+    {
+      "id": "cl-two",
+      "taps": "2 2 2",
+      "transcript": ["Corridor C, through the grille. ▒▒▒", "[tapping, two rhythms, in step]"]
+    },
+    {
+      "id": "cl-concourse",
+      "taps": "38 38 39",
+      "transcript": ["Long Concourse, internal band. ▒▒▒ many hands.", "[tapping]", "[tapping]", "[tapping, slower]"]
+    },
+    {
+      "id": "cl-bulkhead",
+      "taps": "041 041",
+      "lead": 2.5,
+      "transcript": ["Dead wall panel, this room. ▒▒▒", "[knock, tapping]", "[long pause]", "[knock, tapping]"]
+    },
+    {
+      "id": "cl-second",
+      "taps": "1904 1904",
+      "transcript": ["Internal band, second session's address. ▒▒▒", "[tapping]", "[tapping]"]
+    },
+    {
+      "id": "cl-berth",
+      "taps": "9 9 9",
+      "lead": 3,
+      "transcript": ["Communications berth 2, 03:14. ▒▒▒", "[tapping, under the bunk]", "[tapping]", "[tapping]"]
+    },
+    {
+      "id": "cl-roll",
+      "taps": "36 37 38",
+      "transcript": ["Section C, roll call, 06:00. ▒▒▒", "[tapping]", "[tapping]", "[tapping]"]
+    }
+  ]
+}

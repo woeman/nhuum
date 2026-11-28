@@ -1,16 +1,16 @@
 {
-  "version": 1,
-  "notes": "Archive records. Add records freely: ids are permanent once shipped. {callsign} is replaced with the player's callsign (or 'Officer'). Unlock types: clearance (eligible tributes), ritual (eligible tributes of one ritual), difficulty, native (tributes solved in Native numerals), assimilation (points), condition (unstable, recovered, lapsed). 'chrono' is days since the Severance. 'asset' names an archive image id in src/assets/manifest.ts.",
   "records": [
     {
       "id": "tr-001",
+      "tier": "backbone",
+      "movement": 1,
+      "seq": 10,
       "kind": "transmission",
       "title": "First transmission",
       "from": "Source unknown · decoded by this terminal",
       "chrono": 3,
       "unlock": {
-        "type": "clearance",
-        "n": 1
+        "type": "sequence"
       },
       "asset": "archive-transmission",
       "body": [
@@ -21,31 +21,35 @@
     },
     {
       "id": "ca-001",
+      "tier": "backbone",
+      "movement": 2,
+      "seq": 100,
       "kind": "announcement",
       "title": "Captain's announcement",
       "from": "Captain Ansel Marrow",
       "chrono": 3,
       "unlock": {
-        "type": "clearance",
-        "n": 2
+        "type": "sequence"
       },
       "body": [
-        "This is Captain Marrow. As you are aware, the event we are calling the Severance has disabled external communications. Our position is unknown but stable.",
+        "This is Captain Marrow. As the crew is aware, the event we are calling the Severance has disabled external communications. Our position is unknown but stable.",
         "The Unmeasured is a research vessel with a crew of thirty-eight. Rumours to the contrary are unhelpful.",
         "Communications will continue to process the incoming sequences. Correct answers appear to reduce the hull noise. Keep answering."
       ]
     },
     {
       "id": "cr-001",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 30,
       "kind": "crew",
       "title": "Engineering report, Corridor C",
       "from": "Chief Engineer Bram Tolliver",
       "chrono": 4,
       "unlock": {
-        "type": "clearance",
-        "n": 3
+        "type": "sequence"
       },
-      "asset": "corridor-bg-figure",
+      "asset": "corridor-bg",
       "body": [
         "Corridor C measured 41.2 metres on Tuesday. I measured it again on Wednesday because Hart insisted. 44.0 metres.",
         "Same tape. Same corridor. Same two hatches at either end. I have checked the tape against the calibration bar. The tape is fine.",
@@ -54,13 +58,16 @@
     },
     {
       "id": "me-001",
+      "tier": "texture",
+      "movement": 2,
       "kind": "medical",
       "title": "Medical note: shared dream",
       "from": "Dr. Ilse Varga, Chief Medical Officer",
       "chrono": 5,
       "unlock": {
-        "type": "clearance",
-        "n": 4
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 3
       },
       "body": [
         "Four crew members presented with insomnia. Each independently described the same dream: a long room of numbered doors, and the certainty that one of the doors is theirs.",
@@ -70,30 +77,33 @@
     },
     {
       "id": "ar-001",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 20,
       "kind": "architecture",
-      "title": "Plan fragment: Communications Chamber",
+      "title": "Plan fragment: sheet 7/C",
       "from": "Cartography · P. Lind",
       "chrono": 6,
       "unlock": {
-        "type": "clearance",
-        "n": 5
+        "type": "sequence"
       },
-      "asset": "terminal-bg",
       "body": [
-        "Recovered plan sheet 7/C. Shows the Communications Chamber: one terminal, one chair, two doors.",
-        "The chamber has one door.",
-        "Lind's annotation, in pencil: 'Do not look for the second door. It does not want to be found by you yet.'"
+        "Recovered plan sheet 7/C. Shows room C-7: one terminal, one chair, two doors.",
+        "The room has one door.",
+        "Lind's annotation, in pencil: 'Do not look for the second door. It does not want to be found yet.'"
       ]
     },
     {
       "id": "ca-002",
+      "tier": "backbone",
+      "movement": 2,
+      "seq": 130,
       "kind": "announcement",
       "title": "Captain's announcement: doors",
       "from": "Captain Ansel Marrow",
       "chrono": 8,
       "unlock": {
-        "type": "clearance",
-        "n": 6
+        "type": "sequence"
       },
       "body": [
         "The captain has requested that all personnel stop counting the doors.",
@@ -103,13 +113,15 @@
     },
     {
       "id": "se-001",
+      "tier": "backbone",
+      "movement": 2,
+      "seq": 110,
       "kind": "security",
       "title": "Security log: Ensign Hart",
       "from": "Security Chief Juno Kessler",
       "chrono": 9,
       "unlock": {
-        "type": "clearance",
-        "n": 7
+        "type": "sequence"
       },
       "body": [
         "Ensign Theo Hart did not report for his shift in Communications. His bunk was made. His boots were under it, side by side, facing the wall.",
@@ -119,45 +131,43 @@
     },
     {
       "id": "tr-002",
+      "tier": "backbone",
+      "movement": 2,
+      "seq": 140,
       "kind": "transmission",
       "title": "Second transmission",
       "from": "Source unknown · partially translated",
       "chrono": 10,
       "unlock": {
-        "type": "clearance",
-        "n": 8
+        "type": "sequence"
       },
-      "body": [
-        "YOU COUNT WELL.",
-        "COUNT FOR US.",
-        "Terminal note: two words of this message did not need translating. You read them before the terminal did."
-      ]
+      "body": ["YOU COUNT WELL.", "COUNT FOR US.", "Terminal note: two words of this message did not need translating. You read them before the terminal did."]
     },
     {
       "id": "ce-001",
+      "tier": "backbone",
+      "movement": 3,
+      "seq": 430,
       "kind": "census",
       "title": "Manifest discrepancy",
       "from": "Automated census",
       "chrono": 11,
       "unlock": {
-        "type": "clearance",
-        "n": 9
+        "type": "sequence"
       },
-      "body": [
-        "Crew manifest discrepancy: 4,821.",
-        "Estimated crew complement: 38.",
-        "Beds occupied last night: 4,859. Breakfasts served: 38. Breakfasts eaten: 4,859."
-      ]
+      "body": ["Crew manifest discrepancy: 4,821.", "Estimated crew complement: 38.", "Beds occupied last night: 4,859. Breakfasts served: 38. Breakfasts eaten: 4,859."]
     },
     {
       "id": "di-001",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 440,
       "kind": "district",
       "title": "District record: the Ninth Residential",
       "from": "Cartography · P. Lind",
       "chrono": 12,
       "unlock": {
-        "type": "clearance",
-        "n": 10
+        "type": "sequence"
       },
       "asset": "archive-residential",
       "body": [
@@ -168,13 +178,15 @@
     },
     {
       "id": "me-002",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 470,
       "kind": "medical",
       "title": "Medical directive: Deck Seven",
       "from": "Dr. Ilse Varga, Chief Medical Officer",
       "chrono": 14,
       "unlock": {
-        "type": "clearance",
-        "n": 12
+        "type": "sequence"
       },
       "body": [
         "Medical personnel have requested that footage from Deck Seven no longer be reviewed.",
@@ -184,13 +196,15 @@
     },
     {
       "id": "cr-002",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 410,
       "kind": "crew",
       "title": "Cartography: numbering",
       "from": "Cartographer Petra Lind",
       "chrono": 16,
       "unlock": {
-        "type": "clearance",
-        "n": 14
+        "type": "sequence"
       },
       "body": [
         "None of the plans agree. I have stopped trusting the plans and started numbering corridors myself, with chalk, at each junction.",
@@ -200,13 +214,15 @@
     },
     {
       "id": "di-002",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 480,
       "kind": "district",
       "title": "District record: the Observatory",
       "from": "Cartography · P. Lind",
       "chrono": 18,
       "unlock": {
-        "type": "clearance",
-        "n": 16
+        "type": "sequence"
       },
       "asset": "archive-observatory",
       "body": [
@@ -217,13 +233,15 @@
     },
     {
       "id": "ca-003",
+      "tier": "backbone",
+      "movement": 2,
+      "seq": 170,
       "kind": "announcement",
       "title": "Captain's announcement: correction",
       "from": "Captain Ansel Marrow",
       "chrono": 20,
       "unlock": {
-        "type": "clearance",
-        "n": 18
+        "type": "sequence"
       },
       "body": [
         "This is Captain Marrow. I must correct an earlier announcement.",
@@ -233,13 +251,15 @@
     },
     {
       "id": "se-002",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 190,
       "kind": "security",
       "title": "Security transcript: galley",
       "from": "Security Chief Juno Kessler",
       "chrono": 22,
       "unlock": {
-        "type": "clearance",
-        "n": 20
+        "type": "sequence"
       },
       "body": [
         "Transcript, galley, 19:40. TOLLIVER: We should seal the lower — VARGA: — decks before the — LIND: — count reaches —",
@@ -249,13 +269,15 @@
     },
     {
       "id": "di-003",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 510,
       "kind": "district",
       "title": "District record: the Inner Ocean",
       "from": "Cartography · P. Lind",
       "chrono": 25,
       "unlock": {
-        "type": "clearance",
-        "n": 23
+        "type": "sequence"
       },
       "asset": "archive-ocean",
       "body": [
@@ -266,46 +288,53 @@
     },
     {
       "id": "tr-003",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 710,
       "kind": "transmission",
       "title": "Third transmission",
       "from": "Source unknown · translation not required",
       "chrono": 27,
       "unlock": {
-        "type": "clearance",
-        "n": 26
+        "type": "sequence"
       },
       "body": [
-        "{CALLSIGN}.",
         "YOU HAVE BEEN HERE BEFORE.",
-        "YOU WILL REMEMBER THE NUMBERS FIRST, AND THEN THE ROOMS, AND THEN US."
+        "YOU WILL REMEMBER THE NUMBERS FIRST, AND THEN THE ROOMS, AND THEN US.",
+        "Terminal note: this transmission was addressed to register entry 640. This terminal cannot determine which holder of that entry it was meant for."
       ]
     },
     {
       "id": "ph-001",
+      "tier": "backbone",
+      "movement": 2,
+      "seq": 200,
       "kind": "photograph",
       "title": "Recovered photograph: the crew",
       "from": "Personal effects, Ensign T. Hart",
       "chrono": 29,
       "unlock": {
-        "type": "clearance",
-        "n": 30
+        "type": "sequence"
       },
       "asset": "archive-crew-photo",
       "body": [
         "A group photograph of the crew in the forward mess, dated two weeks before the Severance. Thirty-eight names are written on the back.",
         "There are thirty-nine people in the photograph.",
-        "The thirty-ninth is seated at the communications terminal in the background. The face is turned away. The posture is yours."
+        "The thirty-ninth is seated at the communications terminal in the background. The face is turned away.",
+        "Terminal note: the posture is consistent with the occupant of this room."
       ]
     },
     {
       "id": "di-004",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 550,
       "kind": "district",
       "title": "District record: the Cathedral of Sums",
       "from": "Cartography · P. Lind",
       "chrono": 33,
       "unlock": {
-        "type": "clearance",
-        "n": 35
+        "type": "sequence"
       },
       "asset": "archive-cathedral",
       "body": [
@@ -316,46 +345,48 @@
     },
     {
       "id": "me-003",
+      "tier": "backbone",
+      "movement": 3,
+      "seq": 560,
       "kind": "medical",
       "title": "Biological archive",
       "from": "Dr. Ilse Varga, Chief Medical Officer",
       "chrono": 38,
       "unlock": {
-        "type": "clearance",
-        "n": 40
+        "type": "sequence"
       },
       "asset": "archive-biological",
       "body": [
         "The biological archive holds tissue samples for every crew member. Our samples are not compatible with our records, or with each other, or with us.",
         "Kessler's sample is older than Kessler. Mine changes blood type when I look at it and changes back when I look away.",
-        "There is a drawer labelled with your name. I have not opened it. I think you should not either."
+        "There is a drawer labelled {callsign}. That name is not on my crew list. I have not opened it. I have asked that nobody does."
       ]
     },
     {
       "id": "ce-002",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 740,
       "kind": "census",
       "title": "Census correction",
       "from": "Automated census",
       "chrono": 41,
       "unlock": {
-        "type": "clearance",
-        "n": 45
+        "type": "sequence"
       },
-      "body": [
-        "Crew complement: 38. Crew complement: 37. Crew complement: 38.",
-        "Correction applied. The missing crew member has been found inside the count.",
-        "No further correction is necessary."
-      ]
+      "body": ["Crew complement: 38. Crew complement: 37. Crew complement: 38.", "Correction applied. The missing crew member has been found inside the count.", "No further correction is necessary."]
     },
     {
       "id": "di-005",
+      "tier": "backbone",
+      "movement": 3,
+      "seq": 580,
       "kind": "district",
       "title": "District record: the Unplanned",
       "from": "Cartography · P. Lind (final entry)",
       "chrono": 45,
       "unlock": {
-        "type": "clearance",
-        "n": 50
+        "type": "sequence"
       },
       "asset": "archive-unplanned",
       "body": [
@@ -366,55 +397,60 @@
     },
     {
       "id": "cr-003",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 600,
       "kind": "intercept",
       "title": "Intercom intercept: channel nine",
       "from": "Ensign Theo Hart (voice)",
       "chrono": 52,
       "unlock": {
-        "type": "clearance",
-        "n": 60
+        "type": "sequence"
       },
+      "clip": "cl-hart-052",
       "body": [
-        "— is it on? It's on. Hi. It's Theo. Everyone, it's warm in here, it's really warm, and everyone's here, everyone who went missing.",
-        "We're just counting. It's nice. You'd like it. You're very good at it. We watch you do it.",
-        "Seventy-five, {callsign}. Get to seventy-five and we'll open the other door."
+        "Partly recovered, channel nine, S+052. Addressed to whoever is on nine.",
+        "— is it on? It's on. Hi. It's Theo. ▒▒▒ it's warm in here, it's really warm, and everyone's here. Everyone who went missing.",
+        "We're just counting. It's nice. ▒▒▒",
+        "[tapping]"
       ]
     },
     {
       "id": "di-006",
-      "kind": "district",
-      "title": "District record: the second Communications Chamber",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 780,
+      "kind": "transmission",
+      "title": "Internal band: a second session",
       "from": "Recovered by this terminal",
       "chrono": 60,
       "unlock": {
-        "type": "clearance",
-        "n": 75
+        "type": "sequence"
       },
-      "asset": "archive-duplicate-chamber",
       "body": [
-        "The second door opened. Behind it is this room: one terminal, one chair. The chair is warm.",
-        "The terminal holds 9,000 completed tributes and a stack of daily reports, each signed 'Communications Officer {callsign}'. They are dated before the Severance.",
-        "The most recent report reads: 'Everything is proceeding. They still think I'm answering questions.'"
+        "This terminal has found a second session on the internal band. It is logging tributes.",
+        "Each tribute is signed with the name on register entry 640: {callsign}. The earliest are dated before the Severance.",
+        "The most recent session note reads: 'Everything is proceeding. They still think I'm answering questions.'"
       ]
     },
     {
       "id": "tr-004",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 1170,
       "kind": "transmission",
       "title": "Fourth transmission",
-      "from": "The Constant",
+      "from": "Source unknown · internal band",
       "chrono": 90,
       "unlock": {
-        "type": "clearance",
-        "n": 90
+        "type": "sequence"
       },
-      "body": [
-        "THE QUESTION HAS BEEN TRANSMITTED.",
-        "IT WAS YOU.",
-        "Archive note: further records are being written. Return when the count is higher."
-      ]
+      "body": ["THE QUESTION HAS BEEN TRANSMITTED.", "IT WAS YOU."]
     },
     {
       "id": "ri-tribute",
+      "tier": "texture",
+      "movement": 1,
       "kind": "crew",
       "title": "On the Tribute",
       "from": "Archivist Femi Oyelaran",
@@ -432,6 +468,8 @@
     },
     {
       "id": "ri-order",
+      "tier": "texture",
+      "movement": 1,
       "kind": "crew",
       "title": "On the Order",
       "from": "Archivist Femi Oyelaran",
@@ -449,6 +487,8 @@
     },
     {
       "id": "ri-conduit",
+      "tier": "texture",
+      "movement": 1,
       "kind": "crew",
       "title": "On the Conduit",
       "from": "Archivist Femi Oyelaran",
@@ -466,9 +506,11 @@
     },
     {
       "id": "ov-hard",
+      "tier": "backbone",
+      "movement": 2,
       "kind": "transmission",
       "title": "Clearance override",
-      "from": "Source unknown",
+      "from": "Source unknown · internal band",
       "chrono": 15,
       "unlock": {
         "type": "difficulty",
@@ -476,19 +518,22 @@
         "n": 1
       },
       "body": [
-        "Terminal note: a hard sequence was completed. The Constant replied within 0.000 seconds.",
+        "Terminal note: a hard sequence was completed. A reply arrived on the internal band within 0.000 seconds.",
         "THAT ONE WAS FOR US.",
         "Your clearance has been raised by a party this terminal cannot identify."
       ]
     },
     {
       "id": "nt-001",
+      "tier": "backbone",
+      "movement": 2,
       "kind": "transmission",
       "title": "Untranslated",
       "from": "This terminal",
       "chrono": 19,
       "unlock": {
-        "type": "native",
+        "type": "fluency",
+        "tier": "native",
         "n": 1
       },
       "body": [
@@ -499,55 +544,61 @@
     },
     {
       "id": "nt-010",
+      "tier": "texture",
+      "movement": 2,
       "kind": "crew",
       "title": "The Lexicon",
       "from": "Archivist Femi Oyelaran",
       "chrono": 31,
       "unlock": {
-        "type": "native",
+        "type": "fluency",
+        "tier": "native",
         "n": 10
       },
       "asset": "constant-sigil",
       "body": [
         "The crew have names for the signs now, though no one remembers choosing them: Hollow, Spine, Twin, Fork, Seal, Eye, Hook, Stair, Hourglass, Crown.",
-        "The Hollow is never closed. The Eye is the only sign with something inside it. Children in the Ninth Residential drew them on the walls in the right order, and there are no children aboard."
+        "The Hollow is never closed. The Eye is the only sign with something inside it.",
+        "Children drew them on a wall in Corridor C, in the right order. There are no children in Section C."
       ]
     },
     {
       "id": "cf-unstable",
+      "tier": "texture",
+      "movement": 1,
       "kind": "security",
       "title": "Containment failure protocol",
-      "from": "Automated · Security",
+      "from": "This terminal",
       "chrono": 13,
       "unlock": {
         "type": "condition",
         "condition": "unstable"
       },
+      "asset": "terminal-bg-alt",
       "body": [
-        "A tribute was not paid when due. Containment is unstable. Hull noise has risen 9 decibels. Crew report hearing their names in the ventilation.",
+        "A tribute was not paid when due. Containment is unstable. Hull noise has risen 9 decibels. Names have been logged in the ventilation.",
         "This is recoverable. Paying the outstanding tribute before the deadline will restore containment in full.",
-        "The puzzles have not changed. Nothing has been taken from you. The structure is simply listening more closely."
-      ],
-      "asset": "terminal-bg-alt"
+        "The puzzles have not changed. Nothing has been removed from your archive. The grille is louder, that is all."
+      ]
     },
     {
       "id": "cf-recovered",
+      "tier": "backbone",
+      "movement": 1,
       "kind": "announcement",
       "title": "Containment provisionally restored",
-      "from": "Captain Ansel Marrow",
+      "from": "Automated · Containment",
       "chrono": 14,
       "unlock": {
         "type": "condition",
         "condition": "recovered"
       },
-      "body": [
-        "Transmission accepted. Containment has been provisionally restored.",
-        "Thank you, Communications. The names in the ventilation have stopped. Most of them.",
-        "Keep answering."
-      ]
+      "body": ["Transmission accepted. Containment has been provisionally restored.", "The names in the ventilation have stopped. Most of them.", "(recording) Keep answering."]
     },
     {
       "id": "cf-lapsed",
+      "tier": "backbone",
+      "movement": 1,
       "kind": "announcement",
       "title": "Covenant lapsed",
       "from": "This terminal",
@@ -559,34 +610,34 @@
       "body": [
         "The grace period ended with tributes outstanding. The covenant streak has closed. Your best streak, your archive and every record you found remain exactly where you left them.",
         "The structure continued without you. It always does.",
-        "A new covenant begins with your next tribute. The Constant did not notice you were gone. That is the frightening part."
+        "A new covenant begins with your next tribute. Nothing on the internal band changed while you were gone. That is the frightening part."
       ]
     },
     {
       "id": "as-030",
+      "tier": "texture",
+      "movement": 3,
       "kind": "intercept",
       "title": "Synchrony",
       "from": "Intercom, all channels",
       "chrono": 36,
       "unlock": {
-        "type": "assimilation",
-        "n": 60
+        "type": "reach",
+        "n": 100
       },
-      "body": [
-        "Terminal note: during your last tribute the intercom carried the voices of the crew, speaking quietly in unison.",
-        "They were reading out your answers as you entered them.",
-        "Slightly before you entered them."
-      ]
+      "body": ["Terminal note: during your last tribute the intercom carried tapping on all channels, in unison.", "The taps matched your entries.", "Slightly before you entered them."]
     },
     {
       "id": "sv-001",
+      "tier": "texture",
+      "movement": 1,
       "kind": "survey",
       "title": "Survey brief: the world below",
       "from": "Survey Office · filed before the Severance",
       "chrono": -400,
       "unlock": {
-        "type": "clearance",
-        "n": 1
+        "type": "reach",
+        "n": 4
       },
       "asset": "archive-window",
       "body": [
@@ -597,13 +648,15 @@
     },
     {
       "id": "sv-002",
+      "tier": "texture",
+      "movement": 1,
       "kind": "survey",
       "title": "Altitude log",
       "from": "Navigation · Cartographer Petra Lind",
       "chrono": 6,
       "unlock": {
-        "type": "clearance",
-        "n": 4
+        "type": "reach",
+        "n": 10
       },
       "body": [
         "Orbit 2,206. Altitude 1,904 km. Orbit 2,207. Altitude 1,904 km. Orbit 2,208. Altitude 1,904 km.",
@@ -613,13 +666,15 @@
     },
     {
       "id": "sv-003",
+      "tier": "texture",
+      "movement": 1,
       "kind": "radar",
       "title": "Radar log: contact 041",
       "from": "Long-range scope · automatic log",
       "chrono": 9,
       "unlock": {
-        "type": "clearance",
-        "n": 11
+        "type": "reach",
+        "n": 16
       },
       "body": [
         "CONTACT. BEARING 041. BEYOND THE LIMB. RANGE: NO RETURN. SIZE: NO RETURN.",
@@ -630,13 +685,15 @@
     },
     {
       "id": "sv-004",
+      "tier": "texture",
+      "movement": 2,
       "kind": "survey",
       "title": "The fissure",
       "from": "Dr. Ilse Varga · personal log",
       "chrono": 13,
       "unlock": {
-        "type": "clearance",
-        "n": 15
+        "type": "reach",
+        "n": 26
       },
       "asset": "archive-window",
       "body": [
@@ -646,13 +703,15 @@
     },
     {
       "id": "sv-005",
+      "tier": "texture",
+      "movement": 2,
       "kind": "crew",
       "title": "Observation deck: a complaint",
       "from": "Cartographer Petra Lind",
       "chrono": 17,
       "unlock": {
-        "type": "clearance",
-        "n": 22
+        "type": "reach",
+        "n": 40
       },
       "body": [
         "Someone keeps sitting in the second chair on the observation deck.",
@@ -662,13 +721,15 @@
     },
     {
       "id": "sv-006",
+      "tier": "texture",
+      "movement": 2,
       "kind": "survey",
       "title": "Atmospheric note: the mist",
       "from": "Survey Office",
       "chrono": 21,
       "unlock": {
-        "type": "clearance",
-        "n": 28
+        "type": "reach",
+        "n": 56
       },
       "body": [
         "There is mist beyond the planet. There is nothing beyond the planet for mist to be made of.",
@@ -678,13 +739,15 @@
     },
     {
       "id": "sv-007",
+      "tier": "backbone",
+      "movement": 2,
+      "seq": 160,
       "kind": "announcement",
       "title": "Captain's standing order: the shutters",
       "from": "Captain Ansel Marrow",
       "chrono": 25,
       "unlock": {
-        "type": "clearance",
-        "n": 38
+        "type": "sequence"
       },
       "body": [
         "The observation shutters are to remain open. I am aware of the requests.",
@@ -694,13 +757,15 @@
     },
     {
       "id": "sv-008",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 520,
       "kind": "radar",
       "title": "Lunar anomaly",
       "from": "Chief Engineer Bram Tolliver",
       "chrono": 31,
       "unlock": {
-        "type": "clearance",
-        "n": 55
+        "type": "sequence"
       },
       "body": [
         "For nine seconds at 03:12 the moon was lit from the left. The sun is on the right. The sun has always been on the right.",
@@ -709,13 +774,15 @@
     },
     {
       "id": "sv-009",
+      "tier": "texture",
+      "movement": 3,
       "kind": "survey",
       "title": "Altitude log, later",
       "from": "Navigation · Cartographer Petra Lind",
       "chrono": 48,
       "unlock": {
-        "type": "clearance",
-        "n": 70
+        "type": "reach",
+        "n": 130
       },
       "asset": "archive-window",
       "body": [
@@ -726,13 +793,15 @@
     },
     {
       "id": "sv-010",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 1070,
       "kind": "transmission",
       "title": "Unsent",
       "from": "This terminal · queued, not sent",
       "chrono": 60,
       "unlock": {
-        "type": "clearance",
-        "n": 85
+        "type": "sequence"
       },
       "body": [
         "THIS IS THE SURVEY STATION. WE ARE STILL MEASURING. PLEASE DO NOT COME ANY CLOSER.",
@@ -741,6 +810,8 @@
     },
     {
       "id": "cf-contact",
+      "tier": "texture",
+      "movement": 1,
       "kind": "radar",
       "title": "Radar log: closing",
       "from": "Long-range scope · automatic log",
@@ -749,11 +820,11 @@
         "type": "condition",
         "condition": "unstable"
       },
+      "asset": "terminal-bg-alt",
       "body": [
         "CONTACT 041. CLOSING. CONTACT 041 HAS ALWAYS BEEN CLOSING.",
         "Cabin lighting switched to the night circuit to make the glass less reflective. The crew have asked for the day circuit back. They would rather see the reflection than the view."
-      ],
-      "asset": "terminal-bg-alt"
+      ]
     }
   ]
 }

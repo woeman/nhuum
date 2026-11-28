@@ -318,3 +318,22 @@ export function describePlan(p: Plan | null): string {
       return 'Paused';
   }
 }
+
+/** The covenant sheet's options. Custom is any weekly target the presets don't cover. */
+export type CovenantChoice = 'daily' | 'w1' | 'w3' | 'w5' | 'custom' | 'casual';
+
+/**
+ * Which option the covenant sheet starts on for a plan, and the custom stepper's
+ * starting value. The stepper always starts on the same number the summary
+ * shows (the plan's weekly target, or the default three), so opening Custom
+ * never silently changes the count.
+ */
+export function covenantChoice(p: Plan | null): { choice: CovenantChoice; custom: number } {
+  if (p?.kind === 'weekly') {
+    const t = Math.max(1, Math.min(7, Math.round(p.target)));
+    return { choice: t === 1 ? 'w1' : t === 3 ? 'w3' : t === 5 ? 'w5' : 'custom', custom: t };
+  }
+  if (p?.kind === 'daily') return { choice: 'daily', custom: 3 };
+  if (p?.kind === 'casual') return { choice: 'casual', custom: 3 };
+  return { choice: 'w3', custom: 3 };
+}

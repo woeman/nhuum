@@ -16,7 +16,7 @@ Append to a bank with new ids. Never change a shipped puzzle in place: give it a
 
 ## Lore
 
-Add records to `src/content/lore.json`. Ids are permanent once shipped. Unlock rules:
+Records now live in the living archive: see `docs/living-archive.md` for the package format and the current unlock rules (the table below is the retired lore.json format, kept for history). Ids are permanent once shipped.
 
 | type | fields | met when |
 |---|---|---|
@@ -29,4 +29,4 @@ Add records to `src/content/lore.json`. Ids are permanent once shipped. Unlock r
 
 `{callsign}` and `{CALLSIGN}` are replaced with the player's callsign. `chrono` is days since the Severance and sets the archive order. `asset` names a manifest image.
 
-Narrative chapters can be added the same way: a block of records with higher thresholds, plus new intercom pools in `src/content/intercom.ts`.
+Narrative chapters arrive as living-archive update packages (records, Murmured lines, clips, art, dialect): see `docs/living-archive.md` and the canon in `docs/lore-bible.md`.

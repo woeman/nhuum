@@ -1,0 +1,76 @@
+{
+  "art": [
+    {
+      "id": "art-rev9",
+      "record": "sc-001",
+      "source": "schematic",
+      "glyph": 4,
+      "status": "wanted",
+      "note": "Clean blueprint, four decks, stencilled title block, confident and reassuring. The Seal hides in the broken corner of the title block."
+    },
+    {
+      "id": "art-kettle-tag",
+      "record": "lb-002",
+      "source": "photograph",
+      "glyph": 8,
+      "status": "wanted",
+      "note": "The dead kettle on a shelf in C-7, a paper tag on its handle. No steam. The Hourglass is scratched in the enamel by the spout."
+    },
+    {
+      "id": "art-ledger",
+      "record": "ti-001",
+      "source": "scan",
+      "glyph": 3,
+      "status": "wanted",
+      "note": "A ledger page, typewritten columns, the third column empty all the way down. The Fork is a coffee ring at the margin."
+    },
+    {
+      "id": "art-long-tape",
+      "record": "tt-pay",
+      "source": "photograph",
+      "glyph": 1,
+      "status": "wanted",
+      "note": "Corridor C deck plates, a steel tape extended to a closed door; its end disappears under the door. No hands, no figure. The Spine is a scratch on the tape case."
+    },
+    {
+      "id": "art-cabin-4112",
+      "record": "ro-005",
+      "source": "photograph",
+      "glyph": 2,
+      "status": "wanted",
+      "note": "An empty cabin: made bed, kettle with a thread of steam, two chairs, one turned to the wall. Nobody in frame. The Twin is in the rivets above the door."
+    },
+    {
+      "id": "art-lamp",
+      "record": "bh-03",
+      "source": "still",
+      "glyph": 6,
+      "status": "wanted",
+      "note": "A cage lamp mid-sway on a hook in Corridor C, motion blur on the lamp only. The Hook is chalked on the bulkhead behind it."
+    },
+    {
+      "id": "art-roster",
+      "record": "ro-002",
+      "source": "scan",
+      "glyph": 0,
+      "status": "wanted",
+      "note": "A typed roster sheet, 38 lines, one line overtyped twice. Never legible enough to read the name. The Hollow is a punched hole that misses its ring."
+    },
+    {
+      "id": "art-sheet-7c",
+      "record": "ls-pay",
+      "source": "schematic",
+      "glyph": 7,
+      "status": "wanted",
+      "note": "A pencil plan sheet: Corridor C, rooms C-6 and C-8, solid wall between. Lind's hand. The Stair is in the hatching of the wall."
+    },
+    {
+      "id": "art-boots",
+      "record": "lp-002",
+      "source": "photograph",
+      "glyph": 9,
+      "status": "wanted",
+      "note": "A pair of issue boots side by side, toes to a wall, on Concourse floor tiles. No feet, no legs. The Crown is in the tread pattern."
+    }
+  ]
+}

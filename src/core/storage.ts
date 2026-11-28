@@ -9,7 +9,9 @@ import type { PlanChange } from './covenant.ts';
 export const SCHEMA = 1;
 const KEY = 'nhuum.save.v1';
 
-export type NumeralMode = 'translated' | 'dual' | 'native';
+/** 'dialect' is Native glyphs in this week's variant shapes. */
+export type NumeralMode = 'translated' | 'dual' | 'native' | 'dialect';
+export const NUMERAL_MODES: readonly NumeralMode[] = ['translated', 'dual', 'native', 'dialect'];
 export type MotionPref = 'auto' | 'on' | 'off';
 export type Atmosphere = 'full' | 'subdued' | 'minimal';
 
@@ -40,6 +42,17 @@ export interface CompletionRecord {
   eligible: boolean;
   /** Local date key when it was the featured daily tribute. */
   daily?: string;
+  /**
+   * Wrong moves during the solve. Conduit: steps refused by the board (a cell
+   * not next to the line's end, a checkpoint out of order, starting off
+   * checkpoint 1). Sudoku and Kakuro: digits entered that differ from the
+   * solution. Undefined on completions recorded before this was tracked.
+   */
+  errors?: number;
+  /** The numeral mode if it never changed during the solve, else null. Undefined on older completions. */
+  pureMode?: NumeralMode | null;
+  /** Local hour (0–23, covenant time zone) when it was finished. */
+  hour?: number;
 }
 
 export interface SessionSave {
@@ -50,6 +63,12 @@ export interface SessionSave {
   hints: number;
   state: unknown;
   updatedAt: number;
+  /** Wrong moves so far (see CompletionRecord.errors). */
+  errors?: number;
+  /** The numeral mode the session started in. */
+  mode?: NumeralMode;
+  /** Set once the numeral mode changes during the session. */
+  mixed?: boolean;
 }
 
 export interface Save {
@@ -107,7 +126,7 @@ function cleanSettings(v: unknown): Settings {
   const snd = obj(s.sound);
   const D = DEFAULT_SETTINGS;
   return {
-    numerals: oneOf(s.numerals, ['translated', 'dual', 'native'] as const, D.numerals),
+    numerals: oneOf(s.numerals, ['translated', 'dual', 'native', 'dialect'] as const, D.numerals),
     sound: {
       enabled: bool(snd.enabled, D.sound.enabled),
       master: unit(snd.master, D.sound.master),
@@ -148,9 +167,12 @@ function cleanCompletion(v: unknown): CompletionRecord | null {
     at: c.at,
     elapsedMs: Math.max(0, num(c.elapsedMs, 0)),
     hints: Math.max(0, num(c.hints, 0)),
-    numerals: oneOf(c.numerals, ['translated', 'dual', 'native'] as const, 'dual'),
+    numerals: oneOf(c.numerals, NUMERAL_MODES, 'dual'),
     eligible: bool(c.eligible, false),
     daily: typeof c.daily === 'string' ? c.daily : undefined,
+    errors: typeof c.errors === 'number' && Number.isFinite(c.errors) && c.errors >= 0 ? Math.round(c.errors) : undefined,
+    pureMode: c.pureMode === null ? null : NUMERAL_MODES.includes(c.pureMode as NumeralMode) ? (c.pureMode as NumeralMode) : undefined,
+    hour: Number.isInteger(c.hour) && (c.hour as number) >= 0 && (c.hour as number) <= 23 ? (c.hour as number) : undefined,
   };
 }
 
@@ -172,6 +194,9 @@ export function migrate(raw: unknown, now: number): Save {
         hints: Math.max(0, num(s.hints, 0)),
         state: s.state,
         updatedAt: num(s.updatedAt, now),
+        errors: typeof s.errors === 'number' && Number.isFinite(s.errors) && s.errors >= 0 ? Math.round(s.errors) : undefined,
+        mode: NUMERAL_MODES.includes(s.mode as NumeralMode) ? (s.mode as NumeralMode) : undefined,
+        mixed: s.mixed === true ? true : undefined,
       };
     }
   }

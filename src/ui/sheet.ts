@@ -12,8 +12,28 @@ export interface SheetOptions {
   noClose?: boolean;
 }
 
+// Every sheet still on screen. A sheet lives on <body>, outside the routed
+// screen, so a route change has to dismiss it explicitly (see closeSheets).
+const openSheets = new Set<{ dialog: HTMLDialogElement; silent: () => void }>();
+
+/** Dismiss every open sheet at once, without running their onClose callbacks. Called on every route change. */
+export function closeSheets(): void {
+  for (const s of [...openSheets]) s.silent();
+}
+
 export function openSheet(opts: SheetOptions): { el: HTMLDialogElement; close: () => void } {
   const dialog = h('dialog', { class: `sheet ${opts.className ?? ''}`, 'aria-label': opts.title });
+  let quiet = false;
+  const entry = {
+    dialog,
+    silent: () => {
+      quiet = true;
+      openSheets.delete(entry);
+      if (dialog.open) dialog.close();
+      dialog.remove();
+    },
+  };
+  openSheets.add(entry);
   const head = h('header', { class: 'sheet__head' }, h('h2', { class: 'sheet__title' }, opts.title));
   const close = () => {
     if (!dialog.open) return;
@@ -28,8 +48,9 @@ export function openSheet(opts: SheetOptions): { el: HTMLDialogElement; close: (
   if (!opts.noClose) head.append(h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close', onclick: close, html: ICONS.close }));
   dialog.append(head, h('div', { class: 'sheet__body' }, opts.body));
   dialog.addEventListener('close', () => {
+    openSheets.delete(entry);
     dialog.remove();
-    opts.onClose?.();
+    if (!quiet) opts.onClose?.();
   });
   dialog.addEventListener('cancel', (e) => {
     e.preventDefault();

@@ -2,6 +2,7 @@
 // completion sheet. The board itself belongs to the ritual module.
 
 import { artImage } from '../assets/manifest.ts';
+import { solveLine } from '../content/solve-lines.ts';
 import type { App, CompletionResult, Route } from '../app.ts';
 import { LORE, personalise } from '../core/progression.ts';
 import { dateKey } from '../core/time.ts';
@@ -43,6 +44,16 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     saved = { sessionId: newId(), key, startedAt: app.now, elapsedMs: 0, hints: 0, state, updatedAt: app.now };
   }
   const session = saved;
+  // Fluency: the mode the session started in; any change marks it mixed (see App.updateSettings).
+  session.mode ??= app.settings.numerals;
+  if (session.mode !== app.settings.numerals) session.mixed = true;
+  // Wrong moves (CompletionRecord.errors): refused Conduit steps; Sudoku and Kakuro digits that differ from the solution.
+  session.errors ??= 0;
+  const solString = (puzzle as { solution?: unknown }).solution;
+  const sol = typeof solString === 'string' ? [...solString].map(Number) : null;
+  const valuesOf = (s: unknown) => ((s as { values?: unknown })?.values instanceof Array ? [...(s as { values: number[] }).values] : []);
+  let lastValues = valuesOf(state);
+  let placing = false;
   let elapsed = session.elapsedMs;
   let tickFrom = performance.now();
   let finished = false;
@@ -58,7 +69,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   );
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const legend = h('div', { class: 'legend legend--strip', hidden: true, 'aria-label': 'Glyph legend' });
-  for (const g of GLYPHS) legend.append(h('span', { class: 'legend__item' }, numeral(g.value, 'native', { variant: 'key' }), h('span', { class: 'legend__num' }, String(g.value))));
+  for (const g of GLYPHS) legend.append(h('span', { class: 'legend__item' }, numeral(g.value, app.settings.numerals === 'dialect' ? 'dialect' : 'native', { variant: 'key' }), h('span', { class: 'legend__num' }, String(g.value))));
   const boardWrap = h('div', { class: 'board-wrap' });
   const actions = h('div', { class: 'play__actions' });
   const hintBtn = h('button', { class: 'tool', type: 'button', onclick: () => doHint() }, h('span', { class: 'tool__icon', html: ICONS.hint }), h('span', {}, 'Hint'));
@@ -103,10 +114,18 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     reducedMotion: app.reducedMotion,
     onChange: (s) => {
       state = s;
+      if (sol) {
+        const v = valuesOf(s);
+        if (placing) for (let i = 0; i < v.length; i++) if (v[i] && v[i] !== lastValues[i] && v[i] !== sol[i]) session.errors = (session.errors ?? 0) + 1;
+        lastValues = v;
+      }
+      placing = false;
       persist();
     },
     onSolved: () => solved(),
     onFeedback: (kind) => {
+      placing = kind === 'place';
+      if (kind === 'invalid' && !sol) session.errors = (session.errors ?? 0) + 1;
       if (kind === 'invalid') vibrate(30);
       else if (kind === 'place' || kind === 'step') vibrate(6);
       app.sound.play(kind === 'select' ? 'click' : kind);
@@ -186,18 +205,22 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     else app.go({ name: 'terminal' }, true);
   }
 
+  let resultsTimer = 0;
   function solved() {
     if (finished) return;
     tick();
     finished = true;
-    const result = app.complete(ritual, puzzle, { sessionId: session.sessionId, elapsedMs: elapsed, hints: session.hints, daily: isDaily ? todayKey : undefined });
+    const pureMode = !session.mixed && session.mode === app.settings.numerals ? session.mode : null;
+    const result = app.complete(ritual, puzzle, { sessionId: session.sessionId, elapsedMs: elapsed, hints: session.hints, daily: isDaily ? todayKey : undefined, errors: session.errors, pureMode });
     screen.classList.add('play--solved');
     app.sound.play('complete');
     vibrate([20, 80, 20]);
-    setTimeout(() => completionSheet(app, result, ritual.id, puzzle), app.reducedMotion ? 0 : 900);
+    resultsTimer = window.setTimeout(() => completionSheet(app, result, ritual.id, puzzle), app.reducedMotion ? 0 : 900);
   }
 
   return () => {
+    // Leaving before the results panel appears must not leave it to open over the next screen.
+    clearTimeout(resultsTimer);
     persist();
     board.destroy();
     clearInterval(timer);
@@ -216,7 +239,8 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   body.append(
     banner ?? '',
     h('p', { class: 'complete__head' }, res.allocation === 'practice' ? 'Sequence verified.' : 'Transmission accepted.'),
-    h('p', { class: 'complete__sub' }, res.allocation === 'practice' ? 'The Constant has seen this one before.' : 'Containment has been provisionally restored.'),
+    // The line varies with Movement and covenant state, fixed per puzzle key (src/content/solve-lines.json).
+    h('p', { class: 'complete__sub' }, res.allocation === 'practice' ? 'The Constant has seen this one before.' : solveLine(r.key, app.progress.movement, app.covenant.condition)),
   );
   const stats = h('dl', { class: 'stats' });
   const stat = (k: string, v: string) => stats.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
@@ -228,7 +252,8 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   const allocText = res.allocation === 'extra' && !bound ? 'Tribute paid. It counts toward clearance; make a covenant any time to keep a streak.' : ALLOCATION_TEXT[res.allocation];
   body.append(stats, h('p', { class: 'complete__alloc' }, allocText));
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
-  if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Contact deepened: ${app.progress.stageName}.`));
+  if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach: ${app.progress.stageName}.`));
+  if (app.progress.rank.index > res.before.rank) body.append(h('p', { class: 'complete__stage' }, `Clearance rank: ${app.progress.rank.name}.`));
   if (res.unlocked.length) {
     app.sound.play('unlock');
     const list = h('div', { class: 'unlocks' }, h('p', { class: 'eyebrow' }, res.unlocked.length === 1 ? 'Record recovered' : 'Records recovered'));

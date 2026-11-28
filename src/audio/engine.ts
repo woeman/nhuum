@@ -52,6 +52,13 @@ export class Sound {
     return this.settings.enabled;
   }
 
+  /** The context and sfx bus for one-off synthesised sounds (static clips), or null when sound is off. Call from a user gesture. */
+  sfxOut(): { ctx: AudioContext; out: AudioNode } | null {
+    if (!this.settings.enabled || !this.ensure() || !this.ctx) return null;
+    this.ctx.resume().catch(() => {});
+    return { ctx: this.ctx, out: this.buses.sfx };
+  }
+
   /** Must be called from a user gesture the first time. */
   private ensure(): boolean {
     if (this.ctx) return true;

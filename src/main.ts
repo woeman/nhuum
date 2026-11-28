@@ -1,12 +1,12 @@
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/ibm-plex-sans-condensed/latin-500.css';
-import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
-import '@fontsource/michroma/latin-400.css';
+import '@fontsource/share-tech-mono/latin-400.css';
 import '@fontsource/vt323/latin-400.css';
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/boards.css';
+import './styles/home.css';
+import './styles/archive.css';
 import { App } from './app.ts';
 import { setEphemeral } from './core/storage.ts';
 import { installGlyphs } from './glyphs/numerals.ts';

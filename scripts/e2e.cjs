@@ -47,7 +47,7 @@ const shots = process.argv[3];
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
   assert.equal(saved.completions.length, 1, 'one completion recorded');
   assert.equal(saved.completions[0].eligible, true);
-  assert.ok(saved.unlocked['tr-001'], 'first transmission unlocked');
+  assert.ok(saved.unlocked['tn-001'], 'first story record unlocked');
   assert.ok(saved.unlocked['ri-tribute'], 'ritual record unlocked');
 
   // 2. Replaying the same puzzle is practice and does not count twice.

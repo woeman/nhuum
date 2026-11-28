@@ -6,7 +6,7 @@ import { evaluate, requestPlan, type CovenantState, type Plan } from './core/cov
 import { dailyPick } from './core/daily.ts';
 import { computeProgress, updateUnlocks, type Progress } from './core/progression.ts';
 import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } from './core/storage.ts';
-import { dateKey, deviceTimeZone, systemClock, type Clock } from './core/time.ts';
+import { dateKey, deviceTimeZone, systemClock, zoned, type Clock } from './core/time.ts';
 import { Atmosphere } from './fx/atmosphere.ts';
 import { setMadness } from './fx/mad.ts';
 import { RITUALS } from './puzzles/registry.ts';
@@ -20,7 +20,7 @@ import { settingsScreen } from './screens/settings.ts';
 import { terminalScreen } from './screens/terminal.ts';
 import { ICONS } from './ui/art.ts';
 import { clear, h } from './ui/dom.ts';
-import { toast } from './ui/sheet.ts';
+import { closeSheets, toast } from './ui/sheet.ts';
 
 export type Route =
   | { name: 'terminal' }
@@ -42,7 +42,7 @@ export interface CompletionResult {
   record: CompletionRecord;
   allocation: 'current' | 'catch-up' | 'extra' | 'practice';
   unlocked: string[];
-  before: { clearance: number; stage: number };
+  before: { clearance: number; stage: number; rank: number };
 }
 
 const HAUNT = (() => {
@@ -188,6 +188,8 @@ export class App {
   }
 
   updateSettings(patch: Partial<Settings>) {
+    // A numeral change mid-solve means those sessions no longer count for a fluency tier.
+    if (patch.numerals && patch.numerals !== this.save.settings.numerals) for (const s of Object.values(this.save.sessions)) s.mixed = true;
     this.save.settings = { ...this.save.settings, ...patch };
     this.persist();
     this.applySettings();
@@ -247,9 +249,13 @@ export class App {
   // ------------------------------------------------------------------ completions
 
   /** Record a solved session. Idempotent: the same session never counts twice. */
-  complete(ritual: Ritual<any, any>, puzzle: PuzzleBase, session: { sessionId: string; elapsedMs: number; hints: number; daily?: string }): CompletionResult {
+  complete(
+    ritual: Ritual<any, any>,
+    puzzle: PuzzleBase,
+    session: { sessionId: string; elapsedMs: number; hints: number; daily?: string; errors?: number; pureMode?: CompletionRecord['pureMode'] },
+  ): CompletionResult {
     const key = puzzleKey(ritual.id, puzzle);
-    const before = { clearance: this.progress.clearance, stage: this.progress.stage };
+    const before = { clearance: this.progress.clearance, stage: this.progress.stage, rank: this.progress.rank.index };
     const existing = this.save.completions.find((c) => c.sessionId === session.sessionId);
     if (existing) {
       return { record: existing, allocation: existing.eligible ? (this.covenant.allocations[existing.sessionId] ?? 'extra') : 'practice', unlocked: [], before };
@@ -268,6 +274,9 @@ export class App {
       numerals: this.settings.numerals,
       eligible,
       daily: eligible && session.daily ? session.daily : undefined,
+      errors: session.errors,
+      pureMode: session.pureMode === undefined ? this.settings.numerals : session.pureMode,
+      hour: zoned(this.now, this.tz).hh,
     };
     this.save.completions.push(record);
     delete this.save.sessions[key];
@@ -286,11 +295,14 @@ export class App {
       else history.pushState(null, '', hash);
     }
     this.route = route;
+    // Sheets live on <body>, outside the routed screen: a route change dismisses them.
+    closeSheets();
     this.render();
   }
 
   private fromHash() {
     this.route = hashToRoute(location.hash);
+    closeSheets();
     this.render();
   }
 

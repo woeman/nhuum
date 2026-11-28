@@ -1,0 +1,1794 @@
+{
+  "records": [
+    {
+      "id": "tn-001",
+      "tier": "backbone",
+      "movement": 1,
+      "seq": 1,
+      "kind": "note",
+      "title": "Terminal status",
+      "from": "This terminal",
+      "chrono": 300,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Terminal note: this terminal is operating normally. External communications unavailable. The other systems in this room are not responding.",
+        "Door plate: C-7. Door panel: no power. Port: Orrin, clear.",
+        "One sequence received and paid. Translation is on."
+      ]
+    },
+    {
+      "id": "lb-001",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Door plate, inner face",
+      "from": "This terminal · transcribed",
+      "chrono": 300,
+      "unlock": {
+        "type": "reach",
+        "n": 6
+      },
+      "body": ["Stencilled on the inner face of the door: C-7. Below it, painted out: ▒▒▒ ANNEX.", "The paint over the second word is newer than the door."]
+    },
+    {
+      "id": "lb-002",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Maintenance tag: kettle",
+      "from": "Maintenance tag · found in this room",
+      "chrono": 5,
+      "unlock": {
+        "type": "reach",
+        "n": 12
+      },
+      "body": ["Tag tied to the kettle handle: 'Element removed for safety. Do not refill.' Initialled B.T.", "The kettle is half full."]
+    },
+    {
+      "id": "au-001",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "survey",
+      "title": "Hull noise log",
+      "from": "Automated · Hull monitor",
+      "chrono": 301,
+      "unlock": {
+        "type": "reach",
+        "n": 20
+      },
+      "body": ["Hull noise, Section C. 22:00: 31 decibels. 23:00: 31. 00:00: 28. Tribute paid 00:14. 00:15: 25.", "Source of noise: outer plating. Source of quiet: not logged."]
+    },
+    {
+      "id": "ra-01",
+      "tier": "chain",
+      "movement": 2,
+      "seq": 120,
+      "kind": "rambling",
+      "title": "Rambling, first",
+      "from": "Unsigned · found folded in the ventilation grille",
+      "chrono": 22,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 1,
+        "of": 15
+      },
+      "body": ["The voices in the grille have stopped talking and started tapping, which is fine. It is easier to sleep to.", "I counted again. Four of them, five."]
+    },
+    {
+      "id": "ra-02",
+      "tier": "chain",
+      "movement": 2,
+      "seq": 150,
+      "kind": "rambling",
+      "title": "Rambling, second",
+      "from": "Unsigned · found tucked behind a hatch seal, Corridor C",
+      "chrono": 24,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 2,
+        "of": 15
+      },
+      "body": ["Somebody walks Corridor C at night and stops outside the same door. Not mine, I think, which is fine.", "I counted the steps again. Forty-one, forty-two."]
+    },
+    {
+      "id": "ra-03",
+      "tier": "chain",
+      "movement": 2,
+      "seq": 180,
+      "kind": "rambling",
+      "title": "Rambling, third",
+      "from": "Unsigned · found pushed under a door, Corridor C",
+      "chrono": 26,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 3,
+        "of": 15
+      },
+      "body": ["The door is quiet again, which is fine. Somebody left a cup on the other side and it was warm for an hour.", "I counted the hour. Thirty-seven minutes, thirty-eight."]
+    },
+    {
+      "id": "ra-04",
+      "tier": "chain",
+      "movement": 2,
+      "seq": 210,
+      "kind": "rambling",
+      "title": "Rambling, fourth",
+      "from": "Unsigned · found under a tray, forward mess",
+      "chrono": -3,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 4,
+        "of": 15
+      },
+      "body": ["They have been finishing each other's sentences since the Severance. Not mine yet, which is fine.", "I counted the chairs again. Thirty-eight, thirty-nine."]
+    },
+    {
+      "id": "ra-05",
+      "tier": "chain",
+      "movement": 3,
+      "seq": 420,
+      "kind": "rambling",
+      "title": "Rambling, fifth",
+      "from": "Unsigned · found on the back of a maintenance panel, Deck Four",
+      "chrono": 12,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 5,
+        "of": 15
+      },
+      "body": ["There is more station behind the panels than in front of them, which is fine.", "I counted the cabins again. Eleven hundred, eleven hundred and one."]
+    },
+    {
+      "id": "ra-06",
+      "tier": "chain",
+      "movement": 3,
+      "seq": 460,
+      "kind": "rambling",
+      "title": "Rambling, sixth",
+      "from": "Unsigned · found in a laundry bag, Ninth Residential",
+      "chrono": 350,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 6,
+        "of": 15
+      },
+      "body": ["My laundry came back folded the way I fold it. I have not sent any laundry, which is fine.", "I counted the shirts again. Two, three."]
+    },
+    {
+      "id": "ra-07",
+      "tier": "chain",
+      "movement": 3,
+      "seq": 500,
+      "kind": "rambling",
+      "title": "Rambling, seventh",
+      "from": "Unsigned · found pinned to a notice board, Long Concourse",
+      "chrono": -40,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 7,
+        "of": 15
+      },
+      "body": ["Nobody on the Concourse has spoken since the Severance. They tap, which is fine.", "I counted the taps again. Six, then four, then the heavy one."]
+    },
+    {
+      "id": "ra-08",
+      "tier": "chain",
+      "movement": 3,
+      "seq": 540,
+      "kind": "rambling",
+      "title": "Rambling, eighth",
+      "from": "Unsigned · found under a kneeler",
+      "chrono": 33,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 8,
+        "of": 15
+      },
+      "body": ["I knelt where it was worn, to see why. It was comfortable, which is fine.", "I counted the worn places again. Thirty-eight, thirty-seven."]
+    },
+    {
+      "id": "ra-09",
+      "tier": "chain",
+      "movement": 3,
+      "seq": 570,
+      "kind": "rambling",
+      "title": "Rambling, ninth",
+      "from": "Unsigned · found weighted with a stone, Inner Ocean shore",
+      "chrono": 25,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 9,
+        "of": 15
+      },
+      "body": ["The tide came in nine times today, which is fine. It came in nine times yesterday.", "I counted the lights on the bottom again. Ninety, ninety-one."]
+    },
+    {
+      "id": "ra-10",
+      "tier": "chain",
+      "movement": 3,
+      "seq": 610,
+      "kind": "rambling",
+      "title": "Rambling, tenth",
+      "from": "Unsigned · found in the margin of sheet 12/D",
+      "chrono": 45,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 10,
+        "of": 15
+      },
+      "body": ["Somebody drew my corridor on this sheet before I walked it. They were right, which is fine.", "I counted the junctions again. Seven, eight."]
+    },
+    {
+      "id": "ra-11",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 730,
+      "kind": "rambling",
+      "title": "Rambling, eleventh",
+      "from": "Unsigned · found between pages of the Tithe Office ledger",
+      "chrono": 420,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 11,
+        "of": 15
+      },
+      "body": ["There is a column for where the tributes come from. It is always empty, which is fine.", "I counted the empty lines again. Two hundred, two hundred and one."]
+    },
+    {
+      "id": "ra-12",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 820,
+      "kind": "rambling",
+      "title": "Rambling, twelfth",
+      "from": "Unsigned · found under the lamp, Corridor C",
+      "chrono": -9,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 12,
+        "of": 15
+      },
+      "body": ["Corridor C is longer than it was before the Severance, which is fine. I walked it twice, once each way.", "I counted the doors again. Seven, eight."]
+    },
+    {
+      "id": "ra-13",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 890,
+      "kind": "rambling",
+      "title": "Rambling, thirteenth",
+      "from": "Unsigned · found outside the door of C-7",
+      "chrono": 433,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 13,
+        "of": 15
+      },
+      "body": ["I stood outside this door for a long time. It was quiet on the other side, which is fine.", "I counted my breaths again. Thirty-seven, thirty-eight."]
+    },
+    {
+      "id": "ra-14",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 1010,
+      "kind": "rambling",
+      "title": "Rambling, fourteenth",
+      "from": "Unsigned · found under the chair in this room",
+      "chrono": 9,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 14,
+        "of": 15
+      },
+      "body": ["I have sat here before, I think. The chair knows the shape, which is fine.", "I counted the tributes again. All of them, and one more."]
+    },
+    {
+      "id": "ra-15",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 1160,
+      "kind": "rambling",
+      "title": "Rambling, fifteenth",
+      "from": "Unsigned · found in this terminal's input buffer",
+      "chrono": 300,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "ramblings",
+        "step": 15,
+        "of": 15
+      },
+      "body": ["I have been writing these down for somebody, which is fine. I think it is me.", "I counted again. Fifteen, sixteen."]
+    },
+    {
+      "id": "ra-note",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: fifteen fragments",
+      "from": "This terminal",
+      "chrono": 300,
+      "unlock": {
+        "type": "chain",
+        "chain": "ramblings"
+      },
+      "body": ["Terminal note: the fifteen fragments share phrasing with input recorded at this terminal. Match: 0.94.", "This terminal has no record of the input being made. Logged."]
+    },
+    {
+      "id": "tt-01",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Engineering note: Corridor C, again",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 6,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 4
+      },
+      "chain": {
+        "id": "tolliver-tape",
+        "step": 1,
+        "of": 5
+      },
+      "body": ["Hart measured Corridor C while I held the end. 46.3 metres. This does not count as my third time.", "I have written the figure down and I am not discussing it."]
+    },
+    {
+      "id": "tt-02",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Engineering note: Corridor C, in sections",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 11,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 9
+      },
+      "chain": {
+        "id": "tolliver-tape",
+        "step": 2,
+        "of": 5
+      },
+      "body": [
+        "Measured Corridor C in sections: hatch to door, door to door, door to hatch. The sections add up to 41.2.",
+        "The corridor comes to 47.0. The difference is somewhere I did not put the tape."
+      ]
+    },
+    {
+      "id": "tt-03",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Engineering note: Corridor C, the difference",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 17,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 15
+      },
+      "chain": {
+        "id": "tolliver-tape",
+        "step": 3,
+        "of": 5
+      },
+      "body": ["Measured the difference. Every extra centimetre is between the forward hatch and the door of C-7.", "None of it is anywhere else. I have marked the door in chalk."]
+    },
+    {
+      "id": "tt-04",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Engineering note: Corridor C, the door",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 24,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 24
+      },
+      "chain": {
+        "id": "tolliver-tape",
+        "step": 4,
+        "of": 5
+      },
+      "body": ["Put the tape across the door of C-7, frame to frame. 0.9 metres.", "Put it across again. 5.8 metres. I took the tape off the door."]
+    },
+    {
+      "id": "tt-05",
+      "tier": "chain",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Engineering note: Corridor C, a request",
+      "from": "Chief Engineer Bram Tolliver",
+      "chrono": 29,
+      "unlock": {
+        "type": "ritual",
+        "ritual": "conduit",
+        "n": 36
+      },
+      "chain": {
+        "id": "tolliver-tape",
+        "step": 5,
+        "of": 5
+      },
+      "body": ["Asked for C-7 to be opened so I could measure from inside. Request returned.", "C-7 is on the relocation list. Not to be opened. Not to be measured."]
+    },
+    {
+      "id": "tt-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "note",
+      "title": "Lost property: the long tape",
+      "from": "Lost property · Corridor C",
+      "chrono": 390,
+      "unlock": {
+        "type": "chain",
+        "chain": "tolliver-tape"
+      },
+      "body": ["One long tape, engineering issue, found in Corridor C, extended. The end runs under the door of C-7.", "The reading at the door is 41.2.", "Not retrieved. Not to be retrieved."]
+    },
+    {
+      "id": "sc-001",
+      "tier": "backbone",
+      "movement": 3,
+      "seq": 400,
+      "kind": "schematic",
+      "title": "Official deck plan, revision 9",
+      "from": "Office of the Captain · for crew reference",
+      "chrono": 30,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "OFFICIAL DECK PLAN, REVISION 9. Survey station Unmeasured. Four decks. Berths: 38.",
+        "Deck One: bridge, Communications, Navigation. Deck Two: quarters, Sections A to C. Corridor C: 41.2 m.",
+        "Deck Three: medical, galley, stores. Deck Four: engineering. Deck Seven: storage. Room C-7: Communications annex, one door.",
+        "This plan supersedes all earlier plans. Crew are asked to discard any sheet that disagrees with it."
+      ]
+    },
+    {
+      "id": "ci-001",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 450,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 12",
+      "from": "Ninth Residential Circular",
+      "chrono": 340,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The laundry will now run at 03:00 as well as 15:00. Residents are reminded that tapping in the laundry is for scheduling purposes only.",
+        "Lost: one child's drawing of the ten figures, in the right order. Found: the same drawing, twice."
+      ]
+    },
+    {
+      "id": "ti-001",
+      "tier": "backbone",
+      "movement": 3,
+      "seq": 490,
+      "kind": "district",
+      "title": "Tithe Office: ledger, page one",
+      "from": "Tithe Office",
+      "chrono": 355,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-ledger",
+      "body": ["Ledger of tribute received. Column one: date. Column two: ritual. Column three: source.", "Entries this page: 38. Column three: blank, 38 times.", "Clerk's note: the ledger balances."]
+    },
+    {
+      "id": "st-001",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 530,
+      "kind": "static",
+      "title": "Static log: the grille, 03:14",
+      "from": "This terminal · recovered from the grille",
+      "chrono": 360,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-grille",
+      "body": [
+        "Recovered from the ventilation grille. Hiss, then tapping, then hiss.",
+        "Terminal note: decoded as 640. This terminal has no reference for the number. Logged and filed with the others."
+      ]
+    },
+    {
+      "id": "ro-001",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 590,
+      "kind": "roster",
+      "title": "Roster transfer: the Long Concourse",
+      "from": "Roster office · Section C",
+      "chrono": 370,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Transfers this period, Section C to the Long Concourse: 4. Transfers back: 0.",
+        "Section C. Lines: 38. Present: 37. Census pending.",
+        "Transfers are voluntary. No form is required. The form has been relocated."
+      ]
+    },
+    {
+      "id": "ce-003",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 620,
+      "kind": "census",
+      "title": "Census: beds",
+      "from": "Automated census",
+      "chrono": 380,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Beds occupied last night: 9,212. Beds made this morning: 9,212. Breakfasts served: 38.",
+        "This figure is not a total. Census pending. Do not recount.",
+        "Terminal note: we have filed the figure."
+      ]
+    },
+    {
+      "id": "mt-001",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 630,
+      "kind": "architecture",
+      "title": "Maintenance survey: Corridor C",
+      "from": "Automated · Maintenance",
+      "chrono": 385,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Corridor C. Length by plan, revision 9: 41.2 m. Length by survey: 58.6 m.", "Hatches: two, as planned. Doors: as planned.", "Plan retained. Survey withdrawn."]
+    },
+    {
+      "id": "ls-01",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 790,
+      "kind": "schematic",
+      "title": "Sheet 12/D, revised",
+      "from": "Cartography · P. Lind",
+      "chrono": 15,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "lind-sheets",
+        "step": 1,
+        "of": 4
+      },
+      "body": ["Revised sheet 12/D attached. It is the same as sheet 12/D.", "I drew it next Thursday."]
+    },
+    {
+      "id": "ls-02",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 850,
+      "kind": "schematic",
+      "title": "Sheet 14/C",
+      "from": "Cartography · P. Lind",
+      "chrono": 19,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "lind-sheets",
+        "step": 2,
+        "of": 4
+      },
+      "body": ["Sheet 14/C attached. Corridor C is longer on it than it is today: 58.6 metres.", "It will be correct by Friday."]
+    },
+    {
+      "id": "ls-03",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 960,
+      "kind": "schematic",
+      "title": "Sheet 3/C",
+      "from": "Cartography · P. Lind",
+      "chrono": 41,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "lind-sheets",
+        "step": 3,
+        "of": 4
+      },
+      "body": ["Sheet 3/C, Section C, found in my drawer this morning. In my hand. Dated S+412.", "I do not know where I will be on S+412. The sheet seems to."]
+    },
+    {
+      "id": "ls-04",
+      "tier": "chain",
+      "movement": 4,
+      "seq": 1060,
+      "kind": "schematic",
+      "title": "Sheet 9/C",
+      "from": "Cartography · P. Lind",
+      "chrono": 44,
+      "unlock": {
+        "type": "sequence"
+      },
+      "chain": {
+        "id": "lind-sheets",
+        "step": 4,
+        "of": 4
+      },
+      "body": ["Sheet 9/C. Section C, door by door, C-1 to C-9.", "I left a gap at seven to fill in once I had walked it. I have walked it. The gap is correct."]
+    },
+    {
+      "id": "ls-pay",
+      "tier": "chain",
+      "movement": 4,
+      "kind": "schematic",
+      "title": "Plan sheet 7/C, final issue",
+      "from": "Cartography · P. Lind",
+      "chrono": 45,
+      "unlock": {
+        "type": "chain",
+        "chain": "lind-sheets"
+      },
+      "body": ["Plan sheet 7/C, final issue, dated S+412. Corridor C. C-6. C-8. Between them, wall.", "Terminal note: this sheet shows no room at the position of this terminal."]
+    },
+    {
+      "id": "ro-002",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 700,
+      "kind": "roster",
+      "title": "Roster notice: Section C",
+      "from": "Roster office · Section C",
+      "chrono": 401,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Section C roster, reissued. Lines: 38. Present: 38.",
+        "Entry 640: {callsign}. Status updated: present. Previous status retained: relocated, voluntary.",
+        "Both are correct. No action required."
+      ]
+    },
+    {
+      "id": "lp-005",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 720,
+      "kind": "note",
+      "title": "Lost property, Corridor C: mug",
+      "from": "Lost property · Corridor C",
+      "chrono": 402,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["One mug, still warm, set down outside a door that is not on the plan.", "Unclaimed. Still warm."]
+    },
+    {
+      "id": "ro-003",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 750,
+      "kind": "roster",
+      "title": "Meal ticket, register entry 640",
+      "from": "Galley · Long Concourse",
+      "chrono": 405,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Meal ticket, issued and used. Register entry 640. Name: {callsign}.", "Breakfast, 07:00. Plate returned clean. Chair returned to the table."]
+    },
+    {
+      "id": "sc-002",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 760,
+      "kind": "schematic",
+      "title": "Roster office notice: revision 9",
+      "from": "Roster office · general",
+      "chrono": 410,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Revision 9 of the deck plan was drawn from the pre-Severance plan, for crew reassurance.", "It has not been withdrawn. Crew who were reassured by it may remain so."]
+    },
+    {
+      "id": "st-002",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 770,
+      "kind": "static",
+      "title": "Static log: Corridor C, two rhythms",
+      "from": "This terminal · recovered from the grille",
+      "chrono": 411,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-two",
+      "body": ["Tapping in Corridor C, recovered through the grille. Two rhythms, in step.", "Terminal note: decoded as 2, three times, from each. This terminal cannot separate them."]
+    },
+    {
+      "id": "tn-002",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 800,
+      "kind": "note",
+      "title": "Terminal note: log-in times",
+      "from": "This terminal",
+      "chrono": 415,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["The second session on the internal band logged in at 06:59.", "This terminal logged in at 06:59. Correction: 07:00."]
+    },
+    {
+      "id": "ro-004",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 810,
+      "kind": "roster",
+      "title": "Relocation request, filed copy",
+      "from": "Roster office · Section C (filed copy)",
+      "chrono": 418,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Request for relocation, Section C to the districts. Name: {callsign}. Date of request: ▒▒▒.", "Reason: ▒▒▒. Voluntary: yes.", "Signed: {callsign}. Countersigned: {callsign}."]
+    },
+    {
+      "id": "lp-003",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 830,
+      "kind": "note",
+      "title": "Lost property, Corridor C: coat",
+      "from": "Lost property · Corridor C",
+      "chrono": 420,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["One coat, grey, left on the hook outside C-7.", "There is no hook outside C-7. The coat has been returned to it."]
+    },
+    {
+      "id": "ci-002",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 840,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 19",
+      "from": "Ninth Residential Circular",
+      "chrono": 421,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Residents are reminded that each cabin is issued one chair.", "Cabin 4/112 has been issued a second chair, at its own request. The request is on file. It was tapped, not written."]
+    },
+    {
+      "id": "ro-006",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 860,
+      "kind": "roster",
+      "title": "Roster office: duplicate entry",
+      "from": "Roster office · general",
+      "chrono": 424,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["A duplicate of register entry 640 has been reported.", "The office has compared both entries. Neither is the duplicate.", "The report has been filed twice."]
+    },
+    {
+      "id": "st-003",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 870,
+      "kind": "static",
+      "title": "Static log: the Long Concourse",
+      "from": "This terminal · recovered from the internal band",
+      "chrono": 426,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-concourse",
+      "body": ["Tapping from the Long Concourse, carried on the internal band. Many hands, one rhythm.", "Terminal note: decoded as 38, 38, 39. Logged. The third group was slower."]
+    },
+    {
+      "id": "se-003",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 880,
+      "kind": "security",
+      "title": "Security log: Corridor C, 03:14",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 428,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Corridor C, 03:14. Scuffs outside C-7.", "C-7 is on the relocation list. Not investigated. Not to be investigated."]
+    },
+    {
+      "id": "ca-004",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 900,
+      "kind": "announcement",
+      "title": "Captain's announcement: complement (recording)",
+      "from": "Captain Ansel Marrow",
+      "chrono": 12,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "This is Captain Marrow. Crew complement is thirty-eight. It will remain thirty-eight. That is all.",
+        "Terminal note: this recording plays on the Long Concourse each morning. This morning it played twice."
+      ]
+    },
+    {
+      "id": "tn-003",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 910,
+      "kind": "note",
+      "title": "Terminal note: the same sequence",
+      "from": "This terminal",
+      "chrono": 431,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The second session paid this morning's tribute at the same moment as this terminal.",
+        "Same sequence. Same entries, in the same order. The two arrived 0.000 seconds apart.",
+        "Both were forwarded. Neither was refused."
+      ]
+    },
+    {
+      "id": "ro-005",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 920,
+      "kind": "district",
+      "title": "Housekeeping: cabin 4/112",
+      "from": "Automated · Housekeeping",
+      "chrono": 433,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Cabin 4/112, Ninth Residential. Occupant: register entry 640.", "Bed made. Kettle warm. Two chairs, one turned to face the wall.", "Clock agrees with the other clocks."]
+    },
+    {
+      "id": "ce-004",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 930,
+      "kind": "census",
+      "title": "Census: Section C",
+      "from": "Automated census",
+      "chrono": 436,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Section C. Present: 38. Present at the last census: 37.", "Difference: 1. Accounted for: yes. Account: not attached."]
+    },
+    {
+      "id": "lp-002",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 940,
+      "kind": "note",
+      "title": "Lost property, Long Concourse: boots",
+      "from": "Lost property · Long Concourse",
+      "chrono": 438,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["One pair of boots, size as issued to C-7.", "Found side by side, facing the wall. Left as found."]
+    },
+    {
+      "id": "ci-003",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 950,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 3",
+      "from": "Long Concourse Circular",
+      "chrono": 440,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["The Concourse lamps will be dimmed between 03:12 and 03:14.", "Residents walking at those times are asked to count their steps aloud. Correction: by tap."]
+    },
+    {
+      "id": "st-004",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 970,
+      "kind": "static",
+      "title": "Static log: the wall panel",
+      "from": "This terminal · recovered from the dead wall panel",
+      "chrono": 443,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-bulkhead",
+      "body": ["Tapping inside the bulkhead between C-6 and this room. One heavy, then light.", "Terminal note: decoded as 041, twice. This terminal does not hold a scope."]
+    },
+    {
+      "id": "ro-009",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 980,
+      "kind": "roster",
+      "title": "Roster office: on the word voluntary",
+      "from": "Roster office · general",
+      "chrono": 446,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Relocation records carry the word 'voluntary'. Crew have asked what it refers to.", "It refers to the record. The record is voluntary.", "No further terminology is available."]
+    },
+    {
+      "id": "tn-004",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 990,
+      "kind": "note",
+      "title": "Terminal note: signatures",
+      "from": "This terminal",
+      "chrono": 448,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Forms signed {callsign} received on the internal band this period: 14. Signed at this terminal: 0.", "The hand matches the sample this terminal holds. This terminal holds a sample."]
+    },
+    {
+      "id": "sv-011",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1000,
+      "kind": "radar",
+      "title": "Radar log: contact 041, later",
+      "from": "Long-range scope · automatic log",
+      "chrono": 450,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["CONTACT 041. LOGGED 41,906 TIMES.", "SCOPE UNATTENDED AT TIME OF LOG. SCOPE NOW ATTENDED. SCOPE CLEAR.", "Attended by: not logged."]
+    },
+    {
+      "id": "ci-004",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1020,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 23",
+      "from": "Ninth Residential Circular",
+      "chrono": 452,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["The school will be closed on Thursday. All pupils are present.", "The register has been read by tap and is correct. Thirty-eight."]
+    },
+    {
+      "id": "ro-007",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1030,
+      "kind": "roster",
+      "title": "Roster office: keys issued",
+      "from": "Roster office · Section C",
+      "chrono": 455,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Keys issued to register entry 640: one, to cabin 4/112.", "Keys issued to C-7: none. C-7 does not lock from this side.", "The office has not been told which side it is on."]
+    },
+    {
+      "id": "me-005",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1040,
+      "kind": "medical",
+      "title": "Medical log: reported dream",
+      "from": "Medical · automated",
+      "chrono": 458,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Reported by tap, cabin 4/112: a small room, one chair, one terminal, one door.", "Asked for the number on the door, the resident drew it. It was the same mark."]
+    },
+    {
+      "id": "ti-002",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1050,
+      "kind": "district",
+      "title": "Tithe Office: ledger, a later page",
+      "from": "Tithe Office",
+      "chrono": 460,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Entries this page: 38. Column three, source: blank, 37 times.", "Once: ▒▒▒.", "Clerk's note: the ledger balances. It has always balanced."]
+    },
+    {
+      "id": "se-004",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1080,
+      "kind": "security",
+      "title": "Security log: Section C, 22:00",
+      "from": "Automated · Security (section code JK)",
+      "chrono": 462,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Section C, 22:00. One chair outside C-7, warm.", "There is no chair outside C-7. Logged and left."]
+    },
+    {
+      "id": "ro-010",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1090,
+      "kind": "roster",
+      "title": "Register extract",
+      "from": "Roster office · general",
+      "chrono": 465,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Register extract, Section C. Entries 001 to 038 printed in full.", "Entries 039 onward: ▒▒▒. Highest entry: not printed. The paper ran out.", "Entries printed twice: one."]
+    },
+    {
+      "id": "st-005",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1100,
+      "kind": "static",
+      "title": "Static log: the second session",
+      "from": "This terminal · internal band",
+      "chrono": 467,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-second",
+      "body": ["Tapping on the internal band, from the second session's address.", "Terminal note: decoded as 1904, twice. The altitude has not changed. This terminal mentions it for completeness."]
+    },
+    {
+      "id": "lp-004",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1110,
+      "kind": "note",
+      "title": "Lost property, Tithe Office: pencil",
+      "from": "Lost property · Tithe Office",
+      "chrono": 469,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["One pencil, worn to the length of a thumb, found at column three.", "Column three is still blank."]
+    },
+    {
+      "id": "ci-005",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1120,
+      "kind": "newsletter",
+      "title": "Tithe Office Circular",
+      "from": "Tithe Office Circular",
+      "chrono": 471,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Tribute received this week exceeds tribute sent.", "The Office does not send tribute. The surplus has been entered under column three, source blank."]
+    },
+    {
+      "id": "hk-001",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1130,
+      "kind": "security",
+      "title": "Housekeeping: Communications berth 2",
+      "from": "Automated · Housekeeping",
+      "chrono": 474,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-berth",
+      "body": [
+        "Communications berth 2, listed vacant since S+009. Bunk made. Boots under it, side by side, facing the wall.",
+        "03:14: tapping from under the bunk. Nine, three times. Logged and left."
+      ]
+    },
+    {
+      "id": "ac-001",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1140,
+      "kind": "note",
+      "title": "Accession slip: Section C roster",
+      "from": "Archive · accession slip",
+      "chrono": 477,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Accessioned under Rosters. FO, S+477. Item: Section C roster, reissued.", "In the margin, in the same hand: 'I think this one is correct.'"]
+    },
+    {
+      "id": "ce-005",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1150,
+      "kind": "census",
+      "title": "Census: recount",
+      "from": "Automated census",
+      "chrono": 480,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["A recount of Section C was not requested. The recount found 38. It also found 37.", "Both figures were entered. Do not recount.", "Terminal note: present, 038."]
+    },
+    {
+      "id": "ro-008",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1180,
+      "kind": "roster",
+      "title": "Roll call, Section C",
+      "from": "Roster office · Section C",
+      "chrono": 483,
+      "unlock": {
+        "type": "sequence"
+      },
+      "clip": "cl-roll",
+      "body": ["Roll call by tap, 06:00. Thirty-six, thirty-seven, thirty-eight.", "All present. The roll was called twice and agreed with itself."]
+    },
+    {
+      "id": "ci-006",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1190,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 31",
+      "from": "Ninth Residential Circular",
+      "chrono": 486,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Would the resident who leaves a light on in 4/112 each night, for someone, please stop.", "Nobody is coming. Housekeeping has asked us to say this kindly."]
+    },
+    {
+      "id": "sv-012",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1200,
+      "kind": "survey",
+      "title": "Survey: Orrin",
+      "from": "Survey Office · automatic",
+      "chrono": 300,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Orrin. No weather. No field. No change.", "The instrument has been recalibrated twice this week to confirm there is no change."]
+    },
+    {
+      "id": "lp-007",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1210,
+      "kind": "note",
+      "title": "Lost property, Ninth Residential: key",
+      "from": "Lost property · Ninth Residential",
+      "chrono": 489,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["One key, tagged C-7. Returned to the key board.", "The board had a hook ready for it."]
+    },
+    {
+      "id": "mt-002",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1220,
+      "kind": "architecture",
+      "title": "Maintenance log: junction C/2",
+      "from": "Automated · Maintenance",
+      "chrono": 492,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Junction C/2. Chalk numbers, fresh, in the other script. Hand: matches Cartography records.", "Numbers: correct. Left in place."]
+    },
+    {
+      "id": "tn-005",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1230,
+      "kind": "note",
+      "title": "Terminal note: the photograph",
+      "from": "This terminal",
+      "chrono": 495,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["The thirty-ninth figure in the crew photograph is turned further from the camera than when this terminal first filed it.", "Refiled. Not compared again."]
+    },
+    {
+      "id": "ci-007",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1240,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 7",
+      "from": "Long Concourse Circular",
+      "chrono": 498,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Walking on the Concourse is now one way.", "Residents who arrive where they started are asked to keep walking."]
+    },
+    {
+      "id": "tr-005",
+      "tier": "backbone",
+      "movement": 4,
+      "seq": 1250,
+      "kind": "transmission",
+      "title": "Fifth transmission",
+      "from": "Source unknown · internal band",
+      "chrono": 500,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["THE COUNT IS CORRECT.", "Terminal note: addressed to Section C. Section C acknowledged by tap. This terminal did not acknowledge it."]
+    },
+    {
+      "id": "tn-006",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1260,
+      "kind": "note",
+      "title": "Terminal note: the date",
+      "from": "This terminal",
+      "chrono": 461,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Station date per Navigation: S+461. Station date per the roster office: S+388.", "This terminal has not chosen between them."]
+    },
+    {
+      "id": "lt-001",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1270,
+      "kind": "roster",
+      "title": "Laundry tag, Ninth Residential",
+      "from": "Laundry · Ninth Residential",
+      "chrono": 503,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Laundry tag. Register entry 640. {callsign}. Cabin 4/112.", "Two shirts, grey. Folded the way they were sent."]
+    },
+    {
+      "id": "sv-013",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1280,
+      "kind": "survey",
+      "title": "Altitude log, automatic",
+      "from": "Navigation · automatic",
+      "chrono": 505,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Altitude 1,904 km. Altitude 1,904 km. Altitude 1,904 km.", "Orrin fills ninety-four degrees of the port. Navigation reports no orbital decay."]
+    },
+    {
+      "id": "tn-007",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1290,
+      "kind": "note",
+      "title": "Terminal note: forwarded",
+      "from": "This terminal",
+      "chrono": 508,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Tribute received. We have forwarded it.", "Hull noise fell 3 decibels."]
+    },
+    {
+      "id": "ro-012",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 1300,
+      "kind": "roster",
+      "title": "Roster notice: standing",
+      "from": "Roster office · Section C",
+      "chrono": 510,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": ["Section C roster. Lines: 38. Present: 38.", "Next census: pending. Do not recount.", "Previous status retained."]
+    },
+    {
+      "id": "au-002",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "survey",
+      "title": "Hull noise log, later",
+      "from": "Automated · Hull monitor",
+      "chrono": 444,
+      "unlock": {
+        "type": "reach",
+        "n": 240
+      },
+      "body": ["Hull noise, Section C, 00:00 to 06:00: 0 decibels.", "Outer plating: quiet. Inner plating: ▒▒▒."]
+    },
+    {
+      "id": "me-004",
+      "tier": "backbone",
+      "movement": 4,
+      "kind": "medical",
+      "title": "Biological archive: the drawer",
+      "from": "Medical · automated",
+      "chrono": 470,
+      "unlock": {
+        "type": "reach",
+        "n": 400
+      },
+      "body": [
+        "Biological archive. Drawer {callsign}: two samples, one label each.",
+        "Label one: Section C, relocated, voluntary. Label two: Ninth Residential, 4/112.",
+        "The samples are compatible with each other and with nobody else."
+      ]
+    },
+    {
+      "id": "bh-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Grille log, small hours",
+      "from": "Automated · Ventilation",
+      "chrono": 303,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 1
+      },
+      "body": ["03:12. Grille: sound, unplaced. 03:13. Grille: sound, unplaced.", "03:14. Grille: quiet. The quiet was logged as an event."]
+    },
+    {
+      "id": "bh-02",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "static",
+      "title": "Static log: channel nine, 03:14",
+      "from": "This terminal · channel nine",
+      "chrono": 309,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 9
+      },
+      "clip": "cl-nine",
+      "body": ["Channel nine at 03:14. Carrier present. No voice.", "Tapping, by count: three light, eight light. Long pause. Three light, seven light."]
+    },
+    {
+      "id": "bh-03",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Lost property, Corridor C: lamp",
+      "from": "Lost property · Corridor C",
+      "chrono": 330,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "late-hour",
+        "n": 30
+      },
+      "body": ["One lamp, swinging, handed in at 04:10. There is no draught in Corridor C.", "Returned to its hook. Still swinging."]
+    },
+    {
+      "id": "bh-04",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "On asking for help",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 12,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 10
+      },
+      "body": ["The terminal offers hints. Several of the crew have stopped taking them.", "They say the hint arrives a moment before they would have asked. They would rather not know how it knew."]
+    },
+    {
+      "id": "bh-05",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Terminal note: prepared hints",
+      "from": "This terminal",
+      "chrono": 320,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "no-hints",
+        "n": 60
+      },
+      "body": ["Hints prepared for these sequences: 60. Hints requested: 0.", "The prepared hints have been filed. Several have been opened. Not by this terminal."]
+    },
+    {
+      "id": "bh-06",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Terminal note: practice",
+      "from": "This terminal",
+      "chrono": 302,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 3
+      },
+      "body": ["This sequence was paid before. Paid again, it is logged and not forwarded.", "The hull did not change. Nothing changed. This terminal checked twice."]
+    },
+    {
+      "id": "bh-07",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "On paying twice",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 24,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "replay",
+        "n": 25
+      },
+      "clip": "cl-twice",
+      "body": ["Practice is not tribute. I paid the same Order twice to be sure.", "The second time the lights on Deck Nine did not change. Somebody on Deck Nine tapped twice, and then twice again."]
+    },
+    {
+      "id": "bh-08",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "Door log: C-7",
+      "from": "Automated · Door monitor",
+      "chrono": 307,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 1
+      },
+      "body": ["C-7. Seven days: no activity at the panel.", "Outer face: one cup set down, warm. Gone by morning."]
+    },
+    {
+      "id": "bh-09",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Terminal note: while you were away",
+      "from": "This terminal",
+      "chrono": 340,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "streak-gap",
+        "n": 3
+      },
+      "body": ["The sequences kept arriving while you were away. This terminal kept them.", "Two arrived already solved, in a hand this terminal does not hold. They have not been forwarded."]
+    },
+    {
+      "id": "bh-10",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "On the ninth",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 18,
+      "unlock": {
+        "type": "behaviour",
+        "behaviour": "same-ritual",
+        "n": 9
+      },
+      "body": ["Nine of the same ritual in a row, and the ninth is easier. Everyone who has tried it says so.", "I have stopped asking why nine. Nobody else asks."]
+    },
+    {
+      "id": "ms-01",
+      "tier": "backbone",
+      "movement": 2,
+      "kind": "announcement",
+      "title": "Standing order, heads of department",
+      "from": "Captain Ansel Marrow",
+      "chrono": -30,
+      "unlock": {
+        "type": "mastery",
+        "metric": "conduit-clean",
+        "n": 1
+      },
+      "body": ["To heads of department only. When the sequences begin, the Conduit is to be drawn without error.", "Errors carry. This order is not to be filed."]
+    },
+    {
+      "id": "ms-02",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "Briefing, upper ranks",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 1,
+      "unlock": {
+        "type": "mastery",
+        "metric": "conduit-clean",
+        "n": 5
+      },
+      "body": ["Briefing, 06:00, Captain's day room. Present: 9. Room swept.", "Nobody took notes. These are not notes."]
+    },
+    {
+      "id": "ms-03",
+      "tier": "backbone",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Selection record: the Order",
+      "from": "Office of the Captain · filed before the Severance",
+      "chrono": -380,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 5
+      },
+      "body": [
+        "Applicants for posting to the Unmeasured sat the Order three times, timed.",
+        "Applicants whose times varied by more than a quarter were not posted. No reason was recorded. None was asked for."
+      ]
+    },
+    {
+      "id": "ms-04",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "announcement",
+      "title": "Minute: the second ledger",
+      "from": "Office of the Captain",
+      "chrono": 2,
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 5
+      },
+      "body": ["Tributes paid inside six minutes are to be entered in the second ledger.", "The second ledger is kept by the Captain. Crew are asked not to ask about it."]
+    },
+    {
+      "id": "ms-05",
+      "tier": "backbone",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Private log, the night before",
+      "from": "Captain Ansel Marrow",
+      "chrono": -1,
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 1
+      },
+      "body": ["Tomorrow they will call it the Severance. I have had the word since the posting.", "I have not told the crew. They will have it by breakfast."]
+    },
+    {
+      "id": "ms-06",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "Heads of department: tomorrow",
+      "from": "Security Chief Juno Kessler",
+      "chrono": 19,
+      "unlock": {
+        "type": "mastery",
+        "metric": "hard-clean",
+        "n": 10
+      },
+      "body": ["Heads of department. The Captain asks that tomorrow's announcement be received without comment.", "There is no Captain Marrow aboard. Please practise saying it."]
+    },
+    {
+      "id": "ms-07",
+      "tier": "backbone",
+      "movement": 3,
+      "kind": "crew",
+      "title": "Roll of the upper ranks",
+      "from": "Office of the Captain",
+      "chrono": 60,
+      "unlock": {
+        "type": "mastery",
+        "metric": "order-steady",
+        "n": 20
+      },
+      "body": ["Roll of the upper ranks. Present: 9. Speaking: 9.", "We know what is below. We do not write it down. This is not writing it down."]
+    },
+    {
+      "id": "ms-08",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "district",
+      "title": "Tithe Office: upper ledger",
+      "from": "Tithe Office",
+      "chrono": 445,
+      "unlock": {
+        "type": "mastery",
+        "metric": "tribute-swift",
+        "n": 20
+      },
+      "body": ["Upper ledger. Tributes paid inside six minutes, carried forward from the second ledger.", "Column three, source: blank. Column four, headed 'for the ranks': blank."]
+    },
+    {
+      "id": "fx-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "note",
+      "title": "Terminal note: both scripts",
+      "from": "This terminal",
+      "chrono": 304,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 3
+      },
+      "body": ["Three tributes paid with both scripts on screen, start to finish.", "This terminal translates the numerals. The other script it only displays."]
+    },
+    {
+      "id": "fx-02",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "crew",
+      "title": "On reading both",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 11,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dual",
+        "n": 15
+      },
+      "body": ["The crew keep both scripts on their screens now, ours above, the other below.", "I asked why below. Nobody remembered putting it there."]
+    },
+    {
+      "id": "fx-03",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "medical",
+      "title": "Medical note: reading speed",
+      "from": "Dr. Ilse Varga, Chief Medical Officer",
+      "chrono": 40,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 30
+      },
+      "body": ["Tested twelve crew on our numerals and on the other script. All twelve read the other script faster.", "One read the card before I turned it over. I have not repeated the test."]
+    },
+    {
+      "id": "fx-04",
+      "tier": "texture",
+      "movement": 4,
+      "kind": "note",
+      "title": "Terminal note: translation",
+      "from": "This terminal",
+      "chrono": 320,
+      "unlock": {
+        "type": "fluency",
+        "tier": "native",
+        "n": 75
+      },
+      "body": ["Translation last requested 75 tributes ago. It remains available. It always will.", "This terminal has stopped keeping it warm."]
+    },
+    {
+      "id": "fx-05",
+      "tier": "backbone",
+      "movement": 2,
+      "kind": "crew",
+      "title": "Lexicon: drift",
+      "from": "Archivist Femi Oyelaran",
+      "chrono": 29,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 1
+      },
+      "body": ["This week the Seal has opened a little further at the foot. Values unchanged.", "The figures are moving; the values are not. I have started dating the Lexicon by the week."]
+    },
+    {
+      "id": "fx-06",
+      "tier": "backbone",
+      "movement": 3,
+      "kind": "crew",
+      "title": "Chalk: next week's shapes",
+      "from": "Cartographer Petra Lind",
+      "chrono": 43,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 10
+      },
+      "body": ["The chalk numbers at the junctions are in next week's shapes. I checked them against the Lexicon on Monday.", "On Monday the Lexicon caught up."]
+    },
+    {
+      "id": "fx-07",
+      "tier": "backbone",
+      "movement": 3,
+      "kind": "note",
+      "title": "Terminal note: font table",
+      "from": "This terminal",
+      "chrono": 333,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 30
+      },
+      "body": ["This week's shapes were already in this terminal's font table before this week.", "The table was last edited before the Severance. Editor: ▒▒▒."]
+    },
+    {
+      "id": "fx-08",
+      "tier": "backbone",
+      "movement": 4,
+      "kind": "note",
+      "title": "Accession slip: Lexicon",
+      "from": "Archive · accession slip",
+      "chrono": 450,
+      "unlock": {
+        "type": "fluency",
+        "tier": "dialect",
+        "n": 60
+      },
+      "body": ["Accessioned under Lexicon. FO, S+450. Attached: the shapes for next week.", "They are not yet in use. They are already worn."]
+    }
+  ]
+}

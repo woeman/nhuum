@@ -1,23 +1,23 @@
-// Permanent progression, derived from the completion log. Four axes:
-// Mastery (per ritual and difficulty), Covenant (from covenant.ts),
-// Clearance (eligible tributes) and Assimilation (every contact with the
-// Constant). Counters only ever rise, so unlocks never need to be revoked.
+// Permanent progression, derived from the completion log. Axes:
+// - Clearance: eligible tributes (first solves of a puzzle version), which set
+//   the Movement, the Clearance rank and the main story's sequence.
+// - Reach: how far the Constant reaches into you (every contact counts).
+// - Behaviour: how the player plays ("sealed by circumstance").
+// - Mastery: per-ritual tables, plus the optional elite metrics of the upper ranks.
+// - Fluency: tributes solved entirely in one numeral mode.
+// Counters only ever rise (or unlocks are latched), so unlocks are never revoked.
 
-import lore from '../content/lore.json';
+import { RECORDS, type ArchiveRecord, type Behaviour, type MasteryMetric, type Movement, type UnlockRule } from '../content/archive/index.ts';
 import type { CovenantState } from './covenant.ts';
-import type { CompletionRecord, Save } from './storage.ts';
+import type { CompletionRecord, NumeralMode, Save } from './storage.ts';
+import { DAY_MS } from './time.ts';
 
-export interface LoreRecord {
-  id: string;
-  kind: string;
-  title: string;
-  from: string;
-  chrono: number;
-  unlock: { type: string; n?: number; ritual?: string; difficulty?: string; condition?: string };
-  asset?: string;
-  body: string[];
-}
-export const LORE: LoreRecord[] = lore.records as LoreRecord[];
+export type LoreRecord = ArchiveRecord;
+export const LORE: LoreRecord[] = RECORDS;
+
+/** Unlock types from the retired lore.json, still accepted in package data. */
+type LegacyRule = { type: 'clearance'; n: number } | { type: 'native'; n: number } | { type: 'assimilation'; n: number };
+type AnyRule = UnlockRule | LegacyRule;
 
 export interface MasteryCell {
   solved: number;
@@ -27,54 +27,172 @@ export interface MasteryCell {
   noHint: number;
 }
 
+export interface RankInfo {
+  index: number;
+  name: string;
+  at: number;
+  /** Tributes at which the next rank is granted; null at the last rank. */
+  nextAt: number | null;
+  nextName: string | null;
+}
+
 export interface Progress {
+  /** Eligible tributes paid. */
   clearance: number;
+  movement: Movement;
+  rank: RankInfo;
+  /** Reach points: how far the Constant reaches into you. */
+  reach: number;
+  /** Old name for `reach`. */
   assimilation: number;
+  /** Reach stage index (0–5), name and the points at which the next begins. */
   stage: number;
   stageName: string;
   nextStageAt: number | null;
+  /** Tributes solved in Native (or Dialect) numerals, start to finish. Same as fluency.native. */
   native: number;
   replays: number;
   mastery: Record<string, Record<string, MasteryCell>>;
   byRitual: Record<string, number>;
   byDifficulty: Record<string, number>;
+  behaviour: Record<Behaviour, number>;
+  /** The upper ranks' metrics. See computeProgress for the exact thresholds. */
+  masteryMetrics: Record<MasteryMetric, number>;
+  /** Pure-mode tributes per tier; a higher tier counts toward the lower ones. */
+  fluency: { dual: number; native: number; dialect: number };
   solvedKeys: Set<string>;
+  /** Set by updateUnlocks: the save's unlock map, so hints can read the sequence without the save. */
+  unlocked?: Record<string, number>;
 }
 
-/** Assimilation stages: how deep the contact runs. Purely narrative and atmospheric. */
-export const STAGES: Array<{ at: number; name: string }> = [
-  { at: 0, name: 'Uncontacted' },
-  { at: 6, name: 'Listening' },
-  { at: 18, name: 'Receptive' },
-  { at: 40, name: 'Attuned' },
-  { at: 75, name: 'Synchronised' },
-  { at: 130, name: 'Counted' },
+// ------------------------------------------------------------------ movements and ranks
+
+export const MOVEMENTS: Array<{ n: Movement; name: string; at: number }> = [
+  { n: 1, name: 'The Room', at: 0 },
+  { n: 2, name: 'The Voices', at: 10 },
+  { n: 3, name: 'The Scale', at: 40 },
+  { n: 4, name: 'The Self', at: 120 },
 ];
 
-/** Points of contact for one completion. */
-export function contact(c: Pick<CompletionRecord, 'eligible' | 'numerals'>): number {
-  return (c.eligible ? 2 : 1) + (c.numerals === 'native' ? 1 : 0);
+export function movementFor(clearance: number): Movement {
+  let m: Movement = 1;
+  for (const x of MOVEMENTS) if (clearance >= x.at) m = x.n;
+  return m;
 }
 
+/** Clearance ranks by tributes paid. Gaps widen so the last few take months at any rhythm. */
+export const RANKS: Array<{ at: number; name: string }> = [
+  { at: 0, name: 'The Unwaking' },
+  { at: 3, name: 'Ear Against the Hull' },
+  { at: 10, name: 'One Who Counts in the Dark' },
+  { at: 20, name: 'Keeper of the Small Sums' },
+  { at: 40, name: 'Hollow Bearer' },
+  { at: 65, name: 'The Quiet Ledger' },
+  { at: 95, name: 'Tongue of Clicks' },
+  { at: 130, name: 'Lantern Over Orrin' },
+  { at: 180, name: 'The Unfalling' },
+  { at: 240, name: 'Bearing Forty-One' },
+  { at: 310, name: 'Debt Made Flesh' },
+  { at: 400, name: 'Nhuum' },
+];
+
+export function rankFor(clearance: number): RankInfo {
+  let i = 0;
+  for (let k = 0; k < RANKS.length; k++) if (clearance >= RANKS[k].at) i = k;
+  const next = RANKS[i + 1];
+  return { index: i, name: RANKS[i].name, at: RANKS[i].at, nextAt: next?.at ?? null, nextName: next?.name ?? null };
+}
+
+// ------------------------------------------------------------------ reach
+
+/** Reach stages: how far the Constant reaches into you. Narrative and atmospheric only. */
+export const REACH_STAGES: Array<{ at: number; name: string; line: string }> = [
+  { at: 0, name: 'Untouched', line: 'No contact logged. The scope is clear.' },
+  { at: 6, name: 'At the hull', line: 'Tapping noted at the outer plating. Not yours, presumably.' },
+  { at: 18, name: 'In the walls', line: 'The walls are counting. Maintenance has been informed.' },
+  { at: 40, name: 'In the hands', line: 'You have started tapping. Please log the numbers.' },
+  { at: 75, name: 'Behind the eyes', line: 'The glyphs now read faster than the numerals. This is noted.' },
+  { at: 130, name: 'Counted', line: 'The census includes you. Nobody filed it.' },
+];
+/** Old name for REACH_STAGES. */
+export const STAGES = REACH_STAGES;
+
+/** Reach points for one completion: +1 per solve, +1 if a tribute, +1 in Native or Dialect numerals. */
+export function contact(c: Pick<CompletionRecord, 'eligible' | 'numerals'>): number {
+  return (c.eligible ? 2 : 1) + (c.numerals === 'native' || c.numerals === 'dialect' ? 1 : 0);
+}
+
+// ------------------------------------------------------------------ the derivation
+
+const FLUENCY_RANK: Record<NumeralMode, number> = { translated: 0, dual: 1, native: 2, dialect: 3 };
+const LATE_FROM = 0;
+const LATE_TO = 4; // inclusive: 00:00–04:59
+const GAP_MS = 7 * DAY_MS;
+const SWIFT_MS = 6 * 60_000;
+const STEADY_BAND = 0.25;
+const STEADY_MIN_SAMPLES = 3;
+const upper = (d: string) => d === 'medium' || d === 'hard';
+
+/** The mode a completion was solved in start to finish. Saves from before mode tracking trust the finishing mode. */
+const pureOf = (c: CompletionRecord): NumeralMode | null => (c.pureMode === undefined ? c.numerals : c.pureMode);
+const hourOf = (c: CompletionRecord) => c.hour ?? new Date(c.at).getHours();
+
+function median(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+/**
+ * Derive progress from the completion log (in the order it was recorded).
+ *
+ * Behaviour counters (tributes are eligible first solves):
+ * - no-hints: tributes with no hints.
+ * - late-hour: tributes finished 00:00–04:59 local time.
+ * - replay: solves of puzzles already paid.
+ * - streak-gap: returns after 7 or more days with no solve at all.
+ * - same-ritual: longest run of consecutive tributes of one ritual.
+ *
+ * Mastery metrics (the upper ranks):
+ * - conduit-clean: Conduit tributes at medium or hard with 0 errors and 0 hints.
+ * - order-steady: longest run of consecutive Sudoku (Order) tributes, each with no
+ *   hints and within 25% of your median hint-free Sudoku tribute time at that
+ *   difficulty. A difficulty needs 3 such tributes before it has a median; until
+ *   then its tributes break the run.
+ * - tribute-swift: Kakuro (Tribute) tributes at medium or hard under 6 minutes with no hints.
+ * - hard-clean: hard tributes of any ritual with 0 hints and 0 errors.
+ * Completions recorded before error tracking (errors undefined) never count as clean.
+ *
+ * Fluency: tributes whose numeral mode never changed during the solve, counted
+ * at that tier and every lower one (dialect ⊂ native ⊂ dual).
+ */
 export function computeProgress(completions: readonly CompletionRecord[]): Progress {
   const mastery: Progress['mastery'] = {};
   const byRitual: Record<string, number> = {};
   const byDifficulty: Record<string, number> = {};
   const solvedKeys = new Set<string>();
+  const behaviour: Record<Behaviour, number> = { 'no-hints': 0, 'late-hour': 0, replay: 0, 'streak-gap': 0, 'same-ritual': 0 };
+  const metrics: Record<MasteryMetric, number> = { 'conduit-clean': 0, 'order-steady': 0, 'tribute-swift': 0, 'hard-clean': 0 };
+  const fluency = { dual: 0, native: 0, dialect: 0 };
+  const tributes: CompletionRecord[] = [];
   let clearance = 0;
-  let assimilation = 0;
-  let native = 0;
-  let replays = 0;
+  let reach = 0;
+  let lastAt: number | null = null;
+  let runRitual = '';
+  let run = 0;
+
   for (const c of completions) {
-    assimilation += contact(c);
+    reach += contact(c);
+    if (lastAt !== null && c.at - lastAt >= GAP_MS) behaviour['streak-gap']++;
+    lastAt = lastAt === null ? c.at : Math.max(lastAt, c.at);
     if (!c.eligible) {
-      replays++;
+      behaviour.replay++;
       continue;
     }
     if (solvedKeys.has(c.key)) continue;
     solvedKeys.add(c.key);
+    tributes.push(c);
     clearance++;
-    if (c.numerals === 'native') native++;
     byRitual[c.ritual] = (byRitual[c.ritual] ?? 0) + 1;
     byDifficulty[c.difficulty] = (byDifficulty[c.difficulty] ?? 0) + 1;
     const m = ((mastery[c.ritual] ??= {})[c.difficulty] ??= { solved: 0, bestMs: null, totalMs: 0, hints: 0, noHint: 0 });
@@ -83,83 +201,217 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
     m.hints += c.hints;
     if (!c.hints) m.noHint++;
     if (c.elapsedMs > 0 && (m.bestMs === null || c.elapsedMs < m.bestMs)) m.bestMs = c.elapsedMs;
+
+    if (!c.hints) behaviour['no-hints']++;
+    const hr = hourOf(c);
+    if (hr >= LATE_FROM && hr <= LATE_TO) behaviour['late-hour']++;
+    run = c.ritual === runRitual ? run + 1 : 1;
+    runRitual = c.ritual;
+    behaviour['same-ritual'] = Math.max(behaviour['same-ritual'], run);
+
+    const clean = !c.hints && c.errors === 0;
+    if (c.ritual === 'conduit' && upper(c.difficulty) && clean) metrics['conduit-clean']++;
+    if (c.ritual === 'tribute' && upper(c.difficulty) && !c.hints && c.elapsedMs > 0 && c.elapsedMs < SWIFT_MS) metrics['tribute-swift']++;
+    if (c.difficulty === 'hard' && clean) metrics['hard-clean']++;
+
+    const pure = pureOf(c);
+    const tier = pure ? FLUENCY_RANK[pure] : 0;
+    if (tier >= 1) fluency.dual++;
+    if (tier >= 2) fluency.native++;
+    if (tier >= 3) fluency.dialect++;
   }
+
+  // order-steady: runs against the median of each difficulty.
+  const steady = tributes.filter((c) => c.ritual === 'order');
+  const samples: Record<string, number[]> = {};
+  for (const c of steady) if (!c.hints && c.elapsedMs > 0) (samples[c.difficulty] ??= []).push(c.elapsedMs);
+  const medians: Record<string, number> = {};
+  for (const [d, xs] of Object.entries(samples)) if (xs.length >= STEADY_MIN_SAMPLES) medians[d] = median(xs);
+  let steadyRun = 0;
+  for (const c of steady) {
+    const med = medians[c.difficulty];
+    const ok = med !== undefined && !c.hints && c.elapsedMs > 0 && Math.abs(c.elapsedMs - med) <= STEADY_BAND * med;
+    steadyRun = ok ? steadyRun + 1 : 0;
+    metrics['order-steady'] = Math.max(metrics['order-steady'], steadyRun);
+  }
+
   let stage = 0;
-  for (let k = 0; k < STAGES.length; k++) if (assimilation >= STAGES[k].at) stage = k;
+  for (let k = 0; k < REACH_STAGES.length; k++) if (reach >= REACH_STAGES[k].at) stage = k;
   return {
     clearance,
-    assimilation,
+    movement: movementFor(clearance),
+    rank: rankFor(clearance),
+    reach,
+    assimilation: reach,
     stage,
-    stageName: STAGES[stage].name,
-    nextStageAt: STAGES[stage + 1]?.at ?? null,
-    native,
-    replays,
+    stageName: REACH_STAGES[stage].name,
+    nextStageAt: REACH_STAGES[stage + 1]?.at ?? null,
+    native: fluency.native,
+    replays: behaviour.replay,
     mastery,
     byRitual,
     byDifficulty,
+    behaviour,
+    masteryMetrics: metrics,
+    fluency,
     solvedKeys,
   };
 }
 
-/** Whether a record's rule is met now. Conditions are latched through save.flags. */
-export function meets(rec: LoreRecord, p: Progress, flags: Record<string, number>): boolean {
-  const u = rec.unlock;
+// ------------------------------------------------------------------ the sequence (main story)
+
+/** How many sequence records the clearance has earned: one at the first tribute, then one more every third. */
+export const sequenceAllowance = (clearance: number) => (clearance >= 1 ? 1 + Math.floor(clearance / 3) : 0);
+
+const MOVE_AT: Record<Movement, number> = { 1: 0, 2: 10, 3: 40, 4: 120 };
+
+/** Every sequence record, in queue order: movement, then seq, then id. */
+export function sequenceQueue(records: readonly LoreRecord[] = LORE): LoreRecord[] {
+  return records.filter((r) => r.unlock.type === 'sequence').sort((a, b) => a.movement - b.movement || (a.seq ?? 1e9) - (b.seq ?? 1e9) || a.id.localeCompare(b.id));
+}
+
+/** Tributes until sealed sequence record `k` (0 = next in the queue) opens, given U sequence records already open. */
+function tributesUntil(clearance: number, opened: number, k: number, movement: Movement): number {
+  const t = Math.max(clearance + 1, 1, 3 * (opened + k), MOVE_AT[movement] ?? 0);
+  return t - clearance;
+}
+
+/** Tributes until the next main-story record opens, or null when the queue is dry (later packages refill it). */
+export function nextSequenceIn(p: Pick<Progress, 'clearance'>, save: Pick<Save, 'unlocked'>, records: readonly LoreRecord[] = LORE): number | null {
+  const q = sequenceQueue(records);
+  const opened = q.filter((r) => save.unlocked[r.id]).length;
+  const next = q.find((r) => !save.unlocked[r.id]);
+  return next ? tributesUntil(p.clearance, opened, 0, next.movement) : null;
+}
+
+// ------------------------------------------------------------------ rules
+
+/**
+ * Whether a record's rule is met now. Conditions and mastery sightings are latched
+ * through flags. `sequence` records depend on the queue, so they are opened only by
+ * updateUnlocks (this returns false for them).
+ */
+export function meets(rec: LoreRecord, p: Progress, flags: Record<string, number>, unlocked: Record<string, number> = {}, records: readonly LoreRecord[] = LORE): boolean {
+  const u = rec.unlock as AnyRule;
+  const n = 'n' in u && typeof u.n === 'number' ? u.n : 1;
   switch (u.type) {
+    case 'sequence':
+      return false;
+    case 'tribute':
     case 'clearance':
-      return p.clearance >= (u.n ?? 1);
+      return p.clearance >= n;
     case 'ritual':
-      return (p.byRitual[u.ritual ?? ''] ?? 0) >= (u.n ?? 1);
+      return (p.byRitual[u.ritual] ?? 0) >= n;
     case 'difficulty':
-      return (p.byDifficulty[u.difficulty ?? ''] ?? 0) >= (u.n ?? 1);
-    case 'native':
-      return p.native >= (u.n ?? 1);
-    case 'assimilation':
-      return p.assimilation >= (u.n ?? 1);
+      return (p.byDifficulty[u.difficulty] ?? 0) >= n;
     case 'condition':
       return !!flags[`seen:${u.condition}`];
+    case 'behaviour':
+      return (p.behaviour[u.behaviour] ?? 0) >= n;
+    case 'mastery':
+      return (p.masteryMetrics[u.metric] ?? 0) >= n;
+    case 'fluency':
+      return (p.fluency[u.tier] ?? 0) >= n;
+    case 'native':
+      return p.fluency.native >= n;
+    case 'reach':
+    case 'assimilation':
+      return p.reach >= n;
+    case 'chain': {
+      const steps = records.filter((r) => r.id !== rec.id && r.chain?.id === u.chain);
+      return steps.length > 0 && steps.every((r) => unlocked[r.id]);
+    }
     default:
       return false;
   }
 }
 
-/** A short "how to unlock" hint for a sealed record, without spoilers. */
-export function sealedHint(rec: LoreRecord, p: Progress): string {
-  const u = rec.unlock;
-  const left = (have: number) => Math.max(1, (u.n ?? 1) - have);
+const RITUAL_NAMES: Record<string, string> = { tribute: 'the Tribute', order: 'the Order', conduit: 'the Conduit' };
+const plural = (n: number, one: string, many = `${one}s`) => `${n} more ${n === 1 ? one : many}`;
+
+/** A short "how to unlock" hint for a sealed record, without spoilers. Pass the save for exact sequence counts. */
+export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlocked'>, records: readonly LoreRecord[] = LORE): string {
+  const u = rec.unlock as AnyRule;
+  const n = 'n' in u && typeof u.n === 'number' ? u.n : 1;
+  const left = (have: number) => Math.max(1, n - have);
   switch (u.type) {
-    case 'clearance': {
-      const n = left(p.clearance);
-      return `${n} more tribute${n === 1 ? '' : 's'}`;
+    case 'sequence': {
+      const unlocked = save?.unlocked ?? p.unlocked;
+      if (!unlocked) return 'Sealed in sequence';
+      const q = sequenceQueue(records);
+      const opened = q.filter((r) => unlocked[r.id]).length;
+      const k = q.filter((r) => !unlocked[r.id]).findIndex((r) => r.id === rec.id);
+      if (k < 0) return 'Sealed in sequence';
+      return plural(tributesUntil(p.clearance, opened, k, rec.movement), 'tribute');
     }
+    case 'tribute':
+    case 'clearance':
+      return plural(left(p.clearance), 'tribute');
     case 'ritual':
-      return `Complete ${u.ritual === 'order' ? 'the Order' : u.ritual === 'tribute' ? 'the Tribute' : 'the Conduit'}`;
+      return `${plural(left(p.byRitual[u.ritual] ?? 0), 'tribute')} in ${RITUAL_NAMES[u.ritual] ?? u.ritual}`;
     case 'difficulty':
-      return `Complete a ${u.difficulty} tribute`;
-    case 'native': {
-      const n = left(p.native);
-      return `${n} tribute${n === 1 ? '' : 's'} in Native numerals`;
-    }
-    case 'assimilation':
-      return 'Deeper contact';
+      return plural(left(p.byDifficulty[u.difficulty] ?? 0), `${u.difficulty} tribute`);
     case 'condition':
+    case 'behaviour':
       return 'Sealed by circumstance';
+    case 'mastery':
+      return 'Kept by the upper ranks';
+    case 'fluency':
+    case 'native': {
+      const tier = u.type === 'native' ? 'native' : u.tier;
+      const what = tier === 'dialect' ? "This week's dialect" : tier === 'native' ? 'Native numerals' : 'Dual numerals';
+      const k = left(p.fluency[tier]);
+      return k > 1 ? `${what}, start to finish (${k})` : `${what}, start to finish`;
+    }
+    case 'reach':
+    case 'assimilation':
+      return 'When it reaches further';
+    case 'chain':
+      return 'Follows the rest of its chain';
     default:
       return 'Sealed';
   }
 }
 
-/** Latch covenant conditions the player has experienced, and unlock every record now due. Returns new ids. */
-export function updateUnlocks(save: Save, p: Progress, cov: CovenantState, now: number): string[] {
+/**
+ * Latch covenant conditions and mastery sightings, open the main-story sequence
+ * records now due and every other record whose rule is met. Returns new ids.
+ * Already-unlocked records always stay, whatever packages are added later.
+ */
+export function updateUnlocks(save: Save, p: Progress, cov: CovenantState, now: number, records: readonly LoreRecord[] = LORE): string[] {
   if (cov.condition === 'unstable') save.flags['seen:unstable'] ??= now;
   if (cov.recoveries > 0) save.flags['seen:recovered'] ??= now;
   if (cov.lapses > 0) save.flags['seen:lapsed'] ??= now;
+  if (Object.values(p.masteryMetrics).some((v) => v > 0)) save.flags['seen:mastery'] ??= now;
+  p.unlocked = save.unlocked;
   const fresh: string[] = [];
-  for (const rec of LORE) {
-    if (save.unlocked[rec.id]) continue;
-    if (meets(rec, p, save.flags)) {
-      save.unlocked[rec.id] = now;
-      fresh.push(rec.id);
+  const open = (id: string) => {
+    save.unlocked[id] = now;
+    fresh.push(id);
+  };
+
+  // Main story: allowance minus what is already open, in queue order, up to the movement reached.
+  const q = sequenceQueue(records);
+  let slots = sequenceAllowance(p.clearance) - q.filter((r) => save.unlocked[r.id]).length;
+  const move = movementFor(p.clearance);
+  for (const r of q) {
+    if (slots <= 0 || r.movement > move) break;
+    if (save.unlocked[r.id]) continue;
+    open(r.id);
+    slots--;
+  }
+
+  // Everything else. Repeat so chain finales see steps opened in this pass.
+  for (let pass = 0; pass < 4; pass++) {
+    let any = false;
+    for (const rec of records) {
+      if (save.unlocked[rec.id] || rec.unlock.type === 'sequence') continue;
+      if (meets(rec, p, save.flags, save.unlocked, records)) {
+        open(rec.id);
+        any = true;
+      }
     }
+    if (!any) break;
   }
   return fresh;
 }

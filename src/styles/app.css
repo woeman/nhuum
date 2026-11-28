@@ -158,6 +158,8 @@ html[data-motion='reduced'] * { animation: none !important; transition: none !im
   background: rgba(8, 8, 10, 0.94); border-top: 1px solid var(--line); padding-bottom: var(--safe-b);
 }
 .tabs[hidden] { display: none; }
+/* The hidden attribute always wins over a component's display rule (the covenant stepper showed through it). */
+[hidden] { display: none !important; }
 .tab { flex: 1; max-width: 160px; height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--steel); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; position: relative; }
 .tab__icon svg { width: 24px; height: 24px; }
 .tab--on { color: var(--bone); }
@@ -555,3 +557,54 @@ html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__met
 
 .readout { margin: 4px 0 6px; opacity: 0.85; }
 @media (max-width: 360px) { .tile__label { font-size: 0.56rem; } .tiles { gap: 6px; } }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Terminal type. Headings, labels and archive text in an OCR-style terminal
+   mono (Share Tech Mono); VT323 phosphor only for the instruments (readout,
+   crew counter, record stamps); Plex stays on the puzzle board, keypad and
+   controls, where legibility matters most. Share Tech Mono is much narrower
+   than the old extended capitals, so sizes come up a little.
+   ─────────────────────────────────────────────────────────────────────────── */
+h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .record-row__title, .complete__head, .unlock__title, .tile__label, .tagline, .sheet__title {
+  font-family: var(--font-term); font-weight: 400;
+}
+.eyebrow, .containment__label, .tab__label, .stats dt, .steps li, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag {
+  font-family: var(--font-term);
+}
+.eyebrow, .containment__label { font-size: 0.8rem; letter-spacing: 0.14em; }
+.tab__label { font-size: 0.74rem; letter-spacing: 0.12em; }
+h2 { font-size: 1.08rem; letter-spacing: 0.1em; }
+.wordmark { font-size: 1.45rem; letter-spacing: 0.32em; }
+.page-title { font-size: 1.2rem; letter-spacing: 0.22em; }
+.containment__word { font-size: 1.9rem; letter-spacing: 0.08em; }
+.record-row__title { font-size: 0.9rem; letter-spacing: 0.06em; }
+.transmission__title, .unlock__title { letter-spacing: 0.08em; }
+.complete__head { font-size: 1.4rem; letter-spacing: 0.1em; }
+.tile__label { font-size: 0.74rem; letter-spacing: 0.06em; }
+.tagline { font-size: 0.72rem; letter-spacing: 0.14em; }
+.containment__title { font-size: 0.95rem !important; letter-spacing: 0.08em !important; }
+@media (min-width: 420px) { .tagline { font-size: 0.8rem; letter-spacing: 0.18em; } }
+@media (max-width: 380px) { .containment__word { font-size: 1.6rem; } .wordmark { letter-spacing: 0.24em; } .tile__label { font-size: 0.66rem; } }
+/* Archive and reading copy: terminal type, a touch larger than Plex for the
+   same legibility. The play screen keeps Plex. */
+html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout),
+.record__text, .transmission__body, .intercom, .intercom__text, .presence, .record-row__from {
+  font-family: var(--font-term); letter-spacing: 0.01em;
+}
+html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-size: 0.97rem; }
+.record__text p { line-height: 1.65; }
+.intercom { font-size: 0.92rem; }
+/* Long words in a mono can still be wider than a phone: let headings break. */
+h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete__head { overflow-wrap: anywhere; }
+
+/* Log: reach */
+.reach__stage { margin: 2px 0 4px; }
+.reach__line { margin: 0 0 6px; }
+.reach__stages { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.reach__stages li { display: grid; gap: 1px; opacity: 0.7; }
+.reach__name { font-family: var(--font-term); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--bone-dim); }
+.stats--three { grid-template-columns: repeat(3, 1fr); }
+
+/* The optional Dialect tier sits under the three numeral modes, full width. */
+.choices--1 { grid-template-columns: 1fr; margin-top: 0; }
+.choice--locked { cursor: default; opacity: 0.6; border-style: dashed; }

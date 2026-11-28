@@ -25,8 +25,9 @@ export interface Glyph {
 }
 
 export const GLYPHS: Glyph[] = [
-  // 0 · the Hollow: a ring broken at the upper right.
-  { value: 0, name: 'Hollow', d: 'M17.2 5.6 A8 8 0 1 0 19.6 10.4' },
+  // 0 · the Hollow: a tall, narrow oval broken at the upper right. Narrower
+  //     than the Eye's round ring so the two never read alike at 14 px.
+  { value: 0, name: 'Hollow', d: 'M14.75 4.64 A5.5 8.5 0 1 0 17.42 10.52' },
   // 1 · the Spine: one stroke with a foot that turns away.
   { value: 1, name: 'Spine', d: 'M12 3.5 V20.5 L7.5 17' },
   // 2 · the Twin: two unequal slashes under a tilted lintel.
@@ -56,11 +57,17 @@ export function glyphSvg(value: number, size = 24, color = 'currentColor'): stri
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="${STROKE}" stroke-linecap="square" stroke-linejoin="miter"><path d="${g.d}"/>${dots}</svg>`;
 }
 
+/** <symbol> markup for a glyph set, ids `${prefix}0` … `${prefix}9`. */
+export function glyphSymbols(set: readonly Glyph[] = GLYPHS, prefix = 'nh-g'): string {
+  return set
+    .map((g) => {
+      const dots = (g.dots ?? []).map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="currentColor" stroke="none"/>`).join('');
+      return `<symbol id="${prefix}${g.value}" viewBox="0 0 24 24"><path d="${g.d}" fill="none" stroke="currentColor" stroke-width="var(--glyph-stroke, ${STROKE})" stroke-linecap="square" stroke-linejoin="miter"/>${dots}</symbol>`;
+    })
+    .join('');
+}
+
 /** A hidden <svg> holding one <symbol> per glyph, inserted once into the page. */
-export function glyphSprite(): string {
-  const symbols = GLYPHS.map((g) => {
-    const dots = (g.dots ?? []).map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="currentColor" stroke="none"/>`).join('');
-    return `<symbol id="nh-g${g.value}" viewBox="0 0 24 24"><path d="${g.d}" fill="none" stroke="currentColor" stroke-width="var(--glyph-stroke, ${STROKE})" stroke-linecap="square" stroke-linejoin="miter"/>${dots}</symbol>`;
-  }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${symbols}</svg>`;
+export function glyphSprite(extra = ''): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${glyphSymbols()}${extra}</svg>`;
 }

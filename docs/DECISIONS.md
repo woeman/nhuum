@@ -33,7 +33,7 @@ There are four separate axes (`src/core/progression.ts`):
 - **Clearance:** tributes paid. Each one unlocks a record at configured thresholds: 1 transmission, 3 crew report, 5 architectural fragment, 10 district record, and onward to 90.
 - **Assimilation:** contact points. A first solve gives 2, a replay 1, and a Native solve +1. Six stages from *Uncontacted* to *Counted* drive the atmosphere and narrative, never difficulty. Higher Assimilation is not a punishment.
 
-All counters only rise, and unlocks are latched with a timestamp, so nothing is ever revoked. The milestone thresholds live in `lore.json`, not in the UI.
+All counters only rise, and unlocks are latched with a timestamp, so nothing is ever revoked. The unlock rules live in the archive packages (`src/content/archive/packages/`), not in the UI.
 
 ## The first screen
 
@@ -53,10 +53,10 @@ Will asked for it to be "as scary as possible". The rule I kept is that the drea
   - The film: lifted blacks, a faded warm grade, grain at 24 frames a second, a tiny gate weave and projector flicker (under 1%), and a vignette. Slow aurora and mist streams give the sky colour without neon.
   - Cost: it renders at the plates' own resolution (never finer), at 24 fps (12 on Subdued), and drops resolution if a phone cannot keep up. It holds one still frame for puzzles, reduced motion and Minimal atmosphere, and stops when the tab is hidden. Without WebGL the painted master is shown still.
 - Earlier experiments (a procedural deep sky, a psychedelic fog layer, a rendered planet with the Severance on its horizon, animated paintings) were replaced by the window and removed from the code.
-- **Type, 1980s:** headings are Michroma (wide extended capitals, like a bulkhead stencil) with a faint bleed filter; instruments, the intercom, labels and transmissions are VT323 (a 1980s terminal face) with a phosphor glow; reading copy and puzzles stay in IBM Plex Mono and Plex Sans for legibility. All SIL OFL via Fontsource. Panels are console bezels with faint scan lines; the old paintings from pack 1 are treated as faded archive photographs.
+- **Type, 1980s:** headings, labels and archive text are Share Tech Mono (an OCR-style terminal face; Michroma retired in the story rework); instruments, the intercom, labels and transmissions are VT323 (a 1980s terminal face) with a phosphor glow; reading copy and puzzles stay in IBM Plex Mono and Plex Sans for legibility. All SIL OFL via Fontsource. Panels are console bezels with faint scan lines; the old paintings from pack 1 are treated as faded archive photographs.
 - **The explanation, in fragments.** The station was put in orbit to measure a dead world (survey body ORRIN). At the Severance the fissure opened. Since then the planet fills more of the window every day while Navigation insists there is no decay, the long-range scope logs a contact at bearing 041 only when nobody is watching, and the mist beyond the planet gathers into lines. The captain's standing order keeps the shutters open: if it cannot see us counting, it comes closer to look. Eleven new records (Survey, Radar and a final unsent transmission) and new intercom lines carry this; nothing states it outright.
 - Corrupted headings: letters briefly become glyphs or look-alikes. This applies only to headings, never puzzle content or long text, and the real text stays available to screen readers.
-- The intercom ticker and crew count drift with stage (38, then sometimes 39, then 4,859). If you are idle on the terminal, "Someone else is using this terminal." fades in with a whisper. The tab title becomes "∴ still counting" while you are away.
+- (Superseded by the story rework: the intercom ticker is now the daily Murmured line, and the crew count is your section's roster.) If you are idle on the terminal, "Someone else is using this terminal." fades in with a whisper. The tab title becomes "∴ still counting" while you are away.
 - The archive: 46 original records with an original cast (Captain Ansel Marrow, Dr. Ilse Varga, Chief Engineer Bram Tolliver, Security Chief Juno Kessler, Cartographer Petra Lind, Ensign Theo Hart, Archivist Femi Oyelaran). Some use your callsign, and the late ones are signed by you before the Severance. The structure is never explained.
 - Interim score (until the Suno track for the `score` slot arrives): one long piece under every screen, quieter during puzzles. Slow detuned saw chords in D minor that swell and fade every fourteen seconds and never resolve, a low drone, a far-off high note now and then heard mostly through a long dark echo, all bent together by tape wow and flutter, under a thin hiss.
 - Sound (off by default): a drone a hair flat of A under a slow analog synth pad, ventilation, metal settling, a sonar ping from the scope and quiet console chatter, square-wave key chirps, a wordless "oo" choir whose detune narrows as Assimilation rises, beating tritones and whispers while unstable, and a step tone in the Conduit that climbs a dark scale.
@@ -74,3 +74,19 @@ The layout is portrait-first and was checked at 360, 390 and 430 CSS px with no 
 **Deferred** (out of scope for this prototype, or waiting on assets): final artwork and music (the slots are ready); specific-weekday scheduling (custom weekly targets cover it for now); the future ritual catalogue; a narrative chapter system beyond threshold records; cloud sync and accounts; notifications; native app wrappers; and puzzle banks larger than 90 per ritual.
 
 **Not verified:** I have not tested on a physical phone. Layout checks were done in headless Chromium at phone sizes.
+
+
+## The story rework (Nov 28)
+
+Canon lives in `docs/lore-bible.md`; every record and Murmured line is checked against it. The story now arrives as living-archive update packages (`src/content/archive/packages/`, format in `docs/living-archive.md`, validated by `npm run archive` and the test suite). No schedule is ever announced to players.
+
+- **Premise:** you wake alone in a sealed room (C-7) aboard the Unmeasured. One terminal works. Nobody aboard knows you exist; the rosters list you as relocated, voluntary. Present-day content shows absence, never people.
+- **Movements by tributes paid:** The Room 0–9, The Voices 10–39, The Scale 40–119, The Self 120+.
+- **Story cadence:** the first tribute opens one record, then every third tribute (3, 6, 9…) opens the next sealed record of the reached movement. Count-based, never per day, so every covenant rhythm works. Founding + first-light packages fill the queue to tribute 300.
+- **Clearance ranks:** The Unwaking 0, Ear Against the Hull 3, One Who Counts in the Dark 10, Keeper of the Small Sums 20, Hollow Bearer 40, The Quiet Ledger 65, Tongue of Clicks 95, Lantern Over Orrin 130, The Unfalling 180, Bearing Forty-One 240, Debt Made Flesh 310, Nhuum 400 (over a year at one a day).
+- **Reach** replaces Contact as the Log's main tracker: Untouched, At the hull, In the walls, In the hands, Behind the eyes, Counted.
+- **Mastery (optional elite layer, never gates the story):** conduit-clean (medium+ Conduit, no wrong moves, no hints), order-steady (run of Sudoku tributes within 25% of your median), tribute-swift (medium+ Kakuro under 6 minutes, no hints), hard-clean (hard, no hints, no wrong moves).
+- **Fluency:** counts only when solved entirely in one numeral mode. Dual < Native < Dialect. Dialect unlocks after 5 pure Native tributes and draws this week's glyph variant (`dialect.json`).
+- **The terminal assistant:** a neutral system voice, never confirmed compromised; small deniable tells from Movement 3.
+- **Crew counter:** your section's roster. 37 in Movements 1–2, 37 with census pending in 3, 38 in 4. Tapping shows one roster line.
+- **Look:** Share Tech Mono for headings, labels and archive; boards keep Plex Mono. The Conduit path is dim copper. Hollow (0) is now a tall narrow oval so it can't be mistaken for the Eye (5) at phone size. The home premise mentions only the room, the terminal and the voices; the exterior image is gone from it. Archive filter chips appear only once their first record is recovered, and the archive never shows a total.

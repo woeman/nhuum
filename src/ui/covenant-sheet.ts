@@ -3,7 +3,7 @@
 
 import { artImage } from '../assets/manifest.ts';
 import type { App } from '../app.ts';
-import { describePlan, effectiveTime, type Plan } from '../core/covenant.ts';
+import { covenantChoice, describePlan, effectiveTime, type CovenantChoice, type Plan } from '../core/covenant.ts';
 import type { NumeralMode } from '../core/storage.ts';
 import { deviceTimeZone, formatDateTime, isValidTimeZone } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
@@ -11,7 +11,7 @@ import { numeral } from '../glyphs/numerals.ts';
 import { h } from './dom.ts';
 import { openSheet } from './sheet.ts';
 
-type Choice = 'daily' | 'w1' | 'w3' | 'w5' | 'custom' | 'casual';
+type Choice = CovenantChoice;
 
 function planFor(choice: Choice, custom: number): Plan {
   switch (choice) {
@@ -56,9 +56,8 @@ function explain(plan: Plan, app: App, tz: string): string[] {
 
 export function covenantSheet(app: App, onDone?: () => void) {
   const current = app.covenant.pending?.plan ?? app.covenant.plan;
-  let choice: Choice =
-    current?.kind === 'daily' ? 'daily' : current?.kind === 'weekly' ? (current.target === 1 ? 'w1' : current.target === 3 ? 'w3' : current.target === 5 ? 'w5' : 'custom') : current?.kind === 'casual' ? 'casual' : 'w3';
-  let custom = current?.kind === 'weekly' ? current.target : 4;
+  // The stepper starts on the number the summary shows (it used to start on 4 under a "3 a week" summary).
+  let { choice, custom } = covenantChoice(current);
   let tz = app.tz;
 
   const body = h('div', { class: 'covenant' });
@@ -87,6 +86,7 @@ export function covenantSheet(app: App, onDone?: () => void) {
       b.classList.toggle('choice--on', on);
     });
     customRow.hidden = choice !== 'custom';
+    customInput.value = String(custom);
     customOut.textContent = String(custom);
     const plan = planFor(choice, custom);
     explanation.replaceChildren(...explain(plan, app, tz).map((t) => h('p', {}, t)));
@@ -138,7 +138,11 @@ export function covenantSheet(app: App, onDone?: () => void) {
   return sheet;
 }
 
-export function numeralChooser(app: App, onPick?: (m: NumeralMode) => void): HTMLElement {
+/** Native tributes needed before the optional Dialect tier opens. */
+export const DIALECT_UNLOCK = 5;
+const nativeSolves = (app: App): number => app.progress.fluency?.native ?? app.progress.native ?? 0;
+
+export function numeralChooser(app: App, onPick?: (m: NumeralMode) => void, opts: { dialect?: boolean } = {}): HTMLElement {
   const wrap = h('div', { class: 'numeral-choice' });
   const legend = h('div', { class: 'legend legend--big', 'aria-label': 'Glyph legend' });
   for (const g of GLYPHS) {
@@ -151,7 +155,7 @@ export function numeralChooser(app: App, onPick?: (m: NumeralMode) => void): HTM
     ['native', 'Native', 'Glyphs only; legend on request'],
   ];
   const draw = () =>
-    group.querySelectorAll('button').forEach((b) => {
+    wrap.querySelectorAll<HTMLButtonElement>('button[data-m]').forEach((b) => {
       const on = b.dataset.m === app.settings.numerals;
       b.setAttribute('aria-checked', String(on));
       b.classList.toggle('choice--on', on);
@@ -178,8 +182,47 @@ export function numeralChooser(app: App, onPick?: (m: NumeralMode) => void): HTM
       ),
     );
   }
+  wrap.append(legend, group);
+  // Dialect: an optional tier above Native. The same glyphs in this week's shapes.
+  if (opts.dialect) {
+    const have = nativeSolves(app);
+    const open = have >= DIALECT_UNLOCK || app.settings.numerals === 'dialect';
+    const sample = h('span', { class: 'choice__sample' }, numeral(7, 'dialect', { variant: 'key' }), ' ', numeral(15, 'dialect', { variant: 'key' }));
+    wrap.append(
+      h(
+        'div',
+        { class: 'choices choices--1', role: 'radiogroup', 'aria-label': 'Optional numeral tier' },
+        h(
+          'button',
+          {
+            class: `choice choice--dialect ${open ? '' : 'choice--locked'}`,
+            type: 'button',
+            role: 'radio',
+            'data-m': 'dialect',
+            disabled: !open,
+            'aria-disabled': open ? undefined : 'true',
+            onclick: () => {
+              if (!open) return;
+              app.updateSettings({ numerals: 'dialect' });
+              draw();
+              onPick?.('dialect');
+            },
+          },
+          open ? sample : '',
+          h('span', { class: 'choice__label' }, 'Dialect · optional'),
+          h(
+            'span',
+            { class: 'choice__sub' },
+            open
+              ? 'Above Native. Glyphs only, in this week’s shapes. The shapes drift each week; every glyph keeps its number.'
+              : `Above Native. Opens after ${DIALECT_UNLOCK} tributes solved entirely in Native (${Math.min(have, DIALECT_UNLOCK)} of ${DIALECT_UNLOCK}).`,
+          ),
+        ),
+      ),
+    );
+  }
   draw();
-  wrap.append(legend, group, h('p', { class: 'small' }, 'Each glyph always means the same number. Switch modes at any time; nothing about the puzzles changes.'));
+  wrap.append(h('p', { class: 'small' }, 'Each glyph always means the same number. Switch modes at any time; nothing about the puzzles changes.'));
   return wrap;
 }
 

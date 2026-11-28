@@ -1,0 +1,57 @@
+/* The home screen (src/screens/terminal.ts): the tribute picker, the Crew
+   counter, the premise card and Murmured. Loaded after app.css. */
+
+/* The Crew counter is a button now: tap it for the roster line. */
+button.topbar__crew {
+  appearance: none; background: none; border: 0; padding: 4px 6px; margin-left: auto; min-height: 44px; min-width: 44px;
+  justify-content: center; cursor: pointer; color: inherit; font: inherit; font-family: var(--font-crt); letter-spacing: 0.08em; font-size: 0.95rem; border-radius: 3px;
+}
+button.topbar__crew:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
+.topbar__crew .v { position: relative; }
+.topbar__crew-mark { position: absolute; top: -0.2em; right: -0.55em; font-size: 0.6em; color: var(--steel); text-shadow: none; }
+
+/* The roster line arrives as a toast: let it take its natural width (app.css centres it at left 50%, which otherwise halves it). */
+.toast { width: max-content; }
+
+/* The tribute picker: three rituals, one tap each. */
+.picker { margin: 0 0 14px; }
+.picker__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 2px 8px; }
+.picker__head .eyebrow { margin: 0; font-size: 0.88rem; }
+.picker__all { font-size: 0.82rem; color: var(--bone-dim); text-shadow: 0 0 6px #000, 0 0 2px #000; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bronze-line-strong); padding: 6px 0; }
+.picker__all:hover, .picker__all:focus-visible { color: var(--amber-hi); }
+.picker__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.picker__btn {
+  appearance: none; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 104px; padding: 12px 6px 10px;
+  border: 1px solid var(--bronze-line); border-radius: 3px; color: var(--bone);
+  background: linear-gradient(180deg, rgba(30, 26, 24, 0.82), rgba(14, 12, 11, 0.86));
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.picker__btn:hover, .picker__btn:focus-visible { border-color: var(--bronze-line-strong); }
+.picker__btn:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
+.picker__btn:active { background: linear-gradient(180deg, rgba(40, 33, 28, 0.9), rgba(18, 15, 13, 0.9)); }
+.picker__icon { color: var(--amber); line-height: 0; }
+.picker__icon svg { width: 40px; height: 40px; filter: drop-shadow(0 0 6px rgba(215, 154, 82, 0.3)); }
+.picker__name { font-family: var(--font-head); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em; line-height: 1.25; text-align: center; }
+.picker__sub { font-size: 0.72rem; color: var(--bone-dim); line-height: 1.25; text-align: center; }
+.picker__btn--open .picker__sub { color: var(--amber-hi); }
+@media (max-width: 360px) { .picker__row { gap: 6px; } .picker__name { font-size: 0.62rem; } .picker__icon svg { width: 34px; height: 34px; } }
+
+/* Two tiles now that the picker carries the puzzles. */
+.tiles--two { grid-template-columns: repeat(2, 1fr); }
+
+/* The premise: words only, no exterior art. */
+.premise--room .premise__text { padding: 14px 16px 14px; }
+
+/* Murmured: the day's overheard line, quiet, at the foot of the screen. */
+.murmured {
+  display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 10px 2px 12px; border-top: 1px solid var(--line);
+  font-family: var(--font-type); font-size: 0.98rem; line-height: 1.45; color: #c9b9a2;
+  animation: murmured-in 1.6s ease both;
+}
+.murmured__tag { font-family: var(--font-crt); font-size: 0.86rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); text-shadow: 0 0 6px rgba(215, 154, 82, 0.45); }
+.murmured__dot { color: var(--steel); text-shadow: none; }
+.murmured__at { letter-spacing: 0.1em; }
+.murmured__line { overflow-wrap: anywhere; }
+@keyframes murmured-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .murmured { animation: none; } }
+@media (min-width: 720px) { .murmured { flex-direction: row; align-items: baseline; gap: 14px; } .murmured__tag { flex: none; } }
