@@ -22,11 +22,11 @@ The art prompt pack is in the project files (`art/nhuum-chatgpt-prompt-pack.md`)
 | captain-portrait, captain-portrait-late, crew-portrait-{varga,tolliver,kessler,lind,hart,oyelaran} | WebP 800×1000 | Record headers for that character |
 | ritual-order, ritual-tribute, ritual-conduit | SVG, single colour | Ritual cards and the featured tribute |
 | archive-* (9 images) | WebP, about 1200 px on the long side | Archive record headers |
-| app-icon | SVG plus 1024 PNG | Home-screen icon. Run `npm run icons` after replacing `public/icons/app-icon.svg`. |
+| app-icon | Square PNG, 1024+ | Home-screen icon, favicon and maskable icon, built by `npm run art`. |
 
 Puzzle boards are opaque panels, so no artwork ever sits behind a board.
 
-To convert a PNG with `cwebp`: `cwebp -q 78 -resize 1080 0 in.png -o public/art/terminal-bg.webp`. Aim for under 300 KB per background.
+Put the original PNG in `art/originals/` and add it to `scripts/make-art.py`, then run `npm run art` (needs Python with Pillow). Scenes are written as WebP at 640 and 1024 px wide; the browser picks the right one through `srcset`. Aim for under 300 KB per background.
 
 ## Music and sound (Suno)
 
@@ -41,6 +41,23 @@ To convert a PNG with `cwebp`: `cwebp -q 78 -resize 1080 0 in.png -o public/art/
 
 Files go in `public/audio/<id>.mp3`, with provenance (Suno clip id, prompt, date, terms) in `docs/audio/PROVENANCE.md`. Sound is off until the player turns it on. Each slot's `gain` in the manifest can match loudness without re-exporting. Check Suno's usage and licensing terms for your plan before release.
 
+## Artwork pack 1 (2026-11-28): where each piece is used
+
+The six originals are kept untouched in `art/originals/` (in the repo, not deployed) and in the project files at `art/originals/`. `scripts/make-art.py` makes the web versions. Total shipped weight: about 1.6 MB of WebP, of which a phone downloads only the size it needs, as each screen is opened.
+
+| Original | Web files | Manifest ids | Where it appears |
+|---|---|---|---|
+| `01_unmeasured.png`: the stone city in fog | `unmeasured-640/1024.webp` (99/231 KB) | `exterior-bg`, `archive-cathedral`, `archive-unplanned` | The landing image: top of the first-visit welcome card and of the setup sheet ("You are the communications officer of the Unmeasured"). Backdrop for the Log and Settings screens. Plates for the cathedral and unplanned-district records (different crops). |
+| `02_app_icon.png`: the cracked sigil in its stone ring | PNG icons 32/64/180/192/512, maskable 512, `emblem-96/256.webp`, `icon-512.webp` | `app-icon`, `constant-sigil` | Home-screen icon, favicon and PWA icons. A cropped disc of it is the emblem beside the wordmark, with a slow ember glow, and the plate for "The Lexicon" record. |
+| `03_communications_officer.png`: the officer at the glyph wall | `comms-officer-640/1024.webp` (74/151 KB) | `archive-transmission` | The thumbnail on the Terminal's "Incoming" and "Latest record" card, and the plate for every transmission and intercept record. |
+| `04_alien_monolith.png`: the cube over the black lake | `monolith-640/1024.webp` (65/144 KB) | `ritual-bg` | Backdrop of the Rituals screen, a faint backdrop behind puzzles (22% opacity, under an opaque board), the banner on the "Tribute complete" sheet, and the plate for "On the Order". |
+| `05_observatory.png`: the figure on the rail before the tower | `observatory-640/1024.webp` (115/246 KB) | `archive-observatory` | Backdrop of the Archive screen, and the plate for the observatory district record and the late "Synchrony" intercept. |
+| `06_constant_terminal.png`: the console under the eclipse | `constant-terminal-640/1024.webp` (139/276 KB) | `terminal-bg` | The Terminal (home) backdrop. The top of the screen opens as a window onto the eclipse before the first panel. While containment is unstable a crimson cast bleeds down over it. |
+
+**How the art sets the interface.** The paintings are weathered stone and fog lit by small amber lamps, with red only around the Constant. The interface follows: graphite stone panels with bronze hairlines and amber corner marks; amber for everything you can press (primary buttons, links, tabs, selections, progress); crimson kept for instability, conflicts and the Conduit's path; cold cyan only for the puzzle cursor. Headings carry a faint lamp glow. Scenes fade in over 1.8 s and drift very slowly (a 70 s push-in), the lower part of every screen sinks into shadow so text stays legible, and the canvas layers (fog, rings, tendrils, static) still move over them. The procedural sky and colour layers step back wherever a painting is showing. With reduced motion the scenes and emblem are still; Minimal atmosphere dims them.
+
+**Readability.** No art sits behind a puzzle board, which stays an opaque panel. Behind the play screen the scene is at 22%, under the board, keypad and tools.
+
 ## Status
 
-All slots are placeholders except `app-icon`, which is drawn in code. Placeholders are deliberate: the game is complete without them.
+Artwork pack 1 is installed (above). Remaining art slots (`terminal-bg-alt`, `corridor-bg`, `corridor-bg-figure`, the portraits, ritual icons, glyph redraws and six archive plates) are still placeholders, as are all audio slots. Placeholders are deliberate: the game is complete without them.

@@ -3,7 +3,7 @@
 
 import type { App } from '../app.ts';
 import { LORE, personalise, sealedHint, type LoreRecord } from '../core/progression.ts';
-import { artById, assetUrl } from '../assets/manifest.ts';
+import { artById, artImage, assetUrl } from '../assets/manifest.ts';
 import { madText } from '../fx/mad.ts';
 import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
 import { h } from '../ui/dom.ts';
@@ -33,10 +33,12 @@ const PORTRAIT: Record<string, string> = {
 
 /** The record's image: delivered art if it has arrived, else a procedural plate. */
 function plate(rec: LoreRecord): HTMLElement {
-  const id = rec.asset ?? PORTRAIT[rec.from];
-  const art = id ? artById(id) : undefined;
-  const url = assetUrl(art);
-  if (url) return h('figure', { class: 'plate' }, h('img', { src: url, alt: art?.alt ?? '', loading: 'lazy', decoding: 'async' }));
+  // Records without their own art borrow the painting that fits their kind.
+  const byKind: Record<string, string> = { transmission: 'archive-transmission', intercept: 'archive-transmission' };
+  const own = rec.asset ?? PORTRAIT[rec.from];
+  const id = own && assetUrl(artById(own)) ? own : (byKind[rec.kind] ?? own);
+  const img = id ? artImage(id, '', 'min(100vw, 640px)') : null;
+  if (img) return h('figure', { class: `plate plate--art plate--${id}` }, img);
   const fig = h('figure', { class: `plate plate--placeholder plate--${rec.kind}`, 'aria-hidden': 'true' });
   const mark = id?.startsWith('ritual-') ? RITUAL_ART[id.slice(7)] : SIGIL;
   fig.append(h('div', { class: 'plate__mark', html: mark ?? SIGIL }), h('span', { class: 'plate__id' }, `${rec.id.toUpperCase()} · S+${String(rec.chrono).padStart(3, '0')}`));

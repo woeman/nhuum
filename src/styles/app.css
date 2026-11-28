@@ -346,3 +346,107 @@ html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__met
 .atmosphere-sky--on { opacity: var(--sky-opacity, 1); }
 .atmosphere-sky--still { animation: none; }
 @keyframes sky-turn { to { transform: rotate(360deg); } }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Visual identity from artwork pack 1. The paintings are weathered stone and
+   fog, lit by small amber lamps, with crimson kept for the Constant's warnings.
+   So: graphite stone panels, bronze hairlines, amber light for anything that
+   invites a touch, crimson only for danger, cold cyan only for the puzzle
+   cursor (a human instrument, as in the communications officer painting).
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --amber: #d79a52;
+  --amber-hi: #f2c07a;
+  --amber-dim: #9c6f3d;
+  --bronze-line: rgba(196, 146, 88, 0.26);
+  --bronze-line-strong: rgba(214, 160, 96, 0.55);
+  --stone: rgba(16, 15, 14, 0.7);
+  --stone-hi: rgba(34, 31, 28, 0.7);
+  --panel: linear-gradient(180deg, var(--stone-hi), var(--stone) 40%);
+}
+
+/* Painted scenes behind each screen, fading in, drifting very slowly. */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scene__img { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity 1.8s ease; animation: scene-drift 70s ease-in-out infinite alternate; }
+.scene__img--on { opacity: var(--scene-opacity, 0.7); }
+/* The lower screen sinks into shadow so text and controls stay legible. */
+.scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 5, 5, 0.1) 0%, rgba(6, 5, 5, 0.35) 42%, rgba(6, 5, 5, 0.82) 78%, rgba(6, 5, 5, 0.92) 100%); }
+/* Unstable: a crimson cast bleeds down from the top of the painting. */
+.scene::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% -10%, rgba(150, 14, 22, 0.45), transparent 65%); opacity: 0; transition: opacity 3s ease; mix-blend-mode: multiply; }
+html[data-unstable='yes'] .scene::before, html[data-condition='lapsed'] .scene::before { opacity: 1; }
+@keyframes scene-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1.2%, 1%, 0); } }
+html[data-motion='reduced'] .scene__img, html[data-motion='reduced'] .complete__art, html[data-motion='reduced'] .topbar__sigil--art { animation: none; }
+@media (prefers-reduced-motion: reduce) { .scene__img { animation: none; } }
+html[data-atmosphere='minimal'] .scene__img--on { opacity: calc(var(--scene-opacity, 0.7) * 0.55); }
+html[data-atmosphere='minimal'] .scene__img { animation: none; }
+/* The sky now only glimmers through the darker parts of the paintings. */
+.atmosphere-sky--on { opacity: calc(var(--sky-opacity, 1) * 0.55); }
+
+/* Panels: stone, bronze hairlines, lamp-lit corners. */
+.panel { background: var(--panel); border-color: var(--bronze-line); box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.05), 0 10px 30px rgba(0, 0, 0, 0.35); }
+.panel::before, .panel::after { border-color: var(--amber-dim); width: 10px; height: 10px; }
+button.panel:hover { border-color: var(--bronze-line-strong); }
+.record-row { background: var(--panel); border-color: var(--bronze-line); }
+.sheet { background: #0d0c0b; border-color: var(--bronze-line-strong); }
+.sheet__head { background: #12100e; border-bottom-color: var(--bronze-line); }
+
+/* Type and light. */
+h1, h2, h3, .containment__word, .transmission__title, .record-row__title, .complete__head, .unlock__title {
+  text-shadow: 0 0 1px rgba(242, 222, 190, 0.45), 0 0 16px rgba(215, 154, 82, 0.22);
+}
+.wordmark { color: #efe4cf; }
+.eyebrow { color: var(--amber-dim); }
+.link { color: var(--amber-hi); text-decoration-color: rgba(242, 192, 122, 0.45); text-underline-offset: 3px; }
+.btn--primary { background: linear-gradient(180deg, #9a6530, #6a4119); border-color: var(--amber); color: #fff4e2; box-shadow: 0 0 22px rgba(215, 154, 82, 0.22), inset 0 1px 0 rgba(255, 220, 170, 0.25); }
+.btn--primary:hover { background: linear-gradient(180deg, #a96f36, #774a1d); }
+.tab--on::before { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+.tab--on { color: var(--amber-hi); }
+.pips span.on { background: var(--amber); border-color: var(--amber); }
+.meter > span { background: linear-gradient(90deg, var(--amber-dim), var(--amber)); }
+.meter--grace > span { background: var(--crimson-glow); }
+.chip--open { border-color: var(--amber); }
+.chip--open::after { background: var(--amber); }
+.welcome { border-color: var(--bronze-line-strong); }
+.featured__art .ritual-art { color: var(--amber); }
+.transmission--new { border-color: var(--amber); }
+.transmission--new .eyebrow { color: var(--amber-hi); }
+body::after { opacity: 0.4; }
+
+/* The Constant's sigil, from the app icon, with an ember breathing in it. */
+.topbar__sigil--art { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(214, 160, 96, 0.45), 0 0 14px rgba(240, 150, 60, 0.3); animation: ember 7s ease-in-out infinite; }
+.topbar__emblem { width: 100%; height: 100%; display: block; object-fit: cover; }
+@keyframes ember { 50% { box-shadow: 0 0 0 1px rgba(214, 160, 96, 0.6), 0 0 22px rgba(240, 150, 60, 0.5); } }
+
+/* Incoming records carry the communications officer at the signal wall. */
+.transmission { flex-direction: row; align-items: stretch; gap: 12px; }
+.transmission__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.transmission__thumb { flex: none; width: 64px; align-self: stretch; min-height: 76px; border: 1px solid var(--bronze-line); overflow: hidden; background: #070606; }
+.transmission__art { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30% !important; filter: saturate(0.6); }
+
+/* Landing: the Unmeasured, first thing a new officer sees. */
+.welcome__art, .setup__hero, .complete__art { display: block; width: calc(100% + 32px); margin: -14px -16px 12px; height: 120px; object-fit: cover; border-bottom: 1px solid var(--bronze-line); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+.setup__hero { width: 100%; margin: 0 0 10px; height: 190px; border: 1px solid var(--bronze-line); }
+.complete__art { width: 100%; margin: 0 0 10px; height: 170px; object-position: 50% 30% !important; border: 1px solid var(--bronze-line); animation: scene-drift 30s ease-in-out infinite alternate; }
+
+/* Archive plates: paintings are portrait, so frame a band of each. */
+.plate--art { aspect-ratio: 4 / 3; border-color: var(--bronze-line); }
+.plate--art img { filter: saturate(0.85) contrast(1.04); }
+.plate--constant-sigil { aspect-ratio: 1; max-width: 320px; margin-inline: auto; border-radius: 50%; }
+
+/* Human instruments outside the puzzle take the lamp colour; the board keeps
+   its cold cyan cursor, where contrast matters most. */
+:root { --cyan: #e7b26e; --cyan-soft: rgba(231, 178, 110, 0.16); }
+.board, .board-info, .keypad, .tools, .play__actions, .legend { --cyan: #6fc2c8; --cyan-soft: rgba(111, 194, 200, 0.16); }
+.choice--on { background: #1d1710; }
+.seg--on { box-shadow: inset 0 -2px 0 var(--amber); }
+.steps li.on { border-color: var(--amber); }
+.featured__art .ritual-art, .ritual-card__art .ritual-art { color: var(--amber); filter: drop-shadow(0 0 6px rgba(215, 154, 82, 0.35)); }
+.record-row--new { border-color: var(--amber); }
+.dot { background: var(--amber-hi); box-shadow: 0 0 8px var(--amber); }
+.complete__sub, .complete__stage { color: var(--amber-hi); }
+.unlock { background: #15110c; border-color: var(--amber-dim); }
+.record--transmission .record__text p:not(:last-child) { color: var(--amber-hi); text-shadow: 0 0 10px rgba(215, 154, 82, 0.35); }
+.intercom__tag { color: var(--amber); }
+
+/* The terminal opens on a window: the eclipse over the city, unobstructed. */
+.terminal__window { height: clamp(90px, 17vh, 170px); pointer-events: none; }

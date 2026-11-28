@@ -17,19 +17,19 @@
 // hidden. Final background artwork (terminal-bg) is drawn over the sky when the
 // manifest says it has arrived.
 
-import { artById, assetUrl } from '../assets/manifest.ts';
+import { artImage } from '../assets/manifest.ts';
 import { renderSky } from './sky.ts';
 
 /** Resolution of the psychedelic layer: tiny on purpose, it is drawn many times larger. */
 const PSY = 72;
 
 const PLANETS: { r: number; size: number; c: [number, number, number]; phase: number; ring?: boolean }[] = [
-  { r: 0.22, size: 0.006, c: [200, 170, 150], phase: 0.4 },
-  { r: 0.34, size: 0.009, c: [230, 190, 120], phase: 2.1 },
-  { r: 0.48, size: 0.01, c: [90, 150, 230], phase: 4.0 },
-  { r: 0.64, size: 0.008, c: [220, 110, 80], phase: 1.2 },
-  { r: 0.86, size: 0.019, c: [220, 180, 130], phase: 5.3, ring: true },
-  { r: 1.1, size: 0.014, c: [120, 200, 210], phase: 3.1 },
+  { r: 0.22, size: 0.006, c: [190, 175, 160], phase: 0.4 },
+  { r: 0.34, size: 0.009, c: [210, 180, 140], phase: 2.1 },
+  { r: 0.48, size: 0.01, c: [150, 160, 175], phase: 4.0 },
+  { r: 0.64, size: 0.008, c: [190, 130, 100], phase: 1.2 },
+  { r: 0.86, size: 0.019, c: [205, 180, 145], phase: 5.3, ring: true },
+  { r: 1.1, size: 0.014, c: [150, 165, 165], phase: 3.1 },
 ];
 
 function hsv(h: number, s: number, v: number): [number, number, number] {
@@ -87,7 +87,10 @@ export class Atmosphere {
   private gaze = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
   private attention = { level: 0, target: 0, nextAt: 12 + Math.random() * 10 };
   private figure = { level: 0, x: 0.1, nextAt: 60 + Math.random() * 60, side: 0 };
-  private bg: HTMLImageElement | null = null;
+  private scene: HTMLElement;
+  private sceneId = '';
+  /** 0..1: how much a painted scene covers the sky, so the far layers can step back. */
+  private cover = 0;
   private scale = 0.6;
   private clouds: HTMLCanvasElement[] = [];
   private fog: HTMLCanvasElement | null = null;
@@ -117,22 +120,20 @@ export class Atmosphere {
     this.noise.width = 128;
     this.noise.height = 128;
     for (let k = 0; k < 70; k++) this.motes.push(this.mote(true));
-    // Drifting emission (hydrogen red, oxygen teal, violet), and a grey fog veil
-    // that keeps everything behind it distant.
+    // Drifting gas in the artwork's colours: lamp amber, stone grey, and one
+    // crimson that only really shows when containment is unstable. A grey fog
+    // veil keeps everything behind it distant.
     this.clouds = [
-      cloud(1, [200, 30, 70]),
-      cloud(2, [130, 50, 200]),
-      cloud(3, [30, 170, 170]),
+      cloud(1, [120, 18, 26]),
+      cloud(2, [110, 72, 34]),
+      cloud(3, [64, 62, 60]),
     ];
-    this.fog = cloud(4, [26, 24, 38]);
+    this.fog = cloud(4, [22, 20, 20]);
     this.tendrils = makeTendrils();
-    const url = assetUrl(artById('terminal-bg'));
-    if (url) {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = url;
-      img.onload = () => (this.bg = img);
-    }
+    this.scene = document.createElement('div');
+    this.scene.className = 'scene';
+    this.scene.setAttribute('aria-hidden', 'true');
+    host.prepend(this.scene); // under the canvas, over the sky
     window.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => (document.hidden ? this.stop() : this.start()));
     const look = (e: PointerEvent) => {
@@ -225,12 +226,6 @@ export class Atmosphere {
 
     // The sky is its own canvas underneath; this one starts clear each frame.
     ctx.clearRect(0, 0, W, H);
-    if (this.bg) {
-      const r = Math.max(W / this.bg.width, H / this.bg.height);
-      ctx.globalAlpha = 0.55;
-      ctx.drawImage(this.bg, (W - this.bg.width * r) / 2, (H - this.bg.height * r) / 2, this.bg.width * r, this.bg.height * r);
-      ctx.globalAlpha = 1;
-    }
     if (k <= 0) return;
     // During a puzzle the world is still there, but quieter.
     const kq = k * (s.focus ? 0.55 : 1);
@@ -239,10 +234,11 @@ export class Atmosphere {
       this.sway.y += (this.sway.ty - this.sway.y) * Math.min(1, dt * 0.4);
     }
     // Far back: loud colour, then fog over it, then drifting emission gas.
-    this.drawPsyche(W, H, t, kq, s.stage, s.severity);
+    const far = kq * (1 - this.cover * 0.55);
+    this.drawPsyche(W, H, t, far, s.stage, s.severity);
     this.drawFog(W, H, t, k);
-    this.drawNebula(W, H, t, kq, s.severity, s.stage);
-    this.drawSolarSystem(W, H, t, kq);
+    this.drawNebula(W, H, t, far, s.severity, s.stage);
+    this.drawSolarSystem(W, H, t, kq * (1 - this.cover * 0.75));
 
     // Attention events: the rings align and something looks out.
     if (!s.reducedMotion && dt) {
@@ -395,6 +391,31 @@ export class Atmosphere {
     }
   }
 
+  /** Cross-fade to a painted scene from the asset manifest (or none). */
+  setScene(id: string | null, opacity = 0.7) {
+    this.scene.style.setProperty('--scene-opacity', String(opacity));
+    this.cover = id ? opacity : 0;
+    if ((id ?? '') === this.sceneId) return;
+    this.sceneId = id ?? '';
+    const old = [...this.scene.children] as HTMLElement[];
+    for (const o of old) {
+      o.classList.remove('scene__img--on');
+      setTimeout(() => o.remove(), 2000);
+    }
+    if (!id) return;
+    const img = artImage(id, 'scene__img', '100vw');
+    if (!img) {
+      this.cover = 0;
+      return;
+    }
+    img.loading = 'eager';
+    img.alt = '';
+    const show = () => requestAnimationFrame(() => img.classList.add('scene__img--on'));
+    img.addEventListener('load', show, { once: true });
+    this.scene.append(img);
+    if (img.complete) show();
+  }
+
   private paintSky(host: HTMLElement) {
     const side = Math.hypot(window.innerWidth, window.innerHeight) * 1.04;
     const ratio = Math.min(2, Math.max(1, window.devicePixelRatio || 1) * 0.75);
@@ -444,7 +465,7 @@ export class Atmosphere {
         const w2 = Math.sin(r * 6.5 - t * 0.45 + w1 * 1.1);
         const hue = (w1 * 0.09 + r * 0.4 + t * 0.018) % 1;
         const light = (0.5 + 0.5 * w2) ** 1.8 * Math.max(0, 1 - r * 0.9) ** 1.1;
-        const [R, G, B] = hsv(hue < 0 ? hue + 1 : hue, 1, light);
+        const [R, G, B] = hsv(hue < 0 ? hue + 1 : hue, 0.45, light);
         const i = (y * PSY + x) * 4;
         d[i] = R;
         d[i + 1] = G;
@@ -469,7 +490,7 @@ export class Atmosphere {
     const D = Math.max(W, H) * 1.55;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = Math.min(0.46, k * (0.24 + stage * 0.04 + severity * 0.08));
+    ctx.globalAlpha = Math.min(0.3, k * (0.05 + stage * 0.035 + severity * 0.08));
     ctx.translate(W * 0.5 + this.sway.x * W * 0.02, H * 0.3 + this.sway.y * H * 0.02);
     ctx.rotate(t * 0.006);
     ctx.drawImage(this.psyMid, -D / 2, -D / 2, D, D);
@@ -515,7 +536,7 @@ export class Atmosphere {
     ctx.lineWidth = Math.max(0.6, this.scale);
     for (const p of PLANETS) {
       const rr = p.r * Rm;
-      ctx.strokeStyle = `rgba(190, 190, 255, ${0.13 * k})`;
+      ctx.strokeStyle = `rgba(220, 200, 170, ${0.1 * k})`;
       ctx.beginPath();
       ctx.ellipse(0, 0, rr, rr * tilt, 0, 0, Math.PI * 2);
       ctx.stroke();
@@ -559,7 +580,7 @@ export class Atmosphere {
         const oy = Math.sin(a * 0.8) * H * 0.09 + this.sway.y * H * 0.025 * (i + 1);
         const pulse = 0.7 + 0.3 * Math.sin(t * 0.12 + i * 2 + j * 3);
         const boost = i === 0 ? severity * 0.22 : i === 1 ? stage * 0.03 : 0;
-        ctx.globalAlpha = Math.min(1, k * (0.26 + boost) * pulse);
+        ctx.globalAlpha = Math.min(1, k * (i === 0 ? 0.06 + boost * 2 : 0.16 + boost) * pulse);
         ctx.setTransform(1, 0, 0, 1, W / 2 + ox, H * 0.38 + oy);
         ctx.rotate(t * 0.005 * dir * (i + 1) + i * 1.9 + j * 2.4);
         ctx.drawImage(c, -D / 2, -D / 2, D, D);

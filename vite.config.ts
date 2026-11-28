@@ -38,7 +38,9 @@ function serviceWorker(): Plugin {
       const built = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
       const pub = walk('public')
         .map((p) => relative('public', p).split('\\').join('/'))
-        .filter((p) => !p.endsWith('.md') && !p.startsWith('.'));
+        .filter((p) => !p.endsWith('.md') && !p.startsWith('.'))
+        // Large art sizes are cached the first time a screen asks for them, not up front.
+        .filter((p) => !/-1024\.webp$/.test(p));
       const files = ['./', ...[...built, ...pub].map((f) => `./${f}`)];
       const version = fnv(files.join('|'));
       const source = `// Generated at build time. Network first for the page, cache first for hashed files.
@@ -65,7 +67,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(caches.match(req, MATCH).then((hit) => hit || fetch(req).then((res) => {
-    if (res.ok && url.pathname.includes('/assets/')) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+    if (res.ok && (url.pathname.includes('/assets/') || url.pathname.includes('/art/'))) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
     return res;
   })));
 });

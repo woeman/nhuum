@@ -1,6 +1,7 @@
 // Choosing, changing and pausing the Tribute Covenant, plus first-run setup
 // (callsign, numeral mode, covenant). Every step can be skipped.
 
+import { artImage } from '../assets/manifest.ts';
 import type { App } from '../app.ts';
 import { describePlan, effectiveTime, type Plan } from '../core/covenant.ts';
 import type { NumeralMode } from '../core/storage.ts';
@@ -212,7 +213,10 @@ export function setupSheet(app: App, onDone: () => void) {
         app.save.profile.callsign = input.value.slice(0, 24);
         app.persist();
       });
+      const hero = artImage('exterior-bg', 'setup__hero', 'min(100vw, 560px)');
+      if (hero) hero.loading = 'eager';
       panel.append(
+        hero ?? '',
         h('p', { class: 'lede' }, 'You are the communications and cryptography officer of the Unmeasured. Since the Severance, something has been sending numbers. Solving them quiets the hull.'),
         h('label', { class: 'field' }, h('span', {}, 'Sign the terminal log (optional)'), input),
         h('p', { class: 'small' }, 'Your callsign stays on this device. The archive may use it.'),

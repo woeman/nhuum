@@ -358,7 +358,7 @@
       "from": "Archivist Femi Oyelaran",
       "chrono": 6,
       "unlock": { "type": "ritual", "ritual": "order", "n": 1 },
-      "asset": "ritual-order",
+      "asset": "ritual-bg",
       "body": [
         "Nine signs in nine rows, nine columns, nine chambers. The Order is the Constant's oldest shape. We have found it carved under floor plates on every deck.",
         "When the Order is complete the lights on Deck Nine burn steadier for exactly as long as it took to solve."

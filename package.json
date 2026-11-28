@@ -13,7 +13,7 @@
     "banks": "node --experimental-strip-types scripts/generate-banks.ts",
     "e2e": "node scripts/e2e.cjs",
     "shots": "node scripts/shots.cjs",
-    "icons": "node scripts/make-icons.cjs"
+    "art": "python3 scripts/make-art.py"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

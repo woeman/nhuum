@@ -263,5 +263,16 @@ export function renderSky(side: number, seed = 9): HTMLCanvasElement {
     ctx.restore();
   }
   ctx.globalCompositeOperation = 'source-over';
+  // Drain most of the colour: the sky reads as a dim, mostly grey photograph
+  // with only a trace of warmth left in it.
+  const all = ctx.getImageData(0, 0, N, N);
+  const d = all.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const l = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+    d[i] = l + (d[i] - l) * 0.28 + l * 0.04;
+    d[i + 1] = l + (d[i + 1] - l) * 0.28;
+    d[i + 2] = l + (d[i + 2] - l) * 0.28 - l * 0.04;
+  }
+  ctx.putImageData(all, 0, 0);
   return sky;
 }

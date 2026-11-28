@@ -10,6 +10,7 @@ import { madText } from '../fx/mad.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 import { puzzleKey, puzzleLabel } from '../puzzles/types.ts';
 import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
+import { artImage } from '../assets/manifest.ts';
 import { covenantSheet, setupSheet } from '../ui/covenant-sheet.ts';
 import { h } from '../ui/dom.ts';
 import { recordSheet } from './archive.ts';
@@ -52,11 +53,11 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const head = h(
     'header',
     { class: 'topbar' },
-    h('div', { class: 'topbar__brand' }, h('span', { class: 'topbar__sigil', html: SIGIL }), title),
+    h('div', { class: 'topbar__brand' }, emblem(), title),
     h('div', { class: 'topbar__crew', 'aria-label': 'Crew aboard' }, h('span', { class: 'k' }, 'Crew aboard'), h('span', { class: 'v' }, crewCount(app))),
     h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
   );
-  screen.append(head);
+  screen.append(head, h('div', { class: 'terminal__window', 'aria-hidden': 'true' }));
 
   // Containment.
   const st = STATUS[cov.condition];
@@ -166,13 +167,18 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       h(
         'button',
         { class: `panel transmission ${unread ? 'transmission--new' : ''}`, type: 'button', onclick: () => recordSheet(app, latest.id, () => app.render()) },
-        h('span', { class: 'eyebrow' }, unread ? 'New record' : 'Latest record'),
-        h('span', { class: 'transmission__title' }, latest.title),
-        h('span', { class: 'transmission__body' }, personalise(latest.body[0], app.callsign)),
+        commsArt(),
+        h(
+          'span',
+          { class: 'transmission__text' },
+          h('span', { class: 'eyebrow' }, unread ? 'New record' : 'Latest record'),
+          h('span', { class: 'transmission__title' }, latest.title),
+          h('span', { class: 'transmission__body' }, personalise(latest.body[0], app.callsign)),
+        ),
       ),
     );
   } else {
-    screen.append(h('section', { class: 'panel transmission transmission--empty' }, h('span', { class: 'eyebrow' }, 'Incoming'), h('span', { class: 'transmission__body' }, 'A signal is waiting. Pay your first tribute to decode it.')));
+    screen.append(h('section', { class: 'panel transmission transmission--empty' }, commsArt(), h('span', { class: 'transmission__text' }, h('span', { class: 'eyebrow' }, 'Incoming'), h('span', { class: 'transmission__body' }, 'A signal is waiting. Pay your first tribute to decode it.'))));
   }
 
   // Clearance and contact.
@@ -192,6 +198,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     const welcome = h(
       'section',
       { class: 'panel welcome' },
+      artImage('exterior-bg', 'welcome__art', 'min(100vw, 640px)') ?? '',
       h('p', { class: 'eyebrow' }, 'Terminal online'),
       h('p', {}, 'Since the Severance, something has been sending numbers. Each correct answer quiets the hull. Begin with today\'s tribute, or set up the terminal first.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => setupSheet(app, () => app.render()) }, 'Set up terminal')),
@@ -242,4 +249,23 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     window.removeEventListener('pointerdown', bump);
     window.removeEventListener('keydown', bump);
   };
+}
+
+/** The Constant's sigil from the artwork, or the drawn one if the art is missing. */
+function emblem(): HTMLElement {
+  const img = artImage('constant-sigil', 'topbar__emblem', '40px');
+  if (img) {
+    img.alt = '';
+    img.loading = 'eager';
+    return h('span', { class: 'topbar__sigil topbar__sigil--art', 'aria-hidden': 'true' }, img);
+  }
+  return h('span', { class: 'topbar__sigil', html: SIGIL });
+}
+
+/** The communications officer at the signal wall: the face of every incoming record. */
+function commsArt(): HTMLElement | string {
+  const img = artImage('archive-transmission', 'transmission__art', '96px');
+  if (!img) return '';
+  img.alt = '';
+  return h('span', { class: 'transmission__thumb', 'aria-hidden': 'true' }, img);
 }

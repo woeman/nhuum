@@ -1,6 +1,7 @@
 // A puzzle session: header, board, autosave, timer, hints, help, legend and the
 // completion sheet. The board itself belongs to the ritual module.
 
+import { artImage } from '../assets/manifest.ts';
 import type { App, CompletionResult, Route } from '../app.ts';
 import { LORE, personalise } from '../core/progression.ts';
 import { dateKey } from '../core/time.ts';
@@ -207,7 +208,13 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }) {
   const r = res.record;
   const body = h('div', { class: 'complete' });
+  const banner = artImage('ritual-bg', 'complete__art', 'min(100vw, 560px)');
+  if (banner) {
+    banner.loading = 'eager';
+    banner.alt = '';
+  }
   body.append(
+    banner ?? '',
     h('p', { class: 'complete__head' }, res.allocation === 'practice' ? 'Sequence verified.' : 'Transmission accepted.'),
     h('p', { class: 'complete__sub' }, res.allocation === 'practice' ? 'The Constant has seen this one before.' : 'Containment has been provisionally restored.'),
   );
