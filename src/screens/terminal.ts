@@ -3,7 +3,7 @@
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { LORE, STAGES, personalise } from '../core/progression.ts';
+import { LORE, personalise } from '../core/progression.ts';
 import { formatDateTime, zoned } from '../core/time.ts';
 import { intercomPool } from '../content/intercom.ts';
 import { madText } from '../fx/mad.ts';
@@ -16,12 +16,12 @@ import { h } from '../ui/dom.ts';
 import { recordSheet } from './archive.ts';
 
 const STATUS: Record<string, { word: string; line: string }> = {
-  none: { word: 'Unbound', line: 'No covenant has been made. Tributes still count.' },
+  none: { word: 'Unbound', line: 'No rhythm chosen. Every puzzle still counts.' },
   dormant: { word: 'Unbound', line: 'Casual play. Every first solve still counts toward clearance.' },
   paused: { word: 'Held', line: 'Covenant paused. Nothing is owed.' },
-  stable: { word: 'Contained', line: 'Containment holding.' },
-  unstable: { word: 'Unstable', line: 'Containment failing. Tribute outstanding.' },
-  lapsed: { word: 'Breached', line: 'The covenant lapsed. Your records are safe.' },
+  stable: { word: 'Contained', line: 'Containment holding. You are keeping your rhythm.' },
+  unstable: { word: 'Unstable', line: 'Containment failing. A puzzle is overdue.' },
+  lapsed: { word: 'Breached', line: 'Your rhythm lapsed. Your records are safe; your next puzzle starts a new streak.' },
 };
 
 function crewCount(app: App): string {
@@ -54,7 +54,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     'header',
     { class: 'topbar' },
     h('div', { class: 'topbar__brand' }, emblem(), title),
-    h('div', { class: 'topbar__crew', 'aria-label': 'Crew aboard' }, h('span', { class: 'k' }, 'Crew aboard'), h('span', { class: 'v' }, crewCount(app))),
+    h('div', { class: 'topbar__crew', 'aria-label': 'Crew aboard' }, h('span', { class: 'k' }, 'Crew'), h('span', { class: 'v' }, crewCount(app))),
+    soundToggle(app),
     h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
   );
   screen.append(head, h('div', { class: 'terminal__window', 'aria-hidden': 'true' }));
@@ -72,85 +73,56 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   };
   read();
   const readTimer = window.setInterval(read, 2000);
-  screen.append(readout);
 
-  // Containment.
-  const st = STATUS[cov.condition];
-  const panel = h('section', { class: `panel containment containment--${cov.condition}`, 'aria-labelledby': 'cont-h' });
-  const word = h('div', { class: 'containment__word', id: 'cont-h' });
-  madText(word, st.word.toUpperCase());
-  panel.append(h('div', { class: 'containment__label' }, 'Containment'), word);
-  const lines = h('div', { class: 'containment__lines' });
-  const now = app.now;
-  if (cov.condition === 'unstable' && (cov.deadline || cov.graceStart)) {
-    const deadline = cov.deadline;
-    lines.append(
-      h('p', { class: 'strong' }, `${cov.arrears} tribute${cov.arrears === 1 ? '' : 's'} outstanding.`),
-      deadline ? h('p', {}, `Grace period: ${untilText(deadline - now)} left. Deadline ${formatDateTime(deadline, tz)} (${tz.replace(/_/g, ' ')}).`) : h('p', {}, 'Grace clock paused.'),
-      h('p', { class: 'small' }, 'Paying the outstanding tributes in time restores containment and keeps your streak. Puzzles, records and progress are never taken away.'),
-    );
-    const meter = h('div', { class: 'meter meter--grace', role: 'meter', 'aria-label': 'Grace period used', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(cov.severity * 100) });
-    meter.append(h('span', { style: `width:${Math.round(cov.severity * 100)}%` }));
-    lines.append(meter);
-  } else lines.append(h('p', {}, st.line));
-  if (cov.current && cov.current.need > 0) {
-    const c = cov.current;
-    const label = c.kind === 'daily' ? 'Today' : 'This week';
-    const done = c.credited >= c.need;
-    lines.append(
-      h(
-        'p',
-        { class: done ? 'ok' : '' },
-        `${label}: ${Math.min(c.credited, c.need)} of ${c.need} tribute${c.need === 1 ? '' : 's'}${done ? ' paid.' : `. Closes in ${untilText(c.end - now)}.`}`,
-      ),
-    );
-    const pips = h('div', { class: 'pips', 'aria-hidden': 'true' });
-    for (let k = 0; k < c.need; k++) pips.append(h('span', { class: k < c.credited ? 'on' : '' }));
-    lines.append(pips);
-  } else if (cov.pending) {
-    lines.append(h('p', {}, `${describePlan(cov.pending.plan)} begins ${formatDateTime(cov.pending.at, cov.pending.tz)}.`));
-  }
-  const covRow = h(
-    'div',
-    { class: 'containment__foot' },
-    h('span', {}, cov.plan ? describePlan(cov.plan) : 'No covenant'),
-    cov.streak || cov.best ? h('span', {}, `Streak ${cov.streak} · best ${cov.best}`) : '',
-    h('button', { class: 'link', type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, cov.plan || cov.pending ? 'Change' : 'Make a covenant'),
-  );
-  panel.append(lines, covRow);
-  screen.append(panel);
+  // The tagline, set into the bottom of the window.
+  screen.append(h('div', { class: 'tagline' }, 'The debt must be paid in numbers.'));
 
-  // Featured tribute.
+  // 1. Today's puzzle: the one thing to do.
   const daily = app.daily();
   const key = puzzleKey(daily.ritual.id, daily.puzzle);
   const inProgress = app.save.sessions[key];
-  const feat = h('section', { class: 'panel featured', 'aria-labelledby': 'feat-h' });
-  feat.append(
-    h('div', { class: 'featured__art', html: RITUAL_ART[daily.ritual.id] ?? '' }),
+  const diff = daily.puzzle.difficulty[0].toUpperCase() + daily.puzzle.difficulty.slice(1);
+  const hero = h('section', { class: 'panel hero', 'aria-labelledby': 'hero-h' });
+  hero.append(
     h(
       'div',
-      { class: 'featured__text' },
-      h('p', { class: 'eyebrow', id: 'feat-h' }, daily.solved ? "Today's tribute · paid" : "Today's tribute"),
-      h('h2', {}, `${daily.ritual.name}`),
-      h('p', { class: 'sub' }, `${daily.ritual.standard} · ${puzzleLabel(daily.puzzle)}`),
+      { class: 'hero__head' },
+      h('div', { class: 'hero__art', html: RITUAL_ART[daily.ritual.id] ?? '' }),
+      h(
+        'div',
+        { class: 'hero__text' },
+        h('p', { class: 'eyebrow' }, daily.solved ? "Today's puzzle · solved" : "Today's puzzle"),
+        h('h2', { id: 'hero-h' }, daily.ritual.name),
+        h('p', { class: 'hero__kind' }, `${daily.ritual.standard} · ${diff}`),
+      ),
     ),
   );
   if (!daily.solved) {
-    feat.append(
+    hero.append(
       h(
         'button',
-        { class: 'btn btn--primary btn--wide', type: 'button', onclick: () => app.go({ name: 'play', ritual: daily.ritual.id, puzzle: daily.puzzle.id, daily: true }) },
-        inProgress ? 'Continue tribute' : 'Begin tribute',
+        { class: 'btn btn--primary btn--hero', type: 'button', onclick: () => app.go({ name: 'play', ritual: daily.ritual.id, puzzle: daily.puzzle.id, daily: true }) },
+        h('span', { class: 'btn__icon', html: ICONS.play }),
+        inProgress ? "Continue today's puzzle" : "Play today's puzzle",
       ),
     );
   } else {
     const next = app.nextPuzzle(daily.ritual.id, daily.puzzle) ?? app.nextPuzzle(RITUALS[0].id);
-    feat.append(h('p', { class: 'small' }, 'The Constant is satisfied for now. More tributes are always accepted.'));
-    if (next) feat.append(h('button', { class: 'btn btn--wide', type: 'button', onclick: () => app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id }) }, `Another: ${next.ritual.name} · ${puzzleLabel(next.puzzle)}`));
+    hero.append(h('p', { class: 'hero__note' }, 'Solved. The signal is quiet for now; a new puzzle arrives tomorrow.'));
+    if (next)
+      hero.append(
+        h(
+          'button',
+          { class: 'btn btn--primary btn--hero', type: 'button', onclick: () => app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id }) },
+          h('span', { class: 'btn__icon', html: ICONS.play }),
+          'Play another puzzle',
+        ),
+        h('p', { class: 'hero__sub' }, `${next.ritual.name} · ${next.ritual.standard} · ${puzzleLabel(next.puzzle)}`),
+      );
   }
-  screen.append(feat);
+  screen.append(hero);
 
-  // Continue any other unfinished session.
+  // An unfinished puzzle from before.
   const others = Object.values(app.save.sessions)
     .filter((s) => s.key !== key)
     .sort((a, b) => b.updatedAt - a.updatedAt);
@@ -166,62 +138,146 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           'button',
           { class: 'panel resume', type: 'button', onclick: () => app.go({ name: 'play', ritual: rid, puzzle: pid }) },
           h('span', { class: 'eyebrow' }, 'Unfinished'),
-          h('span', { class: 'resume__name' }, `${ritual.name} · ${puzzleLabel(puzzle)}`),
+          h('span', { class: 'resume__name' }, `${ritual.name} · ${ritual.standard} · ${puzzleLabel(puzzle)}`),
           h('span', { class: 'resume__go', html: ICONS.play }),
         ),
       );
     }
   }
 
-  // Latest transmission.
+  // 2. The premise, in two plain sentences, for anyone new.
+  const fresh = app.save.completions.length < 3;
+  if (fresh) {
+    const intro = h('section', { class: 'panel premise', 'aria-label': 'About Nhuum' });
+    const art = artImage('exterior-bg', 'premise__art', 'min(100vw, 640px)');
+    if (art) art.alt = 'The Unmeasured, seen from outside.';
+    intro.append(
+      art ?? '',
+      h(
+        'div',
+        { class: 'premise__text' },
+        h('p', {}, 'You keep the radio on The Unmeasured, a vast station that may be a ship, a city, or something else entirely.'),
+        h('p', {}, 'Since the Severance, a signal has been sending numbers. Every puzzle you solve answers it, and recovers a little more of what happened here.'),
+        !app.save.profile.onboarded ? h('button', { class: 'link', type: 'button', onclick: () => setupSheet(app, () => app.render()) }, 'Choose your callsign (optional)') : '',
+      ),
+    );
+    screen.append(intro);
+  }
+
+  // 3. Everything else, one tap away.
+  const unread = Object.keys(app.save.unlocked).filter((id) => !app.save.read[id]).length;
+  const nextRecord = LORE.filter((r) => r.unlock.type === 'clearance' && (r.unlock.n ?? 0) > prog.clearance).sort((a, b) => (a.unlock.n ?? 0) - (b.unlock.n ?? 0))[0];
+  const toNext = nextRecord ? (nextRecord.unlock.n ?? 0) - prog.clearance : 0;
+  const tile = (route: 'rituals' | 'log' | 'archive', icon: string, label: string, sub: string, badge = '') =>
+    h(
+      'a',
+      {
+        class: 'tile',
+        href: `#/${route}`,
+        onclick: (e: Event) => {
+          e.preventDefault();
+          app.sound.play('click');
+          app.go({ name: route } as never);
+        },
+      },
+      h('span', { class: 'tile__icon', html: icon }),
+      h('span', { class: 'tile__label' }, label),
+      h('span', { class: 'tile__sub' }, sub),
+      badge ? h('span', { class: 'tile__badge' }, badge) : '',
+    );
+  screen.append(
+    h(
+      'nav',
+      { class: 'tiles', 'aria-label': 'More' },
+      tile('rituals', ICONS.rituals, 'All puzzles', 'Kakuro, Sudoku, Conduit'),
+      tile('archive', ICONS.archive, 'Story records', unread ? `${unread} new` : nextRecord ? `Next in ${toNext} ${toNext === 1 ? 'solve' : 'solves'}` : 'All recovered', unread ? String(unread) : ''),
+      tile('log', ICONS.log, 'Your progress', prog.clearance ? `${prog.clearance} solved` : 'Streaks and times'),
+    ),
+  );
+
+  // The latest record, for anyone who has started.
   const unlocked = LORE.filter((r) => app.save.unlocked[r.id]).sort((a, b) => app.save.unlocked[b.id] - app.save.unlocked[a.id] || b.chrono - a.chrono);
   const latest = unlocked[0];
-  if (latest) {
-    const unread = !app.save.read[latest.id];
+  if (latest && !fresh) {
+    const isNew = !app.save.read[latest.id];
     screen.append(
       h(
         'button',
-        { class: `panel transmission ${unread ? 'transmission--new' : ''}`, type: 'button', onclick: () => recordSheet(app, latest.id, () => app.render()) },
+        { class: `panel transmission ${isNew ? 'transmission--new' : ''}`, type: 'button', onclick: () => recordSheet(app, latest.id, () => app.render()) },
         commsArt(),
         h(
           'span',
           { class: 'transmission__text' },
-          h('span', { class: 'eyebrow' }, unread ? 'New record' : 'Latest record'),
+          h('span', { class: 'eyebrow' }, isNew ? 'New record' : 'Latest record'),
           h('span', { class: 'transmission__title' }, latest.title),
           h('span', { class: 'transmission__body' }, personalise(latest.body[0], app.callsign)),
         ),
       ),
     );
-  } else {
-    screen.append(h('section', { class: 'panel transmission transmission--empty' }, commsArt(), h('span', { class: 'transmission__text' }, h('span', { class: 'eyebrow' }, 'Incoming'), h('span', { class: 'transmission__body' }, 'A signal is waiting. Pay your first tribute to decode it.'))));
   }
 
-  // Clearance and contact.
-  const nextRecord = LORE.filter((r) => r.unlock.type === 'clearance' && (r.unlock.n ?? 0) > prog.clearance).sort((a, b) => (a.unlock.n ?? 0) - (b.unlock.n ?? 0))[0];
-  const clr = h('section', { class: 'panel clearance', 'aria-label': 'Clearance' });
-  const pct = nextRecord ? Math.round((prog.clearance / (nextRecord.unlock.n ?? 1)) * 100) : 100;
-  clr.append(
-    h('div', { class: 'clearance__row' }, h('span', { class: 'k' }, 'Clearance'), h('span', { class: 'v' }, String(prog.clearance))),
-    h('div', { class: 'meter', role: 'meter', 'aria-label': 'Progress to next record', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': pct }, h('span', { style: `width:${pct}%` })),
-    h('p', { class: 'small' }, nextRecord ? `Next sealed record at ${nextRecord.unlock.n} tributes.` : 'Every clearance record recovered. More are being written.'),
-    h('div', { class: 'clearance__row' }, h('span', { class: 'k' }, 'Contact'), h('span', { class: 'v' }, STAGES[prog.stage].name)),
-  );
-  screen.append(clr);
-
-  // First visit: a gentle welcome, never a wall.
-  if (!app.save.profile.onboarded) {
-    const welcome = h(
-      'section',
-      { class: 'panel welcome' },
-      artImage('exterior-bg', 'welcome__art', 'min(100vw, 640px)') ?? '',
-      h('p', { class: 'eyebrow' }, 'Terminal online'),
-      h('p', {}, 'Since the Severance, something has been sending numbers. Each correct answer quiets the hull. Begin with today\'s tribute, or set up the terminal first.'),
-      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => setupSheet(app, () => app.render()) }, 'Set up terminal')),
+  // 4. The daily rhythm (the covenant): clearly optional, never a warning when absent.
+  const st = STATUS[cov.condition];
+  const now = app.now;
+  const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed';
+  const panel = h('section', { class: `panel containment containment--${cov.condition}`, 'aria-labelledby': 'cont-h' });
+  if (urgent) {
+    const bg = artImage('terminal-bg-alt', 'containment__bg', 'min(100vw, 640px)');
+    if (bg) {
+      bg.alt = '';
+      panel.append(bg);
+    }
+  }
+  const hasPlan = !!(cov.plan || cov.pending) && cov.condition !== 'dormant';
+  const word = h('div', { class: 'containment__word', id: 'cont-h' });
+  madText(word, st.word.toUpperCase());
+  panel.append(h('div', { class: 'containment__label' }, hasPlan ? 'Daily rhythm · containment' : 'Daily rhythm · optional'));
+  const lines = h('div', { class: 'containment__lines' });
+  if (!hasPlan) {
+    lines.append(
+      h('p', { class: 'containment__title' }, 'Play at your own pace'),
+      h('p', {}, 'If you like a habit, choose how often you want to play and the station keeps your streak. Skip it and every puzzle still counts.'),
     );
-    panel.after(welcome);
+  } else {
+    panel.append(word);
+    if (cov.condition === 'unstable' && (cov.deadline || cov.graceStart)) {
+      const deadline = cov.deadline;
+      lines.append(
+        h('p', { class: 'strong' }, `${cov.arrears} puzzle${cov.arrears === 1 ? '' : 's'} behind your rhythm.`),
+        deadline ? h('p', {}, `Catch up within ${untilText(deadline - now)} to keep your streak (by ${formatDateTime(deadline, tz)}).`) : h('p', {}, 'Grace clock paused.'),
+        h('p', { class: 'small' }, 'Nothing is ever taken away: puzzles, records and progress stay yours.'),
+      );
+      const meter = h('div', { class: 'meter meter--grace', role: 'meter', 'aria-label': 'Grace period used', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(cov.severity * 100) });
+      meter.append(h('span', { style: `width:${Math.round(cov.severity * 100)}%` }));
+      lines.append(meter);
+    } else lines.append(h('p', {}, st.line));
+    if (cov.current && cov.current.need > 0) {
+      const c = cov.current;
+      const label = c.kind === 'daily' ? 'Today' : 'This week';
+      const done = c.credited >= c.need;
+      lines.append(h('p', { class: done ? 'ok' : '' }, `${label}: ${Math.min(c.credited, c.need)} of ${c.need} puzzle${c.need === 1 ? '' : 's'}${done ? ' done.' : `. Closes in ${untilText(c.end - now)}.`}`));
+      const pips = h('div', { class: 'pips', 'aria-hidden': 'true' });
+      for (let k = 0; k < c.need; k++) pips.append(h('span', { class: k < c.credited ? 'on' : '' }));
+      lines.append(pips);
+    } else if (cov.pending) {
+      lines.append(h('p', {}, `${describePlan(cov.pending.plan)} begins ${formatDateTime(cov.pending.at, cov.pending.tz)}.`));
+    }
   }
+  panel.append(
+    lines,
+    h(
+      'div',
+      { class: 'containment__foot' },
+      h('span', {}, hasPlan && cov.plan ? describePlan(cov.plan) : ''),
+      cov.streak || cov.best ? h('span', {}, `Streak ${cov.streak} · best ${cov.best}`) : '',
+      h('button', { class: hasPlan ? 'link' : 'btn btn--quiet', type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, hasPlan ? 'Change' : 'Choose a rhythm'),
+    ),
+  );
+  if (urgent) hero.after(panel);
+  else screen.append(panel);
 
-  // Intercom.
+  // The quiet strip at the bottom: instruments and intercom.
+  screen.append(readout);
   const intercom = h('div', { class: 'intercom', role: 'status', 'aria-live': 'off' }, h('span', { class: 'intercom__tag' }, 'Intercom'));
   const line = h('span', { class: 'intercom__line' });
   intercom.append(line);
@@ -265,6 +321,23 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     window.removeEventListener('pointerdown', bump);
     window.removeEventListener('keydown', bump);
   };
+}
+
+/** Sound on or off, right on the first screen (it starts off; browsers need a tap first). */
+function soundToggle(app: App): HTMLElement {
+  const b = h('button', { class: 'icon-btn sound-toggle', type: 'button' });
+  const draw = () => {
+    const on = app.settings.sound.enabled;
+    b.innerHTML = on ? ICONS.sound : ICONS.muted;
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+  };
+  b.addEventListener('click', () => {
+    app.updateSettings({ sound: { ...app.settings.sound, enabled: !app.settings.sound.enabled } });
+    draw();
+  });
+  draw();
+  return b;
 }
 
 /** The Constant's sigil from the artwork, or the drawn one if the art is missing. */

@@ -24,6 +24,19 @@ for src, name in SCENES.items():
         h = round(im.height * w / im.width)
         im.resize((w, h), Image.LANCZOS).save(f'public/art/{name}-{w}.webp', quality=80, method=6)
 
+# Batch 01 (1980s): portraits at 640 and full width, landscape at 960 and full width.
+BATCH = {
+    'batch-01/01_terminal_containment_alt': ('containment-alt', (640, 941)),
+    'batch-01/02_corridor_figure': ('corridor-figure', (640, 941)),
+    'batch-01/03_captain_portrait': ('captain', (640, 1024)),
+    'batch-01/04_unmeasured_exterior': ('exterior', (960, 1672)),
+}
+for src, (name, widths) in BATCH.items():
+    im = Image.open(f'{SRC}/{src}.png').convert('RGB')
+    for w in widths:
+        h = round(im.height * w / im.width)
+        im.resize((w, h), Image.LANCZOS).save(f'public/art/{name}-{w}.webp', quality=84, method=6)
+
 icon = Image.open(f'{SRC}/02_app_icon.png').convert('RGB')
 for size, name in [(192, 'icon-192.png'), (512, 'icon-512.png'), (180, 'apple-touch-icon.png'), (32, 'favicon-32.png'), (64, 'favicon-64.png')]:
     icon.resize((size, size), Image.LANCZOS).save(f'public/icons/{name}', optimize=True)

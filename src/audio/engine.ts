@@ -23,6 +23,7 @@ export class Sound {
   private buses!: { ambience: GainNode; music: GainNode; sfx: GainNode };
   private layers = new Map<string, { gain: GainNode; stop: () => void }>();
   private containment: { gain: GainNode; stop: () => void } | null = null;
+  private score: { gain: GainNode; stop: () => void } | null = null;
   private files = new Map<string, HTMLAudioElement>();
   private scene: Scene = 'silent';
   private severity = 0;
@@ -133,6 +134,7 @@ export class Sound {
     for (const [id, el] of this.files) if (id !== want && el.loop) el.pause();
     if (want && !this.layers.has(want) && !this.files.has(want)) this.startTrack(want);
     else if (want && this.files.has(want)) this.files.get(want)!.play().catch(() => {});
+    this.updateScore();
     this.updateContainment();
   }
 
@@ -338,6 +340,167 @@ export class Sound {
         nodes.push(this.lfo(0.02, 300, lp.frequency));
       },
       0.45,
+    );
+  }
+
+  /**
+   * The score: one long piece under every screen, quieter during puzzles. Until
+   * Will's Suno track arrives at the 'score' slot it is synthesised here: a slow
+   * 1980s film-score pad heard from a long way off, through worn tape.
+   */
+  private updateScore() {
+    if (!this.ctx) return;
+    const level = { terminal: 1, archive: 0.8, ritual: 0.42, silent: 0 }[this.scene];
+    const id = 'score';
+    const url = assetUrl(audioById(id));
+    if (url) {
+      let el = this.files.get(id);
+      if (!el && level) {
+        el = new Audio(url);
+        el.loop = true;
+        this.files.set(id, el);
+      }
+      if (el) {
+        el.volume = this.fileVolume(id) * level;
+        if (level) el.play().catch(() => {});
+        else el.pause();
+      }
+      return;
+    }
+    if (!level) {
+      if (this.score) {
+        const sc = this.score;
+        sc.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 1.5);
+        setTimeout(() => sc.stop(), 7000);
+        this.score = null;
+      }
+      return;
+    }
+    if (!this.score) this.score = this.synthScore(this.buses.music);
+    this.score.gain.gain.setTargetAtTime(0.5 * level, this.ctx.currentTime, 2.5);
+  }
+
+  private synthScore(bus: GainNode) {
+    return this.layer(
+      bus,
+      (out, nodes, timers) => {
+        const c = this.ctx!;
+        // Distance: everything passes through a dark filter and a long, soft echo.
+        const far = c.createBiquadFilter();
+        far.type = 'lowpass';
+        far.frequency.value = 2200;
+        far.Q.value = 0.4;
+        far.connect(out);
+        const echo = c.createDelay(2);
+        echo.delayTime.value = 0.62;
+        const fb = c.createGain();
+        fb.gain.value = 0.5;
+        const echoTone = c.createBiquadFilter();
+        echoTone.type = 'lowpass';
+        echoTone.frequency.value = 1400;
+        echo.connect(echoTone).connect(fb).connect(echo);
+        echoTone.connect(far);
+        // Worn tape: a slow wow and a quick flutter bend every voice together.
+        const wow = c.createGain();
+        wow.gain.value = 1;
+        for (const [f, depth] of [[0.31, 7], [6.3, 2.2]] as const) {
+          const o = c.createOscillator();
+          o.frequency.value = f;
+          const g = c.createGain();
+          g.gain.value = depth;
+          o.connect(g).connect(wow);
+          o.start();
+          nodes.push(o);
+        }
+        // Hiss.
+        const white = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
+        const wd = white.getChannelData(0);
+        for (let i = 0; i < wd.length; i++) wd[i] = Math.random() * 2 - 1;
+        const hiss = c.createBufferSource();
+        hiss.buffer = white;
+        hiss.loop = true;
+        const hp = c.createBiquadFilter();
+        hp.type = 'bandpass';
+        hp.frequency.value = 5200;
+        hp.Q.value = 0.5;
+        const hg = c.createGain();
+        hg.gain.value = 0.012;
+        hiss.connect(hp).connect(hg).connect(out);
+        hiss.start();
+        nodes.push(hiss, this.lfo(0.05, 0.004, hg.gain));
+        // A low drone on D, never quite steady.
+        for (const [f, g] of [[36.7, 0.16], [73.4, 0.07], [73.9, 0.05]] as const) {
+          const o = c.createOscillator();
+          o.type = 'sine';
+          o.frequency.value = f;
+          wow.connect(o.detune);
+          const og = c.createGain();
+          og.gain.value = g;
+          o.connect(og).connect(far);
+          o.start();
+          nodes.push(o);
+        }
+        // Slow chords: each swells over seconds and fades into the next. D minor, never resolving.
+        const CHORDS = [
+          [146.8, 174.6, 220.0, 329.6],
+          [116.5, 174.6, 233.1, 293.7],
+          [130.8, 155.6, 196.0, 311.1],
+          [110.0, 164.8, 207.7, 277.2],
+        ];
+        let k = 0;
+        const chord = () => {
+          const t = c.currentTime;
+          const lp = c.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(380, t);
+          lp.frequency.linearRampToValueAtTime(900, t + 8);
+          lp.frequency.linearRampToValueAtTime(420, t + 20);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.05, t + 6);
+          g.gain.setValueAtTime(0.05, t + 12);
+          g.gain.linearRampToValueAtTime(0, t + 21);
+          lp.connect(g);
+          g.connect(far);
+          g.connect(echo);
+          for (const f of CHORDS[k % CHORDS.length]) {
+            for (const d of [-7, 6]) {
+              const o = c.createOscillator();
+              o.type = 'sawtooth';
+              o.frequency.value = f;
+              o.detune.value = d;
+              wow.connect(o.detune);
+              o.connect(lp);
+              o.start(t);
+              o.stop(t + 22);
+            }
+          }
+          k++;
+        };
+        chord();
+        timers.push(window.setInterval(chord, 14000));
+        // Far-off tones: a single high note now and then, mostly heard as its echo.
+        const NOTES = [587.3, 698.5, 880, 932.3, 1174.7, 1396.9];
+        const bell = () => {
+          if (Math.random() < 0.45) return;
+          const t = c.currentTime;
+          const o = c.createOscillator();
+          o.type = 'triangle';
+          o.frequency.value = NOTES[Math.floor(Math.random() * NOTES.length)];
+          wow.connect(o.detune);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.018, t + 0.4);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
+          o.connect(g);
+          g.connect(echo);
+          g.connect(far);
+          o.start(t);
+          o.stop(t + 5);
+        };
+        timers.push(window.setInterval(bell, 5200));
+      },
+      0,
     );
   }
 

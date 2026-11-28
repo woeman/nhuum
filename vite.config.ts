@@ -40,7 +40,7 @@ function serviceWorker(): Plugin {
         .map((p) => relative('public', p).split('\\').join('/'))
         .filter((p) => !p.endsWith('.md') && !p.startsWith('.'))
         // Large art sizes are cached the first time a screen asks for them, not up front.
-        .filter((p) => !/-1024\.webp$/.test(p));
+        .filter((p) => !/-(1024|941|1672|2048)\.webp$/.test(p));
       const files = ['./', ...[...built, ...pub].map((f) => `./${f}`)];
       const version = fnv(files.join('|'));
       const source = `// Generated at build time. Network first for the page, cache first for hashed files.

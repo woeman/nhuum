@@ -20,11 +20,11 @@ const shots = process.argv[3];
 
   // 1. First visit: the featured tribute is an easy Kakuro.
   await p.goto(base + '#/terminal');
-  await p.waitForSelector('.featured');
-  const feat = await p.textContent('.featured');
+  await p.waitForSelector('.hero');
+  const feat = await p.textContent('.hero');
   assert.match(feat, /The Tribute/i, 'first featured tribute should be Kakuro');
   assert.match(feat, /Easy/, 'first featured tribute should be easy');
-  await p.click('.featured .btn--primary');
+  await p.click('.hero .btn--primary');
   await p.waitForSelector('.board--kakuro');
   const hash = await p.evaluate(() => location.hash);
   const pid = hash.split('/')[3].split('?')[0];

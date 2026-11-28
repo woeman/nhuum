@@ -58,6 +58,19 @@ The six originals are kept untouched in `art/originals/` (in the repo, not deplo
 
 **How the art sets the interface.** Amber for everything you can press, crimson only for danger, cold cyan only for the puzzle cursor, phosphor green only for the radar. Since the window layer pack the painted backdrops are gone: the observation window is behind every screen, and these paintings appear as record plates and card images, graded as faded archive photographs.
 
+## Art batch 01, 1980s (2026-11-28): where each piece is used
+
+Originals are kept untouched in `art/originals/batch-01/` (with the batch README) and in the project files. `scripts/make-art.py` makes the web versions (WebP q84); the larger width is fetched only on big or dense screens and is not precached.
+
+| Original | Web files | Manifest id | Where it appears |
+|---|---|---|---|
+| `01_terminal_containment_alt.png`: a dim communications room, a window onto a bridge-city, dark in the middle | `containment-alt-640/941.webp` (42/83 KB) | `terminal-bg-alt` | Behind the daily-rhythm card on the Terminal when containment is unstable or lapsed (30% opacity, the text sits on the dark middle); the plates for the containment-failure and radar-closing records. |
+| `02_corridor_figure.png`: a lamp-lit corridor onto an impossible city, a figure at the far end | `corridor-figure-640/941.webp` (128/250 KB) | `corridor-bg-figure` | The plate for the Corridor C engineering report. |
+| `03_captain_portrait.png`: Captain Ansel Marrow at the bridge consoles | `captain-640/1024.webp` (50/116 KB) | `captain-portrait` | The plate on every record from the captain (announcements and the standing order on the shutters). |
+| `04_unmeasured_exterior.png`: the hull that becomes a city, over a cratered planet | `exterior-960/1672.webp` (80/229 KB) | `exterior-bg` | The first-visit premise card on the Terminal (cropped to the lit hull window and the city) and the hero of the callsign setup sheet. It replaces the old stone-city image in this slot; that painting stays on the cathedral and unplanned-district plates. |
+
+Slots still open for the next batch (they show a drawn plate or the window until art arrives): `corridor-bg`, `captain-portrait-late`, the five crew portraits, the archive plates for the residential district, inner ocean, crew photograph, biological archive and duplicate chamber, and the ritual icons. The music slots, including the new `score`, are synthesised until Suno tracks arrive.
+
 ## The observation window (layer pack, 2026-11-28)
 
 Will's layer pack is kept untouched in `art/originals/window/` (MASTER, SKY, PLANET, PLANET-DARK, CABIN, CABIN-LIT, RADAR, REFERENCE-SHEET). `scripts/make-window.py` (Pillow and numpy) cuts them into the web layers in `public/art/window/`, about 340 KB in all:

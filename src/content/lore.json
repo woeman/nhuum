@@ -45,7 +45,7 @@
         "type": "clearance",
         "n": 3
       },
-      "asset": "corridor-bg",
+      "asset": "corridor-bg-figure",
       "body": [
         "Corridor C measured 41.2 metres on Tuesday. I measured it again on Wednesday because Hart insisted. 44.0 metres.",
         "Same tape. Same corridor. Same two hatches at either end. I have checked the tape against the calibration bar. The tape is fine.",
@@ -527,7 +527,8 @@
         "A tribute was not paid when due. Containment is unstable. Hull noise has risen 9 decibels. Crew report hearing their names in the ventilation.",
         "This is recoverable. Paying the outstanding tribute before the deadline will restore containment in full.",
         "The puzzles have not changed. Nothing has been taken from you. The structure is simply listening more closely."
-      ]
+      ],
+      "asset": "terminal-bg-alt"
     },
     {
       "id": "cf-recovered",
@@ -751,7 +752,8 @@
       "body": [
         "CONTACT 041. CLOSING. CONTACT 041 HAS ALWAYS BEEN CLOSING.",
         "Cabin lighting switched to the night circuit to make the glass less reflective. The crew have asked for the day circuit back. They would rather see the reflection than the view."
-      ]
+      ],
+      "asset": "terminal-bg-alt"
     }
   ]
 }

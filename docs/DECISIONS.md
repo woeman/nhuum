@@ -35,6 +35,10 @@ There are four separate axes (`src/core/progression.ts`):
 
 All counters only rise, and unlocks are latched with a timestamp, so nothing is ever revoked. The milestone thresholds live in `lore.json`, not in the UI.
 
+## The first screen
+
+The Terminal is written for someone who has never heard of Nhuum. From top to bottom: the window, with the tagline "The debt must be paid in numbers." set into it; one card with today's puzzle ("The Tribute · Kakuro · Easy") and a single large amber button, "Play today's puzzle" (or Continue, or Play another once solved); for the first few visits, the exterior of The Unmeasured and two plain sentences of premise, with an optional link to choose a callsign; three tiles for all puzzles, story records (with what's new or how close the next one is) and progress; the latest record for returning players; then the daily rhythm (the covenant), labelled optional and explained in everyday words, with no warning tone when there is none. Containment only climbs above the tiles, with its red room behind it, when it actually needs attention. The crew count, instrument readout and intercom sit at the edges, quieter. A sound toggle is on the first screen, since sound starts off.
+
 ## Horror, kept off the board
 
 Will asked for it to be "as scary as possible". The rule I kept is that the dread lives around the puzzle, never on it:
@@ -54,6 +58,7 @@ Will asked for it to be "as scary as possible". The rule I kept is that the drea
 - Corrupted headings: letters briefly become glyphs or look-alikes. This applies only to headings, never puzzle content or long text, and the real text stays available to screen readers.
 - The intercom ticker and crew count drift with stage (38, then sometimes 39, then 4,859). If you are idle on the terminal, "Someone else is using this terminal." fades in with a whisper. The tab title becomes "∴ still counting" while you are away.
 - The archive: 46 original records with an original cast (Captain Ansel Marrow, Dr. Ilse Varga, Chief Engineer Bram Tolliver, Security Chief Juno Kessler, Cartographer Petra Lind, Ensign Theo Hart, Archivist Femi Oyelaran). Some use your callsign, and the late ones are signed by you before the Severance. The structure is never explained.
+- Interim score (until the Suno track for the `score` slot arrives): one long piece under every screen, quieter during puzzles. Slow detuned saw chords in D minor that swell and fade every fourteen seconds and never resolve, a low drone, a far-off high note now and then heard mostly through a long dark echo, all bent together by tape wow and flutter, under a thin hiss.
 - Sound (off by default): a drone a hair flat of A under a slow analog synth pad, ventilation, metal settling, a sonar ping from the scope and quiet console chatter, square-wave key chirps, a wordless "oo" choir whose detune narrows as Assimilation rises, beating tritones and whispers while unstable, and a step tone in the Conduit that climbs a dark scale.
 
 The limits: no flashing (every change takes seconds), no jump scares or loud events, and no gore. With reduced motion the canvas draws one still frame and headings stop changing. Settings → Atmosphere has Full, Subdued and Minimal. The board is an opaque high-contrast panel with non-colour cues for every state. The containment copy never implies real harm, and nothing is taken away. The cast, symbols and setting are original, with no Doctor Who material.
