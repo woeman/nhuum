@@ -24,8 +24,9 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   /* Headings: old press letters with uneven ink, wrong for a starship terminal.
      Records and the intercom: a worn typewriter. Puzzles and controls stay in Plex. */
-  --font-head: 'IM Fell English SC', 'Iowan Old Style', Georgia, serif;
-  --font-type: 'Special Elite', 'Courier New', var(--font-mono);
+  --font-head: 'Michroma', 'Eurostile', 'Arial Black', system-ui, sans-serif;
+  --font-type: var(--font-mono);
+  --font-crt: 'VT323', var(--font-mono);
   --font-ui-head: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
 
   --r: 2px;

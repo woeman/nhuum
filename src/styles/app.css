@@ -14,12 +14,15 @@ body {
 html.large-text body { font-size: 17px; }
 
 /* The world behind the glass. */
-.atmosphere { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; display: block; }
-/* CRT scanlines and vignette, over the world but under the interface. */
-body::before, body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-body::before { background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.75) 100%); }
-body::after { background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); opacity: 0.6; }
-html[data-atmosphere='minimal'] body::after { display: none; }
+.window-scene, .window-still { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; display: block; pointer-events: none; }
+.window-still { object-fit: cover; object-position: 10% 50%; filter: brightness(0.8) saturate(0.85); }
+.window-scene { opacity: 0; transition: opacity 1.6s ease; }
+.window-scene--on { opacity: 1; }
+@media (min-aspect-ratio: 3/2) { .window-still { object-position: 50% 45%; } }
+html:not([data-route='terminal']) .window-still { filter: brightness(0.35) saturate(0.7); }
+/* The window draws its own film grain and vignette; only the still fallback needs a vignette here. */
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.6) 100%); opacity: 0; }
+html.no-webgl body::before { opacity: 1; }
 
 #app { position: relative; z-index: 2; min-height: 100dvh; }
 .main { outline: none; max-width: 640px; margin: 0 auto; padding: calc(var(--safe-t) + 8px) var(--gutter) calc(var(--nav-h) + var(--safe-b) + 24px); }
@@ -332,20 +335,12 @@ h1, h2, .transmission__title, .record-row__title, .unlock__title { filter: url(#
 .play__title h1 { filter: none; font-size: 1.25rem; letter-spacing: 0.08em; }
 /* Let the world show through the glass a little more. */
 :root { --panel: rgba(12, 12, 18, 0.66); }
-body::before { background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.55) 100%); }
 html[data-atmosphere='minimal'] h1, html[data-atmosphere='minimal'] h2, html[data-atmosphere='minimal'] .wordmark,
 html[data-atmosphere='minimal'] .page-title, html[data-atmosphere='minimal'] .containment__word { filter: none; }
 @media (max-width: 380px) { .containment__word { font-size: 2.2rem; } }
 /* Narrative copy comes off the typewriter too; labels, numbers and controls stay in Plex. */
-html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label) { font-family: var(--font-type); letter-spacing: 0.01em; }
 .wordmark { font-size: 1.7rem; letter-spacing: 0.22em; white-space: nowrap; }
 
-/* The deep sky: painted once, turned very slowly (a full turn takes an hour). */
-.atmosphere-sky-frame { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-.atmosphere-sky { position: absolute; left: 50%; top: 50%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2.5s ease; animation: sky-turn 3600s linear infinite; will-change: transform; }
-.atmosphere-sky--on { opacity: var(--sky-opacity, 1); }
-.atmosphere-sky--still { animation: none; }
-@keyframes sky-turn { to { transform: rotate(360deg); } }
 
 /* ───────────────────────────────────────────────────────────────────────────
    Visual identity from artwork pack 1. The paintings are weathered stone and
@@ -365,22 +360,6 @@ html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__met
   --panel: linear-gradient(180deg, var(--stone-hi), var(--stone) 40%);
 }
 
-/* Painted scenes behind each screen, fading in, drifting very slowly. */
-.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.scene__img { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity 1.8s ease; animation: scene-drift 45s ease-in-out infinite alternate; }
-.scene__img--on { opacity: var(--scene-opacity, 0.7); }
-/* The lower screen sinks into shadow so text and controls stay legible. */
-.scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 5, 5, 0.1) 0%, rgba(6, 5, 5, 0.35) 42%, rgba(6, 5, 5, 0.82) 78%, rgba(6, 5, 5, 0.92) 100%); }
-/* Unstable: a crimson cast bleeds down from the top of the painting. */
-.scene::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% -10%, rgba(150, 14, 22, 0.45), transparent 65%); opacity: 0; transition: opacity 3s ease; mix-blend-mode: multiply; }
-html[data-unstable='yes'] .scene::before, html[data-condition='lapsed'] .scene::before { opacity: 1; }
-@keyframes scene-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1.2%, 1%, 0); } }
-html[data-motion='reduced'] .scene__img, html[data-motion='reduced'] .complete__art, html[data-motion='reduced'] .topbar__sigil--art { animation: none; }
-@media (prefers-reduced-motion: reduce) { .scene__img { animation: none; } }
-html[data-atmosphere='minimal'] .scene__img--on { opacity: calc(var(--scene-opacity, 0.7) * 0.55); }
-html[data-atmosphere='minimal'] .scene__img { animation: none; }
-/* The sky now only glimmers through the darker parts of the paintings. */
-.atmosphere-sky--on { opacity: calc(var(--sky-opacity, 1) * 0.55); }
 
 /* Panels: stone, bronze hairlines, lamp-lit corners. */
 .panel { background: var(--panel); border-color: var(--bronze-line); box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.05), 0 10px 30px rgba(0, 0, 0, 0.35); }
@@ -410,7 +389,6 @@ h1, h2, h3, .containment__word, .transmission__title, .record-row__title, .compl
 .featured__art .ritual-art { color: var(--amber); }
 .transmission--new { border-color: var(--amber); }
 .transmission--new .eyebrow { color: var(--amber-hi); }
-body::after { opacity: 0.4; }
 
 /* The Constant's sigil, from the app icon, with an ember breathing in it. */
 .topbar__sigil--art { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(214, 160, 96, 0.45), 0 0 14px rgba(240, 150, 60, 0.3); animation: ember 7s ease-in-out infinite; }
@@ -450,17 +428,66 @@ body::after { opacity: 0.4; }
 
 /* The terminal opens on a window: the eclipse over the city, unobstructed. */
 .terminal__window { height: clamp(90px, 17vh, 170px); pointer-events: none; }
+@keyframes scene-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1.2%, 1%, 0); } }
 
-/* The planet below the station: rendered small and blown up, so it is hazy. */
-.planet { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; pointer-events: none; display: block; opacity: 0.95; transition: opacity 1.5s ease; }
-html[data-route='play'] .planet { opacity: 0.55; }
-/* Paintings dissolve toward the bottom of the screen, where the planet takes over. */
-.scene__img { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.35) 58%, transparent 74%); mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.35) 58%, transparent 74%); }
-.scene::after { background: linear-gradient(180deg, rgba(6, 5, 5, 0.1) 0%, rgba(6, 5, 5, 0.3) 40%, rgba(6, 5, 5, 0.12) 62%, rgba(6, 5, 5, 0.25) 100%); }
+/* ───────────────────────────────────────────────────────────────────────────
+   1980s survey station. Wide extended capitals for headings (the stencil on a
+   bulkhead), phosphor type for anything the instruments say, plain teletype
+   for reading. Panels are console bezels: dark, chamfered, with a hairline and
+   a tiny stencilled code. Light comes from behind the controls, amber when
+   things are well, colder as they are not. Puzzles keep their own clean type.
+   ─────────────────────────────────────────────────────────────────────────── */
+h1, h2, h3, .page-title { font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
+.wordmark { font-size: 1.3rem; letter-spacing: 0.34em; }
+.page-title { font-size: 1.05rem; letter-spacing: 0.24em; }
+.containment__word { font-size: 1.75rem; letter-spacing: 0.1em; font-weight: 400; }
+@media (max-width: 380px) { .containment__word { font-size: 1.5rem; } .wordmark { letter-spacing: 0.26em; } }
+.transmission__title, .record-row__title, .unlock__title, .complete__head { letter-spacing: 0.1em; font-weight: 400; }
+.record-row__title { font-size: 0.78rem; }
+h2 { font-size: 0.98rem; }
+.complete__head { font-size: 1.2rem; }
+/* Headings bleed a little, like phosphor or a worn print; no crawl. */
+.wordmark, .page-title, .containment__word, .complete__head { filter: url(#nh-bleed); }
 
-/* The station window is the whole view on the Terminal: no planet beneath it,
-   the console in the foreground stays, and only the very bottom darkens. */
-html[data-scene='window-bg'] .scene__img, html[data-scene='violet-window-bg'] .scene__img { -webkit-mask-image: none; mask-image: none; }
-html[data-scene='window-bg'] .planet, html[data-scene='violet-window-bg'] .planet { opacity: 0; }
-html[data-scene='window-bg'] .scene::after, html[data-scene='violet-window-bg'] .scene::after { background: linear-gradient(180deg, rgba(6, 5, 5, 0.05) 0%, rgba(6, 5, 5, 0.2) 45%, rgba(6, 5, 5, 0.45) 80%, rgba(6, 5, 5, 0.7) 100%); }
-.scene__live { object-fit: initial; }
+/* Phosphor: the instruments, the intercom, the eyebrows and the transmissions. */
+.crt, .eyebrow, .containment__label, .intercom, .intercom__text, .topbar__crew, .record__meta, .record-row__day, .plate__id, .readout, .tab__label {
+  font-family: var(--font-crt);
+  letter-spacing: 0.08em;
+}
+.eyebrow, .containment__label { font-size: 0.98rem; letter-spacing: 0.16em; color: var(--amber); text-shadow: 0 0 6px rgba(215, 154, 82, 0.45); }
+.topbar__crew { font-size: 0.95rem; }
+.topbar__crew .v { font-size: 1.35rem; color: var(--amber-hi); text-shadow: 0 0 8px rgba(242, 192, 122, 0.5); }
+.tab__label { font-size: 0.92rem; letter-spacing: 0.14em; }
+.intercom { font-size: 1.05rem; color: #c9b9a2; }
+.intercom__tag { text-shadow: 0 0 6px rgba(215, 154, 82, 0.5); }
+.record__meta, .record-row__day, .plate__id { font-size: 0.95rem; }
+.record--transmission .record__text p:not(:last-child), .record--radar .record__text p:first-child {
+  font-family: var(--font-crt); font-size: 1.3rem; letter-spacing: 0.1em; line-height: 1.25;
+}
+.record--radar .record__text p:first-child { color: #8fe0a0; text-shadow: 0 0 8px rgba(90, 220, 120, 0.4); }
+.transmission__body p:first-child { font-family: var(--font-crt); font-size: 1.2rem; letter-spacing: 0.08em; }
+
+/* Reading copy is teletype: plain mono, easy on the eye. */
+html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-family: var(--font-mono); letter-spacing: 0; font-size: 0.93rem; }
+
+/* The window gets more of the Terminal: the planet and the moon sit above the cards. */
+.terminal__window { height: clamp(150px, 30vh, 300px); }
+.readout {
+  margin: -6px 0 10px; padding: 3px 8px; font-size: 0.98rem; color: #d7b07a; text-align: center;
+  background: rgba(8, 7, 6, 0.55); border: 1px solid var(--bronze-line); border-radius: 2px;
+  text-shadow: 0 0 6px rgba(215, 154, 82, 0.45); white-space: nowrap; overflow: hidden;
+  display: flex; justify-content: space-between; gap: 10px;
+}
+.readout--contact .readout__scope { color: #9fe8ad; text-shadow: 0 0 8px rgba(90, 220, 120, 0.55); }
+@media (max-width: 440px) { .readout__orbit { display: none; } }
+@media (max-width: 370px) { .readout { font-size: 0.9rem; letter-spacing: 0.04em; } }
+
+/* Console bezels. */
+.panel { position: relative; border-radius: 3px; background: linear-gradient(180deg, rgba(30, 26, 24, 0.82), rgba(14, 12, 11, 0.86) 45%); box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.6), 0 12px 30px rgba(0, 0, 0, 0.4); }
+.panel > :first-child { position: relative; }
+/* Faint scan lines inside panels, as on a backlit console glass. */
+.panel { background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px), linear-gradient(180deg, rgba(30, 26, 24, 0.82), rgba(14, 12, 11, 0.86) 45%); }
+.btn { border-radius: 2px; letter-spacing: 0.06em; box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.4); }
+.btn--primary { text-shadow: 0 0 6px rgba(255, 220, 170, 0.35); }
+/* Old photographs pulled from the archive: faded, warm, a little soft. */
+.plate img, .card-art img, .complete__art, .transmission__thumb img, .welcome__art img { filter: sepia(0.22) saturate(0.82) contrast(0.94) brightness(0.96); }

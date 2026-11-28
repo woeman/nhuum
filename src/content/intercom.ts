@@ -10,6 +10,9 @@ export const INTERCOM: Record<string, string[]> = {
     'All personnel: report any unexplained numbers to Communications.',
     'External communications remain unavailable. This is expected.',
     'Crew complement confirmed: 38.',
+    'Navigation reports no orbital decay. Altitude 1,904 km.',
+    'Observation deck: the shutters will remain open. Captain\'s order.',
+    'Long-range scope clear. Long-range scope is always clear when someone is watching.',
   ],
   stage1: [
     'The captain has requested that all personnel stop counting the doors.',
@@ -18,6 +21,8 @@ export const INTERCOM: Record<string, string[]> = {
     'Lost property: one pair of boots, facing the wall.',
     'If you hear your name on channel nine, do not answer it.',
     'Corridor C is now 46 metres. Please allow extra time.',
+    'Mist density beyond the limb: nominal. Please do not describe the shape.',
+    'Would whoever is sitting in the second chair on the observation deck please identify themselves.',
   ],
   stage2: [
     'An answer has been received. We have not yet transmitted the question.',
@@ -34,6 +39,7 @@ export const INTERCOM: Record<string, string[]> = {
     'The Cathedral of Sums is open for evening service.',
     'Please continue. We are reading along.',
     'You have been here before. You were very good at this.',
+    'The planet fills sixty-one degrees of the window. Navigation reports no orbital decay.',
   ],
   stage4: [
     'WE COUNT WITH YOU.',
@@ -48,11 +54,14 @@ export const INTERCOM: Record<string, string[]> = {
     'Do not open the lower hatches. They are being opened from the other side.',
     'Grace period active. Nothing has been taken from you. It is only listening more closely.',
     'Communications, are you there? Communications? We can hear it counting.',
+    'Contact 041 closing. Contact 041 has always been closing.',
+    'Cabin lighting switched to the night circuit. Do not look at the glass for long.',
   ],
   lapsed: [
     'The covenant has lapsed. Your record is kept. The structure continued without you.',
     'A new covenant begins with your next tribute.',
     'It did not notice you were gone. That is the frightening part.',
+    'Emergency lighting only. It is very close to the glass now.',
   ],
   paused: ['Covenant paused. The terminal will wait.', 'Rest. The Constant can count without you for a while.'],
   night: ['It is late. The Constant does not sleep, but you should.', 'Night shift. Fewer of us are awake. More of us are listening.'],

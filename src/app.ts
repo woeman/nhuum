@@ -165,6 +165,7 @@ export class App {
       intensity,
       reducedMotion: this.reducedMotion,
       lapsed: this.covenant.condition === 'lapsed',
+      condition: HAUNT ? (severity >= 1 ? 'lapsed' : severity > 0 ? 'unstable' : 'stable') : this.covenant.condition,
       focus: this.route.name === 'play',
     });
     this.sound.setAtmosphere(severity, stage);
@@ -326,17 +327,8 @@ export class App {
         break;
     }
     this.sound.setScene(scene);
-    // Painted backdrops (see docs/ASSETS.md for where each piece of art is used).
-    const art: Record<Route['name'], [string, number]> = {
-      terminal: ['violet-window-bg', 0.95],
-      rituals: ['ritual-bg', 0.62],
-      play: ['ritual-bg', 0.22],
-      archive: ['archive-observatory', 0.6],
-      log: ['window-bg', 0.7],
-      settings: ['exterior-bg', 0.42],
-    };
-    const [sceneArt, sceneOpacity] = art[r.name] ?? ['exterior-bg', 0.5];
-    this.atmosphere.setScene(sceneArt, sceneOpacity);
+    // The observation window is behind every screen (see docs/ASSETS.md).
+    this.atmosphere.setRoute(r.name);
     this.main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }

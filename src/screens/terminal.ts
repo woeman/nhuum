@@ -58,6 +58,21 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
   );
   screen.append(head, h('div', { class: 'terminal__window', 'aria-hidden': 'true' }));
+  // The survey readout under the window: the instruments, read out in phosphor.
+  const readout = h('div', { class: 'readout crt', 'aria-hidden': 'true' });
+  const read = () => {
+    const sv = app.atmosphere.window.survey();
+    readout.replaceChildren(
+      h('span', { class: 'readout__orbit' }, `ORBIT ${sv.orbit.toLocaleString('en-GB')}`),
+      h('span', {}, `ALT ${sv.altitude.toLocaleString('en-GB')} KM`),
+      h('span', {}, `FILL ${sv.fill}°`),
+      h('span', { class: 'readout__scope' }, sv.contact ? 'CONTACT 041°' : 'SCOPE CLEAR'),
+    );
+    readout.classList.toggle('readout--contact', sv.contact);
+  };
+  read();
+  const readTimer = window.setInterval(read, 2000);
+  screen.append(readout);
 
   // Containment.
   const st = STATUS[cov.condition];
@@ -246,6 +261,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   return () => {
     clearInterval(timer);
     clearInterval(idleTimer);
+    clearInterval(readTimer);
     window.removeEventListener('pointerdown', bump);
     window.removeEventListener('keydown', bump);
   };

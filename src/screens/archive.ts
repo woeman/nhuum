@@ -20,7 +20,15 @@ const KINDS: Record<string, string> = {
   census: 'Census',
   photograph: 'Photographs',
   intercept: 'Intercepts',
+  survey: 'Survey',
+  radar: 'Radar',
 };
+
+/** Days since the Severance: S+006, or S−400 for records from before it. */
+function day(n: number, pad = true): string {
+  const v = String(Math.abs(n));
+  return `S${n < 0 ? '−' : '+'}${pad ? v.padStart(3, '0') : v}`;
+}
 
 const PORTRAIT: Record<string, string> = {
   'Captain Ansel Marrow': 'captain-portrait',
@@ -34,14 +42,14 @@ const PORTRAIT: Record<string, string> = {
 /** The record's image: delivered art if it has arrived, else a procedural plate. */
 function plate(rec: LoreRecord): HTMLElement {
   // Records without their own art borrow the painting that fits their kind.
-  const byKind: Record<string, string> = { transmission: 'archive-transmission', intercept: 'archive-transmission' };
+  const byKind: Record<string, string> = { transmission: 'archive-transmission', intercept: 'archive-transmission', survey: 'archive-window', radar: 'archive-window' };
   const own = rec.asset ?? PORTRAIT[rec.from];
   const id = own && assetUrl(artById(own)) ? own : (byKind[rec.kind] ?? own);
   const img = id ? artImage(id, '', 'min(100vw, 640px)') : null;
   if (img) return h('figure', { class: `plate plate--art plate--${id}` }, img);
   const fig = h('figure', { class: `plate plate--placeholder plate--${rec.kind}`, 'aria-hidden': 'true' });
   const mark = id?.startsWith('ritual-') ? RITUAL_ART[id.slice(7)] : SIGIL;
-  fig.append(h('div', { class: 'plate__mark', html: mark ?? SIGIL }), h('span', { class: 'plate__id' }, `${rec.id.toUpperCase()} · S+${String(rec.chrono).padStart(3, '0')}`));
+  fig.append(h('div', { class: 'plate__mark', html: mark ?? SIGIL }), h('span', { class: 'plate__id' }, `${rec.id.toUpperCase()} · ${day(rec.chrono)}`));
   return fig;
 }
 
@@ -54,7 +62,7 @@ export function recordSheet(app: App, id: string, onClose?: () => void) {
   const text = h('div', { class: 'record__text' });
   body.append(
     plate(rec),
-    h('p', { class: 'record__meta' }, `${KINDS[rec.kind] ?? rec.kind} · Day S+${rec.chrono}`),
+    h('p', { class: 'record__meta' }, `${KINDS[rec.kind] ?? rec.kind} · Day ${day(rec.chrono, false)}`),
     h('p', { class: 'record__from' }, rec.from),
     text,
   );
@@ -100,7 +108,7 @@ export function archiveScreen(app: App, el: HTMLElement, open?: string): () => v
             h(
               'button',
               { class: `record-row ${unread ? 'record-row--new' : ''}`, type: 'button', onclick: () => recordSheet(app, r.id, () => draw()) },
-              h('span', { class: 'record-row__day' }, `S+${String(r.chrono).padStart(3, '0')}`),
+              h('span', { class: 'record-row__day' }, day(r.chrono)),
               h('span', { class: 'record-row__main' }, h('span', { class: 'record-row__title' }, r.title), h('span', { class: 'record-row__from' }, r.from)),
               unread ? h('span', { class: 'dot', 'aria-label': 'unread' }) : '',
             ),

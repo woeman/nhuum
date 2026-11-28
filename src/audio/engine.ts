@@ -238,6 +238,26 @@ export class Sound {
         vent.start();
         nodes.push(vent, this.lfo(0.07, 0.08, vg.gain), this.lfo(0.013, 140, bp.frequency));
         timers.push(window.setInterval(() => Math.random() < 0.35 && this.groan(out), 9000));
+        // An analog pad under it all: detuned saws in a slow-opening filter, the way 1980s film scores breathe.
+        const pf = c.createBiquadFilter();
+        pf.type = 'lowpass';
+        pf.frequency.value = 520;
+        pf.Q.value = 3;
+        const pg = c.createGain();
+        pg.gain.value = 0.05;
+        pf.connect(pg).connect(out);
+        nodes.push(this.lfo(0.021, 380, pf.frequency), this.lfo(0.009, 0.035, pg.gain));
+        for (const f of [110, 110.6, 164.8, 130.4, 196.3]) {
+          const o = c.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          o.connect(pf);
+          o.start();
+          nodes.push(o);
+        }
+        // The long-range scope pings once a sweep or two; the console chatters to itself now and then.
+        timers.push(window.setInterval(() => Math.random() < 0.5 && this.ping(out), 6000));
+        timers.push(window.setInterval(() => Math.random() < 0.3 && this.chatter(out), 7000));
       },
       0.55,
     );
@@ -388,6 +408,45 @@ export class Sound {
     o.stop(t + 5);
   }
 
+  /** Sonar-style ping with a short echo. */
+  private ping(out: AudioNode) {
+    const c = this.ctx!;
+    const t = c.currentTime;
+    for (const [at, lv] of [[0, 0.035], [0.32, 0.012], [0.64, 0.005]] as const) {
+      const o = c.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(1180, t + at);
+      o.frequency.exponentialRampToValueAtTime(1120, t + at + 0.9);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, t + at);
+      g.gain.linearRampToValueAtTime(lv, t + at + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.9);
+      o.connect(g).connect(out);
+      o.start(t + at);
+      o.stop(t + at + 1);
+    }
+  }
+
+  /** A burst of quiet square-wave data blips, as the console talks to itself. */
+  private chatter(out: AudioNode) {
+    const c = this.ctx!;
+    const t = c.currentTime;
+    const n = 3 + Math.floor(Math.random() * 6);
+    for (let k = 0; k < n; k++) {
+      const at = t + k * (0.07 + Math.random() * 0.06);
+      const o = c.createOscillator();
+      o.type = 'square';
+      o.frequency.value = [880, 1320, 1760, 660, 1174][Math.floor(Math.random() * 5)];
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(0.008, at + 0.004);
+      g.gain.linearRampToValueAtTime(0, at + 0.05);
+      o.connect(g).connect(out);
+      o.start(at);
+      o.stop(at + 0.06);
+    }
+  }
+
   private knock(out: AudioNode, level: number) {
     const c = this.ctx!;
     const t = c.currentTime + Math.random() * 0.3;
@@ -454,7 +513,9 @@ export class Sound {
     };
     switch (kind) {
       case 'click':
-        tone(1800, 0.04, 0.05);
+        // A console key: two short square chirps.
+        tone(1568, 0.03, 0.025, 'square');
+        tone(2093, 0.03, 0.018, 'square', t + 0.035);
         break;
       case 'place':
         tone(660, 0.25, 0.08);
