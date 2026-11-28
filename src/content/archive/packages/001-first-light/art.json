@@ -277,32 +277,32 @@
       "record": "ph-001",
       "source": "photograph",
       "glyph": 5,
-      "status": "final",
-      "note": "Personal photo, Movement 4 and photos pack. Source file 26_personal_photo_crew_B.png. Burned-in labels kept; shown whole, never cropped."
+      "status": "wanted",
+      "note": "Withheld: the delivered variant has faces that may resemble real actors. Needs a new version with original faces (or none) before it ships. Personal photo, Movement 4 and photos pack. Source file 26_personal_photo_crew_B.png. Burned-in labels kept; shown whole, never cropped."
     },
     {
       "id": "ev-27-personal-photo-crew-c",
       "record": "tn-005",
       "source": "photograph",
       "glyph": 5,
-      "status": "final",
-      "note": "Personal photo, Movement 4 and photos pack. Source file 27_personal_photo_crew_C.png. Burned-in labels kept; shown whole, never cropped."
+      "status": "wanted",
+      "note": "Withheld: the delivered variant has faces that may resemble real actors. Needs a new version with original faces (or none) before it ships. Personal photo, Movement 4 and photos pack. Source file 27_personal_photo_crew_C.png. Burned-in labels kept; shown whole, never cropped."
     },
     {
       "id": "ev-28-personal-photo-crew-d",
       "record": "tn-005",
       "source": "photograph",
       "glyph": 5,
-      "status": "final",
-      "note": "Personal photo, Movement 4 and photos pack. Source file 28_personal_photo_crew_D.png. Burned-in labels kept; shown whole, never cropped."
+      "status": "wanted",
+      "note": "Withheld: the delivered variant has faces that may resemble real actors. Needs a new version with original faces (or none) before it ships. Personal photo, Movement 4 and photos pack. Source file 28_personal_photo_crew_D.png. Burned-in labels kept; shown whole, never cropped."
     },
     {
       "id": "ev-29-personal-photo-crew-late",
       "record": "tn-005",
       "source": "photograph",
       "glyph": 5,
-      "status": "final",
-      "note": "Personal photo, Movement 4 and photos pack. Source file 29_personal_photo_crew_late.png. Burned-in labels kept; shown whole, never cropped."
+      "status": "wanted",
+      "note": "Withheld: the delivered variant has faces that may resemble real actors. Needs a new version with original faces (or none) before it ships. Personal photo, Movement 4 and photos pack. Source file 29_personal_photo_crew_late.png. Burned-in labels kept; shown whole, never cropped."
     }
   ]
 }

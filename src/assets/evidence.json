@@ -408,9 +408,11 @@
     1024,
     1536
    ]
-  },
+  }
+ ],
+ "withheld": [
   {
-   "id": "ev-26-personal-photo-crew-b",
+   "withheld_id": "ev-26-personal-photo-crew-b",
    "file": "26_personal_photo_crew_B.png",
    "pack": "Movement 4 and photos",
    "source": "Personal photo",
@@ -428,7 +430,7 @@
    ]
   },
   {
-   "id": "ev-27-personal-photo-crew-c",
+   "withheld_id": "ev-27-personal-photo-crew-c",
    "file": "27_personal_photo_crew_C.png",
    "pack": "Movement 4 and photos",
    "source": "Personal photo",
@@ -446,7 +448,7 @@
    ]
   },
   {
-   "id": "ev-28-personal-photo-crew-d",
+   "withheld_id": "ev-28-personal-photo-crew-d",
    "file": "28_personal_photo_crew_D.png",
    "pack": "Movement 4 and photos",
    "source": "Personal photo",
@@ -464,7 +466,7 @@
    ]
   },
   {
-   "id": "ev-29-personal-photo-crew-late",
+   "withheld_id": "ev-29-personal-photo-crew-late",
    "file": "29_personal_photo_crew_late.png",
    "pack": "Movement 4 and photos",
    "source": "Personal photo",
@@ -481,5 +483,6 @@
     1122
    ]
   }
- ]
+ ],
+ "_withheld_note": "Withheld from the build (Nov 28, Will): faces may resemble real actors. Originals stay in art/originals/evidence/; not built, not referenced by any record. Every incoming image is checked for real-person likeness before it goes in."
 }

@@ -333,7 +333,6 @@
         "type": "tribute",
         "n": 14
       },
-      "asset": "ev-26-personal-photo-crew-b",
       "body": [
         "Personal photo, crew room. Nine people. On the back, eight names in eight hands.",
         "The ninth line is in the same hand as the first. It is blank."
@@ -351,7 +350,6 @@
         "type": "tribute",
         "n": 22
       },
-      "asset": "ev-27-personal-photo-crew-c",
       "body": [
         "A crease in the lower right corner of the crew photograph. It is in the same place on every print.",
         "The prints were not made from each other."
@@ -369,7 +367,6 @@
         "type": "tribute",
         "n": 30
       },
-      "asset": "ev-28-personal-photo-crew-d",
       "body": [
         "The crew photograph, filed again. Faces counted: fewer than when it was filed.",
         "Filing has been suspended until it stops."
@@ -590,7 +587,6 @@
       "unlock": {
         "type": "sequence"
       },
-      "asset": "ev-29-personal-photo-crew-late",
       "body": [
         "The crew photograph, last filing. Faces that can be read: fewer. The crease in the corner: the same.",
         "The ninth figure is no clearer. It is the only one that has not faded."

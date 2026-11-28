@@ -563,7 +563,7 @@ Later packages append new canon here: one line each, with the package id, what w
 ### Nov 28: recovered evidence images (three art packs)
 
 - 29 recovered images ship as evidence (src/assets/evidence.json; originals and handoffs in art/originals/evidence/). They are records' plates in the Archive only, shown whole so every burned-in label survives, never over a board.
-- The crew-room photograph: PERSONAL PHOTO, CREW ROOM, 07 OCT 1980 on the border. Nine people, eight names on the back. The ninth stands at the back with no face. It has been filed four times (tn-005); each filing has fewer faces, and nobody has been cut from it. Never say who they were or where the faces went.
+- The crew-room photograph: PERSONAL PHOTO, CREW ROOM, 07 OCT 1980 on the border. Nine people, eight names on the back. The ninth stands at the back with no face. It has been filed four times (tn-005); each filing has fewer faces (the photo images are withheld from the build for now; the text stands without them), and nobody has been cut from it. Never say who they were or where the faces went.
 - The burned-in timestamps run through a single night, 02:06 to 08:41, across every pack. Never point this out.
 - Camera 04 watches Corridor C (the player's door, and the corridor pair at 01:12:08 and 04:47:19, where one more distant door is shut).
 - Survey frames 088 and 089 of Orrin are one minute apart; 089 has one faint point of light apart from the planet. The record still says "No change." Orrin in evidence is grey-brown, cracked and unlit.

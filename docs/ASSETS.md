@@ -101,5 +101,7 @@ Artwork pack 1 is installed (above). Remaining art slots (`terminal-bg-alt`, `co
 - A record can name a comparison set with `compare: [ids]`. The images share one frame, and the tabs swap them in place.
   - The corridor pair is on mt-001.
   - The Orrin frames 088 and 089 are on sv-012.
-  - The four crew-photo filings are on tn-005.
+  - The four crew-photo variants (ev-26 to ev-29) are withheld for now, because some faces may resemble real actors. Their originals are kept in art/originals/evidence/ and listed under `withheld` in evidence.json. They're not built and no record uses them.
 - `art.json` in 001-first-light records each image's record, source and hidden glyph.
+
+**Likeness check:** before any incoming image goes in, check that no face resembles a real person (actors especially). If one might, withhold it and ask Will.
