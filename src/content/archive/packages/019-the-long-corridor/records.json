@@ -1,0 +1,169 @@
+{
+  "records": [
+    {
+      "id": "lc-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "CCTV still: service corridor",
+      "from": "Automated · Security",
+      "chrono": 312,
+      "unlock": {
+        "type": "tribute",
+        "n": 22
+      },
+      "body": [
+        "Deck C service corridor, 05:13 and 07:48. Same camera, same angle.",
+        "Between the frames: one more strip light out, and the far door closed. No movement is logged in the corridor."
+      ],
+      "compare": [
+        "ev-50-service-corridor-early",
+        "ev-59-service-corridor-later"
+      ]
+    },
+    {
+      "id": "lc-02",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Polaroid: mess hall C",
+      "from": "Galley · Polaroid",
+      "chrono": 312,
+      "unlock": {
+        "type": "tribute",
+        "n": 25
+      },
+      "body": [
+        "Mess hall C, 05:27. Trays set out for a meal nobody is logged as eating.",
+        "The tray in the middle has been wiped clean. The cloth was not found."
+      ],
+      "asset": "ev-51-mess-hall-trays"
+    },
+    {
+      "id": "lc-03",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: locker bay C-9",
+      "from": "Maintenance · inspection photo",
+      "chrono": 312,
+      "unlock": {
+        "type": "tribute",
+        "n": 28
+      },
+      "body": [
+        "Locker bay C-9, 05:41. A coat on every hook. One is still dripping.",
+        "There is nowhere on Deck C to get wet. The floor is logged as wet."
+      ],
+      "asset": "ev-52-dripping-coat-locker"
+    },
+    {
+      "id": "lc-04",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: medical bay C",
+      "from": "Maintenance · inspection photo",
+      "chrono": 312,
+      "unlock": {
+        "type": "tribute",
+        "n": 31
+      },
+      "body": [
+        "Medical bay C, 05:56. Gurney empty. Restraint straps cut through.",
+        "Cut from the patient's side. Medical holds no patient for this date."
+      ],
+      "asset": "ev-53-cut-restraint-medical-bay"
+    },
+    {
+      "id": "lc-05",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "CCTV still: intercom",
+      "from": "Automated · Security",
+      "chrono": 312,
+      "unlock": {
+        "type": "tribute",
+        "n": 34
+      },
+      "body": [
+        "Deck C intercom, 06:12. Handset off the hook and swinging. The cord runs taut out of frame.",
+        "Line state: open. Nothing on it but the line."
+      ],
+      "asset": "ev-54-swinging-intercom-handset"
+    },
+    {
+      "id": "lc-06",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "survey",
+      "title": "Survey frame: lower deck C",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 37
+      },
+      "body": [
+        "Lower deck C, 06:28. Standing water, with a lit strip reflected in it.",
+        "The strip above it is dead. The reflection is logged as a light source."
+      ],
+      "asset": "ev-55-flooded-lower-deck"
+    },
+    {
+      "id": "lc-07",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: navigation bay",
+      "from": "Maintenance · inspection photo",
+      "chrono": 312,
+      "unlock": {
+        "type": "tribute",
+        "n": 40
+      },
+      "body": [
+        "Navigation bay, 06:47. The printer ran until the paper tore. Last line: ▒▒▒.",
+        "Every legible row reads altitude 1,904 km."
+      ],
+      "asset": "ev-56-navigation-printout"
+    },
+    {
+      "id": "lc-08",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "survey",
+      "title": "Survey frame: airlock C inner",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 43
+      },
+      "body": [
+        "Airlock C inner door, 07:03. Frost on the inner face.",
+        "The outer door is logged as sealed. The cold came from the other way."
+      ],
+      "asset": "ev-57-frost-inner-airlock"
+    },
+    {
+      "id": "lc-09",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: storage bay C",
+      "from": "Maintenance · inspection photo",
+      "chrono": 312,
+      "unlock": {
+        "type": "tribute",
+        "n": 46
+      },
+      "body": [
+        "Storage bay C, 07:26. Nine screens stacked, all dead. One is broken outward.",
+        "The glass lies on the near side. Storage has no record of anything inside the set."
+      ],
+      "asset": "ev-58-dead-crt-stack"
+    }
+  ]
+}

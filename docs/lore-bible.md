@@ -579,3 +579,7 @@ Later packages append new canon here: one line each, with the package id, what w
 - Photographs exist from inside the sealed room, taken by no logged inspection and no registered camera. Never say who took them.
 - Seen in the photographs only: a ration shelf (one portion short), a wash niche mirror (not on plan sheet 7/C), a tally wall, a cassette voice-log recorder whose tape ends before the message.
 - Beyond the door: amber light at the seam with the corridor lights off, a second chipped cup delivered outside, scuffs leading away and none back, a blank card in the mail slot, condensation on the vacuum side of the porthole, a scratched-out sign plate on Deck C, a powered-off terminal that reflects the door ajar while it is sealed, one amber point through the keyhole.
+
+### Nov 29: Set 03 The Long Corridor (019-the-long-corridor)
+
+- Ten more plates (ev-50 to ev-59), Movement 2: the Deck C service corridor seen twice (one more light dead, the far door closed), mess hall C (one tray wiped clean), locker bay C-9 (one coat dripping), medical bay C (restraints cut from the patient's side, no patient on record), an intercom handset swinging on an open line, lower deck C flooded under a reflection with no source, a navigation printout that tore mid-count, frost inside the sealed inner airlock door, nine dead screens with one broken outward. Never give a tray count.

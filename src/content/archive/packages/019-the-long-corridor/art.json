@@ -1,0 +1,84 @@
+{
+  "art": [
+    {
+      "id": "ev-50-service-corridor-early",
+      "record": "lc-01",
+      "source": "still",
+      "glyph": 0,
+      "status": "final",
+      "note": "CCTV still, Set 03 The Long Corridor. Source file S03_01_long_service_corridor.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-59-service-corridor-later",
+      "record": "lc-01",
+      "source": "still",
+      "glyph": 9,
+      "status": "final",
+      "note": "CCTV still, Set 03 The Long Corridor. Source file S03_10_corridor_one_more_light_dead.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-51-mess-hall-trays",
+      "record": "lc-02",
+      "source": "photograph",
+      "glyph": 1,
+      "status": "final",
+      "note": "Polaroid, Set 03 The Long Corridor. Source file S03_02_nine_mess_hall_trays.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-52-dripping-coat-locker",
+      "record": "lc-03",
+      "source": "photograph",
+      "glyph": 2,
+      "status": "final",
+      "note": "Inspection photo, Set 03 The Long Corridor. Source file S03_03_dripping_coat_locker.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-53-cut-restraint-medical-bay",
+      "record": "lc-04",
+      "source": "photograph",
+      "glyph": 3,
+      "status": "final",
+      "note": "Inspection photo, Set 03 The Long Corridor. Source file S03_04_cut_restraint_medical_bay.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-54-swinging-intercom-handset",
+      "record": "lc-05",
+      "source": "still",
+      "glyph": 4,
+      "status": "final",
+      "note": "CCTV still, Set 03 The Long Corridor. Source file S03_05_swinging_intercom_handset.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-55-flooded-lower-deck",
+      "record": "lc-06",
+      "source": "survey",
+      "glyph": 5,
+      "status": "final",
+      "note": "Survey frame, Set 03 The Long Corridor. Source file S03_06_flooded_lower_deck_reflection.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-56-navigation-printout",
+      "record": "lc-07",
+      "source": "photograph",
+      "glyph": 6,
+      "status": "final",
+      "note": "Inspection photo, Set 03 The Long Corridor. Source file S03_07_navigation_printout_spill.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-57-frost-inner-airlock",
+      "record": "lc-08",
+      "source": "survey",
+      "glyph": 7,
+      "status": "final",
+      "note": "Survey frame, Set 03 The Long Corridor. Source file S03_08_inside_frost_airlock.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-58-dead-crt-stack",
+      "record": "lc-09",
+      "source": "photograph",
+      "glyph": 8,
+      "status": "final",
+      "note": "Inspection photo, Set 03 The Long Corridor. Source file S03_09_dead_crt_stack.png. Burned-in labels kept; shown whole, never cropped."
+    }
+  ]
+}

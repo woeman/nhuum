@@ -718,6 +718,160 @@
     640,
     1024
    ]
+  },
+  {
+   "id": "ev-50-service-corridor-early",
+   "file": "S03_01_long_service_corridor.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "CCTV still",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still: a damp service corridor, every third strip light dead, the far bulkhead door slightly ajar.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "service-corridor",
+   "label": "05:13"
+  },
+  {
+   "id": "ev-51-mess-hall-trays",
+   "file": "S03_02_nine_mess_hall_trays.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "Polaroid",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Polaroid: meal trays set out in rows on a mess table; the one in the middle is wiped clean.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-52-dripping-coat-locker",
+   "file": "S03_03_dripping_coat_locker.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "Inspection photo",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: old coats hanging in a corroded locker, one of them dripping onto the wet floor.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-53-cut-restraint-medical-bay",
+   "file": "S03_04_cut_restraint_medical_bay.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "Inspection photo",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: an empty gurney in a medical bay, its restraint straps cut through and frayed.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-54-swinging-intercom-handset",
+   "file": "S03_05_swinging_intercom_handset.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "CCTV still",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still: an intercom handset hanging off its hook in motion, the cord pulled taut out of frame.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-55-flooded-lower-deck",
+   "file": "S03_06_flooded_lower_deck_reflection.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "Survey frame",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey frame: floodwater on a lower deck, reflecting a bright strip light that is not in the ceiling.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-56-navigation-printout",
+   "file": "S03_07_navigation_printout_spill.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "Inspection photo",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: a long numeric printout spilling from a battered navigation console, ending in a torn sheet.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-57-frost-inner-airlock",
+   "file": "S03_08_inside_frost_airlock.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "Survey frame",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey frame: frost across the inside of a sealed inner airlock door.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-58-dead-crt-stack",
+   "file": "S03_09_dead_crt_stack.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "Inspection photo",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: nine dead screens stacked three by three; one is smashed outward.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-59-service-corridor-later",
+   "file": "S03_10_corridor_one_more_light_dead.png",
+   "pack": "Set 03 The Long Corridor",
+   "source": "CCTV still",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still: the same service corridor from the same angle; one more strip light is dead and the far door is closed.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "service-corridor",
+   "label": "07:48"
   }
  ],
  "withheld": [
