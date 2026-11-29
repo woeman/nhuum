@@ -28,7 +28,7 @@ export type Atmosphere = 'full' | 'subdued' | 'minimal';
 
 export interface Settings {
   numerals: NumeralMode;
-  sound: { enabled: boolean; master: number; ambience: number; music: number; sfx: number };
+  sound: { enabled: boolean; master: number; ambience: number; music: number; sfx: number; ui: number };
   reducedMotion: MotionPref;
   atmosphere: Atmosphere;
   conflicts: boolean;
@@ -107,7 +107,7 @@ export interface Save {
 
 export const DEFAULT_SETTINGS: Settings = {
   numerals: 'dual',
-  sound: { enabled: false, master: 0.8, ambience: 0.7, music: 0.6, sfx: 0.7 },
+  sound: { enabled: false, master: 0.8, ambience: 0.7, music: 0.6, sfx: 0.7, ui: 0.6 },
   reducedMotion: 'auto',
   atmosphere: 'full',
   conflicts: true,
@@ -157,6 +157,7 @@ function cleanSettings(v: unknown): Settings {
       ambience: unit(snd.ambience, D.sound.ambience),
       music: unit(snd.music, D.sound.music),
       sfx: unit(snd.sfx, D.sound.sfx),
+      ui: unit(snd.ui, D.sound.ui),
     },
     reducedMotion: oneOf(s.reducedMotion, ['auto', 'on', 'off'] as const, D.reducedMotion),
     atmosphere: oneOf(s.atmosphere, ['full', 'subdued', 'minimal'] as const, D.atmosphere),

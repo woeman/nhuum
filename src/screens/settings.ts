@@ -64,6 +64,10 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
       slider('Ambience', snd().ambience, (v) => app.updateSettings({ sound: { ...snd(), ambience: v } }), off),
       slider('Music', snd().music, (v) => app.updateSettings({ sound: { ...snd(), music: v } }), off),
       slider('Effects', snd().sfx, (v) => app.updateSettings({ sound: { ...snd(), sfx: v } }), off),
+      slider('Interface', snd().ui, (v) => {
+        app.updateSettings({ sound: { ...snd(), ui: v } });
+        app.sound.ui('place');
+      }, off),
     );
   };
   sound.append(

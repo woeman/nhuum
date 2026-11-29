@@ -73,6 +73,7 @@ export class App {
   private main: HTMLElement;
   private nav: HTMLElement;
   private cleanup: (() => void) | null = null;
+  private lastScreen: Route['name'] | null = null;
   route: Route = { name: 'terminal' };
   private saveTimer = 0;
   private motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -379,6 +380,9 @@ export class App {
         break;
     }
     this.sound.setScene(scene);
+    // A different screen warms up like an old monitor (not on a re-render of the same one).
+    if (this.lastScreen && this.lastScreen !== r.name) this.sound.ui('hum');
+    this.lastScreen = r.name;
     // The observation window is behind every screen (see docs/ASSETS.md).
     this.atmosphere.setRoute(r.name);
     this.main.focus({ preventScroll: true });
