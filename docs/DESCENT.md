@@ -30,3 +30,18 @@ When a tribute is taken (`src/fx/acceptance.ts`, `src/styles/acceptance.css`):
 - **Length:** full (about 5 s) on the day's first tribute and on every deeper layer, which are heavier: longer, redder, more beats, echoes of the glyph. Short (about 2.3 s) otherwise.
 - **Settings:** Settings → Atmosphere and motion → "When a tribute is taken" offers full the first time each day (the default), always full, always short, or off. Off restores the old chime and results.
 - **Accessibility:** tap or press any key to skip. Reduced motion gives a plain fade to black and back, with the glyph still. Muted sound means no groan.
+
+## Supply (Nov 29, 2026)
+
+Every sitting at a seal opens on a ritual's first layer, and a ritual holds a seal three days in four, so a first layer needs **274 puzzles for a year of daily seals without a repeat**. Deeper layers are optional and count half. Audited in `tests/supply.test.ts`.
+
+| Ritual | Layer 1 | Layer 2 | Layer 3 |
+|---|---|---|---|
+| The Order | 280 quick 6×6 (was 40) | 70 classic Easy | 70 classic Medium |
+| The Tribute | 280 Easy 6×6 (was 70) | 70 Medium | 70 Hard |
+| The Conduit | 70 Easy | 70 Medium | 70 Hard |
+| The Precedence | 280 Easy 5×5 (was 30) | 70 Medium 6×6 (was 30) | 70 Hard 7×7 (was 30) |
+
+- **Additive only.** Every shipped puzzle keeps its id, version and content, and the new ones continue each id sequence from a second seed (`npm run banks -- sudoku6 --quick 280`, `npm run banks -- kakuro --extend 280 --diffs easy`, `node --experimental-strip-types scripts/generate-futoshiki.ts --extend`). Each is proven unique, solvable without guessing, rated like the shipped ones for its difficulty, and never repeats a shipped puzzle (or, for the 6×6 Order and Futoshiki, a shipped solution grid). New quick 6×6 and Futoshiki batches ship gentlest first.
+- **Pick shift.** The daily and descent picks hash over the pool size, so the puzzle a given date or link lands on changed once with this extension. Answered puzzles are still skipped.
+- **Still short of a year:** Easy Conduit (70, about 13 weeks of seals) and every deeper layer (70, about 13 weeks of nightly full descents). After that, the picks fall back to unanswered puzzles elsewhere in the ritual, then to replays. Easy Conduit needs its decisions band (docs/BALANCE.md), so it grows through a generator that tunes checkpoints like `scripts/retune-conduit-easy.ts`. The banks are bundled into the main script (about 214 KB compressed in all); growing every deeper layer to 280 would add roughly 150 KB compressed, so that waits on loading banks lazily.

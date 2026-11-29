@@ -12,7 +12,7 @@ Goal: the three Easy entry points should feel like comparable quick plays, measu
 
 ## What changed
 
-**The Order: quick 6×6.** 40 new 6×6 puzzles with 2×3 boxes (`order-6e001`…`order-6e040`, `size: 6` in `order.json`). Each is proven unique by the exhaustive solver in `src/puzzles/sudoku/grid.ts`, solvable with singles only, has 16–20 open cells (median 18) and 180°-symmetric givens. They ship as a ramp: 16 open cells first, 20 last, and within each count the grids with the most singles on offer come first. The classic 9×9 bank is byte-for-byte unchanged (same ids, versions and content) and still has Easy, Medium and Hard.
+**The Order: quick 6×6.** 40 new 6×6 puzzles (extended to 280 on Nov 29, see docs/DESCENT.md, "Supply") with 2×3 boxes (`order-6e001`…`order-6e040`, `size: 6` in `order.json`). Each is proven unique by the exhaustive solver in `src/puzzles/sudoku/grid.ts`, solvable with singles only, has 16–20 open cells (median 18) and 180°-symmetric givens. They ship as a ramp: 16 open cells first, 20 last, and within each count the grids with the most singles on offer come first. The classic 9×9 bank is byte-for-byte unchanged (same ids, versions and content) and still has Easy, Medium and Hard.
 
 - An Easy Order daily is always the quick 6×6; Medium and Hard Order dailies are classic 9×9 (`src/core/daily.ts`).
 - Labels name the size everywhere a puzzle is named: "Quick Sudoku 6×6" or "Classic Sudoku 9×9". The Rituals screen shows the two as separate labelled groups under Easy.

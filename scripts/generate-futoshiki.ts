@@ -7,17 +7,28 @@
 // Easy 5×5, medium 6×6, hard 7×7. Clues (signs and givens) are removed in a
 // random order while the answer stays unique; easy puzzles keep back some of
 // what could be removed so they stay gentle. Ids are stable for a given seed.
+//
+//   node --experimental-strip-types scripts/generate-futoshiki.ts --extend
+//
+// keeps every shipped puzzle exactly as it is and appends new ones (from a
+// second seed) until each difficulty reaches EXTEND_TO. Ids continue the
+// sequence, so saves stay valid. Each new batch is shipped gentlest first
+// (fewest logic passes, then the most clues). Easy 5×5 is the first layer of
+// the descent and the one daily seals open on, so it holds a year of them
+// (the Precedence holds a seal three days in four: 274 days a year).
 
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { rng } from '../src/core/rng.ts';
 import { allSigns, countSolutions, logicSolve, randomLatin } from '../src/puzzles/futoshiki/solver.ts';
 
 type Diff = 'easy' | 'medium' | 'hard';
-const PER = Number(process.argv[2] ?? 30);
+const EXTEND = process.argv.includes('--extend');
+const PER = EXTEND ? 0 : Number(process.argv[2] ?? 30);
+const EXTEND_TO: Record<Diff, number> = { easy: 280, medium: 70, hard: 70 };
 const SIZE: Record<Diff, number> = { easy: 5, medium: 6, hard: 7 };
 /** Share of removable clues an easy/medium/hard puzzle keeps anyway. */
 const KEEP: Record<Diff, number> = { easy: 0.35, medium: 0.12, hard: 0 };
-const r = rng(0xf07051);
+const r = rng(EXTEND ? 0xf07051 ^ 0x5eed2 : 0xf07051);
 const pad = (k: number) => String(k).padStart(3, '0');
 
 function make(d: Diff) {
@@ -52,21 +63,28 @@ function make(d: Diff) {
   return { n, givens: givens.join(''), across: s.across, down: s.down, solution: sol.join(''), clues: clueCount, passes: logicSolve(s, givens) };
 }
 
+const FILE = new URL('../src/content/banks/precedence.json', import.meta.url);
+const shipped: any[] = EXTEND ? JSON.parse(readFileSync(FILE, 'utf8')).puzzles : [];
 const puzzles: unknown[] = [];
-const seen = new Set<string>();
+const seen = new Set<string>(shipped.map((p) => p.givens + p.across + p.down));
+const grids = new Set<string>(shipped.map((p) => p.solution));
 for (const d of ['easy', 'medium', 'hard'] as Diff[]) {
-  let k = 0;
-  while (k < PER) {
+  const old = shipped.filter((p) => p.difficulty === d);
+  const want = EXTEND ? Math.max(0, EXTEND_TO[d] - old.length) : PER;
+  const made: ReturnType<typeof make>[] = [];
+  while (made.length < want) {
     const p = make(d);
     const sig = p.givens + p.across + p.down;
-    if (seen.has(sig)) continue;
-    seen.add(sig);
+    if (seen.has(sig) || (EXTEND && grids.has(p.solution))) continue;
     // Belt and braces: prove it again from the stored strings.
     if (countSolutions({ n: p.n, across: p.across, down: p.down }, [...p.givens].map(Number), 2) !== 1) continue;
-    k++;
-    puzzles.push({ id: `precedence-${d[0]}${pad(k)}`, v: 1, difficulty: d, ...p });
+    seen.add(sig);
+    grids.add(p.solution);
+    made.push(p);
   }
-  console.log(d, k);
+  if (EXTEND) made.sort((a, b) => a.passes - b.passes || b.clues - a.clues);
+  puzzles.push(...old, ...made.map((p, k) => ({ id: `precedence-${d[0]}${pad(old.length + k + 1)}`, v: 1, difficulty: d, ...p })));
+  console.log(d, old.length, '+', made.length);
 }
-writeFileSync(new URL('../src/content/banks/precedence.json', import.meta.url), JSON.stringify({ ritual: 'precedence', experimental: true, puzzles }, null, 1) + '\n');
+writeFileSync(FILE, JSON.stringify({ ritual: 'precedence', experimental: true, puzzles }, null, 1) + '\n');
 console.log('wrote precedence.json', puzzles.length);
