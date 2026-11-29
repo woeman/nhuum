@@ -7,7 +7,9 @@
 //  - anyone who has finished that ritual before;
 //  - anyone who saw the older written lesson for it (flag howto:<id>);
 //  - anyone who already had tributes on this device when the reels arrived
-//    (flag rites:veteran, stamped once). They can watch from Settings.
+//    (flag rites:veteran, stamped once), for the rituals they already knew
+//    then. A ritual added later (The Precedence) still plays once for them.
+//    They can watch any of them from Settings.
 
 import type { App } from '../app.ts';
 import type { Save } from '../core/storage.ts';
@@ -16,6 +18,9 @@ import type { Ritual } from '../puzzles/types.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 
 export const riteFlag = (id: string) => `rite:${id}`;
+
+/** The rituals that were live when the reels arrived: the only ones a veteran is excused. */
+const VETERAN_KNOWN = new Set(['tribute', 'order', 'conduit']);
 
 /**
  * Decides whether a ritual's reel should play by itself, stamping the
@@ -28,7 +33,7 @@ export function riteDue(save: Save, ritualId: string, now: number): boolean {
     if (save.completions.length > 0) f['rites:veteran'] = now;
   }
   if (!hasReel(ritualId)) return false;
-  if (f['rites:veteran'] || f[riteFlag(ritualId)] || f[`howto:${ritualId}`]) return false;
+  if ((f['rites:veteran'] && VETERAN_KNOWN.has(ritualId)) || f[riteFlag(ritualId)] || f[`howto:${ritualId}`]) return false;
   return !save.completions.some((c) => c.ritual === ritualId);
 }
 

@@ -10,7 +10,7 @@ import { artById } from '../src/assets/manifest.ts';
 
 const SIZE = { easy: 5, medium: 6, hard: 7 } as const;
 
-describe('The Precedence (experimental Futoshiki) bank', () => {
+describe('The Precedence (Futoshiki) bank', () => {
   it('has 30 per difficulty with stable ids and the right sizes', () => {
     for (const d of ['easy', 'medium', 'hard'] as const) {
       const ps = bank.puzzles.filter((p) => p.difficulty === d);
@@ -40,14 +40,15 @@ describe('The Precedence (experimental Futoshiki) bank', () => {
     expect(conflicts(p, [1, 1, 0, 0]).size).toBe(2);
     expect(conflicts(p, [1, 2, 2, 1]).size).toBe(0);
   });
-  it('stays out of the live game unless the lab is on', () => {
-    expect(RITUALS.map((r) => r.id)).not.toContain('precedence');
-    expect(shownRituals().map((r) => r.id)).not.toContain('precedence');
+  it('is the fourth public ritual, out of the lab', () => {
+    expect(RITUALS.map((r) => r.id)).toEqual(['tribute', 'order', 'conduit', 'precedence']);
+    expect(shownRituals().map((r) => r.id)).toContain('precedence');
+    expect(LAB_RITUALS.map((r) => r.id)).not.toContain('precedence');
   });
 });
 
 describe('The Precedence alongside the other rituals', () => {
-  const ritual = LAB_RITUALS.find((r) => r.id === 'precedence')!;
+  const ritual = RITUALS.find((r) => r.id === 'precedence')!;
   const none = () => false;
   it('goes deeper 5×5 → 6×6 → 7×7, then stops', () => {
     expect(layersIn('precedence')).toBe(3);
@@ -72,12 +73,14 @@ describe('The Precedence alongside the other rituals', () => {
 });
 
 describe('The Precedence and the daily seals', () => {
-  it('is not on the lineup, but a solve stands in for the first open seal', () => {
-    expect(SEAL_POOL).not.toContain('precedence');
-    const key = '2026-11-29';
-    const at = Date.parse('2026-11-29T12:00:00Z');
+  it('is in the seal pool, and on a day it rests a solve still stands in for an open seal', () => {
+    expect(SEAL_POOL).toContain('precedence');
+    const days = Array.from({ length: 8 }, (_, d) => `2026-12-0${d + 1}`);
+    expect(days.some((k) => sealLineup(SEAL_POOL, k).includes('precedence'))).toBe(true);
+    const key = days.find((k) => !sealLineup(SEAL_POOL, k).includes('precedence'))!;
     const lineup = sealLineup(SEAL_POOL, key);
-    const seals = sealsFor(lineup, [{ ritual: lineup[0], at, eligible: true }, { ritual: 'precedence', at: at + 1000, eligible: true }], key, 'UTC');
+    const t0 = Date.parse(`${key}T12:00:00Z`);
+    const seals = sealsFor(lineup, [{ ritual: lineup[0], at: t0, eligible: true }, { ritual: 'precedence', at: t0 + 1000, eligible: true }], key, 'UTC');
     expect(seals.map((s) => s.sealed)).toEqual([true, true, false]);
     expect(seals[1].by).toBe('precedence');
   });

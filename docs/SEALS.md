@@ -12,7 +12,9 @@ The Terminal shows three seals a day, one per ritual slot (src/core/seals.ts).
 `SEAL_POOL` in src/puzzles/registry.ts lists the rituals the seals ask for.
 
 - With three in the pool, the lineup is the pool. With more, it rotates three a day (deterministic by date) and keeps the pool's order on screen.
+- Since Nov 29 2026 the pool holds four (Tribute, Order, Conduit, Precedence). The lineup is the day's featured ritual plus the next two in pool order, so the featured daily always has a seal and each ritual rests one day in four. `sealLineup(pool, key, anchor)` takes the featured ritual as the anchor, because a brand-new player is always featured the Tribute.
+- Each lineup ritual takes its own seal first and stand-ins fill what is left, whatever order they were paid in. So playing the resting ritual first never blocks a slot's own ritual later.
 - A ritual on today's lineup seals only its own slot, so three Kakuros fill one seal.
-- A ritual **not** on the lineup (a new or lab ritual, such as The Precedence) stands in for the first open seal. So any puzzle type can count as one of the three.
+- A ritual **not** on the lineup (the one resting today, or a lab ritual) stands in for the first open seal. So any puzzle type can count as one of the three.
 
 Tests: tests/seals.test.ts. The e2e run checks one seal pressed after the first Kakuro and all three after Kakuro, Conduit and the 6×6 Order.

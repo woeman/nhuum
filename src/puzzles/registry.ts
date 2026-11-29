@@ -5,16 +5,17 @@ import { order } from './sudoku/ritual.ts';
 import { precedence } from './futoshiki/ritual.ts';
 import type { PuzzleBase, Ritual } from './types.ts';
 
-// Kakuro first: it is the gentlest way in. These three drive the daily pick,
-// the terminal tiles and every count; experimental rituals never do.
-export const RITUALS: Ritual<any, any>[] = [tribute, order, conduit];
+// Kakuro first: it is the gentlest way in. These drive the daily pick, the
+// seals and every count; experimental rituals never do. The Precedence
+// (Futoshiki) left the lab on Nov 29 2026 as the fourth.
+export const RITUALS: Ritual<any, any>[] = [tribute, order, conduit, precedence];
 
 /**
  * Experimental rituals, shown only in the lab: open the game once with ?lab
  * (remembered on this device) and they appear at the end of Rituals; ?lab=off
  * hides them again. Not linked from anywhere in the live game.
  */
-export const LAB_RITUALS: Ritual<any, any>[] = [precedence];
+export const LAB_RITUALS: Ritual<any, any>[] = [];
 const LAB_KEY = 'nhuum.lab';
 export function labOn(): boolean {
   try {
@@ -42,8 +43,9 @@ export function findPuzzle(ritualId: string, puzzleId: string): { ritual: Ritual
 }
 
 /**
- * The rituals the day's three seals ask for (src/core/seals.ts). With more
- * than three here the lineup rotates by day. A ritual left out can still fill
- * an open seal as a stand-in.
+ * The rituals the day's three seals ask for (src/core/seals.ts). With four
+ * here the lineup is the day's featured ritual and the two after it, so each
+ * ritual rests one day in four. A resting ritual still fills an open seal as a
+ * stand-in.
  */
 export const SEAL_POOL: string[] = RITUALS.map((r) => r.id);

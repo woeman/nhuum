@@ -1,4 +1,4 @@
-// The three rituals, each with its rules and its bank of verified puzzles.
+// The rituals, each with its rules and its bank of verified puzzles.
 
 import type { App } from '../app.ts';
 import { shownRituals } from '../puzzles/registry.ts';

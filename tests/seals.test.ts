@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allSealed, appeasedDays, sealLineup, sealsFor } from '../src/core/seals.ts';
 import { SEAL_POOL } from '../src/puzzles/registry.ts';
+import { dailyPick } from '../src/core/daily.ts';
 import { startOfDay } from '../src/core/time.ts';
 
 const tz = 'Europe/London';
@@ -10,9 +11,26 @@ const t = (ritual: string, h: number, eligible = true, k = day) => ({ ritual, at
 const lineup = ['tribute', 'order', 'conduit'];
 
 describe('seals', () => {
-  it('the pool today is the three MVP rituals, in order', () => {
-    expect(SEAL_POOL).toEqual(lineup);
-    expect(sealLineup(SEAL_POOL, day)).toEqual(lineup);
+  it('the pool is the four rituals, in order, and the lineup follows the featured daily', () => {
+    expect(SEAL_POOL).toEqual(['tribute', 'order', 'conduit', 'precedence']);
+    const r = { rituals: SEAL_POOL.map((id) => ({ id, puzzles: [{ id: 'x', difficulty: 'easy' }] })) } as never as { rituals: Parameters<typeof dailyPick>[0] };
+    for (let d = 1; d <= 28; d++) {
+      const key = `2026-11-${String(d).padStart(2, '0')}`;
+      const l = sealLineup(SEAL_POOL, key);
+      expect(l).toHaveLength(3);
+      // The featured ritual (rotating the same way) always has a seal.
+      expect(l).toContain(dailyPick(r.rituals, key, new Set()).ritual.id);
+    }
+    // A brand-new player is featured the Tribute, so the Tribute anchors the lineup.
+    for (const key of ['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']) expect(sealLineup(SEAL_POOL, key, 'tribute')).toContain('tribute');
+    expect(sealLineup(SEAL_POOL, day, 'conduit')).toEqual(['tribute', 'conduit', 'precedence']);
+  });
+
+  it('a resting ritual paid first never blocks a lineup ritual paid later', () => {
+    const l = ['order', 'conduit', 'precedence'];
+    const s = sealsFor(l, [t('tribute', 8), t('tribute', 8.5), t('order', 9), t('conduit', 10)], day, tz);
+    expect(s.map((x) => x.by)).toEqual(['order', 'conduit', 'tribute']);
+    expect(allSealed(s)).toBe(true);
   });
 
   it('a fresh day has three open seals', () => {
