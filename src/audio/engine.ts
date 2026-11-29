@@ -653,6 +653,136 @@ export class Sound {
     src.stop(t + dur + 0.1);
   }
 
+  // ------------------------------------------------------------------ the acceptance
+
+  /**
+   * The groan under the acceptance sequence (src/fx/acceptance.ts): a huge,
+   * low, organic sound that sags in pitch like stretched tape, with a rattle
+   * in its throat and a long dark tail. Deeper layers are lower and longer.
+   * Music and ambience duck under it. A delivered `acceptance-groan` file
+   * replaces the synthesis.
+   */
+  accept(depth = 1, length: 'full' | 'short' = 'full') {
+    if (!this.settings.enabled || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
+    const c = this.ctx;
+    const t = c.currentTime;
+    const heavy = Math.max(0, Math.min(2, depth - 1));
+    const dur = length === 'full' ? 5.2 + heavy * 1.4 : 2.6;
+    // Duck everything else, then let it back.
+    for (const bus of [this.buses.music, this.buses.ambience]) {
+      const g = bus.gain;
+      const was = g.value;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(was, t);
+      g.linearRampToValueAtTime(was * 0.12, t + 0.6);
+      g.setValueAtTime(was * 0.12, t + dur - 1.2);
+      g.linearRampToValueAtTime(was, t + dur + 1.5);
+    }
+    const url = assetUrl(audioById('acceptance-groan'));
+    if (url) {
+      const a = new Audio(url);
+      a.volume = this.fileVolume('acceptance-groan');
+      a.playbackRate = 1 - heavy * 0.08;
+      a.play().catch(() => {});
+      return;
+    }
+    const out = c.createGain();
+    out.gain.value = length === 'full' ? 1 : 0.7;
+    // A long dark tail: a feedback echo through a low filter.
+    const delay = c.createDelay(2);
+    delay.delayTime.value = 0.37 + heavy * 0.08;
+    const fb = c.createGain();
+    fb.gain.value = 0.5;
+    const tailLp = c.createBiquadFilter();
+    tailLp.type = 'lowpass';
+    tailLp.frequency.value = 320;
+    out.connect(this.buses.sfx);
+    out.connect(delay);
+    delay.connect(tailLp).connect(fb).connect(delay);
+    tailLp.connect(this.buses.sfx);
+    const base = 41 / (1 + 0.14 * heavy);
+    const env = (g: GainNode, peak: number, attack: number) => {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + attack);
+      g.gain.setValueAtTime(peak, t + dur * 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    };
+    // The body: a sine sub and a filtered saw, sagging a third down over the sound.
+    const sag = (o: OscillatorNode) => {
+      o.detune.setValueAtTime(60, t);
+      o.detune.linearRampToValueAtTime(-380 - heavy * 120, t + dur);
+    };
+    const sub = c.createOscillator();
+    sub.type = 'sine';
+    sub.frequency.value = base;
+    sag(sub);
+    const subG = c.createGain();
+    env(subG, 0.5, 0.5);
+    sub.connect(subG).connect(out);
+    const saw = c.createOscillator();
+    saw.type = 'sawtooth';
+    saw.frequency.value = base * 1.003;
+    sag(saw);
+    const sawLp = c.createBiquadFilter();
+    sawLp.type = 'lowpass';
+    sawLp.Q.value = 7;
+    sawLp.frequency.setValueAtTime(90, t);
+    sawLp.frequency.linearRampToValueAtTime(260, t + dur * 0.35);
+    sawLp.frequency.linearRampToValueAtTime(70, t + dur);
+    const sawG = c.createGain();
+    env(sawG, 0.22, 0.8);
+    // A soft clip makes it sound like a throat rather than a speaker.
+    const shaper = c.createWaveShaper();
+    const curve = new Float32Array(1024);
+    for (let i = 0; i < curve.length; i++) {
+      const x = (i / (curve.length - 1)) * 2 - 1;
+      curve[i] = Math.tanh(x * 2.6);
+    }
+    shaper.curve = curve;
+    saw.connect(sawLp).connect(shaper).connect(sawG).connect(out);
+    // The rattle: noise through two low formants, pulsed at a slow, uneven rate.
+    const noise = c.createBufferSource();
+    const buf = c.createBuffer(1, Math.ceil(c.sampleRate * (dur + 0.2)), c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    noise.buffer = buf;
+    const rattleG = c.createGain();
+    env(rattleG, 0.12 + heavy * 0.03, 1.1);
+    const am = c.createGain();
+    am.gain.value = 0.5;
+    const lfo = c.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(8.5, t);
+    lfo.frequency.linearRampToValueAtTime(5.5 - heavy, t + dur);
+    const lfoDepth = c.createGain();
+    lfoDepth.gain.value = 0.5;
+    lfo.connect(lfoDepth).connect(am.gain);
+    for (const [f, q] of [[95, 5], [210, 6]] as const) {
+      const bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(f, t);
+      bp.frequency.linearRampToValueAtTime(f * 0.78, t + dur);
+      bp.Q.value = q;
+      noise.connect(bp).connect(am);
+    }
+    am.connect(rattleG).connect(out);
+    for (const n of [sub, saw, noise, lfo]) {
+      n.start(t);
+      n.stop(t + dur + 0.1);
+    }
+    // Disconnect the echo loop once it has died away.
+    window.setTimeout(() => {
+      try {
+        out.disconnect();
+        delay.disconnect();
+        tailLp.disconnect();
+        fb.disconnect();
+      } catch {
+        /* already gone */
+      }
+    }, (dur + 6) * 1000);
+  }
+
   // ------------------------------------------------------------------ effects
 
   play(kind: Sfx) {

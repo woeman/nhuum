@@ -1,0 +1,31 @@
+# The descent and the acceptance (Nov 29, 2026)
+
+## Going deeper
+
+After any puzzle that sits in a ritual's chain, the results panel offers **Go deeper**: a harder layer of the same ritual, linked to the one just answered (`src/core/descent.ts`).
+
+| Ritual | Layer 1 | Layer 2 | Layer 3 |
+|---|---|---|---|
+| The Order | Quick Sudoku 6×6 | Classic Sudoku 9×9, Easy | Classic Sudoku 9×9, Medium |
+| The Tribute | Kakuro 6×6, Easy | Kakuro 8×8, Medium | Kakuro 9×9, Hard |
+| The Conduit | Easy | Medium | Hard |
+
+- **Linked:** the layer below is fixed by a hash of the puzzle above, so the same quick puzzle always leads to the same place. Puzzles already answered are skipped while any remain.
+- **Conduit layers are chained:** each layer is turned or mirrored (one of the board's 8 symmetries, `src/puzzles/conduit/transform.ts`) so that its entrance, checkpoint 1, sits where the last line ran out. A symmetry maps cells, walls and steps one-to-one, so uniqueness is unchanged. `tests/descent.test.ts` re-proves it for every turn on a sample of the bank. A session remembers the turn it started with, so a saved line always fits.
+- **Real puzzles, real tributes:** each layer is an ordinary verified puzzle from the bank. Uniqueness, hints, saves and covenant credit work as they do everywhere else. A layer answered for the first time is a tribute in its own right; the bonus is the depth. Depth is stored on the session and the completion (`depth`), shown on the results panel ("Layer 2 of 3") and in the Log ("Deepest descent"), and it makes the acceptance heavier.
+- **Why not literally extend the board:** a solved 6×6 Sudoku cannot become part of a valid 9×9 (the digits and boxes don't carry over), and grafting cells onto a solved Kakuro or Conduit would mean generating and proving new puzzles on the fly. Linked, pre-verified layers keep every uniqueness guarantee.
+
+## The acceptance
+
+When a tribute is taken (`src/fx/acceptance.ts`, `src/styles/acceptance.css`):
+
+1. The room goes black (0.7 s) while the board collapses inward and goes dark.
+2. One glyph swells out of the dark: the last digit you put down, or the checkpoint a Conduit line ended on. It comes in smeared red and cyan, blooming like hot phosphor over a low ember, with faint afterimages of other glyphs at the edges.
+3. It beats twice like a pulse. On phones that support it, the haptics beat with it.
+4. Full length only: for a moment the smear snaps away and the glyph goes sharp and still, as if it had noticed you, while the vignette closes in. A short line is typed underneath ("Received.", "Taken in.", and others).
+5. It lets go slowly (1.7 s) and the results panel appears.
+
+- **Sound:** `engine.accept()` synthesises a huge low groan: a 41 Hz sine and a soft-clipped saw sagging about a third down like stretched tape, a throat rattle of noise through two low formants pulsed at 5–8 Hz, and a long dark echo tail. Music and ambience duck under it. Deeper layers are lower and longer. A delivered `audio/acceptance-groan.mp3` (manifest id `acceptance-groan`, the Suno slot) replaces the synthesis.
+- **Length:** full (about 5 s) on the day's first tribute and on every deeper layer, which are heavier: longer, redder, more beats, echoes of the glyph. Short (about 2.3 s) otherwise.
+- **Settings:** Settings → Atmosphere and motion → "When a tribute is taken" offers full the first time each day (the default), always full, always short, or off. Off restores the old chime and results.
+- **Accessibility:** tap or press any key to skip. Reduced motion gives a plain fade to black and back, with the glyph still. Muted sound means no groan.

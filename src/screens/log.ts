@@ -114,6 +114,8 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   stat('Current streak', String(c.streak));
   stat('Best streak', String(c.best));
   stat('Windows kept', String(c.kept));
+  // The descent: the deepest layer ever answered (1 until you go deeper).
+  stat('Deepest descent', `Layer ${Math.max(1, ...app.save.completions.map((x) => x.depth ?? 1))}`);
   stat('Recoveries', String(c.recoveries));
   totals.append(dl, h('p', { class: 'small' }, `Covenant: ${describePlan(c.plan)}. Streaks count windows of your own chosen rhythm; they are never compared with other rhythms.`));
   screen.append(totals);
