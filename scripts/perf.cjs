@@ -71,6 +71,7 @@ function precache() {
     await p.goto(base + '?fresh#/terminal', { waitUntil: 'commit' });
     await p.waitForSelector('.seals__row', { timeout: 60000 });
     const firstScreen = Date.now() - t0;
+    const kbFirstScreen = Math.round(bytes / 1024);
     await p.waitForSelector('.window-scene--on', { timeout: 60000 }).catch(() => null);
     const windowOn = Date.now() - t0;
     await p.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => null);
@@ -81,7 +82,7 @@ function precache() {
       new PerformanceObserver((l) => { for (const e of l.getEntries()) { v = e.startTime; el = (e.element?.className || e.element?.tagName || '') + (e.url ? ' ' + e.url.split('/').pop() : ''); } }).observe({ type: 'largest-contentful-paint', buffered: true });
       setTimeout(() => res([Math.round(v), el]), 300);
     }));
-    out.firstLoad = { firstScreenMs: firstScreen, windowMs: windowOn, networkIdleMs: idle, lcpMs: lcp[0], lcpElement: lcp[1], kb: Math.round(bytes / 1024), requests: reqs };
+    out.firstLoad = { firstScreenMs: firstScreen, windowMs: windowOn, networkIdleMs: idle, lcpMs: lcp[0], lcpElement: lcp[1], kb: Math.round(bytes / 1024), kbFirstScreen, requests: reqs };
     await ctx.close();
   }
 

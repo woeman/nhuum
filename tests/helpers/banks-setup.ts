@@ -1,4 +1,4 @@
-// Every test sees the rituals with their banks loaded, as the app does after boot.
-import { loadBanks } from '../../src/puzzles/banks.ts';
+// Every test sees the rituals with their banks and solutions loaded, as the app does once a board opens.
+import { loadSolutions } from '../../src/puzzles/banks.ts';
 
-await loadBanks();
+await loadSolutions();

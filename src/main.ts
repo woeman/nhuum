@@ -17,7 +17,7 @@ import { App } from './app.ts';
 import { setEphemeral } from './core/storage.ts';
 import { installGlyphs } from './glyphs/numerals.ts';
 import { installInk } from './fx/ink.ts';
-import { loadBanks } from './puzzles/banks.ts';
+import { loadBanks, loadSolutions } from './puzzles/banks.ts';
 
 // Start fetching the puzzle banks at once; the app waits for them before it starts.
 const banks = loadBanks();
@@ -41,6 +41,7 @@ if (root) {
       if (!(await banksOrNotice(root))) return;
       const app = new App(root);
       app.start();
+      afterFirstScreen();
       try {
         n?.afterBoot(app);
       } catch {
@@ -48,8 +49,21 @@ if (root) {
       }
     })();
   } else {
-    void banksOrNotice(root).then((ok) => ok && new App(root).start());
+    void banksOrNotice(root).then((ok) => {
+      if (!ok) return;
+      new App(root).start();
+      afterFirstScreen();
+    });
   }
+}
+
+/** The puzzles' solutions are only needed once a board opens: fetch them once the first screen is up. */
+function afterFirstScreen() {
+  // After the page's own images (the window plates), so they keep the bandwidth on a slow connection.
+  const go = () => void loadSolutions().catch(() => {});
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 300));
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
 }
 
 /** Waits for the banks. If they cannot be fetched (offline before the first install), says so plainly. */

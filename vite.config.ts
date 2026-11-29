@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vitest/config';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { planCache } from './src/sw/plan.ts';
+import { splitBank } from './src/content/banks/split.ts';
 
 function walk(dir: string): string[] {
   let out: string[] = [];
@@ -37,9 +38,35 @@ function serviceWorker(): Plugin {
 }
 
 /**
- * The puzzle banks are separate chunks (src/puzzles/banks.ts loads them with
- * import()). Preload them from the page so they download alongside the main
- * script instead of after it.
+ * Splits each puzzle bank (src/content/banks/*.json) into two modules:
+ * `?core`, every puzzle without its stored solution or ratings, and
+ * `?solutions`, the solutions by id (see src/puzzles/banks.ts). Applies to
+ * tests too, so they load the banks exactly as the app does.
+ */
+function splitBanks(): Plugin {
+  return {
+    name: 'nhuum-split-banks',
+    enforce: 'pre',
+    async resolveId(source, importer) {
+      const m = /^(.*\.json)\?(core|solutions)$/.exec(source);
+      if (!m) return null;
+      const r = await this.resolve(m[1], importer, { skipSelf: true });
+      return r ? `${r.id}?${m[2]}` : null;
+    },
+    load(id) {
+      const m = /^(.*[\\/]content[\\/]banks[\\/][^\\/]+\.json)\?(core|solutions)$/.exec(id);
+      if (!m) return null;
+      this.addWatchFile(m[1]);
+      const out = splitBank(JSON.parse(readFileSync(m[1], 'utf8')), m[2] as 'core' | 'solutions');
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(out))});`;
+    },
+  };
+}
+
+/**
+ * Preload the banks' core parts from the page so they download alongside the
+ * main script instead of after it. The solutions are left to load after the
+ * first screen.
  */
 function preloadBanks(): Plugin {
   return {
@@ -48,9 +75,7 @@ function preloadBanks(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(_html, ctx) {
-        const banks = Object.values(ctx.bundle ?? {}).filter(
-          (c) => c.type === 'chunk' && /[\\/]content[\\/]banks[\\/][^\\/]+\.json$/.test(c.facadeModuleId ?? ''),
-        );
+        const banks = Object.values(ctx.bundle ?? {}).filter((c) => c.type === 'chunk' && /[\\/]content[\\/]banks[\\/][^\\/]+\.json\?core$/.test(c.facadeModuleId ?? ''));
         return banks.map((c) => ({ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: '', href: `./${c.fileName}` }, injectTo: 'head' as const }));
       },
     },
@@ -60,7 +85,7 @@ function preloadBanks(): Plugin {
 // Relative base: the same build works on GitHub Pages (/nhuum/), in a native wrapper or any static host.
 export default defineConfig({
   base: './',
-  plugins: [serviceWorker(), preloadBanks()],
+  plugins: [splitBanks(), serviceWorker(), preloadBanks()],
   build: { target: 'es2020', outDir: 'dist', assetsInlineLimit: 0, sourcemap: false },
   server: { host: true },
   test: { environment: 'node', include: ['tests/**/*.test.ts'], setupFiles: ['tests/helpers/banks-setup.ts'], testTimeout: 60_000 },

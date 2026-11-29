@@ -7,6 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { CHAINS } from '../src/core/descent.ts';
 import { RITUALS } from '../src/puzzles/registry.ts';
 import { variantOf } from '../src/puzzles/types.ts';
+import { splitBank } from '../src/content/banks/split.ts';
+import { readFileSync } from 'node:fs';
 
 const SEAL_DAYS_A_YEAR = Math.ceil((365 * 3) / 4); // 274
 
@@ -29,6 +31,29 @@ describe('puzzle supply per descent layer', () => {
         expect(new Set(ps.map((p) => p.id)).size).toBe(ps.length);
         expect(new Set(ps.map((p) => JSON.stringify({ ...p, id: 0, v: 0, rating: 0 }))).size, `${r.id} layer ${k + 1} duplicates`).toBe(ps.length);
       }
+    }
+  });
+});
+
+describe('the banks load in two parts', () => {
+  it('the first part carries every puzzle but no solutions or ratings; solutions arrive by id', async () => {
+    for (const name of ['tribute', 'order', 'conduit', 'precedence']) {
+      const bank = JSON.parse(readFileSync(`src/content/banks/${name}.json`, 'utf8'));
+      const core = splitBank(bank, 'core') as { puzzles: Array<Record<string, unknown>> };
+      const sols = splitBank(bank, 'solutions') as Record<string, unknown>;
+      expect(core.puzzles.map((p) => p.id)).toEqual(bank.puzzles.map((p: { id: string }) => p.id));
+      for (const p of core.puzzles) for (const k of ['solution', 'rating', 'passes', 'clues']) expect(p, `${p.id} ${k}`).not.toHaveProperty(k);
+      for (const p of bank.puzzles) expect(sols[p.id]).toEqual(p.solution);
+      // Everything else survives untouched.
+      for (const [k, p] of core.puzzles.entries()) for (const f of Object.keys(p)) expect(p[f]).toEqual(bank.puzzles[k][f]);
+    }
+  });
+  it('after loading, every ritual puzzle has its stored solution', async () => {
+    const banks = { tribute: await import('../src/content/banks/tribute.json'), order: await import('../src/content/banks/order.json'), conduit: await import('../src/content/banks/conduit.json'), precedence: await import('../src/content/banks/precedence.json') };
+    for (const r of RITUALS) {
+      const src = new Map(banks[r.id as keyof typeof banks].default.puzzles.map((p) => [p.id, p.solution] as const));
+      expect(r.puzzles.length).toBe(src.size);
+      for (const p of r.puzzles) expect((p as { solution?: unknown }).solution, p.id).toEqual(src.get(p.id));
     }
   });
 });
