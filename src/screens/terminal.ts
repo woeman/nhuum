@@ -82,8 +82,14 @@ function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']
  * but cannot be resumed onto the new board, so it is not offered.
  */
 function liveSessions(app: App) {
-  const live = new Set(RITUALS.flatMap((r) => r.puzzles.map((p) => puzzleKey(r.id, p))));
-  return Object.values(app.save.sessions).filter((s) => live.has(s.key));
+  const live = new Map(RITUALS.flatMap((r) => r.puzzles.map((p) => [puzzleKey(r.id, p), { r, p }] as const)));
+  return Object.values(app.save.sessions).filter((s) => {
+    const hit = live.get(s.key);
+    if (!hit) return false;
+    // A puzzle that was only opened (older saves kept these) is not a game in progress.
+    const state = hit.r.restoreState(hit.p, s.state);
+    return !!s.hints || (!!state && hit.r.progress(hit.p, state) > 0);
+  });
 }
 
 function untilText(ms: number): string {
@@ -228,8 +234,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           h('span', { class: 'resume__name' }, `${ritual.name} · ${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}`),
           h('span', { class: 'resume__go', html: ICONS.play }),
         ),
-        wipeButton(app, s.key, 'Wipe this unfinished puzzle', 'resume__wipe'),
+        wipeButton(app, s.key, others.length > 1 ? `Wipe this unfinished puzzle (${others.length - 1} more after it)` : 'Wipe this unfinished puzzle', 'resume__wipe'),
       );
+      if (others.length > 1) screen.append(wipeButton(app, others.map((o) => o.key), `Wipe all ${others.length} unfinished puzzles`, 'resume__wipe'));
     }
   }
 
@@ -461,7 +468,7 @@ function commsArt(): HTMLElement | string {
 }
 
 /** Wipes an unfinished puzzle's progress. The first tap asks; the second wipes. Tributes already offered are untouched. */
-function wipeButton(app: App, key: string, label: string, cls = 'hero__wipe'): HTMLElement {
+function wipeButton(app: App, key: string | string[], label: string, cls = 'hero__wipe'): HTMLElement {
   let armed = 0;
   const b = h('button', { class: `link ${cls}`, type: 'button' }, label) as HTMLButtonElement;
   b.addEventListener('click', (e) => {
@@ -477,8 +484,9 @@ function wipeButton(app: App, key: string, label: string, cls = 'hero__wipe'): H
       return;
     }
     clearTimeout(armed);
-    delete app.save.sessions[key];
+    for (const k of [key].flat()) delete app.save.sessions[k];
     app.persist();
+    app.flush();
     toast('Wiped. The terminal has forgotten it. Mostly.', 3500);
     app.render();
   });
