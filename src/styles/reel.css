@@ -76,6 +76,16 @@
 .reel__mark { position: relative; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #c9b69a; color: #15120e; font-size: 26px; }
 .reel__mark .num--board.num--dual .num__label { color: #3a3c40; right: -0.45em; bottom: -0.45em; font-size: 0.36em; }
 
+.reel__board--precedence { --s: 64px; --cols: 3; }
+.reel__board--precedence .is-lit { background: #2b3236; box-shadow: inset 0 0 0 1px rgba(111, 194, 200, 0.22); }
+.reel__board--precedence .is-glow { color: var(--amber-hi); }
+.reel__sign { position: absolute; z-index: 2; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #1a1c21; color: var(--bone-dim); transition: color 0.3s, filter 0.3s; }
+.reel__sign svg { width: 100%; height: 100%; }
+.reel__sign.is-call { color: var(--amber-hi); filter: drop-shadow(0 0 5px rgba(242, 192, 122, 0.7)); }
+.reel__sign.is-clash { color: #e0684a; filter: drop-shadow(0 0 5px rgba(224, 104, 74, 0.8)); }
+.reel__board--precedence.is-kept .reel__cell { color: var(--amber-hi); box-shadow: inset 0 0 16px rgba(215, 154, 82, 0.2); animation: reel-settle 1.1s ease-out; }
+.reel__board--precedence.is-kept .reel__sign { color: var(--amber); }
+
 /* The touch. */
 .reel__touch { position: absolute; left: 0; top: 0; z-index: 3; width: 36px; height: 36px; margin: -18px 0 0 -18px; pointer-events: none; opacity: 0;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s; }

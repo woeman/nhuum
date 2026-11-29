@@ -235,7 +235,7 @@ export class App {
   /** Today's three seals (src/core/seals.ts). */
   seals(): Seal[] {
     const key = dateKey(this.now, this.tz);
-    return sealsFor(sealLineup(SEAL_POOL, key), this.save.completions, key, this.tz);
+    return sealsFor(sealLineup(SEAL_POOL, key, this.daily().ritual.id), this.save.completions, key, this.tz);
   }
 
   daily(): Daily {

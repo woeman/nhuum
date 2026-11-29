@@ -1,7 +1,7 @@
 // The rite reels: a near-wordless, in-world demonstration of each ritual.
 // A pale touch (someone else's finger, or yours, it is never said) works a
 // tiny board while one short line of the station's voice sits underneath.
-// About ten seconds a ritual; the three together run about thirty.
+// About ten seconds a ritual; the four together run about forty.
 //
 // Everything here is presentation. The numbers are drawn with numeral(), so
 // Translated, Dual, Native and Dialect modes all read the way the boards do.
@@ -261,7 +261,99 @@ const conduit: Scene = {
   },
 };
 
-export const SCENES: Record<string, Scene> = { tribute, order, conduit };
+// A valid 3×3 for the Precedence. Row 0's first two cells are decided by the
+// sign alone: either order is legal by row and column.
+const PREC_GRID = [
+  [2, 1, 3],
+  [3, 2, 1],
+  [1, 3, 2],
+];
+// The same thin chevron the real board draws, pointing left (at the smaller).
+const CHEVRON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 2 L3.5 6 L8.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
+
+/** The Precedence (Futoshiki): once in every row and column; a sign's point faces the lesser. Defying it is refused. */
+const precedence: Scene = {
+  build({ rig, mode, say, touch }) {
+    const N = 3;
+    const given = new Set(['0,2', '1,0', '2,2']);
+    const board = h('div', { class: 'reel__board reel__board--precedence' });
+    const cells: HTMLElement[][] = [];
+    for (let r = 0; r < N; r++) {
+      cells.push([]);
+      for (let c = 0; c < N; c++) {
+        const cell = h('div', { class: 'reel__cell' });
+        if (given.has(`${r},${c}`)) put(cell, PREC_GRID[r][c], mode);
+        cells[r].push(cell);
+        board.append(cell);
+      }
+    }
+    // x, y on the board in cells; rot as on the real board (0 points left).
+    const sign = (x: number, y: number, rot: number) => {
+      const s = h('span', { class: 'reel__sign', 'aria-hidden': 'true', html: CHEVRON });
+      s.style.left = `${(x / N) * 100}%`;
+      s.style.top = `${(y / N) * 100}%`;
+      s.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+      board.append(s);
+      return s;
+    };
+    const key = sign(1, 0.5, 180); // 2 > 1: the point faces right, at the lesser.
+    sign(1.5, 2, 90); // 2 above 3: the point faces up.
+    sign(1, 2.5, 0); // 1 < 3: the point faces left.
+    const pad = keypad([1, 2, 3], mode);
+    rig.append(board, pad.el);
+    const all = cells.flat();
+    const a = cells[0][0];
+    const b = cells[0][1];
+    const enter = (cell: HTMLElement, n: number, t: number): Beat[] => [
+      [t, () => touch.to(cell)],
+      [t + 300, () => (touch.tap(), cell.classList.add('is-sel'))],
+      [t + 600, () => touch.to(pad.key(n))],
+      [t + 900, () => (touch.tap(), flash(pad.key(n)), put(cell, n, mode), cell.classList.remove('is-sel'))],
+    ];
+    const lit = [cells[1][0], cells[1][1], cells[1][2], cells[0][2], cells[2][2]];
+    return [
+      // Once in every row and column: row 1 holds a 3, column 2 a 3 and a 2.
+      [300, () => (say('Once in every row and column.'), lit.forEach((c) => c.classList.add('is-lit')))],
+      [700, () => [cells[1][0], cells[0][2], cells[2][2]].forEach((c) => c.classList.add('is-glow'))],
+      [900, () => (pad.key(3).classList.add('is-spent'), pad.key(2).classList.add('is-spent'))],
+      ...enter(cells[1][2], 1, 1300),
+      [2200, () => cells[1][2].classList.add('is-glow')],
+      [3100, () => {
+        for (const c of all) c.classList.remove('is-lit', 'is-glow');
+        for (const v of [1, 2, 3]) pad.key(v).classList.remove('is-spent');
+        key.classList.add('is-call');
+        a.classList.add('is-lit');
+        b.classList.add('is-lit');
+        say('The point faces the lesser.');
+      }],
+      ...enter(a, 1, 3700),
+      ...enter(b, 2, 4800),
+      [5800, () => {
+        for (const c of [a, b]) c.classList.remove('is-lit');
+        for (const c of [a, b, key]) c.classList.add('is-clash');
+        say('Never against the sign.');
+      }],
+      [6800, () => {
+        put(a, null, mode);
+        put(b, null, mode);
+        for (const c of [a, b, key]) c.classList.remove('is-clash');
+      }],
+      ...enter(a, 2, 6900),
+      ...enter(b, 1, 7900),
+      [8900, () => {
+        touch.hide();
+        key.classList.remove('is-call');
+        for (const [r, c] of [[1, 1], [2, 0], [2, 1]]) put(cells[r][c], PREC_GRID[r][c], mode);
+        for (const c of all) c.classList.remove('is-lit');
+        board.classList.add('is-kept');
+        say('Every sign kept.');
+      }],
+      [10600, () => {}],
+    ];
+  },
+};
+
+export const SCENES: Record<string, Scene> = { tribute, order, conduit, precedence };
 
 /** Ritual ids that have a reel. */
 export const hasReel = (id: string) => id in SCENES;

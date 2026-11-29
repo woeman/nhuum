@@ -39,6 +39,18 @@ describe('first-run reels', () => {
     expect(riteDue(s, 'order', NOW + 1)).toBe(false);
   });
 
+  it('still teaches a veteran the Precedence once, unless they answered one in the lab', () => {
+    const s = freshSave(NOW);
+    s.completions.push(done('tribute'));
+    expect(riteDue(s, 'order', NOW)).toBe(false);
+    expect(riteDue(s, 'precedence', NOW)).toBe(true);
+    s.flags[riteFlag('precedence')] = NOW;
+    expect(riteDue(s, 'precedence', NOW)).toBe(false);
+    const lab = freshSave(NOW);
+    lab.completions.push(done('precedence'));
+    expect(riteDue(lab, 'precedence', NOW)).toBe(false);
+  });
+
   it('skips a ritual whose older written lesson was already shown', () => {
     const s = freshSave(NOW);
     s.flags['howto:order'] = NOW - 5;

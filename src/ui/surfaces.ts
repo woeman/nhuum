@@ -13,7 +13,7 @@ export const BACKDROPS: Record<string, [string, string]> = {
   tribute: ['formica', 'corkboard'],
   order: ['graph-paper', 'green-wall'],
   conduit: ['steel', 'crt'],
-  // The Precedence (lab only) borrows two surfaces until it has its own.
+  // The Precedence borrows two surfaces until it has its own.
   precedence: ['green-wall', 'formica'],
 };
 

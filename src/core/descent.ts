@@ -5,7 +5,7 @@
 //   The Tribute  Easy 6×6   →  Medium 8×8        →  Hard 9×9
 //   The Conduit  Easy       →  Medium            →  Hard, and each layer is
 //                turned so that its entrance (1) sits where the last line ran out.
-//   The Precedence (lab)  Easy 5×5  →  Medium 6×6  →  Hard 7×7
+//   The Precedence  Easy 5×5  →  Medium 6×6  →  Hard 7×7
 //
 // Every layer is an ordinary, verified puzzle from the bank, so uniqueness,
 // hints, saves and tributes work exactly as they do anywhere else: a layer
@@ -43,7 +43,7 @@ export const CHAINS: Record<string, Layer[]> = {
     { variant: '', difficulty: 'medium' },
     { variant: '', difficulty: 'hard' },
   ],
-  // The Precedence (lab only): 5×5 → 6×6 → 7×7.
+  // The Precedence: 5×5 → 6×6 → 7×7.
   precedence: [
     { variant: '', difficulty: 'easy' },
     { variant: '', difficulty: 'medium' },

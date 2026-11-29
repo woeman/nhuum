@@ -1,5 +1,5 @@
-// The Precedence (Futoshiki). EXPERIMENTAL: only shown when the lab flag is on
-// (see src/puzzles/registry.ts). A Latin square with signs between some
+// The Precedence (Futoshiki), the fourth ritual (public since Nov 29 2026;
+// it began in the lab, see src/puzzles/registry.ts). A Latin square with signs between some
 // neighbours; the sign's point always faces the smaller sign.
 
 import bank from '../../content/banks/precedence.json';

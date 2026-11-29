@@ -109,7 +109,7 @@ describe('The quick 6×6 Order bank', () => {
 });
 
 describe('daily pick: quick play on Easy days', () => {
-  // EPOCH 2026-11-23 is day 0 (Tribute); 2026-11-24 (Tuesday, easy) is an Order day; 2026-11-27 (Friday, medium) too.
+  // EPOCH 2026-11-23 is day 0 (Tribute); with four rituals 2026-11-24 (Tuesday, easy) is an Order day; 2026-12-02 (Wednesday, medium) too.
   it('an Easy Order daily is always the quick 6×6', () => {
     for (const key of ['2026-11-24', '2026-12-01', '2026-12-08', '2027-01-05']) {
       const pick = dailyPick(RITUALS, key, new Set());
@@ -119,7 +119,7 @@ describe('daily pick: quick play on Easy days', () => {
     expect((dailyPick(RITUALS, '2026-11-24', new Set()).puzzle as { size?: number }).size).toBe(6);
   });
   it('Medium and Hard Order dailies stay classic 9×9', () => {
-    const p = dailyPick(RITUALS, '2026-11-27', new Set());
+    const p = dailyPick(RITUALS, '2026-12-02', new Set());
     expect(p.ritual.id).toBe('order');
     expect(p.puzzle.difficulty).toBe('medium');
     expect((p.puzzle as { size?: number }).size).toBeUndefined();

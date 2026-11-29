@@ -172,12 +172,22 @@ const shots = process.argv[3];
   assert.ok(await p.locator('.terminal--appeased').count(), 'terminal appeased');
   await snap('terminal-appeased');
 
-  // 4d. The Precedence (lab only): card art, a backdrop, the acceptance and the descent 5×5 → 6×6.
-  await p.goto(base + '?lab#/rituals');
+  // 4d. The Precedence, the fourth ritual: listed in Rituals, its own reel the first time, card art, a backdrop, the acceptance and the descent 5×5 → 6×6.
+  await p.goto(base + '#/rituals');
   await p.waitForSelector('#ritual-precedence .ritual-card__banner.has-card-art');
+  assert.equal(await p.locator('.ritual-card').count(), 4, 'four rituals listed');
   const fp = precedenceBank.puzzles.find((x) => x.id === 'precedence-e001');
   await p.goto(base + '#/play/precedence/precedence-e001');
-  await rite(false);
+  {
+    await p.waitForSelector('.reel .reel__board--precedence', { timeout: 2500 });
+    assert.match(await p.textContent('.reel__title'), /Precedence/);
+    await p.waitForSelector('.reel .reel__sign.is-clash', { timeout: 8000 });
+    await snap('reel-precedence-clash');
+    await p.waitForSelector('.reel__go', { state: 'visible', timeout: 12000 });
+    await snap('reel-precedence-end');
+    await p.click('.reel__go');
+    await p.waitForSelector('.reel', { state: 'detached', timeout: 3000 });
+  }
   await p.waitForSelector('.board--futoshiki');
   assert.ok(await p.locator('.play__backdrop').count(), 'Precedence has a backdrop');
   assert.equal(await p.locator('.keypad .key').count(), 5, 'five keys on a 5×5');
@@ -197,7 +207,7 @@ const shots = process.argv[3];
   await snap('precedence-layer2');
   await p.goto(base + '?lab=off#/rituals');
   await p.waitForSelector('.ritual-card');
-  assert.equal(await p.locator('#ritual-precedence').count(), 0, 'lab off hides it again');
+  assert.equal(await p.locator('#ritual-precedence').count(), 1, 'no longer a lab ritual');
 
   // 5. Archive shows recovered records and sealed ones.
   await p.goto(base + '#/archive');
@@ -210,11 +220,11 @@ const shots = process.argv[3];
   await p.waitForTimeout(1500);
   await snap('record');
 
-  // 6. Settings replays all three reels; Escape closes; the board reels never replay by themselves.
+  // 6. Settings replays all four reels; Escape closes; the board reels never replay by themselves.
   await p.goto(base + '#/settings');
   await p.click('button:has-text("Watch them again")');
   await p.waitForSelector('.reel');
-  assert.equal(await p.locator('.reel__tick').count(), 3, 'three reels queued');
+  assert.equal(await p.locator('.reel__tick').count(), 4, 'four reels queued');
   await p.keyboard.press('Escape');
   await p.waitForSelector('.reel', { state: 'detached' });
   await p.goto(base + '#/play/conduit/conduit-e002');
