@@ -11,10 +11,11 @@ import { artById } from '../src/assets/manifest.ts';
 const SIZE = { easy: 5, medium: 6, hard: 7 } as const;
 
 describe('The Precedence (Futoshiki) bank', () => {
-  it('has 30 per difficulty with stable ids and the right sizes', () => {
+  it('has 280 easy, 70 medium and 70 hard, with stable ids and the right sizes', () => {
+    const COUNT = { easy: 280, medium: 70, hard: 70 } as const;
     for (const d of ['easy', 'medium', 'hard'] as const) {
       const ps = bank.puzzles.filter((p) => p.difficulty === d);
-      expect(ps.length).toBe(30);
+      expect(ps.length).toBe(COUNT[d]);
       ps.forEach((p, k) => {
         expect(p.id).toBe(`precedence-${d[0]}${String(k + 1).padStart(3, '0')}`);
         expect(p.n).toBe(SIZE[d]);
