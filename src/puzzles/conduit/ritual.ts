@@ -1,4 +1,3 @@
-import bank from '../../content/banks/conduit.json';
 import type { NumeralMode } from '../../core/storage.ts';
 import { numeral } from '../../glyphs/numerals.ts';
 import { clear, h } from '../../ui/dom.ts';
@@ -35,7 +34,7 @@ export const conduit: Ritual<ConduitPuzzle, ConduitState> = {
     'Keyboard: arrows extend or retract, Backspace steps back, Ctrl+Z undoes.',
   ],
   icon: 'ritual-conduit',
-  puzzles: bank.puzzles as unknown as ConduitPuzzle[],
+  puzzles: [] as ConduitPuzzle[],
   initialState: () => ({ path: [], history: [], hinted: 0 }),
   restoreState(p, saved) {
     const s = saved as Partial<ConduitState> | null;

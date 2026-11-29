@@ -1,4 +1,3 @@
-import bank from '../../content/banks/order.json';
 import { mountEntryBoard, emptyEntryState, restoreEntryState, type EntryState } from '../entry-board.ts';
 import type { PuzzleBase, Ritual } from '../types.ts';
 import { PEERS, boxOf, conflicts, isSolved } from './solver.ts';
@@ -43,7 +42,7 @@ export const order: Ritual<SudokuPuzzle, EntryState> = {
   ],
   controls: ['Tap a cell, then a digit. Tap the same digit again to clear it.', 'Notes toggles pencil marks. Keyboard: digits, arrows, N for notes, Backspace to erase, Ctrl+Z to undo.'],
   icon: 'ritual-order',
-  puzzles: bank.puzzles as SudokuPuzzle[],
+  puzzles: [] as SudokuPuzzle[],
   variantOf: (p) => (isQuick(p) ? 'quick' : 'classic'),
   kindOf: (p) => (isQuick(p) ? 'Quick Sudoku 6×6' : 'Classic Sudoku 9×9'),
   initialState: (p) => emptyEntryState(sizeOf(p) ** 2, (i) => Number(p.givens[i])),

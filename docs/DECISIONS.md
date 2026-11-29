@@ -130,3 +130,4 @@ Canon lives in `docs/lore-bible.md`; every record and Murmured line is checked a
 - **Archive filter chips wrap** onto a second row on narrow screens instead of scrolling off the edge.
 - **The day's featured ritual is fixed at dawn** (clearance the day began with), so a new player's seals never reshuffle mid-day.
 - **First layers hold a year of daily seals.** Quick 6×6 Order 40 → 280, Easy Kakuro 70 → 280, Futoshiki 90 → 420 (280 easy, 70 medium, 70 hard). Purely additive; audit and remaining gaps in docs/DESCENT.md, "Supply".
+- **Every descent layer holds a year (280).** Easy Conduit, every deeper layer, and classic Easy and Medium Order grow to 280. The banks move out of the main script into their own preloaded files, loaded before the app starts (`src/puzzles/banks.ts`). See docs/DESCENT.md, "Supply".

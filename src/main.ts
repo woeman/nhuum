@@ -17,6 +17,10 @@ import { App } from './app.ts';
 import { setEphemeral } from './core/storage.ts';
 import { installGlyphs } from './glyphs/numerals.ts';
 import { installInk } from './fx/ink.ts';
+import { loadBanks } from './puzzles/banks.ts';
+
+// Start fetching the puzzle banks at once; the app waits for them before it starts.
+const banks = loadBanks();
 
 // ?fresh plays without reading or writing saved progress (previews, demos).
 const params = new URLSearchParams(location.search);
@@ -34,6 +38,7 @@ if (root) {
     void (async () => {
       const n = await import('./native/index.ts').catch(() => null);
       await n?.beforeBoot().catch(() => {});
+      if (!(await banksOrNotice(root))) return;
       const app = new App(root);
       app.start();
       try {
@@ -43,7 +48,18 @@ if (root) {
       }
     })();
   } else {
-    new App(root).start();
+    void banksOrNotice(root).then((ok) => ok && new App(root).start());
+  }
+}
+
+/** Waits for the banks. If they cannot be fetched (offline before the first install), says so plainly. */
+async function banksOrNotice(el: HTMLElement): Promise<boolean> {
+  try {
+    await banks;
+    return true;
+  } catch {
+    el.innerHTML = '<p style="padding:2rem;font-family:monospace;color:#c8c0b0">The room is not answering. Check the connection and open Nhuum again.</p>';
+    return false;
   }
 }
 

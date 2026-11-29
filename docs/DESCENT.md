@@ -33,15 +33,21 @@ When a tribute is taken (`src/fx/acceptance.ts`, `src/styles/acceptance.css`):
 
 ## Supply (Nov 29, 2026)
 
-Every sitting at a seal opens on a ritual's first layer, and a ritual holds a seal three days in four, so a first layer needs **274 puzzles for a year of daily seals without a repeat**. Deeper layers are optional and count half. Audited in `tests/supply.test.ts`.
+Every sitting at a seal opens on a ritual's first layer, a player who goes deeper takes one puzzle from each layer below, and a ritual holds a seal three days in four. So every layer needs **274 puzzles for a year of daily seals without a repeat**. Every layer now holds 280. Audited in `tests/supply.test.ts`.
 
 | Ritual | Layer 1 | Layer 2 | Layer 3 |
 |---|---|---|---|
-| The Order | 280 quick 6×6 (was 40) | 70 classic Easy | 70 classic Medium |
-| The Tribute | 280 Easy 6×6 (was 70) | 70 Medium | 70 Hard |
-| The Conduit | 70 Easy | 70 Medium | 70 Hard |
-| The Precedence | 280 Easy 5×5 (was 30) | 70 Medium 6×6 (was 30) | 70 Hard 7×7 (was 30) |
+| The Order | 280 quick 6×6 (was 40) | 280 classic Easy (was 70) | 280 classic Medium (was 70) |
+| The Tribute | 280 Easy 6×6 (was 70) | 280 Medium (was 70) | 280 Hard (was 70) |
+| The Conduit | 280 Easy (was 70) | 280 Medium (was 70) | 280 Hard (was 70) |
+| The Precedence | 280 Easy 5×5 (was 30) | 280 Medium 6×6 (was 30) | 280 Hard 7×7 (was 30) |
 
-- **Additive only.** Every shipped puzzle keeps its id, version and content, and the new ones continue each id sequence from a second seed (`npm run banks -- sudoku6 --quick 280`, `npm run banks -- kakuro --extend 280 --diffs easy`, `node --experimental-strip-types scripts/generate-futoshiki.ts --extend`). Each is proven unique, solvable without guessing, rated like the shipped ones for its difficulty, and never repeats a shipped puzzle (or, for the 6×6 Order and Futoshiki, a shipped solution grid). New quick 6×6 and Futoshiki batches ship gentlest first.
-- **Pick shift.** The daily and descent picks hash over the pool size, so the puzzle a given date or link lands on changed once with this extension. Answered puzzles are still skipped.
-- **Still short of a year:** Easy Conduit (70, about 13 weeks of seals) and every deeper layer (70, about 13 weeks of nightly full descents). After that, the picks fall back to unanswered puzzles elsewhere in the ritual, then to replays. Easy Conduit needs its decisions band (docs/BALANCE.md), so it grows through a generator that tunes checkpoints like `scripts/retune-conduit-easy.ts`. The banks are bundled into the main script (about 214 KB compressed in all); growing every deeper layer to 280 would add roughly 150 KB compressed, so that waits on loading banks lazily.
+Classic Hard Order (70) sits outside the descent; only weekend dailies use it, about 26 a year.
+
+- **Additive only.** Every shipped puzzle keeps its id, version and content, and the new ones continue each id sequence from a second seed. Each is proven unique, solvable without guessing, rated like the shipped ones for its difficulty, and never repeats a shipped puzzle. New quick 6×6 and Futoshiki batches ship gentlest first.
+  - `npm run banks -- sudoku6 --quick 280`
+  - `npm run banks -- sudoku --extend 280 --diffs easy,medium` (and the same for `kakuro` and `conduit` with `medium,hard`)
+  - `node --experimental-strip-types scripts/extend-conduit-easy.ts 280`: appends Easy chambers, tunes them into the decisions band (docs/BALANCE.md) with the retune script, drops any it cannot tune or whose route another chamber already uses, and keeps new chambers at v1.
+  - `node --experimental-strip-types scripts/generate-futoshiki.ts --extend`
+- **Pick shift.** The daily and descent picks hash over the pool size, so the puzzle a given date or link lands on changed once with each extension. Answered puzzles are still skipped.
+- **The banks load on their own** (`src/puzzles/banks.ts`). Each ritual's bank is a separate script, preloaded by index.html so it downloads alongside the main script, and loaded into its ritual before the app starts. A deploy that changes only code no longer downloads the banks again. The service worker caches them with the rest of the code, and the native apps ship them in the bundle, so offline play is unchanged. See docs/PERFORMANCE.md.

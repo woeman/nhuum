@@ -36,11 +36,32 @@ function serviceWorker(): Plugin {
   };
 }
 
+/**
+ * The puzzle banks are separate chunks (src/puzzles/banks.ts loads them with
+ * import()). Preload them from the page so they download alongside the main
+ * script instead of after it.
+ */
+function preloadBanks(): Plugin {
+  return {
+    name: 'nhuum-preload-banks',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const banks = Object.values(ctx.bundle ?? {}).filter(
+          (c) => c.type === 'chunk' && /[\\/]content[\\/]banks[\\/][^\\/]+\.json$/.test(c.facadeModuleId ?? ''),
+        );
+        return banks.map((c) => ({ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: '', href: `./${c.fileName}` }, injectTo: 'head' as const }));
+      },
+    },
+  };
+}
+
 // Relative base: the same build works on GitHub Pages (/nhuum/), in a native wrapper or any static host.
 export default defineConfig({
   base: './',
-  plugins: [serviceWorker()],
+  plugins: [serviceWorker(), preloadBanks()],
   build: { target: 'es2020', outDir: 'dist', assetsInlineLimit: 0, sourcemap: false },
   server: { host: true },
-  test: { environment: 'node', include: ['tests/**/*.test.ts'], testTimeout: 60_000 },
+  test: { environment: 'node', include: ['tests/**/*.test.ts'], setupFiles: ['tests/helpers/banks-setup.ts'], testTimeout: 60_000 },
 });
