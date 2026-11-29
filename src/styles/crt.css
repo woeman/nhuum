@@ -87,8 +87,15 @@ html.large-text .wordmark { font-size: 2.3rem; }
 body { font-family: var(--font-serif); font-size: 16.5px; letter-spacing: -0.005em; color: #d9cdb6; }
 html.large-text body { font-size: 18.5px; }
 html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout),
-.record__text, .transmission__body, .intercom, .intercom__text, .record-row__from, .hero__kind, .notice-board {
+.record__text, .transmission__body, .intercom, .intercom__text, .record-row__from, .hero__kind {
   font-family: var(--font-serif); letter-spacing: -0.005em;
 }
 html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-size: 1.02rem; }
 .board, .keypad, .key, .timer, .num, .notes, .run__total, .run__combos, .board-info, .cell { font-family: var(--font-mono); letter-spacing: normal; }
+
+/* …with the phosphor of "All puzzles": the same smear and bloom, so the serif
+   glows off the tube like the labels do (Will, Nov 29). Inherited, so it
+   reaches every line of secondary text; the boards and numbers stay clean. */
+body { text-shadow: var(--crt-smear), var(--crt-bloom), 0 0 6px #000, 0 0 2px #000; }
+.board, .keypad, .key, .timer, .num, .notes, .run__total, .run__combos, .board-info, .cell, img, svg, input, textarea { text-shadow: none; }
+html.large-text body { text-shadow: 0 0 6px #000; }
