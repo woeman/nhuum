@@ -13,6 +13,12 @@ All five were generated on 2026-11-28 on Will's Suno Pro subscription (instrumen
 
 Browsers may leave a few milliseconds of MP3 encoder padding at the loop point. On these drones the gap is inaudible. If it ever matters, play the files through Web Audio (`AudioBufferSourceNode.loop`, with `loopStart`/`loopEnd`) instead.
 
+## How they play (Nov 29 playtest fixes)
+
+- Each file plays through a media element routed into the Web Audio graph (`createMediaElementSource` → its own gain → the ambience, music or sfx bus). The volume sliders, the acceptance's duck and the 0.6 to 1.5 s crossfades between screens therefore apply to the Suno files, and iOS (which ignores a media element's `volume`) mixes them at the right level.
+- `tribute-complete` plays as the results panel rises after the acceptance. Before this fix it only played with the acceptance set to Off.
+- The service worker stores each ambient loop whole the first time it plays (the long loops are not precached), then answers later range requests from the cache, so music works offline after one play. A loop that cannot load (offline, never played) falls back to its synthesised stand-in.
+
 | id | file | Suno title | clip id | trim (S → E) | length | loudness | size |
 |---|---|---|---|---|---|---|---|
 | terminal-ambient | public/audio/terminal-ambient.mp3 | The Severance | 0959a07b-34a3-4ef2-b896-1eac301c4d9d | 0 → 236 s | 3:48 | -20.5 LUFS | 2.6 MB |

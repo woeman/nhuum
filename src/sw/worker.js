@@ -120,15 +120,39 @@ async function file(req, path) {
   }
 }
 
+/** Paths being stored whole in the background, so a burst of range requests fetches once. */
+const storing = new Set();
+
+/** Fetch a known audio file whole and keep it, so later plays (and offline ones) come from the cache. */
+async function storeWhole(path) {
+  if (storing.has(path) || !(path in PLAN.revs)) return;
+  storing.add(path);
+  try {
+    const c = await caches.open(CACHE);
+    if (await c.match(keyFor(path), MATCH)) return;
+    const res = await fetch(new URL(path, scope()).href, { cache: 'no-cache' });
+    if (res.status === 200) await c.put(keyFor(path), res);
+  } catch {
+    /* next play tries again */
+  } finally {
+    storing.delete(path);
+  }
+}
+
 /**
  * A media element asks for byte ranges, and Safari will not play audio
  * answered with a whole-file 200. From the cache, slice the stored copy into a
- * 206; otherwise let the network answer the range itself (not stored).
+ * 206. On a miss the network answers the range, and the whole file is fetched
+ * once in the background and kept: the long loops are not precached (sound is
+ * off by default), so this is where they enter the cache.
  */
-async function ranged(req, path, range) {
+async function ranged(e, req, path, range) {
   const c = await caches.open(CACHE);
   const hit = await c.match(keyFor(path), MATCH);
-  if (!hit) return fetch(req);
+  if (!hit) {
+    e.waitUntil(storeWhole(path));
+    return fetch(req);
+  }
   const buf = await hit.arrayBuffer();
   const size = buf.byteLength;
   const m = /bytes=(\d*)-(\d*)/.exec(range);
@@ -161,6 +185,6 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') return e.respondWith(page(req));
   if (path === './sw.js') return;
   const range = req.headers && req.headers.get ? req.headers.get('range') : null;
-  if (range && path.startsWith('./audio/')) return e.respondWith(ranged(req, path, range));
+  if (range && path.startsWith('./audio/')) return e.respondWith(ranged(e, req, path, range));
   e.respondWith(file(req, path));
 });

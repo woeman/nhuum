@@ -326,7 +326,10 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
         line: acceptLine(depth, hash(key)),
         onBeat: () => vibrate(depth > 1 ? [50, 110, 80] : [35, 110, 55]),
       }).then(() => {
-        if (accepted) showResults();
+        if (!accepted) return;
+        // The tribute sting answers as the results rise, after the groan has had its say.
+        app.sound.play('complete');
+        showResults();
       });
     }, app.reducedMotion ? 0 : 280);
   }
