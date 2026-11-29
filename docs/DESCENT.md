@@ -9,6 +9,7 @@ After any puzzle that sits in a ritual's chain, the results panel offers **Go de
 | The Order | Quick Sudoku 6×6 | Classic Sudoku 9×9, Easy | Classic Sudoku 9×9, Medium |
 | The Tribute | Kakuro 6×6, Easy | Kakuro 8×8, Medium | Kakuro 9×9, Hard |
 | The Conduit | Easy | Medium | Hard |
+| The Precedence (lab only) | Futoshiki 5×5, Easy | 6×6, Medium | 7×7, Hard |
 
 - **Linked:** the layer below is fixed by a hash of the puzzle above, so the same quick puzzle always leads to the same place. Puzzles already answered are skipped while any remain.
 - **Conduit layers are chained:** each layer is turned or mirrored (one of the board's 8 symmetries, `src/puzzles/conduit/transform.ts`) so that its entrance, checkpoint 1, sits where the last line ran out. A symmetry maps cells, walls and steps one-to-one, so uniqueness is unchanged. `tests/descent.test.ts` re-proves it for every turn on a sample of the bank. A session remembers the turn it started with, so a saved line always fits.

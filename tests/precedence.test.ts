@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import bank from '../src/content/banks/precedence.json';
 import { conflicts, countSolutions, isSolved, logicSolve } from '../src/puzzles/futoshiki/solver.ts';
-import { RITUALS, shownRituals } from '../src/puzzles/registry.ts';
+import { existsSync } from 'node:fs';
+import { LAB_RITUALS, RITUALS, shownRituals } from '../src/puzzles/registry.ts';
+import { deeper, layerOf, layersIn } from '../src/core/descent.ts';
+import { BACKDROPS } from '../src/ui/surfaces.ts';
+import { artById } from '../src/assets/manifest.ts';
 
 const SIZE = { easy: 5, medium: 6, hard: 7 } as const;
 
@@ -38,5 +42,30 @@ describe('The Precedence (experimental Futoshiki) bank', () => {
   it('stays out of the live game unless the lab is on', () => {
     expect(RITUALS.map((r) => r.id)).not.toContain('precedence');
     expect(shownRituals().map((r) => r.id)).not.toContain('precedence');
+  });
+});
+
+describe('The Precedence alongside the other rituals', () => {
+  const ritual = LAB_RITUALS.find((r) => r.id === 'precedence')!;
+  const none = () => false;
+  it('goes deeper 5×5 → 6×6 → 7×7, then stops', () => {
+    expect(layersIn('precedence')).toBe(3);
+    const e = ritual.puzzles.find((p) => p.difficulty === 'easy')!;
+    expect(layerOf(ritual, e)).toBe(0);
+    const m = deeper(ritual, e, none)!;
+    expect(m.layer).toBe(1);
+    expect((m.puzzle as unknown as { n: number }).n).toBe(6);
+    const hd = deeper(ritual, m.puzzle, none)!;
+    expect((hd.puzzle as unknown as { n: number }).n).toBe(7);
+    expect(deeper(ritual, hd.puzzle, none)).toBeNull();
+  });
+  it('has a backdrop and (temporary) card art like the others', () => {
+    expect(BACKDROPS.precedence).toHaveLength(2);
+    for (const name of BACKDROPS.precedence) expect(artById(`backdrop-${name}`)?.status).toBe('final');
+    for (const id of ['card-precedence', 'card-precedence-hero']) {
+      const a = artById(id)!;
+      expect(a.status).toBe('final');
+      for (const w of a.widths!) expect(existsSync(`public/${a.path.replace('{w}', String(w))}`)).toBe(true);
+    }
   });
 });
