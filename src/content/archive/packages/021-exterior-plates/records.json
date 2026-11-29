@@ -1,0 +1,169 @@
+{
+  "records": [
+    {
+      "id": "xp-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Survey frame: bearing 018",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 68
+      },
+      "body": [
+        "Bearing 018, 11:04 and 11:18. Same instrument, same framing.",
+        "Orrin is closer in the second frame. Altitude in both: 1,904 km."
+      ],
+      "compare": [
+        "ev-70-orrin-bearing-018-early",
+        "ev-71-orrin-bearing-018-later"
+      ]
+    },
+    {
+      "id": "xp-02",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Survey plate: bearing 063",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 71
+      },
+      "body": [
+        "Bearing 063, 11:42. A thin arc above the limb.",
+        "Logged as grain on the plate. Logged again on the next plate, in the same place."
+      ],
+      "asset": "ev-72-orrin-limb-dust-arc"
+    },
+    {
+      "id": "xp-03",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Telemetry plate: bearing 122",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 74
+      },
+      "body": [
+        "Bearing 122, 12:06. One fracture, straight across the surface for its whole length.",
+        "Survey Office notes that terrain does not fracture in a straight line. The note was filed under terrain."
+      ],
+      "asset": "ev-73-ruled-crack"
+    },
+    {
+      "id": "xp-04",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "radar",
+      "title": "Telemetry plate: bearing 041",
+      "from": "Long-range scope · automatic log",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 77
+      },
+      "body": [
+        "Bearing 041, 12:24. No contact.",
+        "The stars on this bearing stop short of where the catalogue puts them."
+      ],
+      "asset": "ev-74-bearing-041-no-contact"
+    },
+    {
+      "id": "xp-05",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Survey plate: bearing 144",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 80
+      },
+      "body": [
+        "Bearing 144, 12:06. The moon in transit, and its shadow on Orrin.",
+        "The shadow is narrower than the moon. It has corners the moon does not."
+      ],
+      "asset": "ev-75-moon-wrong-shadow"
+    },
+    {
+      "id": "xp-06",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "EVA camera: bearing 281",
+      "from": "EVA camera · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 83
+      },
+      "body": [
+        "Bearing 281, 12:43. A survey probe adrift, its antenna turned back toward the station.",
+        "The probe is not on the station's inventory. Its receiver is logged as on."
+      ],
+      "asset": "ev-76-derelict-probe"
+    },
+    {
+      "id": "xp-07",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Telemetry plate: bearing 318",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 86
+      },
+      "body": [
+        "Bearing 318, 13:02. Night side. One hairline of light along a crack.",
+        "Every other plate in the series shows Orrin unlit. This one has been kept."
+      ],
+      "asset": "ev-77-orrin-nightside-glow"
+    },
+    {
+      "id": "xp-08",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Survey plate: bearing 334",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 89
+      },
+      "body": [
+        "Bearing 334, 13:27. Craters, evenly spaced, almost in rows.",
+        "Survey Office began to number them. The numbering was already there."
+      ],
+      "asset": "ev-78-craters-in-rows"
+    },
+    {
+      "id": "xp-09",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Survey frame: bearing 000",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 92
+      },
+      "body": [
+        "Bearing 000, 13:54. Orrin and black, through a port. One corner of the frame is the frame.",
+        "Bearing 000 is not a bearing this instrument can take."
+      ],
+      "asset": "ev-79-bearing-000-port"
+    }
+  ]
+}
