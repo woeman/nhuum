@@ -4,7 +4,7 @@
 import { artImage } from '../assets/manifest.ts';
 import { solveLine } from '../content/solve-lines.ts';
 import type { App, CompletionResult, Route } from '../app.ts';
-import { LORE, personalise } from '../core/progression.ts';
+import { formatClearance, LORE, personalise } from '../core/progression.ts';
 import { dateKey } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
 import { numeral } from '../glyphs/numerals.ts';
@@ -370,7 +370,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   stat('Time', fmtDuration(r.elapsedMs));
   stat('Hints', String(r.hints));
   if (run.depth > 1) stat('Depth', `Layer ${run.depth} of ${layersIn(ritualId)}`);
-  stat('Clearance', res.allocation === 'practice' ? String(app.progress.clearance) : `${res.before.clearance} → ${app.progress.clearance}`);
+  stat('Clearance', res.allocation === 'practice' ? formatClearance(app.progress.clearance) : `${formatClearance(res.before.clearance)} → ${formatClearance(app.progress.clearance)}`);
   if (app.covenant.plan && (app.covenant.plan.kind === 'daily' || app.covenant.plan.kind === 'weekly')) stat('Streak', String(app.covenant.streak));
   const sworn = (p: { kind: string } | null | undefined) => p?.kind === 'daily' || p?.kind === 'weekly';
   const bound = sworn(app.covenant.plan) || sworn(app.covenant.pending?.plan);

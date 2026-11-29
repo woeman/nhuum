@@ -7,7 +7,7 @@
 import type { App } from '../app.ts';
 import { CLIPS, RECORDS, type ArchiveRecord, type StaticClip } from '../content/archive/index.ts';
 import { KINDS } from '../content/archive/kinds.ts';
-import { personalise, sealedHint, sequenceQueue } from '../core/progression.ts';
+import { personalise, releaseAwaitsTribute, sealedHint, sequenceQueue } from '../core/progression.ts';
 import { artById, artImage, assetSrcset, assetUrl, RETIRED_ART, type ArtAsset } from '../assets/manifest.ts';
 import { clipDuration, playStaticClip, type ClipPlayback } from '../audio/static-clip.ts';
 import { madText } from '../fx/mad.ts';
@@ -256,12 +256,14 @@ const isCircumstance = (r: ArchiveRecord) => ['condition', 'behaviour', 'mastery
 
 /** The sealed rows the player may see, in display order, plus whether circumstance still holds records back. */
 function sealedView(app: App): { rows: Array<{ rec: ArchiveRecord; hint: string }>; circumstance: boolean } {
+  // A held entry on a day with no tribute yet waits for one, not just for tomorrow.
+  const owed = (hint: string) => (hint === 'Another day' && releaseAwaitsTribute(app.save, app.now, app.tz) ? 'After a tribute' : hint);
   const open = (r: ArchiveRecord) => !!app.save.unlocked[r.id];
   const rows: Array<{ rec: ArchiveRecord; hint: string }> = [];
   for (const r of sequenceQueue(RECORDS)
     .filter((r) => !open(r))
     .slice(0, SEALED_SEQUENCE_ROWS))
-    rows.push({ rec: r, hint: sealedHint(r, app.progress, app.save) });
+    rows.push({ rec: r, hint: owed(sealedHint(r, app.progress, app.save)) });
   const nearest = new Map<string, ArchiveRecord>();
   for (const r of RECORDS) {
     if (open(r)) continue;
@@ -270,7 +272,7 @@ function sealedView(app: App): { rows: Array<{ rec: ArchiveRecord; hint: string 
     const have = nearest.get(key);
     if (!have || ruleN(r) < ruleN(have)) nearest.set(key, r);
   }
-  for (const r of nearest.values()) rows.push({ rec: r, hint: sealedHint(r, app.progress, app.save) });
+  for (const r of nearest.values()) rows.push({ rec: r, hint: owed(sealedHint(r, app.progress, app.save)) });
   // A chain's payoff shows once one of its steps is recovered, with how far along it is.
   for (const r of RECORDS) {
     if (open(r) || r.unlock.type !== 'chain') continue;

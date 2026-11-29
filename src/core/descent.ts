@@ -9,7 +9,8 @@
 //
 // Every layer is an ordinary, verified puzzle from the bank, so uniqueness,
 // hints, saves and tributes work exactly as they do anywhere else: a layer
-// answered for the first time is a tribute in its own right. The descent adds
+// answered for the first time is a tribute in its own right, though layers
+// below the first add only half a tribute to clearance. The descent adds
 // the depth reached (shown on results and in the Log) and a heavier
 // acceptance as it goes down.
 //

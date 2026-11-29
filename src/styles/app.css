@@ -247,7 +247,8 @@ input[type='checkbox'] { accent-color: var(--cyan); width: 22px; height: 22px; }
 
 /* Archive */
 .search { margin-bottom: 10px; }
-.filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
+/* Chips wrap onto a second row on narrow screens rather than scrolling off the edge (Will, Nov 29). */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; margin-bottom: 8px; }
 .filter { flex: none; background: #121317; border: 1px solid var(--line); padding: 6px 12px; min-height: 38px; border-radius: 19px; font-size: 0.78rem; cursor: pointer; }
 .filter[aria-pressed='true'] { border-color: var(--bone-dim); background: #24262b; }
 .records { list-style: none; padding: 0; margin: 0; }
