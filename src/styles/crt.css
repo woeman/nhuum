@@ -78,3 +78,17 @@ html.large-text .tab__label { font-size: 1.05rem; }
 html.large-text :is(.stats dt, .tile__label, .seal__name, .record-row__title) { font-size: 1.05rem; }
 html.large-text .tagline { font-size: 0.98rem; }
 html.large-text .wordmark { font-size: 2.3rem; }
+
+/* Reading and secondary text in a hard-edged Times face (Tinos, OFL, metric
+   twin of Times New Roman), set a touch tight in faded bone, like a typeset
+   80s manual (Will, Nov 29 2026). Workbench keeps the headings; the boards,
+   keypad, timer and every puzzle number stay in Plex so numbers read plainly. */
+:root { --font-serif: 'Tinos', 'Times New Roman', Times, serif; --font-term: var(--font-serif); --font-type: var(--font-serif); }
+body { font-family: var(--font-serif); font-size: 16.5px; letter-spacing: -0.005em; color: #d9cdb6; }
+html.large-text body { font-size: 18.5px; }
+html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout),
+.record__text, .transmission__body, .intercom, .intercom__text, .record-row__from, .hero__kind, .notice-board {
+  font-family: var(--font-serif); letter-spacing: -0.005em;
+}
+html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-size: 1.02rem; }
+.board, .keypad, .key, .timer, .num, .notes, .run__total, .run__combos, .board-info, .cell { font-family: var(--font-mono); letter-spacing: normal; }
