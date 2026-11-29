@@ -20,6 +20,7 @@ Unreleased living-archive packages. Same format as `../packages/` (see `docs/liv
 | `015-the-unplanned` | Lind's numbered corridors | `unplanned` (hard tributes) |
 | `016-the-briefing-room` | the nine upper ranks | `briefing-room` (order-steady) |
 | `017-the-count-continues` | open-ended Movement 4: lost things return to C-7 | `count-continues` (tribute counts) |
+| `025-the-welcome-pack` | Ninth Residential paperwork, paired with Set 06 (024) | none: 16 Movement 3 records at tributes 96 to 118, between the nr plates |
 
 Drops 010 to 017 carry a hidden layer across all eight: see `HIDDEN.md` (writers only, never explain it in game).
 
