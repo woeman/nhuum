@@ -1,0 +1,80 @@
+/* The harsh tube. Loaded after type.css. Headings, labels and Murmured are set
+   in Workbench (OFL, a bitmap face with its own bleed and scanline axes), with
+   phosphor bloom, a slight horizontal smear and, now and then, a jolt.
+   Puzzle numbers, the keypad and reading text stay in Plex. Large text mode
+   drops all of this back to plain VT323. */
+@font-face {
+  font-family: 'Workbench';
+  src: url('../assets/fonts/workbench-latin-full-normal.woff2') format('woff2-variations');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+:root {
+  --font-head: 'Workbench', 'VT323', var(--font-mono);
+  --crt-bloom: 0 0 2px rgba(255, 190, 110, 0.85), 0 0 9px rgba(255, 140, 60, 0.4);
+  --crt-smear: 1.5px 0 0 rgba(255, 96, 48, 0.42), -1px 0 0 rgba(110, 200, 255, 0.14);
+}
+
+h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .complete__head, .unlock__title, .sheet__title,
+.eyebrow, .containment__label, .tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag,
+.record-row__title, .tile__label, .tagline, .seal__name, .containment__title, .notice-board__tag, .murmured__tag, .murmured__line, .reel__title, .descend__mark,
+.complete__seal, .seals__count {
+  font-family: var(--font-head); font-weight: 400; font-synthesis: none;
+  font-variation-settings: 'BLED' 22, 'SCAN' -18;
+  text-shadow: var(--crt-smear), var(--crt-bloom);
+}
+/* The big lines: heavier bleed, coarser scan. */
+h1, h2, .page-title, .wordmark, .containment__word, .complete__head, .sheet__title { font-variation-settings: 'BLED' 38, 'SCAN' -30; }
+.murmured__line { font-size: 1.15rem; line-height: 1.35; letter-spacing: 0.02em; }
+
+/* Over the bright planet the glow alone is not enough. */
+.tagline, .seals__head > * { text-shadow: var(--crt-smear), var(--crt-bloom), 0 0 6px #000, 0 0 2px #000; }
+
+/* Now and then a line slips sideways and snaps back. */
+h1, h2, .page-title, .wordmark, .containment__word, .complete__head { animation: crt-jolt 11s steps(1, end) infinite; }
+h2:nth-of-type(2n) { animation-delay: -4s; }
+@keyframes crt-jolt {
+  0%, 93.9%, 95.6%, 100% { transform: none; }
+  94% { transform: translateX(2px) skewX(-6deg); }
+  94.6% { transform: translateX(-1.5px); }
+  95.1% { transform: translateX(1px) scaleY(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { h1, h2, .page-title, .wordmark, .containment__word, .complete__head { animation: none; } }
+html[data-atmosphere='minimal'] :is(h1, h2, .page-title, .wordmark, .containment__word, .complete__head) { animation: none; }
+
+/* Large text: legibility first. Plain VT323, no bleed, no jolt. */
+html.large-text :is(h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .complete__head, .unlock__title, .sheet__title,
+.eyebrow, .containment__label, .tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag,
+.record-row__title, .tile__label, .tagline, .seal__name, .containment__title, .notice-board__tag, .murmured__tag, .murmured__line, .reel__title, .descend__mark,
+.complete__seal, .seals__count) {
+  font-family: 'VT323', var(--font-mono); font-variation-settings: normal; animation: none; text-shadow: 0 0 6px #000;
+}
+html.large-text .murmured__line { font-family: var(--font-mono); font-size: 1rem; }
+
+/* Workbench sets large and heavy: sizes sit below the VT323 ones. Small labels bleed less, or they turn to mush. */
+.wordmark { font-size: 1.75rem; letter-spacing: 0.22em; font-variation-settings: 'BLED' 18, 'SCAN' -14; }
+.page-title { font-size: 1.45rem; letter-spacing: 0.08em; }
+h2 { font-size: 1.3rem; }
+h3, .sheet__title { font-size: 1.2rem; }
+.complete__head { font-size: 1.8rem; }
+.containment__word { font-size: 2.1rem; }
+.containment:not(.containment--unstable):not(.containment--lapsed) .containment__word { font-size: 1.2rem; }
+.eyebrow, .containment__label { font-size: 0.86rem; letter-spacing: 0.1em; }
+.tab__label { font-size: 0.78rem; letter-spacing: 0.08em; }
+.stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label { font-size: 0.8rem; }
+.tile__label, .seal__name { font-size: 0.8rem; letter-spacing: 0.04em; line-height: 1.15; }
+.transmission__title, .unlock__title, .record-row__title { font-size: 0.95rem; }
+.tagline { font-size: 0.74rem; letter-spacing: 0.14em; }
+.notice-board__tag, .murmured__tag, .seals__count, .complete__seal { font-size: 0.82rem; }
+.murmured__line { font-size: 0.98rem; }
+.tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .tile__label, .seal__name, .eyebrow, .containment__label,
+.notice-board__tag, .murmured__tag, .seals__count, .record-row__title { font-variation-settings: 'BLED' 6, 'SCAN' -8; }
+@media (min-width: 420px) { .tagline { font-size: 0.82rem; } }
+@media (max-width: 380px) { .page-title { font-size: 1.3rem; } .tile__label, .seal__name { font-size: 0.72rem; } .tab__label { font-size: 0.72rem; } .wordmark { font-size: 1.55rem; } }
+/* …at VT323's own, larger sizes. */
+html.large-text .page-title { font-size: 2rem; }
+html.large-text h2 { font-size: 1.65rem; }
+html.large-text :is(.eyebrow, .containment__label) { font-size: 1.1rem; }
+html.large-text .tab__label { font-size: 1.05rem; }
+html.large-text :is(.stats dt, .tile__label, .seal__name, .record-row__title) { font-size: 1.05rem; }
+html.large-text .tagline { font-size: 0.98rem; }
+html.large-text .wordmark { font-size: 2.3rem; }
