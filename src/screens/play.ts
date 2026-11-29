@@ -92,14 +92,26 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   );
   const helpBtn = h('button', { class: 'tool', type: 'button', onclick: () => help() }, h('span', { class: 'tool__icon', html: ICONS.help }), h('span', {}, 'Rules'));
   const restartBtn = h('button', { class: 'tool', type: 'button', onclick: () => restart() }, h('span', { class: 'tool__icon', html: ICONS.restart }), h('span', {}, 'Restart'));
+  restartBtn.setAttribute('aria-label', 'Restart or wipe this game');
   actions.append(hintBtn, legendBtn, helpBtn, restartBtn);
   if (app.settings.numerals === 'translated') legendBtn.hidden = true;
   screen.append(header, legend, boardWrap, actions, status);
   if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: this tribute was already offered. Answering it again will not count twice.'), boardWrap);
   el.append(screen);
 
+  let wiped = false;
   const persist = () => {
-    if (finished) return;
+    if (finished || wiped) return;
+    // A puzzle only opened and looked at is not an unfinished game: nothing is
+    // saved until the first move (or hint), and clearing the board back to empty
+    // forgets it again.
+    if (ritual.progress(puzzle, state) === 0 && !session.hints) {
+      if (app.save.sessions[key]) {
+        delete app.save.sessions[key];
+        app.persist();
+      }
+      return;
+    }
     session.elapsedMs = elapsed;
     session.state = state;
     session.updatedAt = app.now;
@@ -196,8 +208,13 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   }
 
   function restart() {
-    const body = h('div', {}, h('p', {}, 'Clear the board and start this puzzle again? Your timer keeps running.'));
-    const sheet = openSheet({ title: 'Restart?', body });
+    const body = h(
+      'div',
+      {},
+      h('p', {}, 'Restart clears the board and the timer, and you carry on here.'),
+      h('p', {}, 'Wipe forgets this game completely and takes you back. Tributes already offered are never touched.'),
+    );
+    const sheet = openSheet({ title: 'Restart or wipe?', body });
     body.append(
       h(
         'div',
@@ -210,10 +227,32 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
             type: 'button',
             onclick: () => {
               board.restart();
+              elapsed = 0;
+              tickFrom = performance.now();
+              session.errors = 0;
+              tick();
+              persist();
               sheet.close();
             },
           },
           'Restart',
+        ),
+        h(
+          'button',
+          {
+            class: 'btn btn--danger',
+            type: 'button',
+            onclick: () => {
+              wiped = true;
+              delete app.save.sessions[key];
+              app.persist();
+              app.flush();
+              sheet.close();
+              toast('Wiped. The terminal has forgotten it. Mostly.', 3500);
+              app.go({ name: 'terminal' }, true);
+            },
+          },
+          'Wipe this game',
         ),
       ),
     );

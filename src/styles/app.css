@@ -641,3 +641,7 @@ h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete_
 .puzzle-grid__more { grid-column: 1 / -1; min-height: 44px; justify-self: center; }
 .puzzle-grid__group { grid-column: 1 / -1; margin: 6px 0 0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bone-dim); }
 .premise-hook { margin: -6px 4px 14px; text-align: center; font-family: var(--font-term); font-size: 0.9rem; line-height: 1.5; color: var(--bone); text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 2px #000; text-wrap: balance; }
+/* The Order's size switch sits above its difficulty tabs, a step bolder. */
+.seg--size { grid-template-columns: repeat(2, 1fr); margin: 10px 0 8px; }
+.seg--size .seg__btn { min-height: 46px; font-weight: 600; }
+.seg[hidden], .seg__btn[hidden] { display: none; }
