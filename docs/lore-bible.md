@@ -633,3 +633,8 @@ Goofier paperwork drop. Released Nov 29.
 - The Tithe Office runs a satisfaction survey: 1,100 issued, 1,100 returned, all very satisfied (d23-ts-01).
 - Roster forms: form 77 (transfer request, four reasons), form D-2 (report of a duplicate, supplied in duplicate).
 - This terminal keeps a junk filter for the internal band. It receives prize notices for a prize it did not enter (d23-jk-01).
+
+### Nov 29: Set 06 The Ninth Residential (024-the-ninth-residential)
+
+- Ten archive plates (ev-80 to ev-89), Movement 3, from the past expedition into the district: a cabin gallery whose far end is more gallery, filed as a duplicate of the near end; made family beds with one pillow still dented; two kettles steaming with cabin power off; a schoolroom board of the ten figures practised, the chalk fresh; the out-of-service laundry machine as the only one running at 15:00; grey ferns and a dripping watering can nobody carried; clocks that agree and none of them showing the plate's time; an empty coat hook worn bright by daily use; a notice board nothing on which can be read.
+- The burned-in night now runs 02:06 to 16:41. Never point this out.

@@ -1181,6 +1181,160 @@
     1024,
     1536
    ]
+  },
+  {
+   "id": "ev-80-cabin-gallery-near",
+   "file": "S06_01_cabin_gallery.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "District record",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "District record: a long gallery of identical closed cabin doors on several tiers, each with a small lit plate, receding out of sight.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "cabin-gallery",
+   "label": "14:06"
+  },
+  {
+   "id": "ev-81-made-family-beds",
+   "file": "S06_02_made_family_beds.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "Archive photo",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Archive photo: a family cabin with one large bed and two small ones, all made tight, a child's blanket folded on the nearest.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-82-two-kettles",
+   "file": "S06_03_two_steaming_kettles.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "District record",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "District record: two kettles steaming side by side on a worn kitchenette counter, two cups set out.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-83-empty-schoolroom",
+   "file": "S06_04_empty_schoolroom.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "Survey plate",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey plate: small desks in rows facing a chalkboard covered in faint practised marks.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-84-laundry-1500",
+   "file": "S06_05_laundry_1500.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "District record",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "District record: rows of laundry machines; one with a paper tag has a fogged window. Folded grey shirts, each tagged.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-85-grey-fern-garden",
+   "file": "S06_06_grey_fern_garden.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "Archive photo",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Archive photo: colourless grey ferns under dim grow-lamps, a watering can on the wet path.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-86-clocks-in-agreement",
+   "file": "S06_07_clocks_in_agreement.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "Survey plate",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey plate: a corridor wall of identical round clocks, all showing the same time.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-87-family-entry-alcove",
+   "file": "S06_08_family_entry_alcove.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "District record",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "District record: large and small coats on hooks above paired boots; one hook is empty, worn bright.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-88-district-noticeboard",
+   "file": "S06_09_district_noticeboard.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "Archive photo",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Archive photo: a cork notice board crowded with typed circulars and cards, none of them legible.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-89-cabin-gallery-far",
+   "file": "S06_10_gallery_continuation.png",
+   "pack": "Set 06 The Ninth Residential",
+   "source": "Survey plate",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey plate: the same gallery of closed cabin doors and lit plates, from the far end, continuing.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "cabin-gallery",
+   "label": "16:41"
   }
  ],
  "withheld": [
