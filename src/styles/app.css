@@ -398,9 +398,9 @@ h1, h2, h3, .containment__word, .transmission__title, .record-row__title, .compl
 .transmission--new .eyebrow { color: var(--amber-hi); }
 
 /* The Constant's sigil, from the app icon, with an ember breathing in it. */
-.topbar__sigil--art { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(214, 160, 96, 0.45), 0 0 14px rgba(240, 150, 60, 0.3); animation: ember 7s ease-in-out infinite; }
+.topbar__sigil--art { width: 38px; height: 38px; flex: none; filter: drop-shadow(0 0 5px rgba(240, 150, 60, 0.35)); animation: ember 7s ease-in-out infinite; }
 .topbar__emblem { width: 100%; height: 100%; display: block; object-fit: cover; }
-@keyframes ember { 50% { box-shadow: 0 0 0 1px rgba(214, 160, 96, 0.6), 0 0 22px rgba(240, 150, 60, 0.5); } }
+@keyframes ember { 50% { filter: drop-shadow(0 0 9px rgba(240, 150, 60, 0.55)); } }
 
 /* Incoming records carry the communications officer at the signal wall. */
 .transmission { flex-direction: row; align-items: stretch; gap: 12px; }

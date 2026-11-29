@@ -21,7 +21,7 @@ All of it lives in `src/native/index.ts`, which `main.ts` loads only inside the 
 - **Android back button.** Closes an open sheet first, then steps back a screen, and from the Terminal sends the app to the background rather than quitting. The room does not close.
 - **Pause and resume.** Backgrounding flushes the save and silences every sound. Resuming brings the room back.
 - **Status bar and safe areas.** Light status bar text over the dark room, drawn edge to edge; the layout's existing `env(safe-area-inset-*)` padding keeps everything clear of notches and gesture bars. `html` gets `native native-ios` / `native native-android` classes for any future platform-only styling.
-- **Icon and launch screen.** Made from the app icon art (`art/originals/02_app_icon.png`) by `scripts/make-native-assets.py`, then sized for every device by `@capacitor/assets`. iOS uses the full icon; Android's adaptive icon puts the sigil disc on a darkened, blurred stone background so no launcher mask can show square corners. The launch screen is the sigil, small, on the app's near-black. It stays until the first screen has drawn, then fades over 0.6 s (with a 4 s safety net).
+- **Icon and launch screen.** Drawn by `scripts/make-icon.py` (the Eye glyph in a broken ring, stamped in faded bone on near-black; masters in `art/originals/icon/`), then sized for every device by `@capacitor/assets`. iOS uses the full icon; Android's adaptive icon puts the sigil inside the safe zone on the plain ground. (Nov 29 2026: replaces the pack-1 icon.) The launch screen is the sigil, small, on the app's near-black. It stays until the first screen has drawn, then fades over 0.6 s (with a 4 s safety net).
 
 ## Commands
 
