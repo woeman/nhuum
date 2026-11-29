@@ -20,6 +20,10 @@ class FakeResponse {
   clone() {
     return new FakeResponse(this.body, this.status);
   }
+  headers = { get: (_: string): string | null => null };
+  async arrayBuffer() {
+    return bytes(this.body).buffer;
+  }
 }
 
 class FakeCache {
@@ -52,7 +56,8 @@ function browser(server: Map<string, string>) {
       keys: async () => [...caches.keys()],
       delete: async (n: string) => caches.delete(n),
     },
-    fetch: async (url: string, init?: { cache?: string }) => {
+    fetch: async (req: string | { url: string }, init?: { cache?: string }) => {
+      const url = typeof req === 'string' ? req : req.url;
       log.push({ url, cache: init?.cache });
       if (!online) throw new Error('offline');
       const path = new URL(url).pathname.replace('/nhuum/', '');
@@ -85,6 +90,19 @@ function browser(server: Map<string, string>) {
         handlers.fetch({ request: { method: 'GET', url: SCOPE + path, mode }, respondWith: (r: Promise<FakeResponse>) => (out = r) });
         return out ? out : 'passed through';
       },
+      /** A media element's byte-range request; resolves once background work (waitUntil) is done too. */
+      async range(path: string, range: string) {
+        let out: Promise<FakeResponse | Response> | undefined;
+        const later: Promise<unknown>[] = [];
+        handlers.fetch({
+          request: { method: 'GET', url: SCOPE + path, mode: 'no-cors', headers: { get: (h: string) => (h === 'range' ? range : null) } },
+          respondWith: (r: Promise<FakeResponse>) => (out = r),
+          waitUntil: (p: Promise<unknown>) => later.push(p),
+        });
+        const res = await out!;
+        await Promise.all(later);
+        return res;
+      },
     };
   }
   return {
@@ -112,6 +130,7 @@ const PUBLIC = {
   'icons/icon-512.png': 'big',
   'icons/favicon-32.png': 'fav',
   'art/README.md': 'notes',
+  'audio/terminal-ambient.mp3': 'LOOPLOOPLOOP',
 };
 
 function server(files: Record<string, string>, code: Record<string, string> = {}) {
@@ -178,6 +197,20 @@ describe('service worker', () => {
     expect(((await w.get('art/evidence/ev-01-door-1024.webp')) as FakeResponse).body).toBe('e640');
     // The 640 card was never fetched either: the 320 from the shell stands in.
     expect(((await w.get('art/rituals/order-square-640.webp')) as FakeResponse).body).toBe('o320');
+  });
+
+  it('keeps an ambient loop the first time it plays and slices it into ranges offline', async () => {
+    const b = browser(server(PUBLIC));
+    const w = await b.deploy(build(PUBLIC));
+    expect(build(PUBLIC).shell).not.toContain('./audio/terminal-ambient.mp3');
+    expect(b.keys().some((k) => k.includes('terminal-ambient'))).toBe(false);
+    await w.range('audio/terminal-ambient.mp3', 'bytes=0-1');
+    expect(b.keys().filter((k) => k.includes('terminal-ambient'))).toHaveLength(1);
+    b.offline(true);
+    const r = (await w.range('audio/terminal-ambient.mp3', 'bytes=4-7')) as Response;
+    expect(r.status).toBe(206);
+    expect(r.headers.get('Content-Range')).toBe('bytes 4-7/12');
+    expect(await r.text()).toBe('LOOP');
   });
 
   it('serves the page from the network past the HTTP cache, and from the cache offline', async () => {
