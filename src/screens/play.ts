@@ -8,7 +8,7 @@ import { formatClearance, LORE, personalise } from '../core/progression.ts';
 import { dateKey } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
 import { numeral } from '../glyphs/numerals.ts';
-import { findPuzzle, ritualById } from '../puzzles/registry.ts';
+import { findPuzzle, isLab, ritualById } from '../puzzles/registry.ts';
 import { kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
@@ -91,7 +91,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     'header',
     { class: 'play__head' },
     h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Leave (progress is saved)', html: ICONS.back, onclick: () => leave() }),
-    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${depth > 1 ? `Layer ${depth} of ${layersIn(ritual.id)} · ` : ''}${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}${alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
+    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${depth > 1 ? `Layer ${depth} of ${layersIn(ritual.id)} · ` : ''}${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}${isLab(ritual.id) ? ' · lab' : alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
     app.settings.timer ? timerEl : h('span'),
   );
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
@@ -367,7 +367,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
     banner ?? '',
     h('p', { class: 'complete__head' }, res.allocation === 'practice' ? 'Sequence verified.' : 'Transmission accepted.'),
     // The line varies with Movement and covenant state, fixed per puzzle key (src/content/solve-lines.json).
-    h('p', { class: 'complete__sub' }, res.allocation === 'practice' ? 'The Constant has seen this one before.' : nextLine(r.key, app.progress.movement, app.covenant.condition)),
+    h('p', { class: 'complete__sub' }, isLab(ritualId) ? 'Not yet a ritual. Nothing was offered.' : res.allocation === 'practice' ? 'The Constant has seen this one before.' : nextLine(r.key, app.progress.movement, app.covenant.condition)),
   );
   const stats = h('dl', { class: 'stats' });
   const stat = (k: string, v: string) => stats.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
@@ -380,7 +380,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   const bound = sworn(app.covenant.plan) || sworn(app.covenant.pending?.plan);
   // The covenant explainer only for the first few tributes; after that, a nod.
   const allocText = res.allocation === 'extra' && !bound ? (res.before.clearance < 3 ? 'Tribute received.' : 'Tribute received.') : ALLOCATION_TEXT[res.allocation];
-  body.append(stats, h('p', { class: 'complete__alloc' }, allocText));
+  body.append(stats, h('p', { class: 'complete__alloc' }, isLab(ritualId) ? 'Lab preview: never counted as tribute.' : allocText));
   // The day's seals: which one this pressed, and the quiet when all three are.
   const seals = app.seals();
   const pressed = seals.find((x) => x.at === res.record.at && x.by === ritualId);
@@ -422,7 +422,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   }
   const next = app.nextPuzzle(ritualId, puzzle as never);
   const row = h('div', { class: 'row row--stack' });
-  const sheet = openSheet({ title: res.allocation === 'practice' ? `${ritualById(ritualId)?.name ?? 'Practice'} · practice` : `${ritualById(ritualId)?.name ?? 'Tribute'} · answered`, body, className: 'sheet--complete' });
+  const sheet = openSheet({ title: isLab(ritualId) ? `${ritualById(ritualId)?.name ?? 'Lab'} · lab` : res.allocation === 'practice' ? `${ritualById(ritualId)?.name ?? 'Practice'} · practice` : `${ritualById(ritualId)?.name ?? 'Tribute'} · answered`, body, className: 'sheet--complete' });
   // The descent: a harder layer of the same ritual, linked to this one.
   const ritual = ritualById(ritualId);
   const down = ritual ? deeper(ritual, puzzle as never, (q) => app.answered(ritual, q)) : null;

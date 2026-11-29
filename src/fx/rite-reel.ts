@@ -1,7 +1,8 @@
 // The rite reels: a near-wordless, in-world demonstration of each ritual.
 // A pale touch (someone else's finger, or yours, it is never said) works a
 // tiny board while one short line of the station's voice sits underneath.
-// About ten seconds a ritual; the four together run about forty.
+// About ten seconds a ritual; the four together run about forty (the lab's
+// Redaction adds one more, played only when it is opened).
 //
 // Everything here is presentation. The numbers are drawn with numeral(), so
 // Translated, Dual, Native and Dialect modes all read the way the boards do.
@@ -353,7 +354,62 @@ const precedence: Scene = {
   },
 };
 
-export const SCENES: Record<string, Scene> = { tribute, order, conduit, precedence };
+/**
+ * The Redaction (Hitori, lab): a 4×4 grid already full of figures. A twin is
+ * struck; a strike beside it is refused; a strike that walls a corner off is
+ * refused; the rest is struck and nothing is read twice.
+ */
+const RED_GRID = [3, 2, 2, 2, 2, 1, 4, 3, 2, 3, 3, 2, 1, 2, 3, 2];
+const RED_STRUCK = [1, 3, 8, 10, 15];
+const redaction: Scene = {
+  build({ rig, mode, say, touch }) {
+    const board = h('div', { class: 'reel__board reel__board--redaction' });
+    const cells = RED_GRID.map((v, i) => {
+      const bar = h('span', { class: 'reel__bar', 'aria-hidden': 'true', style: `--tilt:${(((i * 37) % 7) - 3) * 0.4}deg` });
+      const cell = h('div', { class: 'reel__cell' }, numeral(v, mode, { variant: 'board' }), bar);
+      board.append(cell);
+      return cell;
+    });
+    rig.append(board);
+    const strike = (i: number, t: number): Beat[] => [
+      [t, () => touch.to(cells[i])],
+      [t + 320, () => (touch.tap(), cells[i].classList.add('is-struck'))],
+    ];
+    const refuse = (i: number, others: number[], t: number): Beat[] => [
+      ...strike(i, t),
+      [t + 700, () => [i, ...others].forEach((j) => cells[j].classList.add('is-clash'))],
+      [t + 1600, () => [i, ...others].forEach((j) => cells[j].classList.remove('is-clash', 'is-struck'))],
+    ];
+    const row0 = [1, 2, 3];
+    return [
+      // Each figure is read once: the top row reads its middle figure three times.
+      [300, () => (say('Each figure is read once.'), row0.forEach((i) => cells[i].classList.add('is-lit')))],
+      ...strike(1, 900),
+      [1500, () => cells[1].classList.remove('is-lit')],
+      // Beside a struck cell: refused, then struck one further on.
+      [2600, () => say('The struck never touch.')],
+      ...refuse(2, [1], 2800),
+      ...strike(3, 4600),
+      [5100, () => row0.forEach((i) => cells[i].classList.remove('is-lit'))],
+      // A strike that would wall the corner in: refused.
+      [5900, () => (say('Nothing is walled in.'), cells[0].classList.add('is-lit'))],
+      ...refuse(4, [0], 6100),
+      [7800, () => cells[0].classList.remove('is-lit')],
+      ...strike(8, 8000),
+      ...strike(10, 8500),
+      ...strike(15, 9000),
+      [9800, () => {
+        touch.hide();
+        for (const i of RED_STRUCK) cells[i].classList.add('is-struck');
+        board.classList.add('is-kept');
+        say('Nothing read twice.');
+      }],
+      [11600, () => {}],
+    ];
+  },
+};
+
+export const SCENES: Record<string, Scene> = { tribute, order, conduit, precedence, redaction };
 
 /** Ritual ids that have a reel. */
 export const hasReel = (id: string) => id in SCENES;

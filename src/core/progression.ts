@@ -185,6 +185,12 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
   let run = 0;
 
   for (const c of completions) {
+    // A lab solve only marks its puzzle answered: no reach, clearance, counters or streaks.
+    if (c.lab) {
+      solvedKeys.add(c.key);
+      answeredIds.add(c.key.split('@')[0]);
+      continue;
+    }
     reach += contact(c);
     if (lastAt !== null && c.at - lastAt >= GAP_MS) behaviour['streak-gap']++;
     lastAt = lastAt === null ? c.at : Math.max(lastAt, c.at);

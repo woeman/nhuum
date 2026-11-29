@@ -70,6 +70,8 @@ export interface CompletionRecord {
   hour?: number;
   /** Answered as a layer of a descent, this far down (2 or more). */
   depth?: number;
+  /** A lab ritual's solve (src/puzzles/registry.ts): kept only so the puzzle shows as answered; it counts for nothing. */
+  lab?: boolean;
 }
 
 export interface SessionSave {
@@ -200,6 +202,7 @@ function cleanCompletion(v: unknown): CompletionRecord | null {
     pureMode: c.pureMode === null ? null : NUMERAL_MODES.includes(c.pureMode as NumeralMode) ? (c.pureMode as NumeralMode) : undefined,
     hour: Number.isInteger(c.hour) && (c.hour as number) >= 0 && (c.hour as number) <= 23 ? (c.hour as number) : undefined,
     depth: Number.isInteger(c.depth) && (c.depth as number) >= 2 && (c.depth as number) <= 9 ? (c.depth as number) : undefined,
+    lab: c.lab === true ? true : undefined,
   };
 }
 

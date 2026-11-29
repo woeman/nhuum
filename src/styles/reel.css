@@ -100,3 +100,16 @@
 /* Reduced motion: the same beats, without the travel and the shimmer. */
 .reel--still, .reel--still * { animation: none !important; transition: none !important; }
 .reel--still .reel__line, .reel--still .reel__sum.is-on { opacity: 1; }
+
+/* The Redaction (lab): bars ink across struck cells; the figure ghosts beneath. */
+.reel__board--redaction { --s: 56px; --cols: 4; background: #141416; }
+.reel__board--redaction .reel__cell { background: #18191d; overflow: hidden; }
+.reel__board--redaction .is-lit { background: #2b3236; box-shadow: inset 0 0 0 1px rgba(111, 194, 200, 0.22); }
+.reel__bar { position: absolute; z-index: 0; left: 10%; right: 8%; top: 16%; bottom: 15%; background: repeating-conic-gradient(#57524a 0 25%, #2c2a26 0 50%) 0 0 / 3px 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--tilt)) scaleX(0); transform-origin: left center; opacity: 0; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s; }
+.reel__cell.is-struck .reel__bar { transform: rotate(var(--tilt)) scaleX(1); opacity: 0.95; }
+.reel__board--redaction .num { position: relative; z-index: 1; }
+.reel__cell.is-struck .num { opacity: 0.38; color: #0b0b0b; }
+.reel__board--redaction .reel__cell.is-clash::after { display: none; }
+.reel__board--redaction .reel__cell.is-clash .reel__bar { background: repeating-conic-gradient(#8a3a34 0 25%, #3a1714 0 50%) 0 0 / 3px 3px; box-shadow: 0 0 0 1px #e0684a, 0 0 8px rgba(224, 104, 74, 0.6); }
+.reel__board--redaction.is-kept .reel__cell:not(.is-struck) { color: var(--amber-hi); box-shadow: inset 0 0 16px rgba(215, 154, 82, 0.2); animation: reel-settle 1.1s ease-out; }

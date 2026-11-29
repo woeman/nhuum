@@ -131,3 +131,32 @@ html.large-text .cell.clue { font-size: calc(100cqw / var(--cols) * 0.34); }
 .board__overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .board--futoshiki .sign { position: absolute; width: clamp(10px, 4.2cqi, 18px); height: clamp(10px, 4.2cqi, 18px); color: var(--bone); background: var(--board); border-radius: 50%; display: grid; place-items: center; }
 .board--futoshiki .sign svg { width: 100%; height: 100%; }
+
+/* The Redaction (Hitori, lab). Every cell holds a figure; a struck cell is
+   covered by a dithered block like the archive's ▒▒▒, the figure ghosting
+   through so the player can still read what they redacted. A kept cell gets a
+   thin ring. Struck and kept differ in shape, not just colour. */
+.board--redaction { background: #121214; --redact-a: #57524a; --redact-b: #2c2a26; }
+.board--redaction .cell { font-size: calc(100cqw / var(--cols) * 0.5); color: var(--bone); overflow: hidden; }
+.board--redaction .cell--cursor { box-shadow: inset 0 0 0 2px var(--cyan); z-index: 1; }
+.redact__fig { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; height: 100%; transition: opacity 0.18s, color 0.18s; }
+.redact__bar {
+  position: absolute; z-index: 1; left: var(--inset); right: calc(var(--inset) - 2%); top: 16%; bottom: 15%;
+  background: repeating-conic-gradient(var(--redact-a) 0 25%, var(--redact-b) 0 50%) 0 0 / 3px 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--tilt)) scaleX(0); transform-origin: left center; opacity: 0;
+  transition: transform 0.16s var(--ease-surface), opacity 0.12s;
+  pointer-events: none;
+}
+.cell--struck .redact__bar { transform: rotate(var(--tilt)) scaleX(1); opacity: 1; }
+.cell--struck .redact__fig { opacity: 0.38; color: #0b0b0b; }
+.cell--kept .redact__fig::before { content: ''; position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(232, 226, 212, 0.5); }
+.cell--kept { color: var(--bone); background: #17181b; }
+.board--keeping { border-color: var(--steel); }
+.board--redaction .cell--revealed::before { z-index: 3; }
+.board--redaction .cell--conflict { color: #ff9ea2 !important; }
+.board--redaction .cell--conflict.cell--struck .redact__bar { --redact-a: #8a3a34; --redact-b: #3a1714; }
+.board--redaction.board--solved .cell:not(.cell--struck) { color: var(--bone); background: #16171a; }
+.board--redaction.board--solved .cell--kept .redact__fig::before { border-color: transparent; }
+.board--redaction.board--solved .cell--struck .redact__fig { opacity: 0.12; }
+html[data-motion="reduced"] .redact__bar { transition: none; }

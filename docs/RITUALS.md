@@ -12,6 +12,10 @@ A ritual with more than one board format (the Order's quick 6×6 and classic 9×
 
 The catalogue in the brief (Slitherlink, Nonograms, Hitori, Nurikabe, Futoshiki) fits this shape. Nonograms would mount their own board. Futoshiki could reuse the entry board with inequality marks drawn by `drawStatic`.
 
+## Lab rituals
+
+A ritual can be previewed before launch by listing it in `LAB_RITUALS` (`src/puzzles/registry.ts`): it shows only with `?lab`, never joins the daily pick or seals, and its solves count for nothing. The Redaction (Hitori) is there now: see `docs/REDACTION.md`.
+
 ## Layers
 
 A new ritual joins the descent by adding its chain to `CHAINS` in `src/core/descent.ts` (see `docs/DESCENT.md`).

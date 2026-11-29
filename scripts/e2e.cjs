@@ -8,6 +8,7 @@ const tribute = require('../src/content/banks/tribute.json');
 const conduit = require('../src/content/banks/conduit.json');
 const order = require('../src/content/banks/order.json');
 const precedenceBank = require('../src/content/banks/precedence.json');
+const redactionBank = require('../src/content/banks/redaction.json');
 const base = process.argv[2] || 'http://localhost:4173/';
 const shots = process.argv[3];
 
@@ -205,9 +206,41 @@ const shots = process.argv[3];
   await p.waitForSelector('.board--n6', { timeout: 8000 });
   assert.match(await p.textContent('.play__title'), /Layer 2 of 3/);
   await snap('precedence-layer2');
+
+  // 4c. The Redaction (Hitori) is a lab ritual: shown with ?lab, solved by striking, never counted.
+  await p.goto(base + '?lab#/rituals');
+  await p.waitForSelector('#ritual-redaction');
+  const sealsBefore = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1') || '{}').completions?.filter((c) => c.eligible).length ?? -1);
+  const rp = redactionBank.puzzles[0];
+  await p.goto(base + `?lab#/play/redaction/${rp.id}`);
+  await p.waitForSelector('.board--redaction');
+  await rite(true);
+  assert.match(await p.textContent('.play__title'), /· lab/);
+  // A wrong strike first (a lone figure), then undo, then the answer.
+  const lone = [...rp.solution].findIndex((x) => x === '0');
+  await p.click(`.board [data-i="${lone}"]`);
+  assert.match(await p.getAttribute(`.board [data-i="${lone}"]`, 'aria-label'), /struck/);
+  await p.click('.tool:has-text("Undo")');
+  assert.match(await p.getAttribute(`.board [data-i="${lone}"]`, 'aria-label'), /open/);
+  await snap('redaction-start');
+  const strikes = [...rp.solution].map((x, i) => (x === '1' ? i : -1)).filter((i) => i >= 0);
+  for (const i of strikes.slice(0, -1)) await p.click(`.board [data-i="${i}"]`);
+  await snap('redaction-mid');
+  await p.click(`.board [data-i="${strikes[strikes.length - 1]}"]`);
+  await p.waitForSelector('.sheet--complete', { timeout: 12000 });
+  assert.match(await p.textContent('.sheet--complete'), /never counted as tribute/);
+  assert.match(await p.textContent('.sheet--complete .btn--deeper'), /layer 2 of 3/i);
+  await snap('redaction-complete');
+  const sealsAfter = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1') || '{}').completions?.filter((c) => c.eligible).length ?? -1);
+  assert.equal(sealsAfter, sealsBefore, 'a lab solve is not a tribute');
+  await p.click('.sheet--complete .btn--deeper');
+  await p.waitForSelector('.board--redaction.board--n6', { timeout: 8000 });
+  await snap('redaction-layer2');
+
   await p.goto(base + '?lab=off#/rituals');
   await p.waitForSelector('.ritual-card');
   assert.equal(await p.locator('#ritual-precedence').count(), 1, 'no longer a lab ritual');
+  assert.equal(await p.locator('#ritual-redaction').count(), 0, 'the Redaction hides without ?lab');
 
   // 5. Archive shows recovered records and sealed ones.
   await p.goto(base + '#/archive');

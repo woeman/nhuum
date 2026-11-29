@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { freshSave, type CompletionRecord } from '../src/core/storage.ts';
 import { SCENES, hasReel } from '../src/fx/rite-reel.ts';
-import { RITUALS } from '../src/puzzles/registry.ts';
+import { LAB_RITUALS, RITUALS } from '../src/puzzles/registry.ts';
 import { riteDue, riteFlag } from '../src/ui/first-rite.ts';
 
 const NOW = 1_800_000_000_000;
@@ -9,10 +9,10 @@ const done = (ritual: string): CompletionRecord =>
   ({ sessionId: 's1', key: `${ritual}:x@1`, ritual, puzzleId: 'x', v: 1, difficulty: 'easy', at: NOW - 1000, elapsedMs: 1, hints: 0, numerals: 'dual', eligible: true }) as CompletionRecord;
 
 describe('first-run reels', () => {
-  it('has a reel for every shipped ritual', () => {
-    for (const r of RITUALS) expect(hasReel(r.id), r.id).toBe(true);
+  it('has a reel for every shipped ritual, and for each lab ritual', () => {
+    for (const r of [...RITUALS, ...LAB_RITUALS]) expect(hasReel(r.id), r.id).toBe(true);
     expect(hasReel('nonesuch')).toBe(false);
-    expect(Object.keys(SCENES).sort()).toEqual(RITUALS.map((r) => r.id).sort());
+    expect(Object.keys(SCENES).sort()).toEqual([...RITUALS, ...LAB_RITUALS].map((r) => r.id).sort());
   });
 
   it('plays for a brand-new player, once per ritual', () => {

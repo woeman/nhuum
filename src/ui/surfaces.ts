@@ -14,6 +14,8 @@ export const BACKDROPS: Record<string, [string, string]> = {
   order: ['graph-paper', 'green-wall'],
   conduit: ['steel', 'crt'],
   precedence: ['slate', 'leatherette'],
+  // Borrowed until the Redaction has its own pair (lab).
+  redaction: ['corkboard', 'graph-paper'],
 };
 
 function hash(s: string): number {
