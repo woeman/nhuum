@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Anomalies, TentacleCycle, easeMood, envelope, lighting, moodTarget } from '../src/fx/window-director.ts';
-import { layout, tentaclePoints } from '../src/fx/window.ts';
+import { framePace, layout, tentaclePoints } from '../src/fx/window.ts';
 
 const seq = (vals: number[]) => {
   let i = 0;
@@ -112,5 +112,20 @@ describe('layout', () => {
     const pts = tentaclePoints(l.tentacles[0], 100, 1);
     expect(pts.length).toBe(24);
     expect(pts[pts.length - 2]).toBeLessThan(pts[1]); // the tip is above the base
+  });
+});
+
+describe('frame pace', () => {
+  const base = { intensity: 1, dim: 0, settled: true, idleFor: 5, lowPower: false };
+  it('runs at film speed while someone looks out of the window', () => {
+    expect(framePace(base)).toBe(24);
+    // Stepping back behind another screen stays smooth until it has settled.
+    expect(framePace({ ...base, dim: 0.42, settled: false })).toBe(24);
+  });
+  it('halves behind other screens, on Subdued, after three idle minutes and on a low battery', () => {
+    expect(framePace({ ...base, dim: 0.32 })).toBe(12);
+    expect(framePace({ ...base, intensity: 0.5 })).toBe(12);
+    expect(framePace({ ...base, idleFor: 181 })).toBe(12);
+    expect(framePace({ ...base, lowPower: true })).toBe(12);
   });
 });
