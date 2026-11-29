@@ -16,6 +16,20 @@ const PLATE_H = 1152;
 /** The planet plate's circle, in planet.webp pixels (from scripts/make-window.py). */
 const PLATE_PLANET = { cx: 1968.7, cy: 2439.1, r: 2328.6, w: 1848, h: 1052 };
 const FPS = 24;
+
+/**
+ * Film speed, 24 frames a second, while someone is looking straight out of
+ * the window. Half that when the window has stepped back behind another
+ * screen (once it has finished stepping back), on Subdued atmosphere, after
+ * three minutes without a touch, or when the battery is low. Everything in it
+ * moves slowly enough that 12 frames carry it; the grain simply turns over
+ * less often.
+ */
+export function framePace(s: { intensity: number; dim: number; settled: boolean; idleFor: number; lowPower: boolean }): number {
+  if (s.intensity < 1 || s.lowPower || s.idleFor > 180) return FPS / 2;
+  if (s.dim >= 0.25 && s.settled) return FPS / 2;
+  return FPS;
+}
 const MOOD_KEY = 'nhuum.window.mood';
 const FIRST_KEY = 'nhuum.window.first';
 
@@ -29,6 +43,8 @@ export interface WindowState {
   dim: number;
   /** A puzzle is on screen. */
   focus: boolean;
+  /** 0..1: the day's seals are all pressed. The tentacle recedes and the cracks glow lower. */
+  calm?: number;
 }
 
 export interface Layout {
@@ -110,6 +126,8 @@ function load(src: string): Promise<HTMLImageElement> {
   return new Promise((res, rej) => {
     const im = new Image();
     im.decoding = 'async';
+    // Behind the placeholder still; the art on the screen in front comes first.
+    (im as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
     im.onload = () => res(im);
     im.onerror = () => rej(new Error(`could not load ${src}`));
     im.src = src;
@@ -133,6 +151,19 @@ const store = {
   },
 };
 
+/** Calls back with whether the battery is low and not charging, where the browser can tell (not Safari). */
+export function watchBattery(cb: (low: boolean) => void) {
+  const nav = navigator as Navigator & { getBattery?: () => Promise<{ level: number; charging: boolean; addEventListener: (t: string, f: () => void) => void }> };
+  nav.getBattery?.()
+    .then((b) => {
+      const check = () => cb(!b.charging && b.level <= 0.2);
+      check();
+      b.addEventListener('levelchange', check);
+      b.addEventListener('chargingchange', check);
+    })
+    .catch(() => {});
+}
+
 export class WindowScene {
   readonly canvas: HTMLCanvasElement;
   readonly still: HTMLImageElement;
@@ -140,6 +171,9 @@ export class WindowScene {
   private u: Record<string, WebGLUniformLocation | null> = {};
   private ready = false;
   private raf = 0;
+  private timer = 0;
+  /** The battery is low and not charging (where the browser says so). */
+  private lowPower = false;
   private lastDraw = 0;
   private clock = 0;
   private frame = 0;
@@ -147,6 +181,7 @@ export class WindowScene {
   private slow = 0;
   private state: WindowState;
   private mood: number;
+  private calm = 0;
   private dim: number;
   private tentacle = new TentacleCycle();
   private anomalies = new Anomalies();
@@ -182,9 +217,8 @@ export class WindowScene {
     this.still.className = 'window-still';
     this.still.alt = '';
     this.still.setAttribute('aria-hidden', 'true');
+    // Only a placeholder while the plates load; the sharp master is fetched only if WebGL fails.
     this.still.src = art('master-960.webp');
-    this.still.srcset = `${art('master-960.webp')} 960w, ${art('master-2048.webp')} 2048w`;
-    this.still.sizes = 'max(100vw, 178vh)';
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'window-scene';
     this.canvas.setAttribute('aria-hidden', 'true');
@@ -201,6 +235,7 @@ export class WindowScene {
     window.addEventListener('scroll', touch, { passive: true });
     window.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => (document.hidden ? this.stop() : this.wake()));
+    watchBattery((low) => (this.lowPower = low));
     this.init().catch((e) => {
       console.warn('window:', e);
       this.fail();
@@ -299,6 +334,8 @@ export class WindowScene {
     this.ready = false;
     this.stop();
     this.canvas.remove();
+    this.still.sizes = 'max(100vw, 178vh)';
+    this.still.srcset = `${art('master-960.webp')} 960w, ${art('master-2048.webp')} 2048w`;
     document.documentElement.classList.add('no-webgl');
   }
 
@@ -308,6 +345,8 @@ export class WindowScene {
       this.mood = next.mood;
       this.moodFresh = false;
     }
+    // Arriving already appeased (or with no motion to ease it): no slow fade in.
+    if (next.calm !== undefined && (this.clock < 1 || !this.animated)) this.calm = next.calm;
     this.wake();
   }
 
@@ -332,14 +371,14 @@ export class WindowScene {
       this.canvas.height = h;
       this.gl.viewport(0, 0, w, h);
     }
-    if (this.ready && !this.raf) this.draw(performance.now());
+    if (this.ready && !this.raf && !this.timer) this.draw(performance.now());
   }
 
   private wake() {
-    if (!this.ready || this.raf || document.hidden) return;
+    if (!this.ready || this.raf || this.timer || document.hidden) return;
     const loop = (now: number) => {
       this.raf = 0;
-      const fps = this.state.intensity < 1 ? FPS / 2 : FPS;
+      const fps = this.fps();
       if (now - this.lastDraw >= 1000 / fps - 4) {
         const gap = now - this.lastDraw;
         this.lastDraw = now;
@@ -354,9 +393,29 @@ export class WindowScene {
         this.tick(gap / 1000);
         this.draw(now);
       }
-      if (this.keepRunning()) this.raf = requestAnimationFrame(loop);
+      if (!this.keepRunning()) return;
+      // Sleep until shortly before the next frame is due instead of waking on
+      // every refresh of the display, so the phone can idle in between.
+      const wait = 1000 / fps - 4 - (performance.now() - this.lastDraw) - 18;
+      if (wait > 4)
+        this.timer = window.setTimeout(() => {
+          this.timer = 0;
+          if (!document.hidden) this.raf = requestAnimationFrame(loop);
+        }, wait);
+      else this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
+  }
+
+  /** Frames a second for now (see framePace). */
+  private fps() {
+    return framePace({
+      intensity: this.state.intensity,
+      dim: this.state.dim,
+      settled: Math.abs(this.dim - this.state.dim) < 0.01,
+      idleFor: this.clock - this.lastInput,
+      lowPower: this.lowPower,
+    });
   }
 
   private keepRunning() {
@@ -368,13 +427,17 @@ export class WindowScene {
 
   private stop() {
     if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.timer) clearTimeout(this.timer);
     this.raf = 0;
+    this.timer = 0;
   }
 
   private tick(step: number) {
     const dt = Math.min(0.5, step);
     this.dim += (this.state.dim - this.dim) * (1 - Math.exp(-dt / 0.45));
     this.mood = easeMood(this.mood, this.state.mood, dt);
+    // The calm settles in slowly, over about half a minute.
+    this.calm += ((this.state.calm ?? 0) - this.calm) * (1 - Math.exp(-dt / 12));
     if (!this.animated || this.state.focus) return;
     this.clock += dt;
     this.frame++;
@@ -410,7 +473,8 @@ export class WindowScene {
     gl.uniform4f(u.uPlate, PLATE_PLANET.cx, PLATE_PLANET.cy, PLATE_PLANET.r, 0.07 * Math.sin((t / 150) * Math.PI * 2));
     gl.uniform2f(u.uPlateSize, PLATE_PLANET.w, PLATE_PLANET.h);
     const mood = this.mood;
-    gl.uniform1f(u.uFis, 0.85 + mood * 0.55 + this.state.stage * 0.06 + 0.12 * Math.sin(t * 0.043));
+    const calm = this.calm;
+    gl.uniform1f(u.uFis, (0.85 - calm * 0.25) + mood * 0.55 + this.state.stage * 0.06 + 0.12 * Math.sin(t * 0.043));
     const light = lighting(mood, t);
     const lampsOut = this.anomaly?.kind === 'lamps' ? envelope(this.anomaly, this.clock) : 0;
     gl.uniform3f(u.uTint, ...light.tint);
@@ -430,7 +494,7 @@ export class WindowScene {
       y1 = Math.max(y1, pts[i + 1]);
     }
     gl.uniform4f(u.uTBox, x0 - 120, y0 - 120, x1 + 120, y1 + 120);
-    const lv = this.state.reducedMotion ? TentacleCycle.base(mood, this.state.stage) : this.tentacle.level;
+    const lv = (this.state.reducedMotion ? TentacleCycle.base(mood, this.state.stage) : this.tentacle.level) * (1 - 0.85 * calm);
     gl.uniform3f(u.uTent, lv * this.boost, lv * 0.55 * this.boost, this.tentacle.scatter);
     const a = this.anomaly;
     const env = a ? envelope(a, this.clock) : 0;

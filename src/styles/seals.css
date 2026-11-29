@@ -1,0 +1,66 @@
+/* The day's three seals on the Terminal (src/core/seals.ts). An open seal is
+   lit and breathes slowly; a paid one is pressed dark: its art drained, a dull
+   glyph stamped into wax, one word. Nothing celebrates. */
+
+.seals { margin: 0 0 14px; }
+.seals__head { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 8px; text-shadow: 0 0 6px #000, 0 0 3px #000, 0 0 1px #000; }
+.seals__head .eyebrow { margin: 0; font-size: 0.95rem; }
+.seals__count { font-family: var(--font-crt); font-size: 1rem; letter-spacing: 0.12em; color: var(--steel); }
+.seals__all { margin-left: auto; font-size: 0.8rem; color: var(--bone-dim); text-shadow: 0 0 6px #000; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bronze-line-strong); padding: 6px 0; }
+.seals__all:hover, .seals__all:focus-visible { color: var(--amber-hi); }
+.seals__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.seal {
+  appearance: none; font: inherit; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  min-height: 112px; padding: 12px 6px 10px; border: 1px solid var(--bronze-line); border-radius: 3px; color: var(--bone);
+  background: linear-gradient(180deg, rgba(30, 26, 24, 0.82), rgba(14, 12, 11, 0.86));
+  transition: border-color 600ms ease, box-shadow 600ms ease, filter 600ms ease;
+}
+.seal:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
+.seal__name { font-family: var(--font-head); text-transform: uppercase; font-size: 1.02rem; letter-spacing: 0.06em; line-height: 1; text-align: center; }
+.seal__sub { font-size: 0.7rem; color: var(--bone-dim); line-height: 1.25; text-align: center; }
+
+/* Open: lit, and breathing like something waiting. */
+.seal--open { border-color: var(--bronze-line-strong); animation: seal-breathe var(--breath) ease-in-out infinite; }
+.seal--open .seal__name { color: var(--amber-hi); text-shadow: 0 0 8px rgba(242, 192, 122, 0.35); }
+.seal--resume .seal__sub { color: var(--amber-hi); }
+.seal__icon { color: var(--amber); line-height: 0; }
+@keyframes seal-breathe {
+  0%, 100% { box-shadow: 0 0 0 rgba(215, 154, 82, 0), inset 0 0 0 rgba(215, 154, 82, 0); }
+  50% { box-shadow: 0 0 14px rgba(215, 154, 82, 0.28), inset 0 0 10px rgba(215, 154, 82, 0.1); }
+}
+.seals__row .seal--open:nth-child(2) { animation-delay: -2.3s; }
+.seals__row .seal--open:nth-child(3) { animation-delay: -4.6s; }
+
+/* Paid: pressed dark and shut. */
+.seal--sealed { border-color: rgba(120, 110, 100, 0.22); background: linear-gradient(180deg, rgba(14, 13, 12, 0.92), rgba(8, 8, 8, 0.94)); }
+.seal--sealed .picker__art { filter: grayscale(1) brightness(0.38) contrast(0.9); }
+.seal--sealed .seal__name { color: var(--steel-dim); }
+.seal--sealed .seal__sub { font-family: var(--font-crt); font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; color: #7d6a58; }
+.seal__wax {
+  position: absolute; top: 18px; left: 50%; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; border-radius: 50%;
+  color: #1c0605;
+  background: radial-gradient(circle at 38% 32%, #7e2622 0%, #561615 45%, #320c0b 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 -2px 4px rgba(0, 0, 0, 0.6) inset, 0 2px 6px rgba(0, 0, 0, 0.8);
+  filter: saturate(0.7);
+}
+/* An uneven rim, as if pressed by hand. */
+.seal__wax::before { content: ''; position: absolute; inset: -3px; border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%; background: #3a0e0e; z-index: -1; opacity: 0.8; }
+.seal__wax svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 0 rgba(255, 170, 150, 0.28)); }
+
+/* All three paid: the whole row settles. */
+.seals--appeased .seals__head .eyebrow { color: var(--steel); text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .seal--open { animation: none; box-shadow: 0 0 10px rgba(215, 154, 82, 0.2); } }
+html.atmo-minimal .seal--open { animation: none; }
+@media (max-width: 360px) { .seals__row { gap: 6px; } .seal__name { font-size: 0.9rem; } }
+
+/* An appeased day: the screen itself quietens a little. */
+.terminal--appeased .tagline { opacity: 0.6; }
+.terminal--appeased .murmured__tag { color: var(--steel); text-shadow: none; }
+
+/* Over the bright limb of the planet the head needs to stand off it. */
+.seals__head .eyebrow { color: var(--bone); }
+.seals__head { padding: 2px 6px; margin-left: -4px; margin-right: -4px; border-radius: 2px; background: linear-gradient(90deg, rgba(8, 7, 7, 0.7), rgba(8, 7, 7, 0.15) 45%, rgba(8, 7, 7, 0.15) 70%, rgba(8, 7, 7, 0.6)); }
+/* A calm covenant panel is one quiet line, not a tall card. */
+.terminal .containment:not(.containment--unstable):not(.containment--lapsed) { min-height: 0; }

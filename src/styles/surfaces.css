@@ -38,14 +38,14 @@
   background-size: cover; background-position: 70% 45%;
 }
 
-/* The home picker: each ritual's square card art above its name. */
+/* The home seals: each ritual's square card art above its name. */
 .picker__art {
   display: block; width: calc(100% + 12px); margin: -12px -6px 4px; aspect-ratio: 16 / 10; border-radius: 2px 2px 0 0;
   background-image: linear-gradient(180deg, rgba(14, 12, 11, 0) 55%, rgba(14, 12, 11, 0.85) 100%), var(--card-art);
   background-size: cover; background-position: center 55%;
   filter: saturate(0.85);
 }
-.picker__btn:has(.picker__art) { padding-top: 12px; overflow: hidden; }
+.seal:has(.picker__art) { padding-top: 12px; overflow: hidden; }
 
 /* The Rituals screen: the hero still as a banner across the top of each card. */
 .ritual-card__banner {

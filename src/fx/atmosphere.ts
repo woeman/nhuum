@@ -24,6 +24,8 @@ export interface AtmosphereState {
   lapsed: boolean;
   /** Covenant condition, for the mood of the room. */
   condition?: string;
+  /** 1 once all three of today's seals are pressed: the window quietens. */
+  calm?: number;
 }
 
 /** How far the window steps back on each screen. */
@@ -56,6 +58,7 @@ export class Atmosphere {
       reducedMotion: s.reducedMotion,
       focus: s.focus,
       dim: DIM[this.route] ?? 0.4,
+      calm: s.calm ?? 0,
     };
   }
 

@@ -8,7 +8,8 @@ import { describePlan } from '../core/covenant.ts';
 import { LOGS } from '../content/archive/index.ts';
 import { MOVEMENTS, REACH_STAGES, meets, sealedHint, type LoreRecord } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
-import { RITUALS, ritualById } from '../puzzles/registry.ts';
+import { RITUALS, SEAL_POOL, ritualById } from '../puzzles/registry.ts';
+import { appeasedDays } from '../core/seals.ts';
 import { DIFFICULTIES } from '../puzzles/types.ts';
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
@@ -49,7 +50,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
       { class: 'meter', role: 'meter', 'aria-label': 'Reach to the next stage', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(frac * 100)) },
       h('span', { style: `width:${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` }),
     ),
-    h('p', { class: 'small' }, next ? `Reach ${p.reach}. Next stage at ${next.at}.` : `Reach ${p.reach}. There is no further stage on record.`),
+    h('p', { class: 'small' }, next ? `Reach ${p.reach}. Next stage at ${next.at}.` : `Reach ${p.reach}.`),
   );
   if (p.stage > 0)
     reach.append(h('ol', { class: 'reach__stages' }, ...REACH_STAGES.slice(0, p.stage).map((x) => h('li', {}, h('span', { class: 'reach__name' }, x.name), h('span', { class: 'small' }, x.line)))));
@@ -109,6 +110,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const totals = h('section', { class: 'panel' }, h('h2', {}, 'Lifetime'));
   const dl = h('dl', { class: 'stats stats--grid' });
   const stat = (k: string, v: string) => dl.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
+  stat('Days appeased', String(appeasedDays(SEAL_POOL, app.save.completions, tz).length));
   stat('Practice solves', String(p.replays));
   stat('Without hints', String(p.behaviour['no-hints']));
   stat('Current streak', String(c.streak));
@@ -117,7 +119,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // The descent: the deepest layer ever answered (1 until you go deeper).
   stat('Deepest descent', `Layer ${Math.max(1, ...app.save.completions.map((x) => x.depth ?? 1))}`);
   stat('Recoveries', String(c.recoveries));
-  totals.append(dl, h('p', { class: 'small' }, `Covenant: ${describePlan(c.plan)}. Streaks count windows of your own chosen rhythm; they are never compared with other rhythms.`));
+  totals.append(dl, h('p', { class: 'small' }, `Covenant: ${describePlan(c.plan)}.`));
   screen.append(totals);
 
   // Fluency: pure-mode tributes. Higher tiers count toward lower ones.
@@ -129,7 +131,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
     ['Dialect', p.fluency.dialect],
   ] as const)
     fdl.append(h('div', {}, h('dt', {}, k), h('dd', {}, String(v))));
-  flu.append(fdl, h('p', { class: 'small' }, 'A tribute counts only if the numerals never changed during the solve. Native counts toward Dual; Dialect toward both.'));
+  flu.append(fdl, h('p', { class: 'small' }, 'Counts solves where the numerals never changed.'));
   screen.append(flu);
 
   // The upper ranks: hidden until any of their metrics has been met once.
@@ -144,7 +146,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
     ustat('Clean hard tributes', m['hard-clean']);
     up.append(
       udl,
-      h('p', { class: 'small' }, 'Kept for the upper ranks. Medium or hard, no hints, no wrong moves; steady means within a quarter of your usual Order time; swift means under six minutes.'),
+      h('p', { class: 'small' }, 'Medium or hard, no hints, no wrong moves. Swift: under six minutes.'),
     );
     screen.append(up);
   }

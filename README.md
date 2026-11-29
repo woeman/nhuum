@@ -35,6 +35,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 | `npm run build` | Type-checks and builds the site into `dist/`, including the offline service worker |
 | `npm run preview` | Serves the built site on port 4173 |
 | `npm run e2e` | Browser end-to-end checks against `npm run preview` (Playwright) |
+| `npm run perf` | Phone performance check against `npm run preview`: first-load bytes and timings on slow 4G, install size, the window's frame rate and shader work per screen (docs/PERFORMANCE.md) |
 | `npm run shots` | Screenshots of every screen at phone widths (`WIDTHS=360,390,430`) |
 | `npm run banks` | Regenerates the puzzle banks from fixed seeds (about 4 minutes) |
 | `npm run icons` | Renders PNG app icons from `public/icons/app-icon.svg` |
@@ -60,6 +61,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 | `src/fx/` | Atmosphere canvas and corrupted headings |
 | `src/screens/` | Terminal, Rituals, Play, Archive, Log, Settings |
 | `docs/` | Decisions, covenant rules, asset handoff |
+| `ios/`, `android/`, `src/native/` | The Capacitor app wrappers and the native-only code (see docs/NATIVE.md) |
 
 ## Docs
 
@@ -67,6 +69,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 - [docs/COVENANT.md](docs/COVENANT.md): the covenant, grace period and boundary cases
 - [docs/ASSETS.md](docs/ASSETS.md): how to deliver ChatGPT artwork and Suno music
 - [docs/RITUALS.md](docs/RITUALS.md): how to add a new puzzle type, puzzles or lore
+- [docs/NATIVE.md](docs/NATIVE.md): the iOS and Android apps, installing the APK, and the account steps for TestFlight and Play
 
 ## Data
 

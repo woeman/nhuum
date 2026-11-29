@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import bank from '../src/content/banks/precedence.json';
 import { conflicts, countSolutions, isSolved, logicSolve } from '../src/puzzles/futoshiki/solver.ts';
 import { existsSync } from 'node:fs';
-import { LAB_RITUALS, RITUALS, shownRituals } from '../src/puzzles/registry.ts';
+import { LAB_RITUALS, RITUALS, SEAL_POOL, shownRituals } from '../src/puzzles/registry.ts';
+import { sealLineup, sealsFor } from '../src/core/seals.ts';
 import { deeper, layerOf, layersIn } from '../src/core/descent.ts';
 import { BACKDROPS } from '../src/ui/surfaces.ts';
 import { artById } from '../src/assets/manifest.ts';
@@ -67,5 +68,17 @@ describe('The Precedence alongside the other rituals', () => {
       expect(a.status).toBe('final');
       for (const w of a.widths!) expect(existsSync(`public/${a.path.replace('{w}', String(w))}`)).toBe(true);
     }
+  });
+});
+
+describe('The Precedence and the daily seals', () => {
+  it('is not on the lineup, but a solve stands in for the first open seal', () => {
+    expect(SEAL_POOL).not.toContain('precedence');
+    const key = '2026-11-29';
+    const at = Date.parse('2026-11-29T12:00:00Z');
+    const lineup = sealLineup(SEAL_POOL, key);
+    const seals = sealsFor(lineup, [{ ritual: lineup[0], at, eligible: true }, { ritual: 'precedence', at: at + 1000, eligible: true }], key, 'UTC');
+    expect(seals.map((s) => s.sealed)).toEqual([true, true, false]);
+    expect(seals[1].by).toBe('precedence');
   });
 });

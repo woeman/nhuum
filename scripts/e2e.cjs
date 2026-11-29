@@ -17,25 +17,36 @@ const shots = process.argv[3];
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
-  // The first visit to each ritual opens the terminal's lesson; close it with Begin.
+  // The first visit to each ritual plays its reel. The first one is watched to
+  // the end (and must not count toward the solve time); the rest are skipped.
+  let watched = false;
   const rite = async (expect) => {
-    const found = await p.waitForSelector('.sheet--howto', { timeout: 2000 }).catch(() => null);
-    if (expect) assert.ok(found, 'first-run lesson shown');
-    if (found) {
-      await p.click('.sheet--howto .first-rite__go');
-      await p.waitForSelector('.sheet--howto', { state: 'detached' });
-    }
+    const found = await p.waitForSelector('.reel', { timeout: 2500 }).catch(() => null);
+    if (expect) assert.ok(found, 'first-run reel shown');
+    if (!found) return;
+    if (!watched) {
+      watched = true;
+      await p.waitForSelector('.reel .reel__line.is-on', { timeout: 3000 });
+      await snap('reel-mid');
+      await p.waitForSelector('.reel__go', { state: 'visible', timeout: 16000 });
+      await snap('reel-end');
+      await p.click('.reel__go');
+      const t = await p.textContent('.timer').catch(() => '');
+      if (t) assert.match(t, /^0:0[0-3]$/, `timer held during the reel (${t})`);
+    } else await p.click('.reel__skip');
+    await p.waitForSelector('.reel', { state: 'detached' });
   };
   const snap = async (name) => shots && p.screenshot({ path: `${shots}/e2e-${name}.png` });
 
   // 1. First visit: the featured tribute is an easy Kakuro.
   await p.goto(base + '#/terminal');
-  await p.waitForSelector('.hero');
-  const feat = await p.textContent('.hero');
-  assert.match(feat, /The Tribute/i, 'first featured tribute should be Kakuro');
-  assert.match(feat, /Easy/, 'first featured tribute should be easy');
-  await p.click('.hero .btn--primary');
+  await p.waitForSelector('.seals');
+  assert.equal(await p.locator('.seal--open').count(), 3, 'three open seals on a fresh day');
+  assert.equal(await p.getAttribute('.seal >> nth=0', 'data-ritual'), 'tribute', 'Kakuro first');
+  await snap('terminal-fresh');
+  await p.click('.seal[data-ritual="tribute"]');
   await p.waitForSelector('.board--kakuro');
+  assert.match(await p.evaluate(() => location.hash), /daily/, 'the Kakuro seal opens the featured daily');
   await rite(true);
   const hash = await p.evaluate(() => location.hash);
   const pid = hash.split('/')[3].split('?')[0];
@@ -54,6 +65,8 @@ const shots = process.argv[3];
   await snap('kakuro-complete');
   await p.click('.sheet--complete .btn:has-text("Return to terminal")');
   await p.waitForSelector('.terminal');
+  assert.equal(await p.locator('.seal--sealed[data-ritual="tribute"]').count(), 1, 'Kakuro seal pressed');
+  assert.equal(await p.locator('.seal--open').count(), 2, 'two seals still open');
   await snap('terminal-after');
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
   assert.equal(saved.completions.length, 1, 'one completion recorded');
@@ -150,7 +163,14 @@ const shots = process.argv[3];
   assert.match(await p.textContent('.sheet--complete .btn--deeper'), /layer 2 of 3[\s\S]*Classic Sudoku 9×9/i);
   await p.keyboard.press('Escape');
 
-  // 4c. The Precedence (lab only): card art, a backdrop, the acceptance and the descent 5×5 → 6×6.
+  // 4c. Kakuro, Conduit and Order all paid today: all three seals pressed, the day appeased.
+  await p.goto(base + '#/terminal');
+  await p.waitForSelector('.seals');
+  assert.equal(await p.locator('.seal--sealed').count(), 3, 'three seals pressed');
+  assert.ok(await p.locator('.terminal--appeased').count(), 'terminal appeased');
+  await snap('terminal-appeased');
+
+  // 4d. The Precedence (lab only): card art, a backdrop, the acceptance and the descent 5×5 → 6×6.
   await p.goto(base + '?lab#/rituals');
   await p.waitForSelector('#ritual-precedence .ritual-card__banner.has-card-art');
   const fp = precedenceBank.puzzles.find((x) => x.id === 'precedence-e001');
@@ -185,6 +205,17 @@ const shots = process.argv[3];
   await p.waitForSelector('.sheet--record');
   await p.waitForTimeout(1500);
   await snap('record');
+
+  // 6. Settings replays all three reels; Escape closes; the board reels never replay by themselves.
+  await p.goto(base + '#/settings');
+  await p.click('button:has-text("Watch them again")');
+  await p.waitForSelector('.reel');
+  assert.equal(await p.locator('.reel__tick').count(), 3, 'three reels queued');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.reel', { state: 'detached' });
+  await p.goto(base + '#/play/conduit/conduit-e002');
+  await p.waitForSelector('.board--conduit');
+  assert.equal(await p.waitForSelector('.reel', { timeout: 1200 }).catch(() => null), null, 'reel plays only once');
 
   console.log(errors.length ? errors : 'e2e passed with no page errors');
   await b.close();

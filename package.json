@@ -15,16 +15,30 @@
     "rate:easy": "node --experimental-strip-types scripts/rate-easy.ts",
     "archive": "node --experimental-strip-types scripts/validate-archive.ts",
     "e2e": "node scripts/e2e.cjs",
+    "perf": "node scripts/perf.cjs",
     "shots": "node scripts/shots.cjs",
-    "art": "python3 scripts/make-art.py"
+    "art": "python3 scripts/make-art.py",
+    "native:assets": "python3 scripts/make-native-assets.py && capacitor-assets generate --android --ios --iconBackgroundColor '#070605' --iconBackgroundColorDark '#070605' --splashBackgroundColor '#070605' --splashBackgroundColorDark '#070605'",
+    "native:sync": "npm run build && cap sync",
+    "android:apk": "npm run native:sync && cd android && ./gradlew assembleDebug",
+    "ios:open": "npm run native:sync && cap open ios"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
     "@types/node": "^22.20.7",
     "typescript": "7.0.2",
     "vite": "8.3.8",
     "vitest": "5.1.0"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/vt323": "^5.3.0"
   }

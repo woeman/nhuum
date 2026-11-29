@@ -308,6 +308,7 @@ input[type='checkbox'] { accent-color: var(--cyan); width: 22px; height: 22px; }
 .complete__sub { color: var(--crimson-glow); margin-top: 0; }
 .complete__alloc { color: var(--bone-dim); font-size: 0.88rem; }
 .complete__stage { color: var(--crimson-glow); letter-spacing: 0.06em; }
+.complete__seal { color: var(--steel); font-family: var(--font-head); font-size: 1.15rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .unlocks { margin-top: 12px; }
 .unlock { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; background: #150d0e; border: 1px solid var(--crimson); padding: 10px 12px; margin-top: 6px; color: inherit; font: inherit; cursor: pointer; }
 .unlock__title { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.08em; }

@@ -22,14 +22,13 @@
   --ok: #8fbf8f;
 
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  /* Reading text: a worn, ink-bitten typewriter (Special Elite). Headings and
-     labels: --font-head. Was Courier Prime (too friendly) and before that Share
-     Tech Mono (too futuristic).
-     Phosphor instruments keep VT323. Puzzle boards and controls stay in Plex. */
-  --font-term: 'Special Elite', 'Courier New', var(--font-mono);
-  /* Headings: a condensed military stencil, cut sharp. */
-  --font-head: 'Big Shoulders Stencil Display', 'Arial Narrow', var(--font-term);
-  --font-type: var(--font-term);
+  /* Terminal type throughout. Headings, labels and short lines: VT323 (a DEC
+     VT320 face). Reading text: IBM Plex Mono. Puzzle boards and controls stay
+     in Plex so numbers read plainly. Earlier: Special Elite with a stencil
+     display face (too ornate), Courier Prime, Share Tech Mono. */
+  --font-term: var(--font-mono);
+  --font-head: 'VT323', var(--font-mono);
+  --font-type: var(--font-mono);
   --font-crt: 'VT323', var(--font-mono);
 
   --r: 2px;
