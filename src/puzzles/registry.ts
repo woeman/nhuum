@@ -2,13 +2,37 @@
 import { conduit } from './conduit/ritual.ts';
 import { tribute } from './kakuro/ritual.ts';
 import { order } from './sudoku/ritual.ts';
+import { precedence } from './futoshiki/ritual.ts';
 import type { PuzzleBase, Ritual } from './types.ts';
 
-// Kakuro first: it is the gentlest way in.
+// Kakuro first: it is the gentlest way in. These three drive the daily pick,
+// the terminal tiles and every count; experimental rituals never do.
 export const RITUALS: Ritual<any, any>[] = [tribute, order, conduit];
 
+/**
+ * Experimental rituals, shown only in the lab: open the game once with ?lab
+ * (remembered on this device) and they appear at the end of Rituals; ?lab=off
+ * hides them again. Not linked from anywhere in the live game.
+ */
+export const LAB_RITUALS: Ritual<any, any>[] = [precedence];
+const LAB_KEY = 'nhuum.lab';
+export function labOn(): boolean {
+  try {
+    if (typeof location !== 'undefined') {
+      const q = new URLSearchParams(location.search).get('lab');
+      if (q === 'off') localStorage.removeItem(LAB_KEY);
+      else if (q !== null) localStorage.setItem(LAB_KEY, '1');
+    }
+    return typeof localStorage !== 'undefined' && localStorage.getItem(LAB_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+/** What the Rituals screen lists. */
+export const shownRituals = (): Ritual<any, any>[] => (labOn() ? [...RITUALS, ...LAB_RITUALS] : RITUALS);
+
 export function ritualById(id: string): Ritual<any, any> | undefined {
-  return RITUALS.find((r) => r.id === id);
+  return shownRituals().find((r) => r.id === id);
 }
 
 export function findPuzzle(ritualId: string, puzzleId: string): { ritual: Ritual<any, any>; puzzle: PuzzleBase } | null {

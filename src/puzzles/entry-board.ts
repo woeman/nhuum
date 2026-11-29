@@ -41,6 +41,8 @@ export interface EntrySpec {
   digits?: number;
   /** A digit is shown as spent once placed this many times (Sudoku); omit for no limit. */
   spentAt?: number;
+  /** Draw something over the grid once, such as Futoshiki's signs (aria-hidden). */
+  overlay?: (layer: HTMLElement, mode: NumeralMode) => void;
 }
 
 export function emptyEntryState(n: number, givens: (i: number) => number): EntryState {
@@ -112,6 +114,11 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     board.append(row);
   }
 
+  if (spec.overlay) {
+    const layer = h('div', { class: 'board__overlay', 'aria-hidden': 'true' });
+    spec.overlay(layer, mode);
+    board.append(layer);
+  }
   const keypad = h('div', { class: 'keypad', role: 'group', 'aria-label': 'Digits', style: `--keys:${D}` });
   const keys: HTMLButtonElement[] = [];
   for (let d = 1; d <= D; d++) {

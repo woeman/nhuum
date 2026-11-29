@@ -11,7 +11,7 @@ import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } 
 import { dateKey, deviceTimeZone, systemClock, zoned, type Clock } from './core/time.ts';
 import { Atmosphere } from './fx/atmosphere.ts';
 import { setMadness } from './fx/mad.ts';
-import { RITUALS, SEAL_POOL } from './puzzles/registry.ts';
+import { RITUALS, SEAL_POOL, ritualById } from './puzzles/registry.ts';
 import { allSealed, sealLineup, sealsFor, type Seal } from './core/seals.ts';
 import type { PuzzleBase, Ritual } from './puzzles/types.ts';
 import { puzzleKey, variantOf } from './puzzles/types.ts';
@@ -258,7 +258,7 @@ export class App {
 
   /** The next unsolved puzzle after this one: same ritual and difficulty, then gentler kinds. */
   nextPuzzle(ritualId: string, after?: PuzzleBase): { ritual: Ritual<any, any>; puzzle: PuzzleBase } | null {
-    const ritual = RITUALS.find((r) => r.id === ritualId);
+    const ritual = ritualById(ritualId);
     if (!ritual) return null;
     const list = ritual.puzzles;
     const start = after ? list.findIndex((p) => p.id === after.id) + 1 : 0;

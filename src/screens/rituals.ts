@@ -1,7 +1,7 @@
 // The three rituals, each with its rules and its bank of verified puzzles.
 
 import type { App } from '../app.ts';
-import { RITUALS } from '../puzzles/registry.ts';
+import { shownRituals } from '../puzzles/registry.ts';
 import { DIFFICULTIES, kindLabel, puzzleKey, variantOf, type Difficulty } from '../puzzles/types.ts';
 import { ICONS, RITUAL_ART } from '../ui/art.ts';
 import { withCardArt } from '../ui/surfaces.ts';
@@ -12,6 +12,7 @@ const DIFF_NOTE: Record<string, Record<Difficulty, string>> = {
   tribute: { easy: '6×6, short runs', medium: '8×8', hard: '9×9, long runs' },
   order: { easy: 'Quick 6×6 or classic 9×9', medium: 'Classic 9×9, fewer givens', hard: 'Classic 9×9, needs pairs or more' },
   conduit: { easy: '5×5 to 6×5', medium: '6×6 to 7×6', hard: '7×7 to 8×7, few marks' },
+  precedence: { easy: '5×5', medium: '6×6', hard: '7×7, few signs' },
 };
 
 /** Notes for a ritual with more than one board size, by ritual:variant then difficulty. */
@@ -34,7 +35,7 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
     return 'easy';
   };
 
-  for (const r of RITUALS) {
+  for (const r of shownRituals()) {
     const solvedCount = r.puzzles.filter((p) => app.answered(r, p)).length;
     const card = h('section', { class: 'panel ritual-card', id: `ritual-${r.id}`, 'aria-labelledby': `rh-${r.id}` });
     const banner = h('div', { class: 'ritual-card__banner', 'data-ritual': r.id, 'aria-hidden': 'true' });

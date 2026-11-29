@@ -7,6 +7,7 @@ const assert = require('node:assert');
 const tribute = require('../src/content/banks/tribute.json');
 const conduit = require('../src/content/banks/conduit.json');
 const order = require('../src/content/banks/order.json');
+const precedenceBank = require('../src/content/banks/precedence.json');
 const base = process.argv[2] || 'http://localhost:4173/';
 const shots = process.argv[3];
 
@@ -168,6 +169,33 @@ const shots = process.argv[3];
   assert.equal(await p.locator('.seal--sealed').count(), 3, 'three seals pressed');
   assert.ok(await p.locator('.terminal--appeased').count(), 'terminal appeased');
   await snap('terminal-appeased');
+
+  // 4d. The Precedence (lab only): card art, a backdrop, the acceptance and the descent 5×5 → 6×6.
+  await p.goto(base + '?lab#/rituals');
+  await p.waitForSelector('#ritual-precedence .ritual-card__banner.has-card-art');
+  const fp = precedenceBank.puzzles.find((x) => x.id === 'precedence-e001');
+  await p.goto(base + '#/play/precedence/precedence-e001');
+  await rite(false);
+  await p.waitForSelector('.board--futoshiki');
+  assert.ok(await p.locator('.play__backdrop').count(), 'Precedence has a backdrop');
+  assert.equal(await p.locator('.keypad .key').count(), 5, 'five keys on a 5×5');
+  assert.ok((await p.locator('.board__overlay .sign').count()) > 0, 'signs drawn');
+  for (const [i, c] of [...fp.givens].entries()) {
+    if (c !== '0') continue;
+    await p.click(`.board [data-i="${i}"]`);
+    await p.click(`.keypad .key[data-d="${fp.solution[i]}"]`);
+  }
+  await p.waitForSelector('.accept__veil', { timeout: 4000 });
+  await p.waitForSelector('.sheet--complete', { timeout: 12000 });
+  assert.match(await p.textContent('.sheet--complete .btn--deeper'), /layer 2 of 3/i);
+  await snap('precedence-complete');
+  await p.click('.sheet--complete .btn--deeper');
+  await p.waitForSelector('.board--n6', { timeout: 8000 });
+  assert.match(await p.textContent('.play__title'), /Layer 2 of 3/);
+  await snap('precedence-layer2');
+  await p.goto(base + '?lab=off#/rituals');
+  await p.waitForSelector('.ritual-card');
+  assert.equal(await p.locator('#ritual-precedence').count(), 0, 'lab off hides it again');
 
   // 5. Archive shows recovered records and sealed ones.
   await p.goto(base + '#/archive');
