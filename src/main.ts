@@ -20,12 +20,31 @@ if (params.has('fresh')) setEphemeral(true);
 
 installGlyphs();
 installInk(matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// Inside the iOS / Android app, Capacitor injects its bridge before any script runs.
+// The native module is a separate chunk, so the website never loads it.
+const native = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
 const root = document.getElementById('app');
-if (root) new App(root).start();
+if (root) {
+  if (native) {
+    void (async () => {
+      const n = await import('./native/index.ts').catch(() => null);
+      await n?.beforeBoot().catch(() => {});
+      const app = new App(root);
+      app.start();
+      try {
+        n?.afterBoot(app);
+      } catch {
+        /* the game runs without the native extras */
+      }
+    })();
+  } else {
+    new App(root).start();
+  }
+}
 
 // Offline play once installed. Only on https, so local dev never caches stale builds.
 // Not inside a native wrapper (Capacitor ships the files with the app, so there is nothing to cache).
-const native = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
 if ('serviceWorker' in navigator && import.meta.env.PROD && location.protocol === 'https:' && !params.has('fresh') && !native) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {

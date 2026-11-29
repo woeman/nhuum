@@ -1,0 +1,115 @@
+# Builds the iOS and Android apps. Nothing here signs for, or uploads to, a store.
+#  - android: a sideloadable APK (artifact "nhuum-android-apk") on every run.
+#    With the NHUUM_KEYSTORE_* secrets set it also builds a signed Play bundle (.aab).
+#  - ios: compiles the Xcode project for the simulator, unsigned, to prove it builds.
+#    Signing and TestFlight happen on Will's Mac (docs/NATIVE.md).
+# Run it by hand from Actions > Native apps > Run workflow; tick "prerelease" to
+# also attach the APK to a GitHub prerelease, which is the easiest phone download.
+name: Native apps
+
+on:
+  pull_request:
+    paths: ['android/**', 'ios/**', 'src/**', 'public/**', 'index.html', 'package*.json', 'capacitor.config.json', 'vite.config.ts', '.github/workflows/native.yml']
+  push:
+    branches: [main]
+    paths: ['android/**', 'ios/**', 'src/**', 'public/**', 'index.html', 'package*.json', 'capacitor.config.json', 'vite.config.ts', '.github/workflows/native.yml']
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: 'Attach the APK to a GitHub prerelease (public download link)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      NHUUM_VERSION_CODE: ${{ github.run_number }}
+      HAS_KEY: ${{ secrets.NHUUM_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Build sideload APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk nhuum-${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhuum-android-apk
+          path: nhuum-${{ github.run_number }}.apk
+          retention-days: 30
+
+      - name: Build signed Play bundle (only when the upload key secrets exist)
+        if: env.HAS_KEY == 'true'
+        env:
+          NHUUM_KEYSTORE_PASSWORD: ${{ secrets.NHUUM_KEYSTORE_PASSWORD }}
+          NHUUM_KEY_ALIAS: ${{ secrets.NHUUM_KEY_ALIAS }}
+          NHUUM_KEY_PASSWORD: ${{ secrets.NHUUM_KEY_PASSWORD }}
+        run: |
+          echo "${{ secrets.NHUUM_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          export NHUUM_KEYSTORE="$RUNNER_TEMP/upload.keystore"
+          (cd android && ./gradlew --no-daemon bundleRelease)
+          cp android/app/build/outputs/bundle/release/app-release.aab nhuum-${{ github.run_number }}.aab
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('*.aab') != ''
+        with:
+          name: nhuum-android-play-bundle
+          path: nhuum-*.aab
+          retention-days: 30
+
+  android-prerelease:
+    if: github.event_name == 'workflow_dispatch' && inputs.prerelease
+    needs: android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhuum-android-apk
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-build-${{ github.run_number }}" nhuum-*.apk \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease \
+            --title "Android test build ${{ github.run_number }}" \
+            --notes "Sideload build for testing. Signed with the public sideload key, not for any store."
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Compile for the simulator (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          test -d build/ios/Build/Products/Debug-iphonesimulator/App.app
