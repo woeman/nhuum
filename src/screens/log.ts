@@ -213,7 +213,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
           return h(
             'li',
             {},
-            h('span', { class: 'c__name' }, `${ritual?.name ?? r.ritual} · ${r.difficulty} ${Number(r.puzzleId.slice(-3))}`),
+            h('span', { class: 'c__name' }, `${ritual?.name ?? r.ritual} · ${r.puzzleId.startsWith('order-6') ? '6×6 ' : ''}${r.difficulty} ${Number(r.puzzleId.slice(-3))}`),
             h(
               'span',
               { class: 'c__meta' },

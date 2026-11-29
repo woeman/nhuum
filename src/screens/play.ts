@@ -9,7 +9,7 @@ import { dateKey } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
 import { numeral } from '../glyphs/numerals.ts';
 import { findPuzzle, ritualById } from '../puzzles/registry.ts';
-import { puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
+import { kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
 import { openSheet, toast } from '../ui/sheet.ts';
@@ -75,7 +75,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     'header',
     { class: 'play__head' },
     h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Leave (progress is saved)', html: ICONS.back, onclick: () => leave() }),
-    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${ritual.standard} · ${puzzleLabel(puzzle)}${alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
+    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}${alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
     app.settings.timer ? timerEl : h('span'),
   );
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
@@ -313,7 +313,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
             app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id }, true);
           },
         },
-        `Next: ${next.ritual.name} · ${puzzleLabel(next.puzzle)}`,
+        `Next: ${next.ritual.name} · ${next.ritual.variantOf ? `${kindLabel(next.ritual, next.puzzle)} · ` : ''}${puzzleLabel(next.puzzle)}`,
       ),
     );
   row.append(

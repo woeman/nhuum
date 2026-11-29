@@ -83,8 +83,12 @@ export const tribute: Ritual<KakuroPuzzle, EntryState> = {
             return;
           }
           cell.append(h('span', { class: 'clue__slash', 'aria-hidden': 'true' }));
-          if (d) cell.append(h('span', { class: 'clue__down' }, numeral(d, mode, { variant: 'clue', noLabel: true })));
-          if (a) cell.append(h('span', { class: 'clue__across' }, numeral(a, mode, { variant: 'clue', noLabel: true })));
+          // On the compact 6×6 boards (Easy), Dual mode keeps the conventional number
+          // beside the glyph: the sums are the puzzle, so they must read at a glance
+          // on a phone. Bigger boards have no room; their strip above shows the number.
+          const noLabel = p.cols > 6;
+          if (d) cell.append(h('span', { class: 'clue__down' }, numeral(d, mode, { variant: 'clue', noLabel })));
+          if (a) cell.append(h('span', { class: 'clue__across' }, numeral(a, mode, { variant: 'clue', noLabel })));
           cell.setAttribute('aria-label', [d ? `down sum ${d}` : '', a ? `across sum ${a}` : ''].filter(Boolean).join(', '));
         },
         describe(i, values, mode) {

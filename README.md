@@ -13,8 +13,8 @@ The game is meant to be enjoyable as an everyday puzzle app even if you ignore t
 | Ritual | Standard name | Bank |
 |---|---|---|
 | The Tribute | Kakuro, the gentle entry ritual | 210 puzzles: 70 easy (6×6), 70 medium (8×8), 70 hard (9×9) |
-| The Order | Classic Sudoku | 210 puzzles: 70 easy, 70 medium, 70 hard |
-| The Conduit | Sequential number path | 210 puzzles: 70 easy (5×5 and 6×5), 70 medium (6×6 and 7×6), 70 hard (7×7 and 8×7) |
+| The Order | Sudoku: quick 6×6 (2×3 boxes) or classic 9×9 | 250 puzzles: 40 quick 6×6 easy, plus the classic 9×9 bank of 70 easy, 70 medium, 70 hard |
+| The Conduit | Sequential number path | 210 puzzles: 70 easy (5×5 and 6×5), 70 medium (6×6 and 7×6), 70 hard (7×7 and 8×7). Easy chambers 6–70 are tuned to need real decisions (see docs/BALANCE.md) |
 
 Every puzzle has been proven to have exactly one solution, and can be solved by a human-style solver without guessing. Each ritual also has its own "how to play" guide. `npm test` re-verifies every puzzle.
 

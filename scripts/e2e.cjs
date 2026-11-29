@@ -125,6 +125,28 @@ const shots = process.argv[3];
   await snap('sudoku-progress');
   void row0;
 
+  // 4b. The quick 6×6 Order: a six-key keypad, 7–9 refused, solved by tapping, recorded once.
+  const q = order.puzzles.find((x) => x.id === 'order-6e001');
+  await p.goto(base + '#/play/order/order-6e001');
+  await p.waitForSelector('.board--six');
+  assert.equal(await p.locator('.keypad .key').count(), 6, 'six keys');
+  assert.match(await p.textContent('.play__title'), /Quick Sudoku 6×6/);
+  const before6 = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')).completions.length);
+  const open6 = [...q.givens].map((c, i) => (c === '0' ? i : -1)).filter((i) => i >= 0);
+  await p.click(`.board [data-i="${open6[0]}"]`);
+  await p.keyboard.press('8');
+  assert.match(await p.getAttribute(`.board [data-i="${open6[0]}"]`, 'aria-label'), /empty/, '8 is not a 6×6 digit');
+  for (const i of open6) {
+    await p.click(`.board [data-i="${i}"]`);
+    await p.click(`.keypad .key[data-d="${q.solution[i]}"]`);
+  }
+  await p.waitForSelector('.sheet--complete');
+  await snap('sudoku6-complete');
+  const after6 = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')).completions);
+  assert.equal(after6.length, before6 + 1, '6×6 completion recorded once');
+  assert.equal(after6[after6.length - 1].key, 'order:order-6e001@1');
+  await p.keyboard.press('Escape');
+
   // 5. Archive shows recovered records and sealed ones.
   await p.goto(base + '#/archive');
   await p.waitForSelector('.records');

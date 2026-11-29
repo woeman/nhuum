@@ -61,7 +61,12 @@ export function covenantSheet(app: App, onDone?: () => void) {
   let tz = app.tz;
 
   const body = h('div', { class: 'covenant' });
-  const intro = h('p', { class: 'lede' }, 'The Constant asks for tribute. You decide how often. It does not care which rhythm you choose. It cares when you break it.');
+  const intro = h(
+    'div',
+    {},
+    h('p', { class: 'lede' }, 'The Constant asks for tribute. You decide how often. It does not care which rhythm you choose. It cares when you break it.'),
+    h('p', { class: 'small' }, 'Keep it and containment holds. Break it and the lights go red. Nothing recovered is ever taken back.'),
+  );
   const options = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': 'Covenant' });
   const opts: Array<[Choice, string, string]> = [
     ['daily', 'Daily', 'One tribute every day'],

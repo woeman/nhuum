@@ -37,6 +37,10 @@ export interface EntrySpec {
   position: (i: number) => string;
   label: string;
   boardClass?: string;
+  /** Highest digit on the keypad (9 unless the grid is smaller, like the 6×6 Order). */
+  digits?: number;
+  /** A digit is shown as spent once placed this many times (Sudoku); omit for no limit. */
+  spentAt?: number;
 }
 
 export function emptyEntryState(n: number, givens: (i: number) => number): EntryState {
@@ -70,6 +74,7 @@ export interface EntryCtx {
 
 export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx): BoardController {
   const n = spec.rows * spec.cols;
+  const D = spec.digits ?? 9;
   let st = ctx.state;
   let mode = ctx.numerals;
   let showConflicts = ctx.showConflicts;
@@ -107,9 +112,9 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     board.append(row);
   }
 
-  const keypad = h('div', { class: 'keypad', role: 'group', 'aria-label': 'Digits' });
+  const keypad = h('div', { class: 'keypad', role: 'group', 'aria-label': 'Digits', style: `--keys:${D}` });
   const keys: HTMLButtonElement[] = [];
-  for (let d = 1; d <= 9; d++) {
+  for (let d = 1; d <= D; d++) {
     const b = h('button', { class: 'key', type: 'button', 'data-d': d, onclick: () => input(d) });
     keys.push(b);
     keypad.append(b);
@@ -126,8 +131,8 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
   function drawKeys() {
     const counts = new Array(10).fill(0);
     for (let i = 0; i < n; i++) if (spec.editable(i) || spec.given(i)) counts[st.values[i]]++;
-    // A digit is "spent" in Sudoku when it is placed nine times; Kakuro has no such limit.
-    const limit = spec.rows === 9 && spec.cols === 9 && !spec.drawStatic ? 9 : Infinity;
+    // A digit is "spent" in Sudoku once every row holds it; Kakuro has no such limit.
+    const limit = spec.spentAt ?? Infinity;
     keys.forEach((b, k) => {
       const d = k + 1;
       clear(b);
@@ -160,8 +165,8 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     const revealed = st.revealed.includes(i);
     if (v) cell.append(numeral(v, mode, { variant: 'board' }));
     else if (st.notes[i]) {
-      const grid = h('span', { class: 'notes', 'aria-hidden': 'true' });
-      for (let d = 1; d <= 9; d++) {
+      const grid = h('span', { class: `notes${D <= 6 ? ' notes--six' : ''}`, 'aria-hidden': 'true' });
+      for (let d = 1; d <= D; d++) {
         const slot = h('span', { class: 'note' });
         if (st.notes[i] & (1 << d)) slot.append(numeral(d, mode === 'native' || mode === 'dialect' ? mode : 'translated', { variant: 'inline' }));
         grid.append(slot);
@@ -172,7 +177,7 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     cell.classList.toggle('cell--conflict', conflict);
     cell.classList.toggle('cell--revealed', revealed);
     cell.classList.toggle('cell--filled', !!v);
-    const noteList = [...Array(9)].map((_, k) => k + 1).filter((d) => st.notes[i] & (1 << d));
+    const noteList = [...Array(D)].map((_, k) => k + 1).filter((d) => st.notes[i] & (1 << d));
     cell.setAttribute(
       'aria-label',
       `${spec.position(i)}, ${v ? v : noteList.length ? `notes ${noteList.join(' ')}` : 'empty'}${conflict ? ', conflicts' : ''}${revealed ? ', revealed' : ''}`,
@@ -289,7 +294,7 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
       for (let i = 0; i < n; i++) {
         if (!wrong(i) || st.revealed.includes(i)) continue;
         const used = new Set(spec.peers(i).map((p) => st.values[p]));
-        const options = 9 - [...used].filter((x) => x).length;
+        const options = D - [...used].filter((x) => x).length;
         if (options < best) {
           best = options;
           target = i;
@@ -346,7 +351,8 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (/^[1-9]$/.test(k)) {
       e.preventDefault();
-      input(Number(k));
+      if (Number(k) <= D) input(Number(k));
+      else ctx.onFeedback('invalid');
     } else if (k === 'Backspace' || k === 'Delete' || k === '0') {
       e.preventDefault();
       erase();

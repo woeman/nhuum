@@ -63,7 +63,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -118,7 +119,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -178,7 +180,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -242,7 +245,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -306,7 +310,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 5
    }
   },
   {
@@ -370,7 +375,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 5
    }
   },
   {
@@ -434,21 +440,20 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 5
    }
   },
   {
    "id": "conduit-e008",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "3": 3,
-    "11": 5,
-    "13": 6,
-    "21": 4,
-    "22": 7,
+    "13": 4,
+    "21": 3,
+    "22": 5,
     "23": 2,
     "24": 1
    },
@@ -490,9 +495,10 @@
     22
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 5,
     "walls": 2,
-    "cells": 25
+    "cells": 25,
+    "decisions": 5
    }
   },
   {
@@ -547,56 +553,61 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 7
    }
   },
   {
    "id": "conduit-e010",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "0": 2,
-    "2": 6,
-    "8": 7,
-    "10": 3,
+    "2": 4,
+    "5": 8,
+    "6": 9,
+    "9": 5,
     "12": 1,
-    "16": 4,
-    "19": 5
+    "13": 3,
+    "16": 10,
+    "17": 2,
+    "20": 7,
+    "23": 6
    },
    "walls": [],
    "solution": [
     12,
-    11,
-    6,
-    1,
-    0,
-    5,
-    10,
-    15,
-    20,
-    21,
-    16,
     17,
-    22,
-    23,
-    24,
-    19,
     18,
     13,
-    14,
-    9,
-    4,
-    3,
-    2,
+    8,
     7,
-    8
+    2,
+    3,
+    4,
+    9,
+    14,
+    19,
+    24,
+    23,
+    22,
+    21,
+    20,
+    15,
+    10,
+    5,
+    0,
+    1,
+    6,
+    11,
+    16
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 10,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -660,7 +671,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 7
    }
   },
   {
@@ -718,7 +730,8 @@
    "rating": {
     "checkpoints": 7,
     "walls": 2,
-    "cells": 25
+    "cells": 25,
+    "decisions": 5
    }
   },
   {
@@ -778,7 +791,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -842,23 +856,27 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e015",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "5": 5,
-    "7": 3,
-    "11": 6,
-    "14": 4,
+    "6": 8,
+    "8": 5,
+    "9": 7,
+    "12": 4,
+    "13": 6,
+    "15": 9,
     "16": 1,
-    "20": 7,
-    "23": 2
+    "20": 10,
+    "22": 2,
+    "24": 3
    },
    "walls": [],
    "solution": [
@@ -889,47 +907,39 @@
     20
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 10,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 5
    }
   },
   {
    "id": "conduit-e016",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
-    "6": 2,
-    "7": 8,
-    "12": 7,
-    "13": 3,
-    "17": 6,
-    "18": 5,
-    "20": 1,
-    "27": 4
+    "1": 2,
+    "6": 4,
+    "9": 3,
+    "12": 5,
+    "15": 1,
+    "18": 6,
+    "21": 7,
+    "22": 10,
+    "23": 9,
+    "27": 8
    },
    "walls": [
     [
-     16,
-     17
-    ],
-    [
-     1,
-     6
+     21,
+     26
     ]
    ],
    "solution": [
-    20,
-    25,
-    26,
-    21,
-    16,
     15,
     10,
-    11,
-    6,
     5,
     0,
     1,
@@ -938,24 +948,32 @@
     4,
     9,
     8,
+    7,
+    6,
+    11,
+    12,
     13,
     14,
     19,
-    24,
-    29,
-    28,
-    27,
-    22,
-    23,
     18,
     17,
-    12,
-    7
+    16,
+    21,
+    20,
+    25,
+    26,
+    27,
+    28,
+    29,
+    24,
+    23,
+    22
    ],
    "rating": {
-    "checkpoints": 8,
-    "walls": 2,
-    "cells": 30
+    "checkpoints": 10,
+    "walls": 1,
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -1019,7 +1037,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -1079,7 +1098,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -1134,7 +1154,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 7
    }
   },
   {
@@ -1194,7 +1215,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
@@ -1249,61 +1271,59 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e022",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "1": 4,
-    "7": 3,
-    "9": 2,
-    "12": 1,
-    "15": 5,
-    "16": 7,
-    "18": 6
+    "0": 4,
+    "5": 3,
+    "8": 7,
+    "9": 5,
+    "10": 1,
+    "13": 6,
+    "18": 8,
+    "21": 2
    },
-   "walls": [
-    [
-     8,
-     9
-    ]
-   ],
+   "walls": [],
    "solution": [
-    12,
-    13,
-    14,
-    9,
-    4,
-    3,
-    8,
-    7,
-    2,
-    1,
-    0,
-    5,
-    6,
-    11,
     10,
     15,
     20,
     21,
+    16,
+    11,
+    6,
+    5,
+    0,
+    1,
+    2,
+    3,
+    4,
+    9,
+    14,
+    13,
+    8,
+    7,
+    12,
+    17,
     22,
     23,
     24,
     19,
-    18,
-    17,
-    16
+    18
    ],
    "rating": {
-    "checkpoints": 7,
-    "walls": 1,
-    "cells": 25
+    "checkpoints": 8,
+    "walls": 0,
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -1352,7 +1372,8 @@
    "rating": {
     "checkpoints": 7,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 7
    }
   },
   {
@@ -1401,42 +1422,108 @@
    "rating": {
     "checkpoints": 7,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 8
    }
   },
   {
    "id": "conduit-e025",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "1": 4,
-    "2": 2,
-    "8": 3,
-    "17": 5,
-    "18": 1,
-    "20": 7,
-    "22": 6
+    "3": 5,
+    "5": 4,
+    "10": 8,
+    "12": 1,
+    "16": 2,
+    "18": 3,
+    "19": 6,
+    "22": 7
    },
    "walls": [
     [
-     11,
-     16
+     18,
+     23
+    ],
+    [
+     5,
+     10
     ]
    ],
    "solution": [
+    12,
+    11,
+    16,
+    17,
     18,
-    23,
-    24,
-    19,
-    14,
+    13,
+    8,
+    7,
+    6,
+    5,
+    0,
+    1,
+    2,
+    3,
+    4,
     9,
+    14,
+    19,
+    24,
+    23,
+    22,
+    21,
+    20,
+    15,
+    10
+   ],
+   "rating": {
+    "checkpoints": 8,
+    "walls": 2,
+    "cells": 25,
+    "decisions": 6
+   }
+  },
+  {
+   "id": "conduit-e026",
+   "v": 2,
+   "difficulty": "easy",
+   "rows": 5,
+   "cols": 5,
+   "checkpoints": {
+    "3": 2,
+    "4": 1,
+    "5": 9,
+    "7": 3,
+    "9": 4,
+    "13": 8,
+    "14": 5,
+    "16": 10,
+    "22": 7,
+    "23": 6
+   },
+   "walls": [
+    [
+     4,
+     9
+    ]
+   ],
+   "solution": [
     4,
     3,
     2,
     7,
     8,
+    9,
+    14,
+    19,
+    24,
+    23,
+    22,
+    17,
+    18,
     13,
     12,
     11,
@@ -1446,84 +1533,34 @@
     5,
     10,
     15,
-    16,
-    17,
-    22,
-    21,
-    20
-   ],
-   "rating": {
-    "checkpoints": 7,
-    "walls": 1,
-    "cells": 25
-   }
-  },
-  {
-   "id": "conduit-e026",
-   "v": 1,
-   "difficulty": "easy",
-   "rows": 5,
-   "cols": 5,
-   "checkpoints": {
-    "6": 8,
-    "7": 7,
-    "10": 2,
-    "13": 6,
-    "16": 1,
-    "17": 5,
-    "19": 4,
-    "22": 3
-   },
-   "walls": [],
-   "solution": [
-    16,
-    11,
-    10,
-    15,
     20,
     21,
-    22,
-    23,
-    24,
-    19,
-    18,
-    17,
-    12,
-    13,
-    14,
-    9,
-    4,
-    3,
-    8,
-    7,
-    2,
-    1,
-    0,
-    5,
-    6
+    16
    ],
    "rating": {
-    "checkpoints": 8,
-    "walls": 0,
-    "cells": 25
+    "checkpoints": 10,
+    "walls": 1,
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e027",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
     "6": 1,
     "8": 3,
-    "11": 2,
+    "10": 2,
     "12": 4,
-    "15": 8,
-    "17": 6,
-    "18": 5,
-    "21": 7,
-    "27": 9
+    "13": 5,
+    "15": 9,
+    "18": 7,
+    "22": 8,
+    "24": 6,
+    "27": 10
    },
    "walls": [
     [
@@ -1564,9 +1601,10 @@
     27
    ],
    "rating": {
-    "checkpoints": 9,
+    "checkpoints": 10,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -1626,7 +1664,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 7
    }
   },
   {
@@ -1686,61 +1725,66 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e030",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "2": 3,
-    "5": 6,
-    "6": 7,
-    "8": 1,
-    "14": 2,
-    "16": 5,
-    "23": 4
+    "1": 7,
+    "6": 4,
+    "7": 5,
+    "9": 6,
+    "11": 3,
+    "12": 1,
+    "13": 2,
+    "14": 10,
+    "15": 8,
+    "22": 9
    },
    "walls": [
     [
-     7,
-     8
+     1,
+     6
     ]
    ],
    "solution": [
-    8,
+    12,
     13,
-    14,
+    18,
+    17,
+    16,
+    11,
+    6,
+    7,
+    8,
     9,
     4,
     3,
     2,
-    7,
-    12,
-    17,
-    18,
-    19,
-    24,
-    23,
-    22,
-    21,
-    20,
-    15,
-    16,
-    11,
-    10,
-    5,
-    0,
     1,
-    6
+    0,
+    5,
+    10,
+    15,
+    20,
+    21,
+    22,
+    23,
+    24,
+    19,
+    14
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 10,
     "walls": 1,
-    "cells": 25
+    "cells": 25,
+    "decisions": 8
    }
   },
   {
@@ -1794,7 +1838,8 @@
    "rating": {
     "checkpoints": 7,
     "walls": 1,
-    "cells": 25
+    "cells": 25,
+    "decisions": 7
    }
   },
   {
@@ -1849,7 +1894,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -1903,36 +1949,35 @@
    "rating": {
     "checkpoints": 7,
     "walls": 1,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e034",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "3": 3,
-    "8": 4,
-    "10": 7,
-    "11": 6,
-    "18": 1,
-    "19": 2,
-    "20": 5
+    "0": 6,
+    "1": 4,
+    "8": 1,
+    "12": 5,
+    "20": 2,
+    "24": 3
    },
-   "walls": [
-    [
-     1,
-     6
-    ],
-    [
-     2,
-     7
-    ]
-   ],
+   "walls": [],
    "solution": [
+    8,
+    13,
     18,
+    17,
+    16,
+    15,
+    20,
+    21,
+    22,
     23,
     24,
     19,
@@ -1942,26 +1987,19 @@
     3,
     2,
     1,
-    0,
-    5,
     6,
     7,
-    8,
-    13,
     12,
-    17,
-    22,
-    21,
-    20,
-    15,
-    16,
     11,
-    10
+    10,
+    5,
+    0
    ],
    "rating": {
-    "checkpoints": 7,
-    "walls": 2,
-    "cells": 25
+    "checkpoints": 6,
+    "walls": 0,
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -2019,7 +2057,8 @@
    "rating": {
     "checkpoints": 7,
     "walls": 2,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -2077,7 +2116,8 @@
    "rating": {
     "checkpoints": 7,
     "walls": 2,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -2132,24 +2172,24 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e038",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
-    "1": 6,
+    "1": 5,
     "8": 1,
-    "12": 4,
     "14": 3,
-    "17": 5,
+    "17": 4,
     "19": 2,
-    "22": 7,
-    "23": 8
+    "22": 6,
+    "23": 7
    },
    "walls": [],
    "solution": [
@@ -2185,9 +2225,10 @@
     23
    ],
    "rating": {
-    "checkpoints": 8,
+    "checkpoints": 7,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -2252,61 +2293,66 @@
    "rating": {
     "checkpoints": 9,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 7
    }
   },
   {
    "id": "conduit-e040",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "7": 5,
-    "12": 4,
-    "13": 6,
-    "15": 3,
-    "18": 1,
+    "4": 10,
+    "6": 8,
+    "9": 7,
+    "11": 9,
+    "12": 5,
+    "16": 3,
+    "17": 4,
+    "18": 6,
     "21": 2,
-    "22": 7
+    "22": 1
    },
    "walls": [
     [
-     10,
-     11
+     11,
+     12
     ]
    ],
    "solution": [
-    18,
-    17,
-    16,
+    22,
     21,
     20,
     15,
+    16,
+    17,
+    12,
+    13,
+    18,
+    23,
+    24,
+    19,
+    14,
+    9,
+    8,
+    7,
+    6,
+    11,
     10,
     5,
     0,
     1,
-    6,
-    11,
-    12,
-    7,
     2,
     3,
-    4,
-    9,
-    8,
-    13,
-    14,
-    19,
-    24,
-    23,
-    22
+    4
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 10,
     "walls": 1,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -2361,7 +2407,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -2421,23 +2468,22 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e043",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "3": 3,
-    "5": 6,
-    "6": 7,
+    "6": 5,
+    "7": 3,
     "8": 4,
     "11": 2,
-    "18": 1,
-    "22": 5
+    "18": 1
    },
    "walls": [
     [
@@ -2477,26 +2523,26 @@
     6
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 5,
     "walls": 2,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e044",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
-    "3": 5,
+    "3": 4,
     "11": 1,
-    "12": 8,
-    "13": 6,
+    "12": 7,
+    "13": 5,
     "16": 2,
-    "19": 4,
-    "20": 3,
-    "22": 7
+    "19": 3,
+    "22": 6
    },
    "walls": [
     [
@@ -2537,9 +2583,10 @@
     12
    ],
    "rating": {
-    "checkpoints": 8,
+    "checkpoints": 7,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -2599,7 +2646,8 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -2654,127 +2702,126 @@
    "rating": {
     "checkpoints": 8,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 7
    }
   },
   {
    "id": "conduit-e047",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "1": 2,
-    "6": 1,
-    "7": 4,
-    "10": 5,
-    "19": 3,
-    "22": 6,
-    "24": 7
-   },
-   "walls": [
-    [
-     12,
-     17
-    ]
-   ],
-   "solution": [
-    6,
-    5,
-    0,
-    1,
-    2,
-    3,
-    4,
-    9,
-    14,
-    19,
-    18,
-    13,
-    8,
-    7,
-    12,
-    11,
-    10,
-    15,
-    20,
-    21,
-    16,
-    17,
-    22,
-    23,
-    24
-   ],
-   "rating": {
-    "checkpoints": 7,
-    "walls": 1,
-    "cells": 25
-   }
-  },
-  {
-   "id": "conduit-e048",
-   "v": 1,
-   "difficulty": "easy",
-   "rows": 5,
-   "cols": 5,
-   "checkpoints": {
-    "4": 3,
-    "7": 4,
-    "11": 2,
-    "13": 5,
-    "14": 7,
-    "22": 1,
-    "24": 6
+    "0": 5,
+    "3": 4,
+    "8": 6,
+    "12": 1,
+    "16": 7,
+    "21": 2,
+    "24": 3
    },
    "walls": [],
    "solution": [
-    22,
-    17,
-    16,
-    21,
-    20,
-    15,
-    10,
-    11,
-    6,
-    5,
-    0,
-    1,
-    2,
-    3,
-    4,
-    9,
-    8,
-    7,
     12,
-    13,
-    18,
+    11,
+    10,
+    15,
+    20,
+    21,
+    22,
     23,
     24,
     19,
-    14
+    14,
+    9,
+    4,
+    3,
+    2,
+    1,
+    0,
+    5,
+    6,
+    7,
+    8,
+    13,
+    18,
+    17,
+    16
    ],
    "rating": {
     "checkpoints": 7,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 7
+   }
+  },
+  {
+   "id": "conduit-e048",
+   "v": 2,
+   "difficulty": "easy",
+   "rows": 5,
+   "cols": 5,
+   "checkpoints": {
+    "1": 4,
+    "2": 6,
+    "8": 5,
+    "16": 2,
+    "19": 3,
+    "22": 1
+   },
+   "walls": [],
+   "solution": [
+    22,
+    21,
+    20,
+    15,
+    16,
+    17,
+    18,
+    23,
+    24,
+    19,
+    14,
+    13,
+    12,
+    11,
+    10,
+    5,
+    0,
+    1,
+    6,
+    7,
+    8,
+    9,
+    4,
+    3,
+    2
+   ],
+   "rating": {
+    "checkpoints": 6,
+    "walls": 0,
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e049",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
-    "0": 8,
+    "0": 10,
     "1": 5,
+    "3": 6,
     "7": 2,
-    "9": 6,
+    "9": 7,
     "13": 1,
+    "15": 9,
     "17": 3,
     "23": 4,
-    "27": 7
+    "27": 8
    },
    "walls": [
     [
@@ -2815,9 +2862,10 @@
     0
    ],
    "rating": {
-    "checkpoints": 8,
+    "checkpoints": 10,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 9
    }
   },
   {
@@ -2873,132 +2921,140 @@
    "rating": {
     "checkpoints": 9,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
    "id": "conduit-e051",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "3": 3,
-    "5": 6,
-    "6": 7,
-    "14": 1,
-    "15": 5,
-    "17": 4,
-    "23": 2
+    "4": 5,
+    "5": 7,
+    "6": 6,
+    "8": 8,
+    "15": 2,
+    "18": 3,
+    "19": 4,
+    "22": 1
    },
    "walls": [
     [
-     10,
-     11
+     17,
+     22
+    ],
+    [
+     8,
+     9
     ]
    ],
    "solution": [
-    14,
-    19,
-    24,
-    23,
+    22,
+    21,
+    20,
+    15,
+    16,
+    17,
     18,
-    13,
-    8,
+    23,
+    24,
+    19,
+    14,
     9,
     4,
     3,
     2,
     7,
-    12,
-    11,
-    16,
-    17,
-    22,
-    21,
-    20,
-    15,
-    10,
-    5,
-    0,
-    1,
-    6
-   ],
-   "rating": {
-    "checkpoints": 7,
-    "walls": 1,
-    "cells": 25
-   }
-  },
-  {
-   "id": "conduit-e052",
-   "v": 1,
-   "difficulty": "easy",
-   "rows": 6,
-   "cols": 5,
-   "checkpoints": {
-    "3": 6,
-    "8": 8,
-    "10": 5,
-    "11": 4,
-    "12": 7,
-    "21": 1,
-    "24": 2,
-    "27": 3
-   },
-   "walls": [],
-   "solution": [
-    21,
-    22,
-    23,
-    24,
-    29,
-    28,
-    27,
-    26,
-    25,
-    20,
-    15,
-    16,
-    11,
-    10,
-    5,
-    0,
-    1,
     6,
-    7,
-    2,
-    3,
-    4,
-    9,
-    14,
-    19,
-    18,
-    17,
+    1,
+    0,
+    5,
+    10,
+    11,
     12,
     13,
     8
    ],
    "rating": {
     "checkpoints": 8,
+    "walls": 2,
+    "cells": 25,
+    "decisions": 6
+   }
+  },
+  {
+   "id": "conduit-e052",
+   "v": 2,
+   "difficulty": "easy",
+   "rows": 6,
+   "cols": 5,
+   "checkpoints": {
+    "6": 6,
+    "7": 4,
+    "9": 5,
+    "15": 7,
+    "17": 2,
+    "21": 8,
+    "23": 1,
+    "25": 9,
+    "26": 10,
+    "28": 3
+   },
+   "walls": [],
+   "solution": [
+    23,
+    18,
+    17,
+    22,
+    27,
+    28,
+    29,
+    24,
+    19,
+    14,
+    13,
+    12,
+    7,
+    8,
+    9,
+    4,
+    3,
+    2,
+    1,
+    0,
+    5,
+    6,
+    11,
+    10,
+    15,
+    16,
+    21,
+    20,
+    25,
+    26
+   ],
+   "rating": {
+    "checkpoints": 10,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e053",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
     "6": 2,
-    "8": 8,
+    "8": 6,
     "9": 3,
-    "12": 7,
     "13": 4,
     "15": 1,
-    "16": 6,
     "25": 5
    },
    "walls": [
@@ -3040,123 +3096,127 @@
     8
    ],
    "rating": {
-    "checkpoints": 8,
+    "checkpoints": 6,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e054",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "6": 1,
-    "7": 6,
-    "11": 5,
-    "17": 3,
-    "18": 7,
-    "21": 4,
-    "24": 2
+    "4": 1,
+    "7": 5,
+    "8": 7,
+    "9": 2,
+    "10": 6,
+    "13": 3,
+    "16": 4
    },
    "walls": [],
    "solution": [
+    4,
+    9,
+    14,
+    13,
+    18,
+    19,
+    24,
+    23,
+    22,
+    21,
+    20,
+    15,
+    16,
+    17,
+    12,
+    7,
     6,
+    11,
+    10,
     5,
     0,
     1,
     2,
     3,
-    4,
-    9,
-    14,
-    19,
-    24,
-    23,
-    22,
-    17,
-    16,
-    21,
-    20,
-    15,
-    10,
-    11,
-    12,
-    7,
-    8,
-    13,
-    18
+    8
    ],
    "rating": {
     "checkpoints": 7,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e055",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "5": 5,
-    "6": 7,
-    "9": 3,
-    "10": 6,
-    "13": 4,
-    "20": 2,
-    "22": 1
+    "0": 1,
+    "3": 2,
+    "6": 6,
+    "8": 8,
+    "12": 9,
+    "14": 3,
+    "17": 7,
+    "20": 5,
+    "22": 4
    },
    "walls": [],
    "solution": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    9,
+    14,
+    19,
+    24,
+    23,
     22,
     21,
     20,
     15,
+    10,
+    5,
+    6,
+    11,
     16,
     17,
     18,
-    23,
-    24,
-    19,
-    14,
-    9,
-    4,
-    3,
-    8,
     13,
-    12,
+    8,
     7,
-    2,
-    1,
-    0,
-    5,
-    10,
-    11,
-    6
+    12
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 9,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e056",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
     "3": 2,
     "4": 1,
-    "6": 7,
-    "9": 3,
-    "19": 6,
-    "20": 4,
-    "21": 5
+    "6": 6,
+    "10": 4,
+    "14": 3,
+    "24": 5
    },
    "walls": [
     [
@@ -3196,25 +3256,28 @@
     6
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 6,
     "walls": 2,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e057",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "6": 7,
-    "9": 5,
-    "10": 6,
+    "1": 6,
+    "3": 5,
+    "5": 7,
+    "6": 9,
+    "11": 8,
     "12": 4,
     "15": 2,
     "18": 1,
-    "22": 3
+    "24": 3
    },
    "walls": [],
    "solution": [
@@ -3245,79 +3308,78 @@
     6
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 9,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e058",
-   "v": 1,
+   "v": 2,
+   "difficulty": "easy",
+   "rows": 5,
+   "cols": 5,
+   "checkpoints": {
+    "1": 5,
+    "2": 7,
+    "4": 4,
+    "6": 6,
+    "16": 2,
+    "17": 3,
+    "20": 1
+   },
+   "walls": [],
+   "solution": [
+    20,
+    15,
+    16,
+    21,
+    22,
+    17,
+    18,
+    23,
+    24,
+    19,
+    14,
+    9,
+    4,
+    3,
+    8,
+    13,
+    12,
+    11,
+    10,
+    5,
+    0,
+    1,
+    6,
+    7,
+    2
+   ],
+   "rating": {
+    "checkpoints": 7,
+    "walls": 0,
+    "cells": 25,
+    "decisions": 6
+   }
+  },
+  {
+   "id": "conduit-e059",
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
     "6": 1,
     "7": 2,
-    "8": 6,
-    "11": 3,
-    "17": 5,
-    "22": 4,
-    "24": 7
-   },
-   "walls": [
-    [
-     17,
-     18
-    ]
-   ],
-   "solution": [
-    6,
-    7,
-    2,
-    1,
-    0,
-    5,
-    10,
-    11,
-    16,
-    15,
-    20,
-    21,
-    22,
-    17,
-    12,
-    13,
-    8,
-    3,
-    4,
-    9,
-    14,
-    19,
-    18,
-    23,
-    24
-   ],
-   "rating": {
-    "checkpoints": 7,
-    "walls": 1,
-    "cells": 25
-   }
-  },
-  {
-   "id": "conduit-e059",
-   "v": 1,
-   "difficulty": "easy",
-   "rows": 5,
-   "cols": 5,
-   "checkpoints": {
-    "5": 4,
-    "6": 1,
-    "9": 3,
-    "11": 6,
-    "16": 7,
-    "17": 5,
-    "19": 2
+    "9": 5,
+    "10": 6,
+    "12": 8,
+    "13": 3,
+    "16": 9,
+    "17": 7,
+    "19": 4
    },
    "walls": [],
    "solution": [
@@ -3348,26 +3410,28 @@
     16
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 9,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e060",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
     "1": 1,
-    "7": 6,
-    "8": 8,
-    "9": 7,
-    "13": 4,
-    "16": 5,
-    "22": 3,
-    "26": 2
+    "7": 8,
+    "8": 9,
+    "17": 7,
+    "20": 2,
+    "21": 4,
+    "22": 5,
+    "24": 6,
+    "25": 3
    },
    "walls": [
     [
@@ -3408,63 +3472,66 @@
     8
    ],
    "rating": {
-    "checkpoints": 8,
+    "checkpoints": 9,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e061",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "2": 6,
-    "6": 7,
-    "8": 2,
-    "10": 5,
-    "11": 3,
-    "18": 1,
-    "21": 4
+    "1": 7,
+    "7": 5,
+    "8": 1,
+    "11": 6,
+    "14": 8,
+    "16": 4,
+    "21": 3,
+    "24": 2
    },
    "walls": [
     [
-     22,
-     23
+     17,
+     18
     ]
    ],
    "solution": [
-    18,
-    23,
-    24,
-    19,
-    14,
-    9,
-    4,
-    3,
     8,
     13,
-    12,
-    11,
-    16,
-    17,
+    18,
+    19,
+    24,
+    23,
     22,
     21,
     20,
     15,
+    16,
+    17,
+    12,
+    7,
+    6,
+    11,
     10,
     5,
     0,
     1,
     2,
-    7,
-    6
+    3,
+    4,
+    9,
+    14
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 8,
     "walls": 1,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -3524,23 +3591,26 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 8
    }
   },
   {
    "id": "conduit-e063",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "0": 2,
-    "7": 3,
+    "1": 3,
+    "3": 2,
+    "6": 4,
     "8": 1,
-    "10": 4,
-    "14": 5,
-    "20": 7,
-    "23": 6
+    "13": 6,
+    "15": 5,
+    "19": 7,
+    "20": 9,
+    "23": 8
    },
    "walls": [],
    "solution": [
@@ -3571,9 +3641,10 @@
     20
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 9,
     "walls": 0,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
@@ -3627,12 +3698,13 @@
    "rating": {
     "checkpoints": 7,
     "walls": 1,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e065",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
@@ -3642,9 +3714,8 @@
     "9": 5,
     "12": 4,
     "18": 2,
-    "24": 7,
     "27": 1,
-    "28": 8
+    "28": 7
    },
    "walls": [
     [
@@ -3689,9 +3760,10 @@
     28
    ],
    "rating": {
-    "checkpoints": 8,
+    "checkpoints": 7,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
@@ -3751,23 +3823,23 @@
    "rating": {
     "checkpoints": 8,
     "walls": 1,
-    "cells": 30
+    "cells": 30,
+    "decisions": 7
    }
   },
   {
    "id": "conduit-e067",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
     "2": 1,
-    "9": 4,
-    "11": 3,
-    "12": 5,
+    "7": 3,
     "15": 2,
-    "18": 6,
-    "20": 7
+    "17": 4,
+    "20": 6,
+    "23": 5
    },
    "walls": [
     [
@@ -3803,26 +3875,29 @@
     20
    ],
    "rating": {
-    "checkpoints": 7,
+    "checkpoints": 6,
     "walls": 1,
-    "cells": 25
+    "cells": 25,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e068",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 6,
    "cols": 5,
    "checkpoints": {
-    "0": 7,
-    "2": 8,
+    "0": 9,
+    "2": 10,
     "4": 4,
     "6": 2,
-    "15": 6,
+    "9": 5,
+    "14": 6,
+    "15": 8,
     "17": 1,
     "22": 3,
-    "28": 5
+    "28": 7
    },
    "walls": [],
    "solution": [
@@ -3858,9 +3933,10 @@
     2
    ],
    "rating": {
-    "checkpoints": 8,
+    "checkpoints": 10,
     "walls": 0,
-    "cells": 30
+    "cells": 30,
+    "decisions": 9
    }
   },
   {
@@ -3924,61 +4000,58 @@
    "rating": {
     "checkpoints": 8,
     "walls": 2,
-    "cells": 30
+    "cells": 30,
+    "decisions": 6
    }
   },
   {
    "id": "conduit-e070",
-   "v": 1,
+   "v": 2,
    "difficulty": "easy",
    "rows": 5,
    "cols": 5,
    "checkpoints": {
-    "3": 2,
-    "5": 3,
-    "8": 1,
-    "11": 6,
+    "0": 3,
+    "7": 2,
+    "8": 7,
     "12": 4,
-    "18": 5,
-    "22": 7
+    "14": 1,
+    "19": 6,
+    "20": 5
    },
-   "walls": [
-    [
-     1,
-     6
-    ]
-   ],
+   "walls": [],
    "solution": [
-    8,
+    14,
     9,
     4,
     3,
     2,
+    7,
+    6,
     1,
     0,
     5,
-    6,
-    7,
+    10,
+    11,
     12,
-    13,
-    14,
-    19,
-    24,
-    23,
-    18,
     17,
     16,
-    11,
-    10,
     15,
     20,
     21,
-    22
+    22,
+    23,
+    24,
+    19,
+    18,
+    13,
+    8
    ],
    "rating": {
     "checkpoints": 7,
-    "walls": 1,
-    "cells": 25
+    "walls": 0,
+    "cells": 25,
+    "decisions": 6
    }
   },
   {

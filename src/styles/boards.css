@@ -48,6 +48,7 @@
 
 /* Notes */
 .notes { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 92%; height: 92%; }
+.notes--six { grid-template-rows: repeat(2, 1fr); height: 70%; }
 .note { display: grid; place-items: center; font-size: calc(100cqw / var(--cols) * 0.24); color: var(--bone-dim); line-height: 1; }
 .note .num--native .glyph, .note .num--dialect .glyph { width: 0.95em; height: 0.95em; }
 
@@ -74,6 +75,11 @@
 .clue__down { position: absolute; left: 7%; bottom: 7%; }
 .clue__across { position: absolute; right: 7%; top: 7%; }
 html.large-text .cell.clue { font-size: calc(100cqw / var(--cols) * 0.34); }
+/* Dual mode: glyph and number side by side in each half of the clue cell. */
+.num--clue.num--dual { gap: 0.08em; align-items: baseline; }
+.num--clue.num--dual .glyph { width: 0.78em; height: 0.78em; align-self: center; }
+.num--clue.num--dual .num__label { font-size: 0.8em; color: var(--bone); font-weight: 500; line-height: 1; }
+.clue__down .num--clue.num--dual { flex-direction: row; }
 
 /* Keypad and tools */
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
@@ -115,7 +121,7 @@ html.large-text .cell.clue { font-size: calc(100cqw / var(--cols) * 0.34); }
 .tools, .play__actions { grid-auto-columns: minmax(0, 1fr); }
 .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .play__actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.keypad { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.keypad { grid-template-columns: repeat(var(--keys, 9), minmax(0, 1fr)); }
 .tool { min-width: 0; padding: 0 4px; }
 @media (max-width: 380px) {
   .tool { flex-direction: column; gap: 1px; font-size: 0.7rem; min-height: 48px; }

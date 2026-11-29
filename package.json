@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "banks": "node --experimental-strip-types scripts/generate-banks.ts",
+    "retune:conduit": "node --experimental-strip-types scripts/retune-conduit-easy.ts",
+    "rate:easy": "node --experimental-strip-types scripts/rate-easy.ts",
     "archive": "node --experimental-strip-types scripts/validate-archive.ts",
     "e2e": "node scripts/e2e.cjs",
     "shots": "node scripts/shots.cjs",

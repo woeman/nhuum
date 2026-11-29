@@ -6,11 +6,20 @@
 // Difficulty follows the week: Monday–Tuesday easy, Wednesday–Friday medium,
 // weekends hard, so the week builds. Kakuro is never harder than medium on a
 // weekday, keeping it the gentle entry ritual.
+//
+// Easy days are quick play: an Easy Order is always the quick 6×6 grid. The
+// classic 9×9 Easy grids stay in the Rituals screen for a longer sitting.
 
 import { hash } from './rng.ts';
 import { daysBetween, weekday } from './time.ts';
 import type { Difficulty, PuzzleBase, Ritual } from '../puzzles/types.ts';
-import { puzzleKey } from '../puzzles/types.ts';
+import { puzzleKey, variantOf } from '../puzzles/types.ts';
+
+/** The board format a daily of this ritual and difficulty uses ('' for any). */
+export function dailyVariant(ritualId: string, diff: Difficulty): string {
+  if (ritualId === 'order') return diff === 'easy' ? 'quick' : 'classic';
+  return '';
+}
 
 export const EPOCH = '2026-11-23'; // a Monday: day 0 of the rotation
 
@@ -26,7 +35,10 @@ export function dailyPick(
   key: string,
   solved: Set<string>,
   clearance = Infinity,
+  /** `ritual:id` answered at any version: never re-featured after a retune. */
+  answeredIds: Set<string> = new Set(),
 ): { ritual: Ritual<any, any>; puzzle: PuzzleBase; standIn: boolean } {
+  const done = (p: PuzzleBase) => solved.has(puzzleKey(ritual.id, p)) || answeredIds.has(`${ritual.id}:${p.id}`);
   const day = daysBetween(EPOCH, key);
   const first = clearance === 0 ? rituals.find((r) => r.id === 'tribute') : undefined;
   const ritual = first ?? rituals[((day % rituals.length) + rituals.length) % rituals.length];
@@ -34,14 +46,15 @@ export function dailyPick(
   let diff: Difficulty = wd <= 1 ? 'easy' : wd <= 4 ? 'medium' : 'hard';
   const cap: Difficulty = clearance < 5 ? 'easy' : clearance < 15 ? 'medium' : 'hard';
   if (RANK[diff] > RANK[cap]) diff = cap;
-  const pool = ritual.puzzles.filter((p) => p.difficulty === diff);
+  const kind = dailyVariant(ritual.id, diff);
+  const pool = ritual.puzzles.filter((p) => p.difficulty === diff && (!kind || variantOf(ritual, p) === kind));
   const list = pool.length ? pool : ritual.puzzles;
   const start = hash(`nhuum:${key}`) % list.length;
   for (let k = 0; k < list.length; k++) {
     const p = list[(start + k) % list.length];
-    if (!solved.has(puzzleKey(ritual.id, p))) return { ritual, puzzle: p, standIn: k > 0 };
+    if (!done(p)) return { ritual, puzzle: p, standIn: k > 0 };
   }
   // Every puzzle of this kind is solved: try the rest of the ritual's bank.
-  const rest = ritual.puzzles.find((p) => !solved.has(puzzleKey(ritual.id, p)));
+  const rest = ritual.puzzles.find((p) => !done(p));
   return { ritual, puzzle: rest ?? list[start], standIn: true };
 }
