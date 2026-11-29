@@ -1,6 +1,5 @@
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
-import './styles/fonts.css';
 import '@fontsource/vt323/latin-400.css';
 import './styles/tokens.css';
 import './styles/app.css';
@@ -10,6 +9,8 @@ import './styles/acceptance.css';
 import './styles/reel.css';
 import './styles/archive.css';
 import './styles/surfaces.css';
+import './styles/seals.css';
+import './styles/type.css';
 import { App } from './app.ts';
 import { setEphemeral } from './core/storage.ts';
 import { installGlyphs } from './glyphs/numerals.ts';

@@ -11,7 +11,8 @@ import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } 
 import { dateKey, deviceTimeZone, systemClock, zoned, type Clock } from './core/time.ts';
 import { Atmosphere } from './fx/atmosphere.ts';
 import { setMadness } from './fx/mad.ts';
-import { RITUALS } from './puzzles/registry.ts';
+import { RITUALS, SEAL_POOL } from './puzzles/registry.ts';
+import { allSealed, sealLineup, sealsFor, type Seal } from './core/seals.ts';
 import type { PuzzleBase, Ritual } from './puzzles/types.ts';
 import { puzzleKey, variantOf } from './puzzles/types.ts';
 import { archiveScreen } from './screens/archive.ts';
@@ -136,9 +137,9 @@ export class App {
     this.fromHash();
     // Re-evaluate at least once a minute so windows close on time while the app is open.
     setInterval(() => {
-      const before = `${this.covenant.condition}|${this.covenant.arrears}|${this.covenant.current?.id}`;
+      const before = `${this.covenant.condition}|${this.covenant.arrears}|${this.covenant.current?.id}|${dateKey(this.now, this.tz)}`;
       this.refresh();
-      const after = `${this.covenant.condition}|${this.covenant.arrears}|${this.covenant.current?.id}`;
+      const after = `${this.covenant.condition}|${this.covenant.arrears}|${this.covenant.current?.id}|${dateKey(this.now, this.tz)}`;
       if (before !== after && this.route.name === 'terminal') this.render();
     }, 60_000);
   }
@@ -171,6 +172,8 @@ export class App {
       lapsed: this.covenant.condition === 'lapsed',
       condition: HAUNT ? (severity >= 1 ? 'lapsed' : severity > 0 ? 'unstable' : 'stable') : this.covenant.condition,
       focus: this.route.name === 'play',
+      // All three seals pressed today: the window calms and the tentacle keeps away.
+      calm: allSealed(this.seals()) ? 1 : 0,
     });
     this.sound.setAtmosphere(severity, stage);
     setMadness(intensity * Math.min(1, 0.15 + stage * 0.15 + severity * 0.5), this.reducedMotion);
@@ -223,6 +226,12 @@ export class App {
   }
 
   // ------------------------------------------------------------------ daily
+
+  /** Today's three seals (src/core/seals.ts). */
+  seals(): Seal[] {
+    const key = dateKey(this.now, this.tz);
+    return sealsFor(sealLineup(SEAL_POOL, key), this.save.completions, key, this.tz);
+  }
 
   daily(): Daily {
     const key = dateKey(this.now, this.tz);

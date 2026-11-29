@@ -10,7 +10,7 @@ import { numeral } from '../glyphs/numerals.ts';
 
 const DIFF_NOTE: Record<string, Record<Difficulty, string>> = {
   tribute: { easy: '6×6, short runs', medium: '8×8', hard: '9×9, long runs' },
-  order: { easy: 'Quick 6×6 (2×3 boxes) or classic 9×9. Singles only.', medium: 'Classic 9×9, fewer givens', hard: 'Classic 9×9, needs pairs or more' },
+  order: { easy: 'Quick 6×6 or classic 9×9', medium: 'Classic 9×9, fewer givens', hard: 'Classic 9×9, needs pairs or more' },
   conduit: { easy: '5×5 to 6×5', medium: '6×6 to 7×6', hard: '7×7 to 8×7, few marks' },
 };
 
@@ -23,7 +23,7 @@ const SIZE_NOTE: Record<string, Partial<Record<Difficulty, string>>> = {
 export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => void {
   const screen = h('div', { class: 'screen rituals' });
   screen.append(h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'Rituals'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })));
-  screen.append(h('p', { class: 'lede' }, 'Every puzzle here has been proven to have exactly one solution. Your first answer to each is offered as tribute; answering again is practice.'));
+  screen.append(h('p', { class: 'lede' }, 'One answer each. The first counts as tribute.'));
   const remembered = (id: string): Difficulty => {
     try {
       const v = sessionStorage.getItem(`nhuum.diff.${id}`);
@@ -142,7 +142,7 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
       if (all.length > limit) {
         const left = all.length - limit;
         grid.append(
-          h('button', { class: 'link puzzle-grid__more', type: 'button', onclick: () => ((shown[sk] = limit + PAGE), draw()) }, `Show ${Math.min(PAGE, left)} more (${left} unseen)`),
+          h('button', { class: 'link puzzle-grid__more', type: 'button', onclick: () => ((shown[sk] = limit + PAGE), draw()) }, `Show ${Math.min(PAGE, left)} more`),
         );
       }
       // "Next unanswered" stays in the chosen size.

@@ -20,15 +20,16 @@ import { withCardArt } from '../ui/surfaces.ts';
 import { h } from '../ui/dom.ts';
 import { toast } from '../ui/sheet.ts';
 import { recordSheet } from './archive.ts';
-import { scope } from '../ui/scope.ts';
+import { allSealed, appeasedLine } from '../core/seals.ts';
+import { glyphSvg } from '../glyphs/glyphs.ts';
 
 const STATUS: Record<string, { word: string; line: string }> = {
-  none: { word: 'Unbound', line: 'No covenant has been made. Tributes still count.' },
-  dormant: { word: 'Unbound', line: 'No covenant is held. Every first answer still counts.' },
+  none: { word: 'Unbound', line: 'No covenant.' },
+  dormant: { word: 'Unbound', line: 'No covenant.' },
   paused: { word: 'Held', line: 'Covenant paused. Nothing is owed.' },
   stable: { word: 'Contained', line: 'Containment holding. The hull is quiet.' },
   unstable: { word: 'Unstable', line: 'Containment failing. Tribute outstanding.' },
-  lapsed: { word: 'Breached', line: 'The covenant lapsed. Your records are safe. The next tribute begins it again.' },
+  lapsed: { word: 'Breached', line: 'Lapsed. The next tribute begins it again.' },
 };
 
 /**
@@ -72,13 +73,13 @@ function cardArt(ritualId: string): HTMLElement {
 }
 
 /** Where one tap on a ritual's icon goes: its unfinished puzzle, today's if it is today's, else its next unanswered. */
-function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']>): { route: Parameters<App['go']>[0]; resume: boolean } {
-  const open = liveSessions(app)
+function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']>): { route: Parameters<App['go']>[0]; resume: boolean; key?: string } {
+  const session = liveSessions(app)
     .filter((s) => s.key.split(':')[0] === ritualId)
     .sort((a, b) => b.updatedAt - a.updatedAt)
-    .map((s) => s.key.split(':')[1].split('@')[0])
-    .find((pid) => !!RITUALS.find((r) => r.id === ritualId)?.puzzles.some((p) => p.id === pid));
-  if (open) return { route: { name: 'play', ritual: ritualId, puzzle: open, daily: daily.ritual.id === ritualId && daily.puzzle.id === open && !daily.solved ? true : undefined }, resume: true };
+    .find((s) => !!RITUALS.find((r) => r.id === ritualId)?.puzzles.some((p) => p.id === s.key.split(':')[1].split('@')[0]));
+  const open = session?.key.split(':')[1].split('@')[0];
+  if (open) return { route: { name: 'play', ritual: ritualId, puzzle: open, daily: daily.ritual.id === ritualId && daily.puzzle.id === open && !daily.solved ? true : undefined }, resume: true, key: session!.key };
   if (daily.ritual.id === ritualId && !daily.solved) return { route: { name: 'play', ritual: ritualId, puzzle: daily.puzzle.id, daily: true }, resume: false };
   const next = app.nextPuzzle(ritualId);
   return next ? { route: { name: 'play', ritual: ritualId, puzzle: next.puzzle.id }, resume: false } : { route: { name: 'rituals', ritual: ritualId }, resume: false };
@@ -113,7 +114,6 @@ function untilText(ms: number): string {
 export function terminalScreen(app: App, el: HTMLElement): () => void {
   const cov = app.covenant;
   const prog = app.progress;
-  const tz = app.tz;
   const screen = h('div', { class: 'screen terminal' });
 
   // Header.
@@ -127,106 +127,62 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
   );
   screen.append(head, h('div', { class: 'terminal__window', 'aria-hidden': 'true' }));
-  // The survey readout under the window: the instruments, read out in phosphor.
-  const readout = h('div', { class: 'readout crt', 'aria-hidden': 'true' });
-  const read = () => {
-    const sv = app.atmosphere.window.survey();
-    readout.replaceChildren(
-      h('span', { class: 'readout__orbit' }, `ORBIT ${sv.orbit.toLocaleString('en-GB')}`),
-      h('span', {}, `ALT ${sv.altitude.toLocaleString('en-GB')} KM`),
-      h('span', {}, `FILL ${sv.fill}°`),
-      h('span', { class: 'readout__scope' }, sv.contact ? 'CONTACT 041°' : 'SCOPE CLEAR'),
-    );
-    readout.classList.toggle('readout--contact', sv.contact);
-  };
-  read();
-  const readTimer = window.setInterval(read, 2000);
-
   // The tagline, set into the bottom of the window.
   screen.append(h('div', { class: 'tagline' }, 'The debt must be paid in numbers.'));
 
-  // 1. Today's puzzle: the one thing to do.
+  // The day's three seals: lit while open, pressed dark once paid.
   const daily = app.daily();
-  const key = puzzleKey(daily.ritual.id, daily.puzzle);
-  const inProgress = app.save.sessions[key];
-  const diff = daily.puzzle.difficulty[0].toUpperCase() + daily.puzzle.difficulty.slice(1);
-  const hero = h('section', { class: 'panel hero', 'aria-labelledby': 'hero-h' });
-  withCardArt(hero, daily.ritual.id, 'hero', true);
-  hero.append(
+  const seals = app.seals();
+  const appeased = allSealed(seals);
+  if (appeased) screen.classList.add('terminal--appeased');
+  const paid = seals.filter((x) => x.sealed).length;
+  const sealNav = h('nav', { class: `seals${appeased ? ' seals--appeased' : ''}`, 'aria-label': `Today's tributes, ${paid} of ${seals.length} paid` });
+  sealNav.append(
     h(
       'div',
-      { class: 'hero__head' },
-      h('div', { class: 'hero__art', html: RITUAL_ART[daily.ritual.id] ?? '' }),
-      h(
-        'div',
-        { class: 'hero__text' },
-        h('p', { class: 'eyebrow' }, daily.solved ? "Today's puzzle · solved" : "Today's puzzle"),
-        h('h2', { id: 'hero-h' }, daily.ritual.name),
-        h('p', { class: 'hero__kind' }, `${kindLabel(daily.ritual, daily.puzzle)} · ${diff}`),
-      ),
+      { class: 'seals__head' },
+      h('span', { class: 'eyebrow' }, appeased ? 'Appeased' : 'Tributes'),
+      h('span', { class: 'seals__count', 'aria-hidden': 'true' }, `${paid}/${seals.length}`),
+      h('a', { class: 'seals__all', href: '#/rituals' }, 'All puzzles'),
     ),
   );
-  if (!daily.solved) {
-    hero.append(
-      h(
-        'button',
-        { class: 'btn btn--primary btn--hero', type: 'button', onclick: () => app.go({ name: 'play', ritual: daily.ritual.id, puzzle: daily.puzzle.id, daily: true }) },
-        h('span', { class: 'btn__icon', html: ICONS.play }),
-        inProgress ? "Continue today's puzzle" : "Play today's puzzle",
-      ),
-    );
-    if (inProgress) hero.append(wipeButton(app, key, "Wipe today's progress"));
-  } else {
-    const next = app.nextPuzzle(daily.ritual.id, daily.puzzle) ?? app.nextPuzzle(RITUALS[0].id);
-    hero.append(h('p', { class: 'hero__note' }, 'Solved. The signal is quiet for now; a new puzzle arrives tomorrow.'));
-    if (next)
-      hero.append(
-        h(
-          'button',
-          { class: 'btn btn--primary btn--hero', type: 'button', onclick: () => app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id }) },
-          h('span', { class: 'btn__icon', html: ICONS.play }),
-          'Play another puzzle',
-        ),
-        h('p', { class: 'hero__sub' }, `${next.ritual.name} · ${kindLabel(next.ritual, next.puzzle)} · ${puzzleLabel(next.puzzle)}`),
-      );
-  }
-  screen.append(hero);
-
-  // The tribute picker: the three rituals, one tap each, straight into a puzzle.
-  const picker = h('nav', { class: 'picker', 'aria-label': 'Offer a tribute' });
-  picker.append(h('div', { class: 'picker__head' }, h('span', { class: 'eyebrow' }, 'Offer a tribute'), h('a', { class: 'picker__all', href: '#/rituals' }, 'All puzzles')));
-  const row = h('div', { class: 'picker__row' });
-  for (const r of RITUALS) {
-    const { route, resume } = ritualTarget(app, r.id, daily);
-    const all = route.name === 'rituals';
-    // A ritual with two sizes names the size this tap opens ("Sudoku 6×6").
+  const row = h('div', { class: 'seals__row' });
+  const continued = new Set<string>();
+  for (const seal of seals) {
+    const r = RITUALS.find((x) => x.id === seal.ritual);
+    if (!r) continue;
+    const { route, resume, key: openKey } = ritualTarget(app, r.id, daily);
+    if (openKey) continued.add(openKey);
     const target = route.name === 'play' ? r.puzzles.find((p) => p.id === route.puzzle) : undefined;
-    const sub = r.variantOf && target ? kindLabel(r, target).replace(/^(Quick|Classic) /, '') : r.standard;
+    // A ritual with two sizes names the size this tap opens ("Sudoku 6×6").
+    const kind = r.variantOf && target ? kindLabel(r, target).replace(/^(Quick|Classic) /, '') : r.standard;
+    const sub = seal.sealed ? 'Appeased' : resume ? 'Continue' : kind;
     row.append(
       h(
         'button',
         {
-          class: `picker__btn${resume ? ' picker__btn--open' : ''}`,
+          class: `seal${seal.sealed ? ' seal--sealed' : ' seal--open'}${resume ? ' seal--resume' : ''}`,
           type: 'button',
           'data-ritual': r.id,
-          'aria-label': `${resume ? 'Continue' : all ? 'Browse' : 'Play'} ${r.name} (${sub})`,
+          'aria-label': `${r.name}, ${kind}. ${seal.sealed ? 'Paid today' : resume ? 'Continue' : 'Open'}.`,
           onclick: () => {
             app.sound.play('click');
             app.go(route);
           },
         },
         cardArt(r.id),
-        h('span', { class: 'picker__name' }, r.name),
-        h('span', { class: 'picker__sub' }, resume ? 'Continue' : sub),
+        h('span', { class: 'seal__name' }, r.name),
+        h('span', { class: 'seal__sub' }, sub),
+        seal.sealed ? h('span', { class: 'seal__wax', 'aria-hidden': 'true', html: glyphSvg(seal.slot + 1, 26) }) : '',
       ),
     );
   }
-  picker.append(row);
-  screen.append(picker);
+  sealNav.append(row);
+  screen.append(sealNav);
 
   // An unfinished puzzle from before.
   const others = liveSessions(app)
-    .filter((s) => s.key !== key)
+    .filter((s) => !continued.has(s.key))
     .sort((a, b) => b.updatedAt - a.updatedAt);
   if (others.length) {
     const s = others[0];
@@ -243,9 +199,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           h('span', { class: 'resume__name' }, `${ritual.name} · ${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}`),
           h('span', { class: 'resume__go', html: ICONS.play }),
         ),
-        wipeButton(app, s.key, others.length > 1 ? `Wipe this unfinished puzzle (${others.length - 1} more after it)` : 'Wipe this unfinished puzzle', 'resume__wipe'),
+        wipeButton(app, others.map((o) => o.key), others.length > 1 ? `Wipe all ${others.length}` : 'Wipe', 'resume__wipe'),
       );
-      if (others.length > 1) screen.append(wipeButton(app, others.map((o) => o.key), `Wipe all ${others.length} unfinished puzzles`, 'resume__wipe'));
     }
   }
 
@@ -282,10 +237,10 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
         'archive',
         ICONS.archive,
         'What the Dark Kept',
-        unread ? `${unread} unread` : toNext !== null ? `Another surfaces in ${toNext} ${toNext === 1 ? 'answer' : 'answers'}` : 'All recovered, for now',
+        unread ? `${unread} unread` : toNext !== null ? `Next in ${toNext}` : 'All recovered',
         unread ? String(unread) : '',
       ),
-      tile('log', ICONS.log, 'The Measure of You', prog.clearance ? `${prog.clearance} answered · ${prog.rank.name}` : 'How far it reaches'),
+      tile('log', ICONS.log, 'The Measure of You', prog.clearance ? prog.rank.name : 'Untouched'),
     ),
   );
 
@@ -312,7 +267,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
 
   // 4. The daily rhythm (the covenant): clearly optional, never a warning when absent.
   // A covenant made today starts at the next midnight: say so rather than "no covenant".
-  const st = cov.condition === 'none' && cov.pending && cov.pending.plan.kind !== 'casual' ? { word: 'Sworn', line: 'The covenant is made. It is not yet watching. Tributes before then still count.' } : STATUS[cov.condition];
+  const st = cov.condition === 'none' && cov.pending && cov.pending.plan.kind !== 'casual' ? { word: 'Sworn', line: 'Made. It begins at midnight.' } : STATUS[cov.condition];
   const now = app.now;
   const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed';
   const panel = h('section', { class: `panel containment containment--${cov.condition}`, 'aria-labelledby': 'cont-h' });
@@ -330,16 +285,15 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const lines = h('div', { class: 'containment__lines' });
   if (!hasPlan) {
     // One line; what a covenant is lives in the covenant sheet and "What is this place?".
-    lines.append(h('p', {}, h('strong', { class: 'containment__title' }, 'Unbound.'), ' No covenant. Tributes still count.'));
+    lines.append(h('p', {}, h('strong', { class: 'containment__title' }, 'Unbound')));
   } else {
     panel.append(word);
     if (cov.condition === 'unstable' && (cov.deadline || cov.graceStart)) {
       const deadline = cov.deadline;
       lines.append(
         h('p', { class: 'strong' }, `${cov.arrears} tribute${cov.arrears === 1 ? '' : 's'} outstanding.`),
-        deadline ? h('p', {}, `Offer tribute within ${untilText(deadline - now)} and containment holds (by ${formatDateTime(deadline, tz)}).`) : h('p', {}, 'Grace clock paused.'),
-        h('p', { class: 'small' }, 'Nothing recovered is ever taken back.'),
-      );
+        deadline ? h('p', {}, `Offer tribute within ${untilText(deadline - now)}.`) : h('p', {}, 'Grace clock paused.'),
+              );
       const meter = h('div', {
         class: 'meter meter--grace',
         role: 'meter',
@@ -356,7 +310,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       const label = c.kind === 'daily' ? 'Owed today' : 'Owed this week';
       const done = c.credited >= c.need;
       lines.append(
-        h('p', { class: done ? 'ok' : '' }, `${label}: ${Math.min(c.credited, c.need)} of ${c.need}${done ? '. Received.' : `. The window closes in ${untilText(c.end - now)}.`}`),
+        h('p', { class: done ? 'ok' : '' }, `${label}: ${Math.min(c.credited, c.need)} of ${c.need}${done ? '' : ` · ${untilText(c.end - now)} left`}`),
       );
       const pips = h('div', { class: 'pips', 'aria-hidden': 'true' });
       for (let k = 0; k < c.need; k++) pips.append(h('span', { class: k < c.credited ? 'on' : '' }));
@@ -375,14 +329,14 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       h('button', { class: hasPlan ? 'link' : 'btn btn--quiet', type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, hasPlan ? 'Change' : 'Make a covenant'),
     ),
   );
-  if (urgent) hero.after(panel);
+  if (urgent) sealNav.after(panel);
   else screen.append(panel);
 
   // The quiet strip at the bottom: instruments, then the day's overheard line.
   // One line per local date, the same for everyone (src/content/murmured.ts).
-  const sc = scope(app.atmosphere.window);
-  screen.append(h('div', { class: 'instruments' }, sc.el, readout));
-  const heard = murmuredFor(daily.key);
+  // On an appeased day the line is a rarer one.
+  const found = murmuredFor(daily.key);
+  const heard = found && appeased ? { ...found, line: { ...found.line, text: appeasedLine(daily.key) } } : found;
   if (heard) {
     screen.append(
       h(
@@ -432,8 +386,6 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   el.append(screen);
   return () => {
     clearInterval(idleTimer);
-    clearInterval(readTimer);
-    sc.stop();
     clearInterval(noticeTimer);
     window.removeEventListener('pointerdown', bump);
     window.removeEventListener('keydown', bump);
@@ -483,7 +435,7 @@ function wipeButton(app: App, key: string | string[], label: string, cls = 'hero
   b.addEventListener('click', (e) => {
     e.stopPropagation();
     if (!armed) {
-      b.textContent = 'Tap again to wipe it. The answers so far will be lost.';
+      b.textContent = 'Tap again to wipe';
       b.classList.add('link--armed');
       armed = window.setTimeout(() => {
         armed = 0;
@@ -496,7 +448,7 @@ function wipeButton(app: App, key: string | string[], label: string, cls = 'hero
     for (const k of [key].flat()) delete app.save.sessions[k];
     app.persist();
     app.flush();
-    toast('Wiped. The terminal has forgotten it. Mostly.', 3500);
+    toast('Wiped.', 2500);
     app.render();
   });
   return b;
