@@ -1,0 +1,55 @@
+/* Nov 29 surfaces (src/ui/surfaces.ts): puzzle backdrops and ritual card art.
+   Loaded last. The board stays an opaque panel; nothing here draws over it. */
+
+/* Puzzle backdrop: a fixed layer under the play screen, in #app's stacking
+   context (so above the window, below every control). Darkened at the edges
+   and behind the header and tools so their text keeps its contrast. */
+.play__backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-color: #0b0a09;
+  background-image:
+    radial-gradient(ellipse 120% 90% at 50% 45%, rgba(8, 7, 6, 0.12) 0%, rgba(8, 7, 6, 0.45) 70%, rgba(8, 7, 6, 0.85) 100%),
+    linear-gradient(180deg, rgba(8, 7, 6, 0.55) 0%, rgba(8, 7, 6, 0.1) 18%, rgba(8, 7, 6, 0.1) 72%, rgba(8, 7, 6, 0.6) 100%),
+    var(--bd-tall);
+  background-size: cover; background-position: center;
+  animation: backdrop-in 900ms ease both;
+}
+@media (orientation: landscape) and (min-aspect-ratio: 5/4) {
+  .play__backdrop {
+    background-image:
+      radial-gradient(ellipse 90% 120% at 50% 45%, rgba(8, 7, 6, 0.12) 0%, rgba(8, 7, 6, 0.45) 70%, rgba(8, 7, 6, 0.85) 100%),
+      linear-gradient(180deg, rgba(8, 7, 6, 0.55) 0%, rgba(8, 7, 6, 0.1) 18%, rgba(8, 7, 6, 0.1) 72%, rgba(8, 7, 6, 0.6) 100%),
+      var(--bd-wide);
+  }
+}
+/* The green wall is the one surface with real colour: mute it to the palette. */
+.play__backdrop[data-backdrop='green-wall'] { filter: saturate(0.55) brightness(0.8); }
+.play__backdrop[data-backdrop='corkboard'] { filter: brightness(0.85); }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .play__backdrop { animation: none; } }
+.play--backdrop .play__title p, .play--backdrop .timer { text-shadow: 0 0 6px #000, 0 0 2px #000; }
+
+/* Today's puzzle: the ritual's hero still behind the panel, dark on the text side. */
+.hero.has-card-art {
+  background-image:
+    linear-gradient(90deg, rgba(15, 13, 12, 0.96) 0%, rgba(15, 13, 12, 0.86) 48%, rgba(15, 13, 12, 0.5) 100%),
+    linear-gradient(0deg, rgba(15, 13, 12, 0.92) 0%, rgba(15, 13, 12, 0.35) 55%, rgba(15, 13, 12, 0.2) 100%),
+    var(--card-art);
+  background-size: cover; background-position: 70% 45%;
+}
+
+/* The home picker: each ritual's square card art above its name. */
+.picker__art {
+  display: block; width: calc(100% + 12px); margin: -12px -6px 4px; aspect-ratio: 16 / 10; border-radius: 2px 2px 0 0;
+  background-image: linear-gradient(180deg, rgba(14, 12, 11, 0) 55%, rgba(14, 12, 11, 0.85) 100%), var(--card-art);
+  background-size: cover; background-position: center 55%;
+  filter: saturate(0.85);
+}
+.picker__btn:has(.picker__art) { padding-top: 12px; overflow: hidden; }
+
+/* The Rituals screen: the hero still as a banner across the top of each card. */
+.ritual-card__banner {
+  margin: -14px -16px 12px; aspect-ratio: 3 / 1; border-radius: var(--r) var(--r) 0 0;
+  background-image: linear-gradient(180deg, rgba(15, 13, 12, 0) 45%, rgba(15, 13, 12, 0.9) 100%), var(--card-art);
+  background-size: cover; background-position: center 50%;
+}

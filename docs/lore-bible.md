@@ -571,3 +571,11 @@ Later packages append new canon here: one line each, with the package id, what w
 - The district circular in evidence is issue 14 (ci-001 retitled to match). The structural office's district plan (Rev 6) belongs to the Ninth Residential (di-001), not to the official deck plan, revision 9, which stays four decks and 38 berths.
 
 - Orrin's light (Will, Nov 28): the live observation window shows a faint glow in Orrin's cracks; the survey frames (088, 089, the viewport frame) and the survey records show it unlit. This is deliberate. Either the planet has changed since the frames, or the first survey record is false. Never resolve which. Never call the glow fire, lava or life.
+
+### Nov 29: Set 01 The Room, Set 02 Beyond the Door (018-the-room-photographed)
+
+- Twenty more evidence plates, ev-30 to ev-49, one texture record each (rp-01 to rp-10, bd-01 to bd-10). Timestamps 02:06 to 06:34, inside the same single night. Never point this out.
+- The labels file the room as Cabin 12. The room is C-7. This terminal has no listing for Cabin 12. A deliberate contradiction: never say whether they are the same room, and never connect Cabin 12 to cabin 4/112.
+- Photographs exist from inside the sealed room, taken by no logged inspection and no registered camera. Never say who took them.
+- Seen in the photographs only: a ration shelf (one portion short), a wash niche mirror (not on plan sheet 7/C), a tally wall, a cassette voice-log recorder whose tape ends before the message.
+- Beyond the door: amber light at the seam with the corridor lights off, a second chipped cup delivered outside, scuffs leading away and none back, a blank card in the mail slot, condensation on the vacuum side of the porthole, a scratched-out sign plate on Deck C, a powered-off terminal that reflects the door ajar while it is sealed, one amber point through the keyhole.

@@ -1,5 +1,5 @@
 {
- "_note": "Recovered evidence images (three art packs, Nov 28 2026). `file` is the source filename in art/originals/evidence/; keep it. Built into public/art/evidence/ by scripts/make-evidence.py, which also fills in w and h. fit: 'contain' always shows the whole image, so burned-in labels, timestamps and handwriting survive at every width.",
+ "_note": "Recovered evidence images (three art packs Nov 28 2026; Set 01 The Room and Set 02 Beyond the Door added Nov 29). `file` is the source filename in art/originals/evidence/; keep it. Built into public/art/evidence/ by scripts/make-evidence.py, which also fills in w and h. fit: 'contain' always shows the whole image, so burned-in labels, timestamps and handwriting survive at every width.",
  "evidence": [
   {
    "id": "ev-01-sealed-door-inside",
@@ -407,6 +407,316 @@
     640,
     1024,
     1536
+   ]
+  },
+  {
+   "id": "ev-30-sealed-door-panel",
+   "file": "S01_01_sealed_door_panel.png",
+   "pack": "Set 01 The Room",
+   "source": "Maintenance inspection photo",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Inspection photo: the inside of a sealed cabin door, its panel dead, a lamp caged above it. The source label is burned into the border.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-31-working-terminal",
+   "file": "S01_02_working_terminal.png",
+   "pack": "Set 01 The Room",
+   "source": "Polaroid",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Polaroid: a boxy CRT terminal and a worn keyboard on a desk, one cursor on the dark screen.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-32-empty-cot",
+   "file": "S01_03_empty_cot.png",
+   "pack": "Set 01 The Room",
+   "source": "CCTV still",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Security still: an empty cot with a grey blanket folded back, a faint impression in it.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-33-ration-shelf",
+   "file": "S01_04_ration_shelf.png",
+   "pack": "Set 01 The Room",
+   "source": "Polaroid inventory photo",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Polaroid: a ration shelf of tins and paper parcels in careful rows, one place empty.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-34-vent-grille-scratches",
+   "file": "S01_05_vent_grille_scratches.png",
+   "pack": "Set 01 The Room",
+   "source": "Maintenance inspection photo",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Inspection photo: close into a ventilation grille; scratches start behind the steel slats.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-35-fogged-mirror",
+   "file": "S01_06_fogged_mirror.png",
+   "pack": "Set 01 The Room",
+   "source": "Polaroid",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Polaroid: a small mirror in a wash niche, fogged over, with one wiped arc already clouding again.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-36-wall-tally-marks",
+   "file": "S01_07_wall_tally_marks.png",
+   "pack": "Set 01 The Room",
+   "source": "CCTV still",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Security still: rows of tally marks scratched into a wall under a caged lamp.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-37-warm-cup",
+   "file": "S01_08_warm_cup.png",
+   "pack": "Set 01 The Room",
+   "source": "CCTV still",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Security still: a chipped enamel cup alone on a desk under a lamp, a thin thread of steam rising.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-38-tape-recorder",
+   "file": "S01_09_tape_recorder.png",
+   "pack": "Set 01 The Room",
+   "source": "Polaroid",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Polaroid: an old cassette recorder idle on a desk, its red record key dark.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-39-orrin-view",
+   "file": "S01_10_orrin_view.png",
+   "pack": "Set 01 The Room",
+   "source": "Survey frame",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1086,
+   "h": 1448,
+   "alt": "Survey frame: the grey-brown cracked surface of Orrin filling a porthole, unlit.",
+   "widths": [
+    640,
+    1024,
+    1086
+   ]
+  },
+  {
+   "id": "ev-40-door-seam-light",
+   "file": "S02_01_door_seam_light.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "CCTV still",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still: a closed door in the dark, a thin amber line of light along the seam at its foot.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-41-second-cup-at-threshold",
+   "file": "S02_02_second_cup_at_threshold.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "Polaroid",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Polaroid: through the gap under a door, a chipped cup and saucer on the floor outside.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-42-scuffs-beyond-door",
+   "file": "S02_03_scuffs_beyond_door.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "CCTV still",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still: the thin floor view beneath a door, scuffs and dust crossing it.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-43-window-across-interior-gap",
+   "file": "S02_04_window_across_interior_gap.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "Survey frame",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey frame: a porthole rim beaded with condensation; far off in the dark, one tiny lit window.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-44-card-in-mail-slot",
+   "file": "S02_05_card_in_mail_slot.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "Inspection photo",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: a blank card pushed halfway through a brass mail slot in a door.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-45-outer-porthole-condensation",
+   "file": "S02_06_outer_porthole_condensation.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "Inspection photo",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: condensation beading across a porthole, on the side the room cannot reach.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-46-scratched-corridor-sign",
+   "file": "S02_07_scratched_corridor_sign.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "CCTV still",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still through a peephole: a corridor wall and a sign plate with its marking scratched out.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-47-duct-junction-dust-trails",
+   "file": "S02_08_duct_junction_dust_trails.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "Inspection photo",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo through vent slots: a duct junction, dust trails stopping at the bend.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-48-closed-door-terminal-reflection",
+   "file": "S02_09_closed_door_terminal_reflection.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "Inspection photo",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: a dark terminal screen whose glass reflects a door standing ajar.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-49-keyhole-amber-point",
+   "file": "S02_10_keyhole_amber_point.png",
+   "pack": "Set 02 Beyond the Door",
+   "source": "Inspection photo",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: a worn brass keyhole opening onto darkness and one distant amber point.",
+   "widths": [
+    640,
+    1024
    ]
   }
  ],
