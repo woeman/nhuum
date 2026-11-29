@@ -22,6 +22,7 @@ import { alignEntrance, relative, transformConduit, type Sym } from '../puzzles/
 import { backdropLayer } from '../ui/surfaces.ts';
 import { hash } from '../core/rng.ts';
 import { buzz } from '../core/haptics.ts';
+import { UI_HAPTICS } from '../audio/kit.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
 const RECENT_LINES: string[] = [];
@@ -161,8 +162,8 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     onFeedback: (kind) => {
       placing = kind === 'place';
       if (kind === 'invalid' && !sol) session.errors = (session.errors ?? 0) + 1;
-      if (kind === 'invalid') vibrate(30);
-      else if (kind === 'place' || kind === 'step') vibrate(6);
+      const haptic = UI_HAPTICS[kind === 'invalid' ? 'refused' : kind === 'select' ? 'tick' : kind];
+      if (haptic) vibrate(haptic);
       app.sound.play(kind === 'select' ? 'click' : kind);
     },
     announce: (t) => (status.textContent = t),
@@ -384,11 +385,23 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
     const n = seals.filter((x) => x.sealed).length;
     body.append(h('p', { class: 'complete__seal' }, n === seals.length ? 'Three of three. It is appeased, for today.' : `Seal ${n} of ${seals.length}.`));
   }
+  // The seal is pressed a beat after the panel opens; any recovered record types itself out after that.
+  const feel = (p: number | number[] | undefined) => p && app.settings.haptics && buzz(p);
+  const sealAt = app.reducedMotion ? 0 : 320;
+  const sealed = !!(res.record.eligible && pressed);
+  if (sealed)
+    window.setTimeout(() => {
+      app.sound.ui('seal');
+      feel(UI_HAPTICS.seal);
+    }, sealAt);
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
   if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach: ${app.progress.stageName}.`));
   if (app.progress.rank.index > res.before.rank) body.append(h('p', { class: 'complete__stage' }, `Clearance rank: ${app.progress.rank.name}.`));
   if (res.unlocked.length) {
-    app.sound.play('unlock');
+    window.setTimeout(() => {
+      app.sound.ui('teleprinter');
+      feel(UI_HAPTICS.teleprinter);
+    }, sealed ? sealAt + 850 : sealAt);
     const list = h('div', { class: 'unlocks' }, h('p', { class: 'eyebrow' }, res.unlocked.length === 1 ? 'Record recovered' : 'Records recovered'));
     for (const id of res.unlocked) {
       const rec = LORE.find((x) => x.id === id);

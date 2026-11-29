@@ -7,10 +7,12 @@
 // choir that slowly comes into tune with itself as Assimilation rises; beating
 // dissonance while containment is unstable. No sudden loud events, ever.
 //
-// Routing: layers → their bus (ambience | music) → master; sfx → sfx bus → master → compressor → out.
+// Routing: layers → their bus (ambience | music) → master; sfx → sfx bus → master → compressor → out;
+// interface sounds (src/audio/kit.ts) → ui bus → master, under their own volume slider.
 
 import { assetUrl, audioById } from '../assets/manifest.ts';
 import type { Settings } from '../core/storage.ts';
+import { MIN_GAP, UI_SLOTS, voice, type UiSound } from './kit.ts';
 
 export type Scene = 'terminal' | 'ritual' | 'archive' | 'silent';
 export type Sfx = 'click' | 'place' | 'erase' | 'note' | 'step' | 'invalid' | 'complete' | 'unlock' | 'whisper';
@@ -20,7 +22,11 @@ const SCENE_TRACK: Record<Exclude<Scene, 'silent'>, string> = { terminal: 'termi
 export class Sound {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
-  private buses!: { ambience: GainNode; music: GainNode; sfx: GainNode };
+  private buses!: { ambience: GainNode; music: GainNode; sfx: GainNode; ui: GainNode };
+  /** Decoded override files for interface sounds, by slot id (null = could not load). */
+  private uiFiles = new Map<string, AudioBuffer | null | 'loading'>();
+  private uiLast = new Map<UiSound, number>();
+  private uiRecent: number[] = [];
   private layers = new Map<string, { gain: GainNode; stop: () => void }>();
   private containment: { gain: GainNode; stop: () => void } | null = null;
   private score: { gain: GainNode; stop: () => void } | null = null;
@@ -77,7 +83,7 @@ export class Sound {
     comp.ratio.value = 3;
     this.master = c.createGain();
     this.master.connect(comp).connect(c.destination);
-    this.buses = { ambience: c.createGain(), music: c.createGain(), sfx: c.createGain() };
+    this.buses = { ambience: c.createGain(), music: c.createGain(), sfx: c.createGain(), ui: c.createGain() };
     Object.values(this.buses).forEach((b) => b.connect(this.master));
     // Brown noise, reused by every noise source.
     const len = c.sampleRate * 4;
@@ -118,6 +124,7 @@ export class Sound {
     this.buses.ambience.gain.setTargetAtTime(s.ambience, t, 0.1);
     this.buses.music.gain.setTargetAtTime(s.music, t, 0.1);
     this.buses.sfx.gain.setTargetAtTime(s.sfx, t, 0.05);
+    this.buses.ui.gain.setTargetAtTime(s.ui, t, 0.05);
     this.files.forEach((a, id) => (a.volume = this.fileVolume(id)));
   }
 
@@ -788,9 +795,67 @@ export class Sound {
 
   // ------------------------------------------------------------------ effects
 
+  /**
+   * One interface sound from the kit (src/audio/kit.ts), or its delivered file.
+   * Respects the Sound switch and the Interface slider; repeats closer than the
+   * voice's minimum gap are dropped, and a burst of rapid input is gently
+   * turned down so a long session never wears on the ear.
+   */
+  ui(kind: UiSound) {
+    if (!this.settings.enabled || !this.settings.ui || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
+    const c = this.ctx;
+    const t = c.currentTime;
+    if (t - (this.uiLast.get(kind) ?? -1) < MIN_GAP[kind]) return;
+    this.uiLast.set(kind, t);
+    this.uiRecent = this.uiRecent.filter((x) => t - x < 2);
+    this.uiRecent.push(t);
+    const fatigue = Math.max(0.6, 1 - Math.max(0, this.uiRecent.length - 4) * 0.05);
+    const out = c.createGain();
+    out.gain.value = fatigue;
+    out.connect(this.buses.ui);
+    const slot = UI_SLOTS[kind];
+    const file = this.uiFile(slot);
+    let len: number;
+    if (file) {
+      const src = c.createBufferSource();
+      src.buffer = file;
+      src.playbackRate.value = 1 + (Math.random() * 2 - 1) * 0.025;
+      const g = c.createGain();
+      g.gain.value = audioById(slot)?.gain ?? 1;
+      src.connect(g).connect(out);
+      src.start(t);
+      len = file.duration;
+    } else {
+      len = voice(c, out, kind, t, { step: kind === 'step' ? this.step++ : undefined });
+    }
+    window.setTimeout(() => out.disconnect(), (len + 0.5) * 1000);
+  }
+
+  /** A delivered override, decoded once; null (use the synthesis) until it is ready or if there is none. */
+  private uiFile(id: string): AudioBuffer | null {
+    const have = this.uiFiles.get(id);
+    if (have !== undefined) return have === 'loading' ? null : have;
+    const url = assetUrl(audioById(id));
+    if (!url || !this.ctx) {
+      this.uiFiles.set(id, null);
+      return null;
+    }
+    this.uiFiles.set(id, 'loading');
+    const c = this.ctx;
+    fetch(url)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => c.decodeAudioData(b))
+      .then((buf) => this.uiFiles.set(id, buf))
+      .catch(() => this.uiFiles.set(id, null));
+    return null;
+  }
+
   play(kind: Sfx) {
+    const KIT: Partial<Record<Sfx, UiSound>> = { click: 'tick', place: 'place', note: 'note', erase: 'erase', step: 'step', invalid: 'refused' };
+    const k = KIT[kind];
+    if (k) return this.ui(k);
     if (!this.settings.enabled || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
-    const fileId = kind === 'complete' ? 'tribute-complete' : kind === 'click' ? 'ui-soft-click' : null;
+    const fileId = kind === 'complete' ? 'tribute-complete' : null;
     const url = fileId ? assetUrl(audioById(fileId)) : null;
     if (url && fileId) {
       const a = new Audio(url);
@@ -815,33 +880,6 @@ export class Sound {
       return o;
     };
     switch (kind) {
-      case 'click':
-        // A console key: two short square chirps.
-        tone(1568, 0.03, 0.025, 'square');
-        tone(2093, 0.03, 0.018, 'square', t + 0.035);
-        break;
-      case 'place':
-        tone(660, 0.25, 0.08);
-        tone(1320.5, 0.18, 0.025);
-        break;
-      case 'note':
-        tone(990, 0.08, 0.04);
-        break;
-      case 'erase':
-        tone(330, 0.12, 0.05, 'triangle');
-        break;
-      case 'step': {
-        // Each step climbs a dark scale and wraps: the line counts as it goes.
-        const scale = [0, 1, 3, 5, 6, 8, 10];
-        const semis = scale[this.step % 7] + 12 * Math.floor((this.step % 21) / 7);
-        this.step++;
-        tone(220 * Math.pow(2, semis / 12), 0.22, 0.05);
-        break;
-      }
-      case 'invalid':
-        tone(110, 0.25, 0.08, 'square');
-        tone(116.5, 0.25, 0.05, 'square');
-        break;
       case 'complete': {
         this.step = 0;
         [146.83, 220, 293.66, 349.23, 440].forEach((f, k) => {

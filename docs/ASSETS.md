@@ -39,7 +39,7 @@ Put the original PNG in `art/originals/` and add it to `scripts/make-art.py`, th
 | tribute-complete | sfx | 3 to 6 seconds, dry ending |
 | ui-soft-click | sfx | Under 150 ms, quiet |
 
-Files go in `public/audio/<id>.mp3`, with provenance (Suno clip id, prompt, date, terms) in `docs/audio/PROVENANCE.md`. Sound is off until the player turns it on. Each slot's `gain` in the manifest can match loudness without re-exporting. Check Suno's usage and licensing terms for your plan before release.
+Interface sounds (relays, tape, wax seal, teleprinter, CRT hum) each have their own slot too; see `docs/SOUND.md`. Files go in `public/audio/<id>.mp3`, with provenance (Suno clip id, prompt, date, terms) in `docs/audio/PROVENANCE.md`. Sound is off until the player turns it on. Each slot's `gain` in the manifest can match loudness without re-exporting. Check Suno's usage and licensing terms for your plan before release.
 
 ## Artwork pack 1 (2026-11-28): where each piece is used
 
