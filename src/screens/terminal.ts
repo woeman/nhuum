@@ -351,7 +351,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   }
 
   // The notice board: absurd, cryptic, a new one every ten minutes.
-  const board = h('p', { class: 'notice-board' });
+  // Set exactly like Murmured (Will, Nov 29): same tag, line, rule and spacing.
+  const board = h('p', { class: 'murmured notice-board' });
   const drawNotice = () => {
     const n = noticeAt(Date.now());
     if (!n || board.dataset.id === n.id) return;
@@ -359,7 +360,10 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     const stamp = new Date(Math.floor(Date.now() / 600_000) * 600_000);
     const at = `${String(stamp.getHours()).padStart(2, '0')}:${String(stamp.getMinutes()).padStart(2, '0')}`;
     board.classList.remove('notice-board--on');
-    board.replaceChildren(h('span', { class: 'notice-board__tag' }, `Notice board · ${at}`), h('span', { class: 'notice-board__line' }, n.text));
+    board.replaceChildren(
+      h('span', { class: 'murmured__tag notice-board__tag' }, 'Notice board', h('span', { class: 'murmured__dot' }, ' · '), h('time', { class: 'murmured__at' }, at)),
+      h('span', { class: 'murmured__line notice-board__line' }, n.text),
+    );
     requestAnimationFrame(() => board.classList.add('notice-board--on'));
   };
   drawNotice();

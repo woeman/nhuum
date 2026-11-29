@@ -38,10 +38,9 @@ button.topbar__crew:focus-visible { outline: 1px solid var(--amber); outline-off
 .resume__wipe { margin: -4px 0 12px auto; text-align: right; }
 .link--armed { color: #e08a6a; }
 
-/* The notice board. */
-.notice-board { margin: 14px 0 0; padding: 10px 12px; border: 1px dashed rgba(215, 176, 122, 0.28); background: rgba(14, 12, 9, 0.55); font-family: var(--font-term); font-size: 0.86rem; line-height: 1.5; color: var(--bone-dim); opacity: 0; transition: opacity 1.2s ease; transform: rotate(-0.4deg); }
+/* The notice board: formatted exactly like Murmured (it carries .murmured too); only the fade differs. */
+.notice-board { opacity: 0; transition: opacity 1.2s ease; animation: none; }
 .notice-board--on { opacity: 1; }
-.notice-board__tag { display: block; font-family: var(--font-crt); font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c9a36d; margin-bottom: 2px; }
 @media (prefers-reduced-motion: reduce) { .notice-board { transition: none; } }
 
 /* "Explanation": the premise, one tap away instead of on the page. */
