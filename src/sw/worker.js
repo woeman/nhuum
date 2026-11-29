@@ -120,6 +120,38 @@ async function file(req, path) {
   }
 }
 
+/**
+ * A media element asks for byte ranges, and Safari will not play audio
+ * answered with a whole-file 200. From the cache, slice the stored copy into a
+ * 206; otherwise let the network answer the range itself (not stored).
+ */
+async function ranged(req, path, range) {
+  const c = await caches.open(CACHE);
+  const hit = await c.match(keyFor(path), MATCH);
+  if (!hit) return fetch(req);
+  const buf = await hit.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  let start = 0;
+  let end = size - 1;
+  if (m && m[1]) {
+    start = Number(m[1]);
+    if (m[2]) end = Math.min(Number(m[2]), size - 1);
+  } else if (m && m[2]) {
+    start = Math.max(0, size - Number(m[2]));
+  }
+  if (start >= size) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -128,5 +160,7 @@ self.addEventListener('fetch', (e) => {
   if (path === null) return;
   if (req.mode === 'navigate') return e.respondWith(page(req));
   if (path === './sw.js') return;
+  const range = req.headers && req.headers.get ? req.headers.get('range') : null;
+  if (range && path.startsWith('./audio/')) return e.respondWith(ranged(req, path, range));
   e.respondWith(file(req, path));
 });
