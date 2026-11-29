@@ -52,7 +52,7 @@
 .seals--appeased .seals__head .eyebrow { color: var(--steel); text-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) { .seal--open { animation: none; box-shadow: 0 0 10px rgba(215, 154, 82, 0.2); } }
-html.atmo-minimal .seal--open { animation: none; }
+html[data-atmosphere='minimal'] .seal--open { animation: none; }
 @media (max-width: 360px) { .seals__row { gap: 6px; } .seal__name { font-size: 0.9rem; } }
 
 /* An appeased day: the screen itself quietens a little. */
