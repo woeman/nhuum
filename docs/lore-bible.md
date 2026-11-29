@@ -598,9 +598,9 @@ Later packages append new canon here: one line each, with the package id, what w
 - Ten survey and telemetry plates (ev-70 to ev-79), Movement 3, on named bearings: Orrin closer between 11:04 and 11:18 at bearing 018 with the altitude unchanged; a dust arc logged as grain twice; a dead-straight fracture filed under terrain; no contact and missing stars at 041; the moon's shadow has corners; a derelict probe not on the inventory, receiver on; one hairline of light on the night side (the only lit plate, kept); craters in rows, already numbered; bearing 000, which the instrument cannot take.
 - The station is never seen from outside, except the dark edge of a port frame (bearing 000).
 
-### Nov 29: the second copy (022-the-second-copy, held)
+### Nov 29: the second copy (022-the-second-copy)
 
-Edited from the ChatGPT co-writer's forty logs. Held, not yet shipped; these lines are reserved now so other drops do not contradict them.
+Edited from the ChatGPT co-writer's forty logs. Released Nov 29.
 
 - The port's inner glass carries a line of condensation that stops short of the rim; wiped, it returns and stops in the same place (d22-sv-02, S−014).
 - Stores has no long-item drawer. The long tape was returned to Stores at S+033 and put in the short-item drawer, which no longer closes (d22-lp-01).

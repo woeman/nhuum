@@ -1,6 +1,6 @@
 # 022-the-second-copy: canon check and editor's decisions
 
-Held drop. Source: ChatGPT co-writer handoff "Story spine and forty archive logs" (Nov 29), edited against docs/lore-bible.md. The spine itself is a writers' production rule ("each new record makes one procedure more ordinary and one implication less comfortable") and adds no canon. Every kept item passes checks C1 to C13 of bible section 10.
+Released Nov 29. Source: ChatGPT co-writer handoff "Story spine and forty archive logs" (Nov 29), edited against docs/lore-bible.md. The spine itself is a writers' production rule ("each new record makes one procedure more ordinary and one implication less comfortable") and adds no canon. Every kept item passes checks C1 to C13 of bible section 10.
 
 **Result: 27 kept (most trimmed or sharpened), 13 cut.** Cut logs are mostly duplicates of shipped records; their one good line, where there was one, went into the recurring bits pool (docs/recurring-bits.md).
 
@@ -62,6 +62,6 @@ Held drop. Source: ChatGPT co-writer handoff "Story spine and forty archive logs
 
 See HIDDEN.md, section "022-the-second-copy".
 
-## New canon (appended to the bible's New canon log on Nov 29, marked held)
+## New canon (appended to the bible's New canon log on Nov 29)
 
 Listed in docs/lore-bible.md under "Nov 29: the second copy (022, held)".
