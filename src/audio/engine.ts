@@ -232,6 +232,7 @@ export class Sound {
       const f = this.openFile(id, url, !!asset?.loop, () => {
         // Offline before this loop was ever cached: the stand-in takes over.
         if (this.scene !== 'silent' && SCENE_TRACK[this.scene] === id && !this.layers.has(id)) this.startTrack(id);
+        this.updateScore();
       });
       this.files.set(id, f);
       this.fadeFile(id, f, 1, 1.2);
@@ -430,7 +431,10 @@ export class Sound {
    */
   private updateScore() {
     if (!this.ctx) return;
-    const level = { terminal: 1, archive: 0.8, ritual: 0.42, silent: 0 }[this.scene];
+    // Under a delivered Suno loop the interim score stays silent (Will, Nov 29): the loops stand alone.
+    // It still plays on a screen whose loop is synthesised, or failed to load.
+    const sceneFile = this.scene !== 'silent' && !!this.fileUrl(SCENE_TRACK[this.scene]);
+    const level = sceneFile ? 0 : { terminal: 1, archive: 0.8, ritual: 0.42, silent: 0 }[this.scene];
     const id = 'score';
     const url = this.fileUrl(id);
     if (url) {
