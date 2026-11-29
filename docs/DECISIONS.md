@@ -129,3 +129,4 @@ Canon lives in `docs/lore-bible.md`; every record and Murmured line is checked a
 - **A lore release needs that day's tribute.** Entries still fall due on time, but nothing opens on a day with no first answer; the oldest held entry opens with the day's first tribute. Hints say "After a tribute" on such a day.
 - **Archive filter chips wrap** onto a second row on narrow screens instead of scrolling off the edge.
 - **The day's featured ritual is fixed at dawn** (clearance the day began with), so a new player's seals never reshuffle mid-day.
+- **First layers hold a year of daily seals.** Quick 6×6 Order 40 → 280, Easy Kakuro 70 → 280, Futoshiki 90 → 420 (280 easy, 70 medium, 70 hard). Purely additive; audit and remaining gaps in docs/DESCENT.md, "Supply".

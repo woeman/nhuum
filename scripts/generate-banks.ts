@@ -25,6 +25,9 @@ import { kakuroLayout, uniqueKakuro } from '../src/puzzles/kakuro/generate.ts';
 const only = process.argv[2] === 'all' ? undefined : process.argv[2];
 const extendAt = process.argv.indexOf('--extend');
 const EXTEND = extendAt > 0 ? Number(process.argv[extendAt + 1]) : 0;
+//   npm run banks -- kakuro --extend 280 --diffs easy    extend only the named difficulties
+const diffsAt = process.argv.indexOf('--diffs');
+const DIFFS = diffsAt > 0 ? process.argv[diffsAt + 1].split(',') : undefined;
 const existing = (name: string): any[] => {
   if (!EXTEND) return [];
   try {
@@ -34,7 +37,8 @@ const existing = (name: string): any[] => {
   }
 };
 /** How many to make per difficulty, given what is already shipped. */
-const quota = (old: any[], d: Diff, base: number) => (EXTEND ? Math.max(0, EXTEND - old.filter((p) => p.difficulty === d).length) : base);
+const quota = (old: any[], d: Diff, base: number) =>
+  DIFFS && !DIFFS.includes(d) ? 0 : EXTEND ? Math.max(0, EXTEND - old.filter((p) => p.difficulty === d).length) : base;
 const startAt = (old: any[], d: Diff) => old.filter((p) => p.difficulty === d).length;
 const OUT = new URL('../src/content/banks/', import.meta.url);
 /** The shipped bank, whether or not --extend was given. */
@@ -114,18 +118,26 @@ function sudokuBank() {
 // 6×6 Sudoku with 2×3 boxes: the Order's quick-play entry. Singles only, 16–20
 // open cells (the 9×9 Easy bank has 43–47), shipped in a gentle ramp: the first
 // chambers have the fewest open cells and the most singles on offer at each
-// step. Existing 6×6 puzzles are kept as shipped; new ones are appended.
+// step. Existing 6×6 puzzles are kept as shipped; new ones are appended, as
+// their own gentlest-first ramp, and never repeat a shipped solution grid.
+//
+//   npm run banks -- sudoku6 --quick 280    grow the bank to 280 (the default)
+//
+// 280 is a year of daily seals: the Order holds a seal three days in four
+// (274 days a year), and each sitting opens on a quick 6×6.
 
 function sudoku6Bank() {
   const all = existingAlways('order');
   const classic = all.filter((p) => p.size !== 6);
   const old = all.filter((p) => p.size === 6);
-  const WANT = 40;
+  const quickAt = process.argv.indexOf('--quick');
+  const WANT = quickAt > 0 ? Number(process.argv[quickAt + 1]) : 280;
   const r = rng(0x60dde5 + old.length);
   const seen = new Set<string>(old.map((p) => p.givens));
+  const grids = new Set<string>(old.map((p) => p.solution));
   const made: any[] = [];
   let tries = 0;
-  while (old.length + made.length < WANT && tries < 50000) {
+  while (old.length + made.length < WANT && tries < 200000) {
     tries++;
     const solution = G6.randomSolution(G6.SIX, r);
     const givens = solution.slice();
@@ -146,8 +158,9 @@ function sudoku6Bank() {
     }
     if (open < 16) continue;
     const key = givens.join('');
-    if (seen.has(key)) continue;
+    if (seen.has(key) || grids.has(solution.join(''))) continue;
     seen.add(key);
+    grids.add(solution.join(''));
     const rating = G6.rate(G6.SIX, givens);
     made.push({ givens: key, solution: solution.join(''), rating: { level: rating.level, open, choice: Math.round(rating.choice * 100) / 100 } });
   }
