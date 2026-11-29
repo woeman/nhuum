@@ -10,7 +10,7 @@
 import { RECORDS, type ArchiveRecord, type Behaviour, type MasteryMetric, type Movement, type UnlockRule } from '../content/archive/index.ts';
 import type { CovenantState } from './covenant.ts';
 import type { CompletionRecord, NumeralMode, Save } from './storage.ts';
-import { DAY_MS } from './time.ts';
+import { dateKey, DAY_MS } from './time.ts';
 
 export type LoreRecord = ArchiveRecord;
 export const LORE: LoreRecord[] = RECORDS;
@@ -337,8 +337,10 @@ const RITUAL_NAMES: Record<string, string> = { tribute: 'the Tribute', order: 't
 const plural = (n: number, one: string, many = `${one}s`) => `${n} more ${n === 1 ? one : many}`;
 
 /** A short "how to unlock" hint for a sealed record, without spoilers. Pass the save for exact sequence counts. */
-export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlocked'>, records: readonly LoreRecord[] = LORE): string {
+export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlocked'> & Partial<Pick<Save, 'flags'>>, records: readonly LoreRecord[] = LORE): string {
   const u = rec.unlock as AnyRule;
+  // Due, but today's release has gone.
+  if (save?.flags && isHeld(rec.id, { flags: save.flags })) return 'Another day';
   const n = 'n' in u && typeof u.n === 'number' ? u.n : 1;
   const left = (have: number) => Math.max(1, n - have);
   switch (u.type) {
@@ -380,48 +382,74 @@ export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlo
   }
 }
 
+/** How lore is released: at most `perDay` new entries per local day in `tz`. */
+export interface ReleaseLimit {
+  tz: string;
+  perDay: number;
+}
+
+/** Lore released per local day, whatever the number of tributes (Will, Nov 29 2026: "don't crowd it out"). */
+export const LORE_PER_DAY = 1;
+
+/** Flag that remembers when a sealed entry first became due, so the held queue is first-due, first-out. */
+export const dueFlag = (id: string) => `due:${id}`;
+
+/** Entries already released on `now`'s local day. */
+export function releasedToday(save: Pick<Save, 'unlocked'>, now: number, tz: string): number {
+  const today = dateKey(now, tz);
+  return Object.values(save.unlocked).filter((t) => dateKey(t, tz) === today).length;
+}
+
 /**
- * Latch covenant conditions and mastery sightings, open the main-story sequence
- * records now due and every other record whose rule is met. Returns new ids.
- * Already-unlocked records always stay, whatever packages are added later.
+ * Latch covenant conditions and mastery sightings, mark every entry whose time
+ * has come as due, and release due entries in queue order. With a limit, no
+ * more than `perDay` entries open on one local day; the rest wait, oldest due
+ * first (main story before side records before terminal logs when they fell
+ * due together). Returns the newly opened ids. Already-unlocked entries always
+ * stay, whatever packages are added later.
  */
-export function updateUnlocks(save: Save, p: Progress, cov: CovenantState, now: number, records: readonly LoreRecord[] = LORE): string[] {
+export function updateUnlocks(save: Save, p: Progress, cov: CovenantState, now: number, records: readonly LoreRecord[] = LORE, limit: ReleaseLimit | null = null): string[] {
   if (cov.condition === 'unstable') save.flags['seen:unstable'] ??= now;
   if (cov.recoveries > 0) save.flags['seen:recovered'] ??= now;
   if (cov.lapses > 0) save.flags['seen:lapsed'] ??= now;
   if (Object.values(p.masteryMetrics).some((v) => v > 0)) save.flags['seen:mastery'] ??= now;
   p.unlocked = save.unlocked;
   const fresh: string[] = [];
-  const open = (id: string) => {
-    save.unlocked[id] = now;
-    fresh.push(id);
-  };
-
-  // Main story: allowance minus what is already open, in queue order, up to the movement reached.
+  let budget = limit ? Math.max(0, limit.perDay - releasedToday(save, now, limit.tz)) : Infinity;
   const q = sequenceQueue(records);
-  let slots = sequenceAllowance(p.clearance) - q.filter((r) => save.unlocked[r.id]).length;
+  const order = new Map(records.map((r, i) => [r.id, i]));
+  const tier = (r: LoreRecord) => (r.unlock.type === 'sequence' ? 0 : r.id.startsWith('lg-') ? 2 : 1);
   const move = movementFor(p.clearance);
-  for (const r of q) {
-    if (slots <= 0 || r.movement > move) break;
-    if (save.unlocked[r.id]) continue;
-    open(r.id);
-    slots--;
-  }
 
-  // Everything else. Repeat so chain finales see steps opened in this pass.
-  for (let pass = 0; pass < 4; pass++) {
-    let any = false;
-    for (const rec of records) {
-      if (save.unlocked[rec.id] || rec.unlock.type === 'sequence') continue;
-      if (meets(rec, p, save.flags, save.unlocked, records)) {
-        open(rec.id);
-        any = true;
-      }
+  // Repeat so chain finales see steps opened in this pass.
+  for (let guard = 0; guard < records.length + 1; guard++) {
+    const due: LoreRecord[] = [];
+    // Main story: allowance minus what is already open, in queue order, up to the movement reached.
+    let slots = sequenceAllowance(p.clearance) - q.filter((r) => save.unlocked[r.id]).length;
+    for (const r of q) {
+      if (slots <= 0 || r.movement > move) break;
+      if (save.unlocked[r.id]) continue;
+      due.push(r);
+      slots--;
     }
-    if (!any) break;
+    // Everything else whose rule is met.
+    for (const rec of records) if (!save.unlocked[rec.id] && rec.unlock.type !== 'sequence' && meets(rec, p, save.flags, save.unlocked, records)) due.push(rec);
+    for (const r of due) save.flags[dueFlag(r.id)] ??= now;
+    if (!due.length || budget <= 0) break;
+    due.sort((a, b) => save.flags[dueFlag(a.id)] - save.flags[dueFlag(b.id)] || tier(a) - tier(b) || (tier(a) === 0 ? q.indexOf(a) - q.indexOf(b) : order.get(a.id)! - order.get(b.id)!));
+    const take = limit ? due.slice(0, budget) : due;
+    for (const r of take) {
+      save.unlocked[r.id] = now;
+      delete save.flags[dueFlag(r.id)];
+      fresh.push(r.id);
+    }
+    budget -= take.length;
   }
   return fresh;
 }
+
+/** Whether a sealed entry has come due but is held back by the daily limit. */
+export const isHeld = (id: string, save: Pick<Save, 'flags'>) => dueFlag(id) in save.flags;
 
 export function personalise(text: string, callsign: string): string {
   const name = callsign.trim() || 'Officer';

@@ -56,7 +56,7 @@ src/content/archive/packages/
 
 | `type` | fields | opens when |
 |---|---|---|
-| `sequence` | (needs `seq`) | Main story. The first tribute opens one; then every third tribute opens the next sealed sequence record whose movement has been reached, in movement then `seq` order. By total count, never per day. |
+| `sequence` | (needs `seq`) | Main story. The first tribute opens one; then every third tribute opens the next sealed sequence record whose movement has been reached, in movement then `seq` order. By total count; then the daily limit applies (one new entry a day across the whole archive and the terminal logs). |
 | `tribute` | `n` | n tributes (eligible first solves). Use sparingly; `sequence` is the norm. |
 | `ritual` | `ritual` (`tribute`, `order`, `conduit`), `n` | n tributes of one ritual. |
 | `difficulty` | `difficulty` (`easy`, `medium`, `hard`), `n` | n tributes at that difficulty. |

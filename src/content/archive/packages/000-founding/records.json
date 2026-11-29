@@ -12,7 +12,6 @@
       "unlock": {
         "type": "sequence"
       },
-      "asset": "archive-transmission",
       "body": [
         "AN ANSWER HAS BEEN RECEIVED.",
         "WE HAVE NOT YET TRANSMITTED THE QUESTION.",
@@ -234,7 +233,6 @@
       "unlock": {
         "type": "sequence"
       },
-      "asset": "archive-observatory",
       "body": [
         "An observatory dome, abandoned in good order. The great instrument has been turned on its mount to point straight down, into the structure.",
         "Its last log entry is a single measurement: distance to target, decreasing.",
@@ -346,7 +344,6 @@
       "unlock": {
         "type": "sequence"
       },
-      "asset": "archive-cathedral",
       "body": [
         "A nave three hundred metres long. The pews face a wall of carved figures in the Constant's script, ascending in rows past the limit of our lamps.",
         "The hymn books contain only sums. Some of the sums are this week's tributes, already solved, in a careful hand.",
@@ -402,7 +399,6 @@
       "unlock": {
         "type": "sequence"
       },
-      "asset": "archive-unplanned",
       "body": [
         "There is a district that appears on no plan, in no survey and in no memory. I have been in it for some time.",
         "It is very quiet. The corridors are numbered all the way down. I have stopped needing the chalk.",
@@ -496,7 +492,6 @@
         "ritual": "order",
         "n": 1
       },
-      "asset": "ritual-bg",
       "body": [
         "Nine signs in nine rows, nine columns, nine chambers. The Order is the Constant's oldest shape. We have found it carved under floor plates on every deck.",
         "When the Order is complete the lights on Deck Nine burn steadier for exactly as long as it took to solve."
@@ -572,7 +567,6 @@
         "tier": "native",
         "n": 10
       },
-      "asset": "constant-sigil",
       "body": [
         "The crew have names for the signs now, though no one remembers choosing them: Hollow, Spine, Twin, Fork, Seal, Eye, Hook, Stair, Hourglass, Crown.",
         "The Hollow is never closed. The Eye is the only sign with something inside it.",

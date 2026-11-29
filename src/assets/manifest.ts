@@ -88,6 +88,23 @@ const evidence = (): ArtAsset[] =>
     provenance: { source: `Nhuum recovered-evidence art, ${e.pack} pack (image generation), supplied by Will`, date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: `${e.source}. Original kept as art/originals/evidence/${e.file}` },
   }));
 
+/**
+ * Art that no longer fits and must never appear in the archive or the app's
+ * surfaces (Will, Nov 29 2026): the glossy fantasy paintings of artwork pack 1
+ * (not the dusty 80s direction) and anything that shows a person. The files
+ * stay for provenance; nothing may reference these ids (tests/art-direction.test.ts).
+ */
+export const RETIRED_ART = new Set([
+  'terminal-bg', // 06_constant_terminal
+  'ritual-bg', // 04_alien_monolith
+  'archive-transmission', // 03_communications_officer: glossy, and a person
+  'archive-observatory', // 05_observatory: glossy, and a person
+  'archive-cathedral', // 01_unmeasured
+  'archive-unplanned', // 01_unmeasured
+  'captain-portrait', // batch-01 captain: a person
+  'corridor-bg-figure', // batch-01: someone standing at the far end
+]);
+
 export const ART: ArtAsset[] = [
   { id: 'terminal-bg', kind: 'background', path: 'art/constant-terminal-{w}.webp', widths: [640, 1024], status: 'final', alt: 'A communications console under a vast window; beyond it, a black eclipse over a ringed city.', fallback: 'Canvas atmosphere', spec: 'WebP 640/1024 from the original PNG (scripts/make-art.py)', focus: '50% 22%', provenance: { source: 'Nhuum artwork pack 1 (ChatGPT image generation), supplied by Will', date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: 'Original PNG kept in art/originals/06_constant_terminal.png' } },
   { id: 'window-layers', kind: 'background', path: 'art/window/master-{w}.webp', widths: [960, 2048], status: 'final', alt: 'The observation deck: a long window over a cracked, glowing planet and a thin moon, a console with a green radar scope, two empty chairs.', fallback: 'Still master image when WebGL is unavailable', spec: 'Layers in public/art/window/ (cabin, cabin-fx, sky, planet, planet-fx, master) built by scripts/make-window.py and composited live by src/fx/window.ts', focus: '10% 50%', provenance: { source: 'Nhuum animation layer pack (ChatGPT image generation), supplied by Will', date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: 'Originals kept in art/originals/window/' } },

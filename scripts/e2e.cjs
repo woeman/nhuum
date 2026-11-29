@@ -60,7 +60,7 @@ const shots = process.argv[3];
   await p.waitForSelector('.sheet--complete', { timeout: 12000 }); // after the acceptance (about 5–7 s)
   const done = await p.textContent('.sheet--complete');
   assert.match(done, /Transmission accepted/);
-  assert.match(done, /Record recovered|Records recovered/);
+  assert.match(done, /Record recovered/);
   assert.match(done, /0 → 1/);
   await snap('kakuro-complete');
   await p.click('.sheet--complete .btn:has-text("Return to terminal")');
@@ -72,7 +72,9 @@ const shots = process.argv[3];
   assert.equal(saved.completions.length, 1, 'one completion recorded');
   assert.equal(saved.completions[0].eligible, true);
   assert.ok(saved.unlocked['tn-001'], 'first story record unlocked');
-  assert.ok(saved.unlocked['ri-tribute'], 'ritual record unlocked');
+  assert.ok(!saved.unlocked['ri-tribute'], 'one release a day: the ritual record waits');
+  assert.equal(Object.keys(saved.unlocked).length, 1, 'only one entry released today');
+  assert.equal(saved.epoch, 1, 'save carries the wipe epoch');
 
   // 2. Replaying the same puzzle is practice and does not count twice.
   await p.goto(base + `#/play/tribute/${pid}`);
@@ -200,7 +202,9 @@ const shots = process.argv[3];
   // 5. Archive shows recovered records and sealed ones.
   await p.goto(base + '#/archive');
   await p.waitForSelector('.records');
-  assert.ok((await p.locator('.record-row:not(.record-row--sealed)').count()) >= 3);
+  // Several tributes today, but only one record released.
+  assert.equal(await p.locator('.record-row:not(.record-row--sealed)').count(), 1, 'one release a day');
+  assert.match(await p.textContent('body'), /Another day/, 'the held queue says so');
   await p.click('.record-row:not(.record-row--sealed)');
   await p.waitForSelector('.sheet--record');
   await p.waitForTimeout(1500);

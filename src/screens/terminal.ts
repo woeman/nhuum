@@ -1,11 +1,11 @@
 // The communications terminal. Kept short on purpose: the name and tagline,
 // today's puzzle, the three rituals, then the quiet strip (containment, one
 // Murmured line, the notice board). The premise and the covenant explained in
-// full live in the "What is this place?" sheet (src/ui/about-sheet.ts).
+// full live in the "Explanation" sheet (src/ui/about-sheet.ts).
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { LORE, nextSequenceIn, personalise } from '../core/progression.ts';
+import { isHeld, LORE, LORE_PER_DAY, nextSequenceIn, personalise, releasedToday } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { murmuredFor } from '../content/murmured.ts';
 import { noticeAt } from '../content/notices.ts';
@@ -128,7 +128,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   );
   screen.append(head, h('div', { class: 'terminal__window', 'aria-hidden': 'true' }));
   // The tagline, set into the bottom of the window.
-  screen.append(h('div', { class: 'tagline' }, 'The debt must be paid in numbers.'));
+  screen.append(h('div', { class: 'tagline' }, 'Owed in numbers.'));
 
   // The day's three seals: lit while open, pressed dark once paid.
   const daily = app.daily();
@@ -206,12 +206,14 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
 
   // 2. The premise, one tap away rather than on the page (the full text is in the sheet).
   const fresh = app.save.completions.length < 3;
-  screen.append(h('button', { class: 'link about-link', type: 'button', onclick: () => aboutSheet(app) }, 'What is this place?'));
+  screen.append(h('button', { class: 'link about-link', type: 'button', onclick: () => aboutSheet(app) }, 'Explanation'));
 
   // 3. Everything else, one tap away.
   const unread = LORE.filter((r) => app.save.unlocked[r.id] && !app.save.read[r.id]).length;
   // The main story opens one record at the first tribute, then one every third (null: the queue is dry for now).
   const toNext = nextSequenceIn(prog, app.save);
+  // One release a day: once today's has come (or one is waiting), the rest keep until tomorrow.
+  const resting = releasedToday(app.save, app.now, app.tz) >= LORE_PER_DAY || LORE.some((r) => isHeld(r.id, app.save));
   const tile = (route: 'log' | 'archive', icon: string, label: string, sub: string, badge = '') =>
     h(
       'a',
@@ -237,7 +239,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
         'archive',
         ICONS.archive,
         'What the Dark Kept',
-        unread ? `${unread} unread` : toNext !== null ? `Next in ${toNext}` : 'All recovered',
+        unread ? `${unread} unread` : resting ? 'Another day' : toNext !== null ? `Next in ${toNext}` : 'All recovered',
         unread ? String(unread) : '',
       ),
       tile('log', ICONS.log, 'The Measure of You', prog.clearance ? prog.rank.name : 'Untouched'),
@@ -284,7 +286,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   panel.append(h('div', { class: 'containment__label' }, hasPlan ? 'Containment · covenant' : 'Containment · optional'));
   const lines = h('div', { class: 'containment__lines' });
   if (!hasPlan) {
-    // One line; what a covenant is lives in the covenant sheet and "What is this place?".
+    // One line; what a covenant is lives in the covenant sheet and "Explanation".
     lines.append(h('p', {}, h('strong', { class: 'containment__title' }, 'Unbound')));
   } else {
     panel.append(word);
@@ -420,12 +422,9 @@ function emblem(): HTMLElement {
   return h('span', { class: 'topbar__sigil', html: SIGIL });
 }
 
-/** The communications officer at the signal wall: the face of every incoming record. */
+/** No face for incoming records: the old officer painting was retired (off-style, and a person). */
 function commsArt(): HTMLElement | string {
-  const img = artImage('archive-transmission', 'transmission__art', '96px');
-  if (!img) return '';
-  img.alt = '';
-  return h('span', { class: 'transmission__thumb', 'aria-hidden': 'true' }, img);
+  return '';
 }
 
 /** Wipes an unfinished puzzle's progress. The first tap asks; the second wipes. Tributes already offered are untouched. */

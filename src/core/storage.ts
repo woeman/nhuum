@@ -9,6 +9,17 @@ import type { PlanChange } from './covenant.ts';
 export const SCHEMA = 1;
 const KEY = 'nhuum.save.v1';
 
+/**
+ * Raise to wipe every player's progress once, on their next load. A save from
+ * an earlier epoch keeps only its settings (sound, numerals, motion and the
+ * rest); callsign, covenant, tributes, unfinished games, flags and every
+ * unlocked record and log go. The new save carries the new epoch, so it runs
+ * once. Epoch 1: Nov 29 2026, all progress and log access wiped (Will).
+ */
+export const WIPE_EPOCH = 1;
+/** Device keys that belong to progress rather than settings, cleared with a wipe. */
+const WIPE_KEYS = ['nhuum.window.first'];
+
 /** 'dialect' is Native glyphs in this week's variant shapes. */
 export type NumeralMode = 'translated' | 'dual' | 'native' | 'dialect';
 export const NUMERAL_MODES: readonly NumeralMode[] = ['translated', 'dual', 'native', 'dialect'];
@@ -82,6 +93,8 @@ export interface SessionSave {
 
 export interface Save {
   schema: number;
+  /** The wipe epoch this save was made in (see WIPE_EPOCH). */
+  epoch: number;
   profile: { callsign: string; createdAt: number; onboarded: boolean };
   settings: Settings;
   covenant: { changes: PlanChange[] };
@@ -107,6 +120,7 @@ export const DEFAULT_SETTINGS: Settings = {
 export function freshSave(now: number): Save {
   return {
     schema: SCHEMA,
+    epoch: WIPE_EPOCH,
     profile: { callsign: '', createdAt: now, onboarded: false },
     settings: structuredClone(DEFAULT_SETTINGS),
     covenant: { changes: [] },
@@ -192,6 +206,11 @@ function cleanCompletion(v: unknown): CompletionRecord | null {
 export function migrate(raw: unknown, now: number): Save {
   const r = obj(raw);
   const base = freshSave(now);
+  // A save from before the last wipe: settings survive, nothing else does.
+  if (num(r.epoch, 0) < WIPE_EPOCH) {
+    base.settings = cleanSettings(r.settings);
+    return base;
+  }
   // Schema 1 is the first; future versions add steps here, oldest first.
   const prof = obj(r.profile);
   const sessions: Record<string, SessionSave> = {};
@@ -216,6 +235,7 @@ export function migrate(raw: unknown, now: number): Save {
   }
   return {
     schema: SCHEMA,
+    epoch: WIPE_EPOCH,
     profile: {
       callsign: str(prof.callsign, '').slice(0, 24),
       createdAt: num(prof.createdAt, base.profile.createdAt),
@@ -285,11 +305,25 @@ export function loadSave(now: number): Save {
   }
   raw ??= memory;
   if (!raw) return freshSave(now);
+  let parsed: unknown;
   try {
-    return migrate(JSON.parse(raw), now);
+    parsed = JSON.parse(raw);
   } catch {
     return freshSave(now);
   }
+  const save = migrate(parsed, now);
+  if (num(obj(parsed).epoch, 0) < WIPE_EPOCH) {
+    // Write the wiped save straight away (and over the native mirror), so the wipe happens once and sticks.
+    writeSave(save);
+    for (const k of WIPE_KEYS) {
+      try {
+        localStorage.removeItem(k);
+      } catch {
+        /* nothing to clear */
+      }
+    }
+  }
+  return save;
 }
 
 /** Returns false when the save reached memory only (storage blocked or full). */
