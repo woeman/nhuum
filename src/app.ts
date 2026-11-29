@@ -251,7 +251,7 @@ export class App {
     // (and the seal lineup anchored on it) never changes mid-day: a new player
     // who answers an Order first still keeps the Tribute featured until midnight.
     const dawn = startOfDay(key, this.tz);
-    const atDawn = new Set(this.save.completions.filter((c) => c.eligible && c.at < dawn).map((c) => c.key)).size;
+    const atDawn = computeProgress(this.save.completions.filter((c) => c.at < dawn)).clearance;
     const pick = dailyPick(RITUALS, key, this.progress.solvedKeys, atDawn, this.progress.answeredIds);
     return { key, ...pick, solved: this.progress.solvedKeys.has(puzzleKey(pick.ritual.id, pick.puzzle)) };
   }

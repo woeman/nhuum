@@ -5,7 +5,7 @@
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { isHeld, LORE, LORE_PER_DAY, nextSequenceIn, personalise, releasedToday } from '../core/progression.ts';
+import { isHeld, LORE, LORE_PER_DAY, nextSequenceIn, personalise, releaseAwaitsTribute, releasedToday, wholeTributes } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { murmuredFor } from '../content/murmured.ts';
 import { noticeAt } from '../content/notices.ts';
@@ -214,6 +214,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const toNext = nextSequenceIn(prog, app.save);
   // One release a day: once today's has come (or one is waiting), the rest keep until tomorrow.
   const resting = releasedToday(app.save, app.now, app.tz) >= LORE_PER_DAY || LORE.some((r) => isHeld(r.id, app.save));
+  const awaits = releaseAwaitsTribute(app.save, app.now, app.tz);
   const tile = (route: 'log' | 'archive', icon: string, label: string, sub: string, badge = '') =>
     h(
       'a',
@@ -239,7 +240,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
         'archive',
         ICONS.archive,
         'What the Dark Kept',
-        unread ? `${unread} unread` : resting ? 'Another day' : toNext !== null ? `Next in ${toNext}` : 'All recovered',
+        unread ? `${unread} unread` : awaits && LORE.some((r) => isHeld(r.id, app.save)) ? 'After a tribute' : resting ? 'Another day' : toNext !== null ? `Next in ${wholeTributes(toNext)}` : 'All recovered',
         unread ? String(unread) : '',
       ),
       tile('log', ICONS.log, 'The Measure of You', prog.clearance ? prog.rank.name : 'Untouched'),

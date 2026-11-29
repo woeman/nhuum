@@ -196,7 +196,7 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
     solvedKeys.add(c.key);
     answeredIds.add(c.key.split('@')[0]);
     tributes.push(c);
-    clearance++;
+    clearance += tributeWeight(c);
     byRitual[c.ritual] = (byRitual[c.ritual] ?? 0) + 1;
     byDifficulty[c.difficulty] = (byDifficulty[c.difficulty] ?? 0) + 1;
     const m = ((mastery[c.ritual] ??= {})[c.difficulty] ??= { solved: 0, bestMs: null, totalMs: 0, hints: 0, noHint: 0 });
@@ -264,6 +264,26 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
     answeredIds,
   };
 }
+
+// ------------------------------------------------------------------ clearance weight
+
+/**
+ * A layer below the first in a descent (depth 2 or more) counts as half a
+ * tribute toward clearance (Will, Nov 29 2026), so one long sitting cannot
+ * race through the easy and medium ramp. It still presses a seal, plays the
+ * acceptance and counts as answered like any other tribute.
+ */
+export const LAYER_WEIGHT = 0.5;
+export const tributeWeight = (c: Pick<CompletionRecord, 'depth'>) => (c.depth && c.depth > 1 ? LAYER_WEIGHT : 1);
+
+/** Clearance as shown: whole numbers as they are, a half as ½ (7½). */
+export function formatClearance(n: number): string {
+  const whole = Math.floor(n + 1e-9);
+  return n - whole >= 0.25 ? `${whole || ''}½` : String(whole);
+}
+
+/** Tributes still owed, counted in whole tributes for display. */
+export const wholeTributes = (n: number) => Math.max(1, Math.ceil(n - 1e-9));
 
 // ------------------------------------------------------------------ the sequence (main story)
 
@@ -334,7 +354,10 @@ export function meets(rec: LoreRecord, p: Progress, flags: Record<string, number
 }
 
 const RITUAL_NAMES: Record<string, string> = { tribute: 'the Tribute', order: 'the Order', conduit: 'the Conduit' };
-const plural = (n: number, one: string, many = `${one}s`) => `${n} more ${n === 1 ? one : many}`;
+const plural = (x: number, one: string, many = `${one}s`) => {
+  const n = wholeTributes(x);
+  return `${n} more ${n === 1 ? one : many}`;
+};
 
 /** A short "how to unlock" hint for a sealed record, without spoilers. Pass the save for exact sequence counts. */
 export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlocked'> & Partial<Pick<Save, 'flags'>>, records: readonly LoreRecord[] = LORE): string {
@@ -391,6 +414,15 @@ export interface ReleaseLimit {
 /** Lore released per local day, whatever the number of tributes (Will, Nov 29 2026: "don't crowd it out"). */
 export const LORE_PER_DAY = 1;
 
+/** Whether a first answer (any tribute) was paid on `now`'s local day. A day's release waits for one (Will, Nov 29 2026). */
+export function tributeToday(save: Pick<Save, 'completions'>, now: number, tz: string): boolean {
+  const today = dateKey(now, tz);
+  return save.completions.some((c) => c.eligible && dateKey(c.at, tz) === today);
+}
+
+/** Nothing released yet today, and nothing will be until a tribute is paid. */
+export const releaseAwaitsTribute = (save: Pick<Save, 'completions' | 'unlocked'>, now: number, tz: string) => releasedToday(save, now, tz) === 0 && !tributeToday(save, now, tz);
+
 /** Flag that remembers when a sealed entry first became due, so the held queue is first-due, first-out. */
 export const dueFlag = (id: string) => `due:${id}`;
 
@@ -415,7 +447,8 @@ export function updateUnlocks(save: Save, p: Progress, cov: CovenantState, now: 
   if (Object.values(p.masteryMetrics).some((v) => v > 0)) save.flags['seen:mastery'] ??= now;
   p.unlocked = save.unlocked;
   const fresh: string[] = [];
-  let budget = limit ? Math.max(0, limit.perDay - releasedToday(save, now, limit.tz)) : Infinity;
+  // With a limit, nothing opens on a day without a tribute: entries that fall due wait for one.
+  let budget = limit ? (tributeToday(save, now, limit.tz) ? Math.max(0, limit.perDay - releasedToday(save, now, limit.tz)) : 0) : Infinity;
   const q = sequenceQueue(records);
   const order = new Map(records.map((r, i) => [r.id, i]));
   const tier = (r: LoreRecord) => (r.unlock.type === 'sequence' ? 0 : r.id.startsWith('lg-') ? 2 : 1);

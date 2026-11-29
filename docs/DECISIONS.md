@@ -122,3 +122,10 @@ Canon lives in `docs/lore-bible.md`; every record and Murmured line is checked a
 - **Type (Nov 29):** Will wanted it properly terminal. Headings, labels and short lines now use VT323 (a DEC VT320 face, OFL); reading text uses IBM Plex Mono (OFL). Both come from @fontsource. Special Elite and Big Shoulders Stencil are removed. VT323 has one weight, so it is set larger and never bolded (src/styles/type.css). Boards and the keypad keep Plex.
 - **Harsher type (Nov 29, later):** VT323 still read as friendly. Headings, labels and Murmured now use Workbench (OFL bitmap face, self-hosted, 5 KB) with its bleed and scanline axes, phosphor bloom, a slight horizontal smear and a rare jolt on big headings (src/styles/crt.css). Reading text, boards and the keypad stay Plex. Large text mode falls back to plain VT323 with no effects.
 - **Three seals (Nov 29):** the home's ritual tiles are now the day's three seals. See docs/SEALS.md. The "Today's puzzle" hero is gone: the seal of the featured ritual opens the featured daily. The radar scope and survey readout are gone from the home. Copy trimmed across the app.
+
+## Nov 29 2026: after the fresh-player playtest (Will)
+
+- **Deeper layers count half.** Layers 2 and 3 of a descent add 0.5 each to clearance (rank, movement, difficulty ramp and story allowance). They still press seals, play the acceptance and count as answered. A full first day of four descents is 8 clearance, not 12.
+- **A lore release needs that day's tribute.** Entries still fall due on time, but nothing opens on a day with no first answer; the oldest held entry opens with the day's first tribute. Hints say "After a tribute" on such a day.
+- **Archive filter chips wrap** onto a second row on narrow screens instead of scrolling off the edge.
+- **The day's featured ritual is fixed at dawn** (clearance the day began with), so a new player's seals never reshuffle mid-day.
