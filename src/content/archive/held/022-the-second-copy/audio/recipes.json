@@ -1,0 +1,5 @@
+{
+  "recipes": {
+    "d22-cl-01": { "bed": ["carrier", "hiss", "crackle"], "surface": "wood", "distance": 0.3 }
+  }
+}

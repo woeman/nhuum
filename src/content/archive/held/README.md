@@ -20,6 +20,9 @@ Unreleased living-archive packages. Same format as `../packages/` (see `docs/liv
 | `015-the-unplanned` | Lind's numbered corridors | `unplanned` (hard tributes) |
 | `016-the-briefing-room` | the nine upper ranks | `briefing-room` (order-steady) |
 | `017-the-count-continues` | open-ended Movement 4: lost things return to C-7 | `count-continues` (tribute counts) |
+| `022-the-second-copy` | the paperwork: 27 records edited from the co-writer's forty logs (Nov 29) | none (all sequence, slotted into free gaps) |
+
+Drop 022 is smaller and differently shaped: no chain, Murmured, notices or logs, its seqs chosen by hand beside the records they answer (see its CHANGELOG.md), and its canon already appended to the bible. Its comparison rewards are in `HIDDEN.md` too.
 
 Drops 010 to 017 carry a hidden layer across all eight: see `HIDDEN.md` (writers only, never explain it in game).
 
