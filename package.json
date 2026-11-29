@@ -18,6 +18,7 @@
     "sound-demo": "node --no-warnings scripts/sound-demo.cjs",
     "perf": "node scripts/perf.cjs",
     "shots": "node scripts/shots.cjs",
+    "month": "node scripts/month-sim.cjs",
     "art": "python3 scripts/make-art.py",
     "icon": "python3 scripts/make-icon.py",
     "native:assets": "python3 scripts/make-icon.py && capacitor-assets generate --android --ios --iconBackgroundColor '#070605' --iconBackgroundColorDark '#070605' --splashBackgroundColor '#070605' --splashBackgroundColorDark '#070605'",
