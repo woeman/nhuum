@@ -1,0 +1,290 @@
+{
+  "records": [
+    {
+      "id": "d25-sv-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "District survey: the walk back",
+      "from": "Survey Office · district expedition",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 96
+      },
+      "body": [
+        "Outbound along the cabin gallery, S+012: two hours and thirty-five minutes on foot.",
+        "Return to the Deck Four panel: four minutes. Both pedometers give the same distance each way.",
+        "The survey has not walked it a third time."
+      ]
+    },
+    {
+      "id": "d25-kt-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Kit docket: district survey",
+      "from": "Survey Office · kit docket",
+      "chrono": 13,
+      "unlock": {
+        "type": "tribute",
+        "n": 97
+      },
+      "body": [
+        "Returned from the district survey: one plate camera, one tripod, ten plates exposed, one long tape.",
+        "Remarks, in the surveyor's hand: gallery longer than tape.",
+        "Stores has sent the docket back. Stores does not hold the long tape, and asks that the tape not be blamed."
+      ]
+    },
+    {
+      "id": "d25-hk-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Housekeeping checklist: the cabin gallery",
+      "from": "Housekeeping · Ninth Residential",
+      "chrono": 340,
+      "unlock": {
+        "type": "tribute",
+        "n": 99
+      },
+      "body": [
+        "Cabin gallery, rows 1 to ▒▒▒. Beds: made. Blankets: folded at the foot. Dents in pillows: one, left as found.",
+        "Housekeeping is not issued to this level. The checklist arrived already completed.",
+        "Please leave the second copy in the tray."
+      ]
+    },
+    {
+      "id": "d25-wp-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Welcome pack, Ninth Residential",
+      "from": "Ninth Residential Circular · residents' handbook",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 100
+      },
+      "body": [
+        "Welcome to the Ninth Residential. Every cabin comes furnished, and every bed comes made.",
+        "Residents are asked not to adjust the clock. It agrees with the other clocks. That is its whole job.",
+        "Residents are asked not to adjust the residents."
+      ]
+    },
+    {
+      "id": "d25-qh-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 32",
+      "from": "Ninth Residential Circular",
+      "chrono": 360,
+      "unlock": {
+        "type": "tribute",
+        "n": 102
+      },
+      "body": [
+        "Quiet hours in the Ninth Residential now run from 00:00 to 24:00.",
+        "Tapping remains permitted during quiet hours, for scheduling purposes.",
+        "The rule on talking has been withdrawn. It was not needed."
+      ]
+    },
+    {
+      "id": "d25-rf-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Lost property, Ninth Residential: a form",
+      "from": "Lost property · Ninth Residential",
+      "chrono": 350,
+      "unlock": {
+        "type": "tribute",
+        "n": 103
+      },
+      "body": [
+        "Found in the laundry at 15:00: one form, request for relocation, blank.",
+        "The roster office lists this form as relocated from Section C. It appears to have settled in well.",
+        "No search has been filed. It is being kept, blank."
+      ]
+    },
+    {
+      "id": "d25-sr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "End-of-term report",
+      "from": "Ninth Residential school · reports",
+      "chrono": 370,
+      "unlock": {
+        "type": "tribute",
+        "n": 105
+      },
+      "body": [
+        "Pupil: name left blank, as instructed. Attendance: present every day, including the days the school was closed.",
+        "Arithmetic: writes all ten figures, neatly and in order. Has not asked for an eleventh.",
+        "Teacher's comment: see board."
+      ]
+    },
+    {
+      "id": "d25-sd-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "School dinners, Ninth Residential",
+      "from": "Catering · Ninth Residential",
+      "chrono": 372,
+      "unlock": {
+        "type": "tribute",
+        "n": 106
+      },
+      "body": [
+        "School dinners. Places laid: 38. Pupils present: all. Plates returned clean: 38.",
+        "Trays returned: 39. The thirty-ninth tray has been logged as cutlery."
+      ]
+    },
+    {
+      "id": "d25-lr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 22",
+      "from": "Ninth Residential Circular",
+      "chrono": 330,
+      "unlock": {
+        "type": "tribute",
+        "n": 108
+      },
+      "body": [
+        "Laundry rota. Residents with surnames A to M wash at 15:00. Residents with surnames N to Z wash at 15:00.",
+        "Residents are thanked for keeping to the rota. It has never been broken.",
+        "Machine 4 remains out of service, and is fully booked."
+      ]
+    },
+    {
+      "id": "d25-tr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Tithe Office: district return",
+      "from": "Tithe Office",
+      "chrono": 380,
+      "unlock": {
+        "type": "tribute",
+        "n": 109
+      },
+      "body": [
+        "District return, Ninth Residential. Tribute received: in order. Source: left blank, as is proper.",
+        "A resident asked, by tap, what belongs in the source column. The office replied with one heavy knock.",
+        "The column has been completed accordingly."
+      ]
+    },
+    {
+      "id": "d25-ls-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Sheet 9/R: the fern garden",
+      "from": "Cartography · P. Lind",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 111
+      },
+      "body": [
+        "Sheet 9/R attached: the fern garden, paths as walked from the gate.",
+        "The beds follow my paths exactly, including the one I drew by mistake and rubbed out.",
+        "That one is planted too. The ferns on it are as old as the others."
+      ]
+    },
+    {
+      "id": "d25-gc-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 24",
+      "from": "Ninth Residential Circular",
+      "chrono": 340,
+      "unlock": {
+        "type": "tribute",
+        "n": 112
+      },
+      "body": [
+        "Garden committee. The ferns were inspected. Colour: grey. Previous colour: grey. Target colour: green, as on the seed packet.",
+        "The committee notes that the seed packet is also grey.",
+        "Motion carried: no change."
+      ]
+    },
+    {
+      "id": "d25-cm-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "census",
+      "title": "Census memo: the clocks",
+      "from": "Automated census · Ninth Residential",
+      "chrono": 390,
+      "unlock": {
+        "type": "tribute",
+        "n": 114
+      },
+      "body": [
+        "Memo to the clock survey, cabin gallery. The survey's count of the clocks has been received with thanks.",
+        "Figure returned: all. Corrected to: every.",
+        "The survey is thanked, as always, for its accuracy."
+      ]
+    },
+    {
+      "id": "d25-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 34",
+      "from": "Ninth Residential Circular",
+      "chrono": 400,
+      "unlock": {
+        "type": "tribute",
+        "n": 115
+      },
+      "body": [
+        "Story hour at the library. This week: The Kettle Who Would Not, read aloud by tap.",
+        "The library has withdrawn the book twice as unsuitable. Both mornings it was back on the shelf, warm."
+      ]
+    },
+    {
+      "id": "d25-hr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "note",
+      "title": "Maintenance request: coat hook",
+      "from": "Maintenance · Ninth Residential",
+      "chrono": 395,
+      "unlock": {
+        "type": "tribute",
+        "n": 117
+      },
+      "body": [
+        "Request: repaint one coat hook, entry alcove, worn to bare metal.",
+        "Repainted at 09:00. Worn to bare metal again by 09:00 the next day. Nothing was hung on it in between.",
+        "Request withdrawn. The hook is in use."
+      ]
+    },
+    {
+      "id": "d25-nb-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 30",
+      "from": "Ninth Residential Circular",
+      "chrono": 355,
+      "unlock": {
+        "type": "tribute",
+        "n": 118
+      },
+      "body": [
+        "The district notice board is full. Residents are thanked for their notices.",
+        "Residents are reminded that a notice is posted to be kept, not to be read.",
+        "This notice will be posted on the board."
+      ]
+    }
+  ]
+}
