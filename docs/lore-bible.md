@@ -474,6 +474,10 @@ Only as a name read off something: a roster line, a register, a form, a door lab
 
 Glyph names for taps in Murmured and transcripts; counts in crew prose; digits only in terminal decode notes from Movement 3. Use the recurring numbers in section 6. A Murmured line may carry taps (record them in the `taps` field) and may echo a record (`echoes` field). Never explain either.
 
+### Recurring bits
+
+Running jokes that future drops may return to, with their rules, are in docs/recurring-bits.md. A bit is still checked here like anything else.
+
 ### The canon check
 
 Every item must pass all of these. Note the result in the package's CANON.md.
@@ -593,3 +597,21 @@ Later packages append new canon here: one line each, with the package id, what w
 
 - Ten survey and telemetry plates (ev-70 to ev-79), Movement 3, on named bearings: Orrin closer between 11:04 and 11:18 at bearing 018 with the altitude unchanged; a dust arc logged as grain twice; a dead-straight fracture filed under terrain; no contact and missing stars at 041; the moon's shadow has corners; a derelict probe not on the inventory, receiver on; one hairline of light on the night side (the only lit plate, kept); craters in rows, already numbered; bearing 000, which the instrument cannot take.
 - The station is never seen from outside, except the dark edge of a port frame (bearing 000).
+
+### Nov 29: the second copy (022-the-second-copy, held)
+
+Edited from the ChatGPT co-writer's forty logs. Held, not yet shipped; these lines are reserved now so other drops do not contradict them.
+
+- The port's inner glass carries a line of condensation that stops short of the rim; wiped, it returns and stops in the same place (d22-sv-02, S−014).
+- Stores has no long-item drawer. The long tape was returned to Stores at S+033 and put in the short-item drawer, which no longer closes (d22-lp-01).
+- A Door maintenance request to inspect the C-7 panel was refused because the panel is dead, and returned to the room for correction (d22-nt-02, S+009).
+- Hart's own radio-desk log for 03:14 on S+009 has something on nine reading out a sequence before it arrived. The security log says the voice was Hart's. Never reconcile them (d22-cr-01; adds to section 8).
+- The galley cup rack holds nine and was already full when nine extra warm cups were found (d22-ca-01). Catering logged a thirty-ninth breakfast tray as equipment (d22-ca-02).
+- The census counts beds by whether they answer when queried (d22-ct-02). Facilities planning keeps the Ninth Residential's 1,100 cabins out of the crew complement (d22-ct-03).
+- The Tithe Office forbids writing "unknown" in the source column, and the Long Concourse Circular asks that queries about it be addressed to the blank column (d22-ct-04, d22-ct-05).
+- Ninth Residential laundry machine 4 was removed from service and still finishes each cycle (d22-ci-01, issue 25).
+- This terminal reconstructed a valid route through a sequence that ends at a location absent from the current plan (d22-tn-01).
+- "Please leave the second copy in the tray" recurs in unrelated paperwork, and was once found on a copy of itself (d22-sp-01, d22-ac-01). FO accession stamp dated S+502 (d22-ac-01).
+- This terminal files its own session and the second session both under "current" (d22-tn-02).
+- The kettle in C-7, which has no element, is reported warm again in the present (d22-fr-01). Never give a cause.
+- A sheet with "I counted again" in two hands, one crossed out, and "which is fine" in different ink, is filed with this terminal's input buffer (d22-fr-02). Never say whose hands.

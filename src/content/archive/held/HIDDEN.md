@@ -29,3 +29,12 @@ Deliberately undecided, but every group is a canon number (bible section 8): the
 - Keep `0 0` at the start and end of a clip for carriers only. No other held clip begins and ends with two knocks.
 - Release order does not have to match drop order. A player who hears them out of order should still find the knocks, and the order is recoverable from the record dates (the carrier records run chrono 450 to 457, one step per drop).
 - If a drop is cut, its carrier goes with it, and `d17-tn-02` changes its count.
+
+## 022-the-second-copy: comparison rewards
+
+Small rewards for players who compare records. Separate from the knock-bracketed carriers above: 022 has no carrier and no clip that starts and ends with two knocks.
+
+1. **COUNT.** d22-ct-01 to d22-ct-05 share chrono 326 and consecutive seqs 491 to 495, so they surface on five days running and sit together in the Archive. Their titles start C, O, U, N, T. A nudge, not an instruction. Keep the titles and the shared day if any of them is edited.
+2. **03:14.** d22-cr-01 (Hart's desk log, S+009), d22-ix-01 (the partial clip, S+019) and d22-sv-03 (the unattended scope, present day) move the same hour from a radio log to a recording to an instrument. Recurrence only, never a speaker or a cause.
+3. **The second copy.** "Please leave the second copy in the tray" in d22-sp-01 (Stores, M4 seq 705) and again in d22-ac-01 (FO accession, M4 seq 1265). The second finds the instruction on a copy of itself. Never say who wrote the first or which is first.
+4. **The decode.** d22-ix-01 gives taps by count (six light, four light, one heavy). Shipped st-001 gives the decode convention ("decoded as 640"). Neither mentions the register entry, and no 022 record names register entry 640.
