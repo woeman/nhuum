@@ -1,6 +1,6 @@
 # 023-the-suggestion-box: canon check
 
-Held. Written Nov 29 for a goofier register ("insanely goofy but really cryptic"). Every record is station paperwork doing its job carefully while the content goes wrong, so the voice rules in bible section 3 still hold: no exclamation marks, one turn per record, flat endings. Every record passes checks C1 to C13 of bible section 10.
+Released Nov 29. Written Nov 29 for a goofier register ("insanely goofy but really cryptic"). Every record is station paperwork doing its job carefully while the content goes wrong, so the voice rules in bible section 3 still hold: no exclamation marks, one turn per record, flat endings. Every record passes checks C1 to C13 of bible section 10.
 
 ## Checks that needed a decision
 
