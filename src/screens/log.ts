@@ -6,7 +6,7 @@
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
 import { LOGS } from '../content/archive/index.ts';
-import { MOVEMENTS, REACH_STAGES, meets, sealedHint, type LoreRecord } from '../core/progression.ts';
+import { MOVEMENTS, REACH_STAGES, sealedHint, type LoreRecord } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { RITUALS, SEAL_POOL, ritualById } from '../puzzles/registry.ts';
 import { appeasedDays } from '../core/seals.ts';
@@ -58,14 +58,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
 
   // The terminal's own log of the one using it: entries unseal as you play and stay.
   const asRec = (l: (typeof LOGS)[number]) => l as unknown as LoreRecord;
-  let fresh = false;
-  for (const l of LOGS) {
-    if (!app.save.unlocked[l.id] && meets(asRec(l), p, app.save.flags)) {
-      app.save.unlocked[l.id] = app.now;
-      fresh = true;
-    }
-  }
-  if (fresh) app.persist();
+  // Logs unseal with the archive's daily release (App.refresh), never here.
   const open = LOGS.filter((l) => app.save.unlocked[l.id]).sort((a, b) => app.save.unlocked[b.id] - app.save.unlocked[a.id] || b.id.localeCompare(a.id));
   const sealed = LOGS.filter((l) => !app.save.unlocked[l.id]);
   const tlog = h('section', { class: 'panel tlog' }, h('p', { class: 'eyebrow' }, 'Terminal log'), h('h2', {}, open.length ? `${open.length} ${open.length === 1 ? 'entry' : 'entries'}` : 'Nothing logged yet'));
@@ -91,7 +84,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // The next two sealed entries the player can see coming; the rest stay unmentioned.
   const visible = sealed.filter((l) => !['condition', 'behaviour', 'mastery'].includes(l.unlock.type)).slice(0, 2);
   for (const l of visible)
-    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'LOG ▒▒▒'), h('span', { class: 'tlog__title redacted', 'aria-hidden': 'true' }, '██████████'), h('span', { class: 'small' }, sealedHint(asRec(l), p))));
+    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'LOG ▒▒▒'), h('span', { class: 'tlog__title redacted', 'aria-hidden': 'true' }, '██████████'), h('span', { class: 'small' }, sealedHint(asRec(l), p, app.save))));
   tlog.append(list);
   if (sealed.length > visible.length) tlog.append(h('p', { class: 'small' }, 'Some entries are sealed by circumstance.'));
   screen.append(tlog);

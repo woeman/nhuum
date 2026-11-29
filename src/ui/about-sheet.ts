@@ -1,4 +1,4 @@
-// "What is this place?": the premise and the covenant, in full, one tap from
+// "Explanation": the premise and the covenant, in full, one tap from
 // the Terminal (and from the Archive). The Terminal itself stays short: name,
 // tagline, today's puzzle, the three rituals. The words here are the ones that
 // used to sit on the Terminal, unchanged.
@@ -20,7 +20,7 @@ export const COVENANT_NOTE =
 export function aboutSheet(app: App, onDone?: () => void): void {
   const body = h('div', { class: 'help about premise__text' });
   body.append(...PREMISE.map((t) => h('p', {}, t)));
-  const sheet = openSheet({ title: 'What is this place?', body, className: 'sheet--about', onClose: onDone });
+  const sheet = openSheet({ title: 'Explanation', body, className: 'sheet--about', onClose: onDone });
   if (!app.save.profile.onboarded)
     body.append(
       h(

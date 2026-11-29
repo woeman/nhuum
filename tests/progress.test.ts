@@ -282,7 +282,7 @@ describe('the founding archive', () => {
 describe('storage', () => {
   it('migrates damaged saves field by field', () => {
     const s = migrate(
-      { settings: { numerals: 'klingon', sound: { master: 5 } }, completions: [{ nope: 1 }, rec(1)], covenant: { changes: [{ at: 1, tz: 'UTC', plan: { kind: 'weekly', target: 99 } }] } },
+      { epoch: 1, settings: { numerals: 'klingon', sound: { master: 5 } }, completions: [{ nope: 1 }, rec(1)], covenant: { changes: [{ at: 1, tz: 'UTC', plan: { kind: 'weekly', target: 99 } }] } },
       0,
     );
     expect(s.settings.numerals).toBe('dual');
@@ -291,7 +291,7 @@ describe('storage', () => {
     expect(s.covenant.changes).toHaveLength(0);
   });
   it('keeps old completions loading and cleans the new fields', () => {
-    const s = migrate({ completions: [rec(1), { ...rec(2), errors: -3, pureMode: 'klingon', hour: 25 }, { ...rec(3), errors: 2, pureMode: null, hour: 3, numerals: 'dialect' }] }, 0);
+    const s = migrate({ epoch: 1, completions: [rec(1), { ...rec(2), errors: -3, pureMode: 'klingon', hour: 25 }, { ...rec(3), errors: 2, pureMode: null, hour: 3, numerals: 'dialect' }] }, 0);
     expect(s.completions[0]).not.toHaveProperty('errors', expect.anything());
     expect(s.completions[1]).toMatchObject({ errors: undefined, pureMode: undefined, hour: undefined });
     expect(s.completions[2]).toMatchObject({ errors: 2, pureMode: null, hour: 3, numerals: 'dialect' });

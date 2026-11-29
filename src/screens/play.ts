@@ -353,7 +353,8 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }, run: { depth: number; exit?: [number, number] } = { depth: 1 }) {
   const r = res.record;
   const body = h('div', { class: 'complete' });
-  const banner = artImage('ritual-bg', 'complete__art', 'min(100vw, 560px)');
+  // The ritual's own card art (the old monolith painting was retired: off-style).
+  const banner = artImage(`card-${ritualId}-hero`, 'complete__art', 'min(100vw, 560px)');
   if (banner) {
     banner.loading = 'eager';
     banner.alt = '';

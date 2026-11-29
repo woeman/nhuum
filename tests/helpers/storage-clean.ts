@@ -4,6 +4,7 @@ import { migrate } from '../../src/core/storage.ts';
 export function cleanForTest(sessionExtra: Record<string, unknown>, completionExtra: Record<string, unknown>) {
   const save = migrate({
     schema: 1,
+    epoch: 1,
     profile: { callsign: '', createdAt: 1, onboarded: true },
     covenant: { changes: [] },
     completions: [{ sessionId: 'c', key: 'tribute:tribute-e001@1', ritual: 'tribute', puzzleId: 'tribute-e001', v: 1, difficulty: 'easy', at: 5, elapsedMs: 1, hints: 0, numerals: 'dual', eligible: true, ...completionExtra }],

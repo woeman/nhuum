@@ -4,7 +4,8 @@
 import { Sound } from './audio/engine.ts';
 import { evaluate, requestPlan, type CovenantState, type Plan } from './core/covenant.ts';
 import { dailyPick } from './core/daily.ts';
-import { computeProgress, LORE, updateUnlocks, type Progress } from './core/progression.ts';
+import { computeProgress, LORE, LORE_PER_DAY, updateUnlocks, type LoreRecord, type Progress } from './core/progression.ts';
+import { LOGS } from './content/archive/index.ts';
 
 const LORE_IDS = new Set(LORE.map((r) => r.id));
 import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } from './core/storage.ts';
@@ -25,6 +26,9 @@ import { ICONS } from './ui/art.ts';
 import { clear, h } from './ui/dom.ts';
 import { closeReel } from './fx/rite-reel.ts';
 import { closeSheets, toast } from './ui/sheet.ts';
+
+/** Everything that unseals over time: archive records, then the terminal's own logs. */
+const RELEASE_POOL: readonly LoreRecord[] = [...LORE, ...(LOGS as unknown as LoreRecord[])];
 
 export type Route =
   | { name: 'terminal' }
@@ -149,7 +153,8 @@ export class App {
     const credits = this.save.completions.filter((c) => c.eligible).map((c) => ({ at: c.at, key: c.sessionId }));
     this.covenant = evaluate(this.save.covenant.changes, credits, this.now);
     this.progress = computeProgress(this.save.completions);
-    const fresh = updateUnlocks(this.save, this.progress, this.covenant, this.now);
+    // Archive records and terminal logs share one release: at most LORE_PER_DAY a day.
+    const fresh = updateUnlocks(this.save, this.progress, this.covenant, this.now, RELEASE_POOL, { tz: this.tz, perDay: LORE_PER_DAY });
     if (fresh.length) this.persist();
     this.applyAtmosphere();
     return fresh;

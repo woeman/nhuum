@@ -8,7 +8,7 @@ import type { App } from '../app.ts';
 import { CLIPS, RECORDS, type ArchiveRecord, type StaticClip } from '../content/archive/index.ts';
 import { KINDS } from '../content/archive/kinds.ts';
 import { personalise, sealedHint, sequenceQueue } from '../core/progression.ts';
-import { artById, artImage, assetSrcset, assetUrl, type ArtAsset } from '../assets/manifest.ts';
+import { artById, artImage, assetSrcset, assetUrl, RETIRED_ART, type ArtAsset } from '../assets/manifest.ts';
 import { clipDuration, playStaticClip, type ClipPlayback } from '../audio/static-clip.ts';
 import { madText } from '../fx/mad.ts';
 import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
@@ -25,9 +25,8 @@ function day(n: number, pad = true): string {
   return `S${n < 0 ? '−' : '+'}${pad ? v.padStart(3, '0') : v}`;
 }
 
-/** Portraits by surname in the record's `from` line. */
+/** Portraits by surname in the record's `from` line. None has art yet: people are never shown (Will, Nov 29). */
 const PORTRAIT: Array<[RegExp, string]> = [
-  [/\bMarrow\b/, 'captain-portrait'],
   [/\bOyelaran\b/, 'crew-portrait-oyelaran'],
   [/\bVarga\b/, 'crew-portrait-varga'],
   [/\bTolliver\b/, 'crew-portrait-tolliver'],
@@ -36,8 +35,8 @@ const PORTRAIT: Array<[RegExp, string]> = [
   [/\bHart\b/, 'crew-portrait-hart'],
 ];
 
-/** Records without their own art borrow the painting that fits their kind. */
-const BY_KIND: Record<string, string> = { transmission: 'archive-transmission', intercept: 'archive-transmission', static: 'archive-transmission', survey: 'archive-window', radar: 'archive-window' };
+/** Records without their own art borrow the image that fits their kind. Only 80s-direction art; see RETIRED_ART. */
+const BY_KIND: Record<string, string> = { survey: 'archive-window', radar: 'archive-window' };
 
 /** One evidence image, never cropped, sized before it loads so nothing jumps. */
 function evidenceImg(a: ArtAsset, sizes: string): HTMLImageElement {
@@ -118,7 +117,8 @@ function openEvidence(ids: string[], at: number) {
 function plate(rec: ArchiveRecord): HTMLElement {
   const ev = rec.compare ?? (rec.asset && artById(rec.asset)?.kind === 'evidence' ? [rec.asset] : null);
   if (ev && ev.every((id) => assetUrl(artById(id)))) return evidencePlate(ev);
-  const own = rec.asset ?? PORTRAIT.find(([re]) => re.test(rec.from))?.[1];
+  const own0 = rec.asset ?? PORTRAIT.find(([re]) => re.test(rec.from))?.[1];
+  const own = own0 && RETIRED_ART.has(own0) ? undefined : own0;
   const id = own && assetUrl(artById(own)) ? own : (BY_KIND[rec.kind] ?? own);
   const img = id ? artImage(id, '', 'min(100vw, 640px)') : null;
   if (img) return h('figure', { class: `plate plate--art plate--${id}` }, img);
@@ -310,7 +310,7 @@ export function archiveScreen(app: App, el: HTMLElement, open?: string): () => v
   const found = recovered.length;
   screen.append(
     h('p', { class: 'lede' }, found ? `${found} recovered. They are yours to keep.` : 'Nothing recovered yet.'),
-    h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'What is this place?'),
+    h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'Explanation'),
   );
 
   let kind = 'all';
