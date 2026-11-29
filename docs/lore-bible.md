@@ -583,3 +583,8 @@ Later packages append new canon here: one line each, with the package id, what w
 ### Nov 29: Set 03 The Long Corridor (019-the-long-corridor)
 
 - Ten more plates (ev-50 to ev-59), Movement 2: the Deck C service corridor seen twice (one more light dead, the far door closed), mess hall C (one tray wiped clean), locker bay C-9 (one coat dripping), medical bay C (restraints cut from the patient's side, no patient on record), an intercom handset swinging on an open line, lower deck C flooded under a reflection with no source, a navigation printout that tore mid-count, frost inside the sealed inner airlock door, nine dead screens with one broken outward. Never give a tray count.
+
+### Nov 29: Set 04 The Signal Room (020-the-signal-room)
+
+- Ten more plates (ev-60 to ev-69), Movement 3: a signal room still receiving (recorders turning, a scope with one spike every sweep, a teleprinter printing X without end on one roll, nine headsets for eight listeners, five aerials agreeing on bearing 041, a punched-tape loop with no splice, tallies in groups that are never five, a blacked-out board where only "4" survives), and the tapping desk that gains a groove between 09:13 and 10:37 with nobody logged there.
+- The burned-in night now runs 02:06 to 10:37. Never point this out.

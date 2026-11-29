@@ -872,6 +872,160 @@
    ],
    "pair": "service-corridor",
    "label": "07:48"
+  },
+  {
+   "id": "ev-60-reel-recorders",
+   "file": "S04_01_reel_recorders_listening.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "CCTV still",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still: a wall of reel-to-reel recorders above an empty operator desk, every reel turning.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-61-scope-single-spike",
+   "file": "S04_02_scope_single_spike.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Inspection photo",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: a battered oscilloscope with a flat green trace and one sharp spike.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-62-teleprinter",
+   "file": "S04_03_teleprinter_repeating_line.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Polaroid",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Polaroid: a teleprinter feeding paper printed with one short line, then rows of X.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-63-headset-wall",
+   "file": "S04_04_nine_headsets.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Survey frame",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey frame: nine headsets hanging from nine hooks on a rusted rail.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-64-tapping-desk-early",
+   "file": "S04_05_tapping_worn_desk.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Polaroid",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Polaroid: a desk top worn smooth in one patch, ringed by fine grooves.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "tapping-desk",
+   "label": "09:13"
+  },
+  {
+   "id": "ev-65-antenna-bearings",
+   "file": "S04_06_antenna_bearings_aligned.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "CCTV still",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Security still: five bearing dials on a corroded antenna panel, all pointing the same way.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-66-punched-tape-loop",
+   "file": "S04_07_endless_punched_tape_loop.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Inspection photo",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: punched paper tape running through a reader in a closed loop.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-67-tallies-not-in-fives",
+   "file": "S04_08_tallies_not_in_fives.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Inspection photo",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Inspection photo: tally cuts on a peeling wall in four groups, none of them fives.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-68-blacked-out-transmissions",
+   "file": "S04_09_blacked_out_transmissions.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Survey frame",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey frame: six transmission sheets pinned to a board, all blacked out except one figure: 4.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-69-tapping-desk-later",
+   "file": "S04_10_tapping_desk_again.png",
+   "pack": "Set 04 The Signal Room",
+   "source": "Polaroid",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Polaroid: the same desk from the same angle; the grooves are deeper and there is one fresh groove.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "tapping-desk",
+   "label": "10:37"
   }
  ],
  "withheld": [

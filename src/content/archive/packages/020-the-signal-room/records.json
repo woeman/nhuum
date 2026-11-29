@@ -1,0 +1,169 @@
+{
+  "records": [
+    {
+      "id": "sr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "security",
+      "title": "CCTV still: signal room",
+      "from": "Automated · Security",
+      "chrono": 313,
+      "unlock": {
+        "type": "tribute",
+        "n": 41
+      },
+      "body": [
+        "Signal room, 08:11. Every reel on the wall is turning. The operator's chair is pushed in.",
+        "Recording source: internal band. No tape has been issued to this room."
+      ],
+      "asset": "ev-60-reel-recorders"
+    },
+    {
+      "id": "sr-02",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "photograph",
+      "title": "Inspection photo: signal room scope",
+      "from": "Maintenance · inspection photo",
+      "chrono": 313,
+      "unlock": {
+        "type": "tribute",
+        "n": 44
+      },
+      "body": [
+        "Signal room scope, 08:24. A flat trace with one spike.",
+        "The spike falls in the same place on every sweep. It is logged as one event, every sweep."
+      ],
+      "asset": "ev-61-scope-single-spike"
+    },
+    {
+      "id": "sr-03",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "photograph",
+      "title": "Polaroid: teleprinter",
+      "from": "Maintenance · Polaroid",
+      "chrono": 313,
+      "unlock": {
+        "type": "tribute",
+        "n": 47
+      },
+      "body": [
+        "Teleprinter desk, 08:39. First line: Signal check. Then X, and X, without end.",
+        "Paper issued: one roll. The roll is still feeding."
+      ],
+      "asset": "ev-62-teleprinter"
+    },
+    {
+      "id": "sr-04",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Survey frame: headset wall",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 50
+      },
+      "body": [
+        "Headset wall, 08:56. Nine hooks, nine headsets.",
+        "Signal room complement: eight listeners."
+      ],
+      "asset": "ev-63-headset-wall"
+    },
+    {
+      "id": "sr-05",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "photograph",
+      "title": "Polaroid: signal room desk",
+      "from": "Maintenance · Polaroid",
+      "chrono": 313,
+      "unlock": {
+        "type": "tribute",
+        "n": 53
+      },
+      "body": [
+        "Signal room desk, 09:13 and 10:37. The worn patch is where a hand would rest to tap.",
+        "At 10:37 there is one groove more. Nobody is logged at the desk between the two photographs."
+      ],
+      "compare": [
+        "ev-64-tapping-desk-early",
+        "ev-69-tapping-desk-later"
+      ]
+    },
+    {
+      "id": "sr-06",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "security",
+      "title": "CCTV still: antenna control",
+      "from": "Automated · Security",
+      "chrono": 313,
+      "unlock": {
+        "type": "tribute",
+        "n": 56
+      },
+      "body": [
+        "Antenna control, 09:31. Five dials for five separate aerials, all reading the same bearing.",
+        "Bearing: 041. No one on the maintenance roster aligned them."
+      ],
+      "asset": "ev-65-antenna-bearings"
+    },
+    {
+      "id": "sr-07",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "photograph",
+      "title": "Inspection photo: tape reader",
+      "from": "Maintenance · inspection photo",
+      "chrono": 313,
+      "unlock": {
+        "type": "tribute",
+        "n": 59
+      },
+      "body": [
+        "Tape reader, 09:48. Punched tape running in a loop. The reader is on.",
+        "No splice can be found in the loop."
+      ],
+      "asset": "ev-66-punched-tape-loop"
+    },
+    {
+      "id": "sr-08",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "photograph",
+      "title": "Inspection photo: signal room wall",
+      "from": "Maintenance · inspection photo",
+      "chrono": 313,
+      "unlock": {
+        "type": "tribute",
+        "n": 62
+      },
+      "body": [
+        "Signal room wall, 10:02. Tally cuts in four groups. None of the groups is five.",
+        "Whoever kept this count was not counting on a hand."
+      ],
+      "asset": "ev-67-tallies-not-in-fives"
+    },
+    {
+      "id": "sr-09",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "survey",
+      "title": "Survey frame: transmission board",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 65
+      },
+      "body": [
+        "Transmission board, 10:19. Six sheets, blacked out in the same ink.",
+        "One figure survives: 4. There is no record of what it counted."
+      ],
+      "asset": "ev-68-blacked-out-transmissions"
+    }
+  ]
+}

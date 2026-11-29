@@ -1,0 +1,84 @@
+{
+  "art": [
+    {
+      "id": "ev-60-reel-recorders",
+      "record": "sr-01",
+      "source": "still",
+      "glyph": 0,
+      "status": "final",
+      "note": "CCTV still, Set 04 The Signal Room. Source file S04_01_reel_recorders_listening.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-61-scope-single-spike",
+      "record": "sr-02",
+      "source": "photograph",
+      "glyph": 1,
+      "status": "final",
+      "note": "Inspection photo, Set 04 The Signal Room. Source file S04_02_scope_single_spike.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-62-teleprinter",
+      "record": "sr-03",
+      "source": "photograph",
+      "glyph": 2,
+      "status": "final",
+      "note": "Polaroid, Set 04 The Signal Room. Source file S04_03_teleprinter_repeating_line.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-63-headset-wall",
+      "record": "sr-04",
+      "source": "survey",
+      "glyph": 3,
+      "status": "final",
+      "note": "Survey frame, Set 04 The Signal Room. Source file S04_04_nine_headsets.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-64-tapping-desk-early",
+      "record": "sr-05",
+      "source": "photograph",
+      "glyph": 4,
+      "status": "final",
+      "note": "Polaroid, Set 04 The Signal Room. Source file S04_05_tapping_worn_desk.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-69-tapping-desk-later",
+      "record": "sr-05",
+      "source": "photograph",
+      "glyph": 8,
+      "status": "final",
+      "note": "Polaroid, Set 04 The Signal Room. Source file S04_10_tapping_desk_again.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-65-antenna-bearings",
+      "record": "sr-06",
+      "source": "still",
+      "glyph": 5,
+      "status": "final",
+      "note": "CCTV still, Set 04 The Signal Room. Source file S04_06_antenna_bearings_aligned.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-66-punched-tape-loop",
+      "record": "sr-07",
+      "source": "photograph",
+      "glyph": 6,
+      "status": "final",
+      "note": "Inspection photo, Set 04 The Signal Room. Source file S04_07_endless_punched_tape_loop.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-67-tallies-not-in-fives",
+      "record": "sr-08",
+      "source": "photograph",
+      "glyph": 7,
+      "status": "final",
+      "note": "Inspection photo, Set 04 The Signal Room. Source file S04_08_tallies_not_in_fives.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-68-blacked-out-transmissions",
+      "record": "sr-09",
+      "source": "survey",
+      "glyph": 9,
+      "status": "final",
+      "note": "Survey frame, Set 04 The Signal Room. Source file S04_09_blacked_out_transmissions.png. Burned-in labels kept; shown whole, never cropped."
+    }
+  ]
+}
