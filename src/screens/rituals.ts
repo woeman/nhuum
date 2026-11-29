@@ -37,7 +37,7 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
   for (const r of RITUALS) {
     const solvedCount = r.puzzles.filter((p) => app.answered(r, p)).length;
     const card = h('section', { class: 'panel ritual-card', id: `ritual-${r.id}`, 'aria-labelledby': `rh-${r.id}` });
-    const banner = h('div', { class: 'ritual-card__banner', 'aria-hidden': 'true' });
+    const banner = h('div', { class: 'ritual-card__banner', 'data-ritual': r.id, 'aria-hidden': 'true' });
     if (withCardArt(banner, r.id, 'hero')) card.append(banner);
     card.append(
       h(
