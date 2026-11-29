@@ -49,7 +49,7 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
       'section',
       { class: 'panel' },
       h('h2', {}, 'How it is done'),
-      h('p', { class: 'small' }, 'Each ritual, shown once more. About ten seconds each. Your progress is untouched.'),
+      h('p', { class: 'small' }, 'Each ritual, shown once more.'),
       h('button', { class: 'btn', type: 'button', onclick: () => showRite(app, reels, { doneLabel: 'Close' }) }, 'Watch them again'),
     ),
   );
@@ -70,7 +70,7 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
     toggle('Sound', s.sound.enabled, (v) => {
       app.updateSettings({ sound: { ...snd(), enabled: v } });
       drawSliders();
-    }, 'Off by default. Headphones recommended. Nothing in the puzzles depends on sound.'),
+    }, 'Headphones recommended.'),
     sliders,
   );
   drawSliders();
@@ -98,7 +98,7 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
       'section',
       { class: 'panel' },
       h('h2', {}, 'Board'),
-      toggle('Mark conflicts', s.conflicts, (v) => app.updateSettings({ conflicts: v }), 'Repeated digits and wrong sums are marked with a line as well as colour.'),
+      toggle('Mark conflicts', s.conflicts, (v) => app.updateSettings({ conflicts: v }), 'Marked with a line as well as colour.'),
       toggle('Show timer', s.timer, (v) => app.updateSettings({ timer: v })),
       toggle('Larger text', s.largeText, (v) => app.updateSettings({ largeText: v })),
       toggle('Vibration', s.haptics, (v) => app.updateSettings({ haptics: v }), 'On phones that support it.'),
@@ -127,7 +127,7 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
 
   const data = h('section', { class: 'panel' }, h('h2', {}, 'Your data'));
   data.append(
-    h('p', { class: 'small' }, isEphemeral() ? 'This session is not being saved (?fresh).' : 'Progress is kept in this browser on this device only. It is not synced. Export a copy to move it.'),
+    h('p', { class: 'small' }, isEphemeral() ? 'This session is not being saved (?fresh).' : 'Saved on this device only. Export a copy to move it.'),
     h(
       'div',
       { class: 'row' },
@@ -186,7 +186,7 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
     ),
   );
   screen.append(data);
-  screen.append(h('p', { class: 'small credits' }, 'Nhuum · a prototype by The Dismal Studio. Original puzzles, script, story and sound. Version 0.1.'));
+  screen.append(h('p', { class: 'small credits' }, 'Nhuum · The Dismal Studio · 0.1'));
   el.append(screen);
   return () => {};
 }

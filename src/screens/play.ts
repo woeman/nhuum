@@ -36,9 +36,9 @@ const newId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? c
 
 const ALLOCATION_TEXT: Record<CompletionResult['allocation'], string> = {
   current: 'Tribute accepted toward your covenant.',
-  'catch-up': 'Tribute accepted. An outstanding obligation has been settled.',
-  extra: 'Tribute accepted. Nothing was owed; it still counts toward clearance.',
-  practice: 'Practice. This tribute was already offered, so this answer does not count again.',
+  'catch-up': 'Tribute accepted. A debt is settled.',
+  extra: 'Tribute accepted.',
+  practice: 'Practice. Already offered.',
 };
 
 export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { name: 'play' }>): () => void {
@@ -112,7 +112,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   const backdrop = backdropLayer(ritual.id, puzzle.id);
   if (backdrop) screen.classList.add('play--backdrop');
   screen.append(...(backdrop ? [backdrop] : []), header, legend, boardWrap, actions, status);
-  if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: this tribute was already offered. Answering it again will not count twice.'), boardWrap);
+  if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: already offered.'), boardWrap);
   el.append(screen);
 
   let wiped = false;
@@ -221,7 +221,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 
   function help() {
     const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
-    body.append(h('p', { class: 'small' }, 'Listen gives you one correct step (a hint). Hints are noted in your log and never reduce what you earn.'));
+    body.append(h('p', { class: 'small' }, 'Listen gives one correct step. It never costs you anything.'));
     const sheet = openSheet({ title: `${ritual.name} · ${ritual.standard}`, body });
     if (hasReel(ritual.id))
       body.append(h('button', { class: 'btn', type: 'button', onclick: () => (sheet.close(), watch(showRite(app, [ritual.id], { doneLabel: 'Back to it' }))) }, 'Watch it done'));
@@ -231,8 +231,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     const body = h(
       'div',
       {},
-      h('p', {}, 'Restart clears the board and the timer, and you carry on here.'),
-      h('p', {}, 'Wipe forgets this game completely and takes you back. Tributes already offered are never touched.'),
+      h('p', {}, 'Restart clears the board. Wipe forgets this game. Tributes already offered are kept.'),
     );
     const sheet = openSheet({ title: 'Restart or wipe?', body });
     body.append(
@@ -380,8 +379,15 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   const sworn = (p: { kind: string } | null | undefined) => p?.kind === 'daily' || p?.kind === 'weekly';
   const bound = sworn(app.covenant.plan) || sworn(app.covenant.pending?.plan);
   // The covenant explainer only for the first few tributes; after that, a nod.
-  const allocText = res.allocation === 'extra' && !bound ? (res.before.clearance < 3 ? 'Tribute received. It counts toward clearance; make a covenant any time to keep a streak.' : 'Tribute received. Counted toward clearance.') : ALLOCATION_TEXT[res.allocation];
+  const allocText = res.allocation === 'extra' && !bound ? (res.before.clearance < 3 ? 'Tribute received.' : 'Tribute received.') : ALLOCATION_TEXT[res.allocation];
   body.append(stats, h('p', { class: 'complete__alloc' }, allocText));
+  // The day's seals: which one this pressed, and the quiet when all three are.
+  const seals = app.seals();
+  const pressed = seals.find((x) => x.at === res.record.at && x.by === ritualId);
+  if (res.record.eligible && pressed) {
+    const n = seals.filter((x) => x.sealed).length;
+    body.append(h('p', { class: 'complete__seal' }, n === seals.length ? 'Three of three. It is appeased, for today.' : `Seal ${n} of ${seals.length}.`));
+  }
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
   if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach: ${app.progress.stageName}.`));
   if (app.progress.rank.index > res.before.rank) body.append(h('p', { class: 'complete__stage' }, `Clearance rank: ${app.progress.rank.name}.`));
@@ -426,7 +432,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
         h('span', {}, `${ritual.variantOf ? kindLabel(ritual, down.puzzle) : ritual.standard} · ${puzzleLabel(down.puzzle)}${app.answered(ritual, down.puzzle) ? ' · practice' : ''}`),
       ),
     );
-  } else if (run.depth > 1) body.append(h('p', { class: 'complete__stage' }, 'The lowest layer. Nothing further down answers.'));
+  } else if (run.depth > 1) body.append(h('p', { class: 'complete__stage' }, 'The lowest layer.'));
   if (next)
     row.append(
       h(

@@ -29,6 +29,8 @@ export interface WindowState {
   dim: number;
   /** A puzzle is on screen. */
   focus: boolean;
+  /** 0..1: the day's seals are all pressed. The tentacle recedes and the cracks glow lower. */
+  calm?: number;
 }
 
 export interface Layout {
@@ -147,6 +149,7 @@ export class WindowScene {
   private slow = 0;
   private state: WindowState;
   private mood: number;
+  private calm = 0;
   private dim: number;
   private tentacle = new TentacleCycle();
   private anomalies = new Anomalies();
@@ -308,6 +311,8 @@ export class WindowScene {
       this.mood = next.mood;
       this.moodFresh = false;
     }
+    // Arriving already appeased (or with no motion to ease it): no slow fade in.
+    if (next.calm !== undefined && (this.clock < 1 || !this.animated)) this.calm = next.calm;
     this.wake();
   }
 
@@ -375,6 +380,8 @@ export class WindowScene {
     const dt = Math.min(0.5, step);
     this.dim += (this.state.dim - this.dim) * (1 - Math.exp(-dt / 0.45));
     this.mood = easeMood(this.mood, this.state.mood, dt);
+    // The calm settles in slowly, over about half a minute.
+    this.calm += ((this.state.calm ?? 0) - this.calm) * (1 - Math.exp(-dt / 12));
     if (!this.animated || this.state.focus) return;
     this.clock += dt;
     this.frame++;
@@ -410,7 +417,8 @@ export class WindowScene {
     gl.uniform4f(u.uPlate, PLATE_PLANET.cx, PLATE_PLANET.cy, PLATE_PLANET.r, 0.07 * Math.sin((t / 150) * Math.PI * 2));
     gl.uniform2f(u.uPlateSize, PLATE_PLANET.w, PLATE_PLANET.h);
     const mood = this.mood;
-    gl.uniform1f(u.uFis, 0.85 + mood * 0.55 + this.state.stage * 0.06 + 0.12 * Math.sin(t * 0.043));
+    const calm = this.calm;
+    gl.uniform1f(u.uFis, (0.85 - calm * 0.25) + mood * 0.55 + this.state.stage * 0.06 + 0.12 * Math.sin(t * 0.043));
     const light = lighting(mood, t);
     const lampsOut = this.anomaly?.kind === 'lamps' ? envelope(this.anomaly, this.clock) : 0;
     gl.uniform3f(u.uTint, ...light.tint);
@@ -430,7 +438,7 @@ export class WindowScene {
       y1 = Math.max(y1, pts[i + 1]);
     }
     gl.uniform4f(u.uTBox, x0 - 120, y0 - 120, x1 + 120, y1 + 120);
-    const lv = this.state.reducedMotion ? TentacleCycle.base(mood, this.state.stage) : this.tentacle.level;
+    const lv = (this.state.reducedMotion ? TentacleCycle.base(mood, this.state.stage) : this.tentacle.level) * (1 - 0.85 * calm);
     gl.uniform3f(u.uTent, lv * this.boost, lv * 0.55 * this.boost, this.tentacle.scatter);
     const a = this.anomaly;
     const env = a ? envelope(a, this.clock) : 0;

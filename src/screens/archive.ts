@@ -309,7 +309,7 @@ export function archiveScreen(app: App, el: HTMLElement, open?: string): () => v
   const recovered = RECORDS.filter((r) => app.save.unlocked[r.id]);
   const found = recovered.length;
   screen.append(
-    h('p', { class: 'lede' }, found ? `${found} record${found === 1 ? '' : 's'} recovered. Recovered records are permanent.` : 'No records recovered yet. Recovered records are permanent.'),
+    h('p', { class: 'lede' }, found ? `${found} recovered. They are yours to keep.` : 'Nothing recovered yet.'),
     h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'What is this place?'),
   );
 

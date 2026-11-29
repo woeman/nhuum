@@ -39,12 +39,13 @@ const shots = process.argv[3];
 
   // 1. First visit: the featured tribute is an easy Kakuro.
   await p.goto(base + '#/terminal');
-  await p.waitForSelector('.hero');
-  const feat = await p.textContent('.hero');
-  assert.match(feat, /The Tribute/i, 'first featured tribute should be Kakuro');
-  assert.match(feat, /Easy/, 'first featured tribute should be easy');
-  await p.click('.hero .btn--primary');
+  await p.waitForSelector('.seals');
+  assert.equal(await p.locator('.seal--open').count(), 3, 'three open seals on a fresh day');
+  assert.equal(await p.getAttribute('.seal >> nth=0', 'data-ritual'), 'tribute', 'Kakuro first');
+  await snap('terminal-fresh');
+  await p.click('.seal[data-ritual="tribute"]');
   await p.waitForSelector('.board--kakuro');
+  assert.match(await p.evaluate(() => location.hash), /daily/, 'the Kakuro seal opens the featured daily');
   await rite(true);
   const hash = await p.evaluate(() => location.hash);
   const pid = hash.split('/')[3].split('?')[0];
@@ -63,6 +64,8 @@ const shots = process.argv[3];
   await snap('kakuro-complete');
   await p.click('.sheet--complete .btn:has-text("Return to terminal")');
   await p.waitForSelector('.terminal');
+  assert.equal(await p.locator('.seal--sealed[data-ritual="tribute"]').count(), 1, 'Kakuro seal pressed');
+  assert.equal(await p.locator('.seal--open').count(), 2, 'two seals still open');
   await snap('terminal-after');
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
   assert.equal(saved.completions.length, 1, 'one completion recorded');
@@ -158,6 +161,13 @@ const shots = process.argv[3];
   // The descent: a quick 6×6 leads down to a classic 9×9, layer 2 of 3.
   assert.match(await p.textContent('.sheet--complete .btn--deeper'), /layer 2 of 3[\s\S]*Classic Sudoku 9×9/i);
   await p.keyboard.press('Escape');
+
+  // 4c. Kakuro, Conduit and Order all paid today: all three seals pressed, the day appeased.
+  await p.goto(base + '#/terminal');
+  await p.waitForSelector('.seals');
+  assert.equal(await p.locator('.seal--sealed').count(), 3, 'three seals pressed');
+  assert.ok(await p.locator('.terminal--appeased').count(), 'terminal appeased');
+  await snap('terminal-appeased');
 
   // 5. Archive shows recovered records and sealed ones.
   await p.goto(base + '#/archive');

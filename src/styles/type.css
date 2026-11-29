@@ -1,0 +1,35 @@
+/* Terminal type. Loaded last. VT323 (a DEC VT320 face) for headings, labels
+   and short lines; IBM Plex Mono for reading text. VT323 has one weight and a
+   small body, so it is set larger and never bolded. Puzzle boards, the keypad
+   and controls keep Plex, where numbers must read plainly. */
+
+h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .complete__head, .unlock__title, .sheet__title,
+.eyebrow, .containment__label, .tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag,
+.record-row__title, .tile__label, .tagline, .seal__name, .containment__title, .notice-board__tag, .murmured__tag, .reel__title, .descend__mark {
+  font-family: var(--font-head); font-weight: 400; font-synthesis: none;
+}
+
+/* Phosphor: a faint glow on the larger lines, as on an old tube. */
+h1, h2, .page-title, .wordmark, .complete__head, .containment__word { text-shadow: 0 0 6px rgba(242, 192, 122, 0.22); }
+
+.wordmark { font-size: 2.3rem; letter-spacing: 0.26em; line-height: 1; }
+.page-title { font-size: 2rem; letter-spacing: 0.1em; line-height: 1; }
+h2 { font-size: 1.65rem; letter-spacing: 0.06em; line-height: 1.05; }
+h3 { font-size: 1.3rem; letter-spacing: 0.06em; }
+.sheet__title { font-size: 1.6rem; letter-spacing: 0.06em; }
+.eyebrow, .containment__label { font-size: 1.1rem; letter-spacing: 0.12em; }
+.tab__label { font-size: 1.05rem; letter-spacing: 0.12em; }
+.filter, .choice__label { font-size: 1.1rem; letter-spacing: 0.06em; }
+.stats dt { font-size: 1rem; letter-spacing: 0.08em; }
+.containment__word { font-size: 2.8rem; letter-spacing: 0.06em; }
+.containment:not(.containment--unstable):not(.containment--lapsed) .containment__word { font-size: 1.5rem; }
+.containment__title { font-size: 1.35rem !important; letter-spacing: 0.06em !important; }
+.complete__head { font-size: 2.3rem; letter-spacing: 0.06em; }
+.transmission__title, .unlock__title { font-size: 1.2rem; letter-spacing: 0.06em; }
+.record-row__title { font-size: 1.12rem; letter-spacing: 0.04em; }
+.tile__label { font-size: 1rem; letter-spacing: 0.06em; line-height: 1.05; }
+.tagline { font-size: 0.98rem; letter-spacing: 0.2em; }
+.notice-board__tag, .murmured__tag { font-size: 1rem; }
+.reel__title { font-size: 1.35rem; }
+@media (min-width: 420px) { .tagline { font-size: 1.08rem; } }
+@media (max-width: 380px) { .page-title { font-size: 1.7rem; } .containment__word { font-size: 2.3rem; } .wordmark { letter-spacing: 0.2em; } .tile__label { font-size: 0.92rem; } }
