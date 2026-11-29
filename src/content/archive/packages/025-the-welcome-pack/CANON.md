@@ -1,6 +1,6 @@
 # 025-the-welcome-pack: canon check
 
-Held. Written Nov 29 to pair with Set 06 The Ninth Residential. Every record passes checks C1 to C13 of bible section 10. All Movement 3, all `tribute` unlocks from 96 to 118, between the nr records.
+Released Nov 29 (15 records; d25-st-01 held back in held/026-story-hour). Written Nov 29 to pair with Set 06 The Ninth Residential. Every record passes checks C1 to C13 of bible section 10. All Movement 3, all `tribute` unlocks from 96 to 118, between the nr records.
 
 ## Checks that needed a decision
 
@@ -18,7 +18,7 @@ Held. Written Nov 29 to pair with Set 06 The Ninth Residential. Every record pas
 ## Recurring bits used (once each)
 
 - 1 the long tape: d25-kt-01. Stores still does not hold it; no length given.
-- 2 the kettle: d25-st-01 (as a book title; see above).
+- 2 the kettle: d25-st-01 (as a book title; see above). Held back, not released.
 - 3 the blank source column: d25-tr-01. The column stays blank.
 - 4 the thirty-ninth meal: d25-sd-01, as a tray logged as cutlery.
 - 5 the instruction for copies: d25-hk-01.
@@ -32,7 +32,7 @@ Held. Written Nov 29 to pair with Set 06 The Ninth Residential. Every record pas
 
 - The S+012 district survey walked the cabin gallery outbound in 2 h 35 min and back to the Deck Four panel in four minutes; both pedometers gave the same distance (d25-sv-01). Its kit docket says "gallery longer than tape" (d25-kt-01).
 - Lind drew sheet 9/R, the fern garden, at S+012. A path she drew by mistake and rubbed out is planted (d25-ls-01).
-- Present day: the Ninth Residential issues a residents' welcome pack (d25-wp-01). Quiet hours run 00:00 to 24:00, tapping is permitted, and the rule on talking was withdrawn as not needed (issue 32). The laundry rota puts every surname at 15:00 (issue 22). The garden committee keeps the ferns grey, as on the seed packet (issue 24). The notice board is full and its notices are to be kept, not read (issue 30). The library's story hour book comes back to the shelf warm (issue 34).
+- Present day: the Ninth Residential issues a residents' welcome pack (d25-wp-01). Quiet hours run 00:00 to 24:00, tapping is permitted, and the rule on talking was withdrawn as not needed (issue 32). The laundry rota puts every surname at 15:00 (issue 22). The garden committee keeps the ferns grey, as on the seed packet (issue 24). The notice board is full and its notices are to be kept, not read (issue 30).
 - Housekeeping is not issued to the cabin gallery; its checklists arrive completed (d25-hk-01). A coat hook re-wears to bare metal overnight with nothing hung on it (d25-hr-01).
 - The school sends end-of-term reports and serves dinners: 38 places, 39 trays (d25-sr-01, d25-sd-01).
 - The relocation request form, relocated from Section C, was found blank in the district laundry (d25-rf-01).
