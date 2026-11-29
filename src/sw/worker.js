@@ -128,5 +128,7 @@ self.addEventListener('fetch', (e) => {
   if (path === null) return;
   if (req.mode === 'navigate') return e.respondWith(page(req));
   if (path === './sw.js') return;
+  // Video asks for byte ranges (Safari will not play a whole-file answer): leave it to the network.
+  if (path.endsWith('.mp4') || req.headers?.has('range')) return;
   e.respondWith(file(req, path));
 });

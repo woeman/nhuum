@@ -22,11 +22,11 @@ export interface CachePlan {
 }
 
 /**
- * Never fetched on install: the archive's evidence, the landscape cuts only
+ * Never fetched on install: video (the worker leaves it to the network), the archive's evidence, the landscape cuts only
  * wide screens use, and the large home-screen icons (the phone fetches those
  * itself when the app is installed).
  */
-const LAZY = [/^art\/evidence\//, /-landscape-\d+\.webp$/, /^icons\/icon-/];
+const LAZY = [/\.mp4$/, /^art\/evidence\//, /-landscape-\d+\.webp$/, /^icons\/icon-/];
 
 export function fnv(s: string | Uint8Array): string {
   let h = 0x811c9dc5;

@@ -86,6 +86,12 @@ Will's layer pack is kept untouched in `art/originals/window/` (MASTER, SKY, PLA
 
 Not used: PLANET-DARK and CABIN do not line up with the other plates (different limb, different window), so the unlit looks are made by relighting instead; RADAR is a 512 px crop too soft to use, so the radar is drawn live. A NEBULA plate can be added later as another sky layer. See DECISIONS.md for how the window behaves.
 
+### The filmed window (Suno Visuals, Nov 29 2026)
+
+`art/originals/motion/window-limb-tendril.mp4` is a 5-second Suno Visuals clip (video-1, 480p) made from MASTER, with MASTER as both its first and last frame, so it starts and ends on the painting. In it a thin pale tendril curls along Orrin's limb and dissolves, and the strip light dies for a moment. Will picked this take from two. `public/art/window/reel-limb.mp4` (about 250 KB) is the same clip slowed to 10 seconds with blended frames.
+
+`src/fx/window-reel.ts` plays it as a rare event over the live window. It plays only on the Terminal, after 45 seconds without a touch, and at most once every 6 minutes. It never plays with reduced motion, on Subdued or Minimal atmosphere, on a low battery or with Save-Data on. Any touch fades it out at once. It is fetched only when it is about to play, is never precached, and the service worker leaves video to the network because Safari needs byte ranges. Preview it with `?window=reel`. Raw takes and graded previews are in the project files under `nhuum/suno-visuals/`.
+
 **Readability.** No art sits behind a puzzle board, which stays an opaque panel. Behind the play screen the window is dimmed to about a quarter and held still, under the board, keypad and tools.
 
 ## Status

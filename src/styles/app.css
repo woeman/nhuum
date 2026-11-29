@@ -24,6 +24,13 @@ html:not([data-route='terminal']) .glyph-rain--on { opacity: 0.6; }
 .window-scene--on { opacity: 1; }
 @media (min-aspect-ratio: 3/2) { .window-still { object-position: 50% 45%; } }
 html:not([data-route='terminal']) .window-still { filter: brightness(0.35) saturate(0.7); }
+/* The filmed window (src/fx/window-reel.ts): a rare plate over the live one, on the Terminal only. Phones look at the limb, where the tendril is. */
+.window-reel { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; display: block; pointer-events: none; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 2s ease; filter: brightness(0.92) saturate(0.9); }
+.window-reel--on { opacity: 1; }
+.window-reel--quick { transition-duration: 0.6s; }
+/* Tall phones: lift the strip light out past the top edge so it does not cross the title. */
+@media (max-aspect-ratio: 3/4) { .window-reel { transform: scale(1.12); transform-origin: 50% 70%; } }
+html:not([data-route='terminal']) .window-reel { opacity: 0; }
 /* The window draws its own film grain and vignette; only the still fallback needs a vignette here. */
 body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.6) 100%); opacity: 0; }
 html.no-webgl body::before { opacity: 1; }

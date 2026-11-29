@@ -43,7 +43,7 @@ export class Atmosphere {
     this.rain = new GlyphRain(host);
     this.applyRain();
     (window as unknown as { __nhuumWindow?: WindowScene }).__nhuumWindow = this.window;
-    // ?window=tentacle|moon|figure|star|lamps|ghost previews the rare things without waiting for them.
+    // ?window=tentacle|moon|figure|star|lamps|ghost|reel previews the rare things without waiting for them.
     const force = new URLSearchParams(location.search).get('window');
     if (force) setTimeout(() => this.window.force(force), 1200);
   }
