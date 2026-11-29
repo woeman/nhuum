@@ -30,7 +30,7 @@ Deliberately undecided, but every group is a canon number (bible section 8): the
 - Release order does not have to match drop order. A player who hears them out of order should still find the knocks, and the order is recoverable from the record dates (the carrier records run chrono 450 to 457, one step per drop).
 - If a drop is cut, its carrier goes with it, and `d17-tn-02` changes its count.
 
-## 022-the-second-copy: comparison rewards
+## 022-the-second-copy: comparison rewards (released Nov 29, now in packages/)
 
 Small rewards for players who compare records. Separate from the knock-bracketed carriers above: 022 has no carrier and no clip that starts and ends with two knocks.
 
