@@ -74,4 +74,13 @@ describe('seals', () => {
     }
     expect(seen.size).toBe(4);
   });
+
+  it("a new player's first day is judged on the Tribute-anchored lineup they were shown", () => {
+    // Nov 29 rotates to the Conduit (conduit, precedence, tribute); a first day shows tribute, order, conduit.
+    const first = [t('tribute', 8), t('order', 9), t('conduit', 10)];
+    expect(appeasedDays(SEAL_POOL, first, tz)).toEqual([day]);
+    // Two Orders and a Precedence pressed two of the three seals that player saw (Order, and the Precedence standing in).
+    // Judged on the rotated lineup instead, both Orders would stand in and the day would read as appeased.
+    expect(appeasedDays(SEAL_POOL, [t('order', 8), t('order', 9), t('precedence', 10)], tz)).toEqual([]);
+  });
 });

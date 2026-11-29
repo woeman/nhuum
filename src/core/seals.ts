@@ -70,10 +70,14 @@ export function sealsFor(lineup: readonly string[], tributes: readonly Tribute[]
 
 export const allSealed = (seals: readonly Seal[]) => seals.length > 0 && seals.every((s) => s.sealed);
 
+/** The ritual a brand-new player is featured (src/core/daily.ts), which anchors their first day's lineup. */
+export const FIRST_ANCHOR = 'tribute';
+
 /** Every local date on which all three seals were pressed (the Log's mark). */
 export function appeasedDays(pool: readonly string[], tributes: readonly Tribute[], tz: string): string[] {
-  const days = new Set(tributes.filter((t) => t.eligible).map((t) => dateKey(t.at, tz)));
-  return [...days].filter((k) => allSealed(sealsFor(sealLineup(pool, k), tributes, k, tz))).sort();
+  const days = [...new Set(tributes.filter((t) => t.eligible).map((t) => dateKey(t.at, tz)))].sort();
+  // The first day with a tribute began at clearance 0, so its lineup was anchored on the Tribute.
+  return days.filter((k, i) => allSealed(sealsFor(sealLineup(pool, k, i === 0 ? FIRST_ANCHOR : undefined), tributes, k, tz)));
 }
 
 /** The rare line Murmured carries on an appeased day, the same for everyone that date. */
