@@ -9,7 +9,7 @@ import { LOGS } from './content/archive/index.ts';
 
 const LORE_IDS = new Set(LORE.map((r) => r.id));
 import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } from './core/storage.ts';
-import { dateKey, deviceTimeZone, systemClock, zoned, type Clock } from './core/time.ts';
+import { dateKey, deviceTimeZone, startOfDay, systemClock, zoned, type Clock } from './core/time.ts';
 import { Atmosphere } from './fx/atmosphere.ts';
 import { setMadness } from './fx/mad.ts';
 import { RITUALS, SEAL_POOL, ritualById } from './puzzles/registry.ts';
@@ -247,7 +247,12 @@ export class App {
       const puzzle = ritual.puzzles.find((p) => p.id === paidToday.puzzleId)!;
       if (ritual && puzzle) return { key, ritual, puzzle, standIn: false, solved: true };
     }
-    const pick = dailyPick(RITUALS, key, this.progress.solvedKeys, this.progress.clearance, this.progress.answeredIds);
+    // The day's pick is settled by the clearance the day started with, so it
+    // (and the seal lineup anchored on it) never changes mid-day: a new player
+    // who answers an Order first still keeps the Tribute featured until midnight.
+    const dawn = startOfDay(key, this.tz);
+    const atDawn = new Set(this.save.completions.filter((c) => c.eligible && c.at < dawn).map((c) => c.key)).size;
+    const pick = dailyPick(RITUALS, key, this.progress.solvedKeys, atDawn, this.progress.answeredIds);
     return { key, ...pick, solved: this.progress.solvedKeys.has(puzzleKey(pick.ritual.id, pick.puzzle)) };
   }
 
