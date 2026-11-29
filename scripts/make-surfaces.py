@@ -18,11 +18,16 @@ OUT_R.mkdir(parents=True, exist_ok=True)
 
 BACKDROPS = {'B01_formica': 'formica', 'B02_crt': 'crt', 'B03_corkboard': 'corkboard',
              'B04_brushed_steel': 'steel', 'B05_green_wall': 'green-wall', 'B06_graph_paper': 'graph-paper'}
-RITUALS = {'R01_the_tribute': 'tribute', 'R02_the_order': 'order', 'R03_the_conduit': 'conduit'}
+RITUALS = {'R02_the_order': 'order', 'R03_the_conduit': 'conduit'}
+# The Tribute revision (Nov 29, alien glyphs on the tokens) came as square and
+# portrait only: its hero is a 3:2 cut of the square, centred on the tray.
+TRIBUTE = 'R01_the_tribute_alien_glyphs'
 
 
-def build(src: Path, out: Path, widths, quality):
+def build(src: Path, out: Path, widths, quality, crop=None):
     im = Image.open(src).convert('RGB')
+    if crop:
+        im = im.crop(crop)
     for w in widths:
         h = round(im.height * w / im.width)
         im.resize((w, h), Image.LANCZOS).save(f'{out}-{w}.webp', quality=quality, method=6)
@@ -36,15 +41,5 @@ for src, name in RITUALS.items():
     build(SRC / 'rituals' / f'{src}_square.png', OUT_R / f'{name}-square', (320, 640), 80)
     build(SRC / 'rituals' / f'{src}_hero.png', OUT_R / f'{name}-hero', (768, 1280), 80)
 
-# The Tribute glyph revision (Nov 29): the tokens carry the ten canonical glyphs
-# instead of ordinary digits. It came as square and portrait only, so its hero
-# is a 3:2 band cut from the square around the token rows (the one exception to
-# "never cropped here"). The digit originals stay in art/originals/rituals/.
-GLYPH_TRIBUTE = SRC / 'rituals' / 'R01_the_tribute_glyphs_square.png'
-build(GLYPH_TRIBUTE, OUT_R / 'tribute-square', (320, 640), 80)
-_sq = Image.open(GLYPH_TRIBUTE).convert('RGB')
-_band = round(_sq.width * 2 / 3)
-_top = 230
-_sq = _sq.crop((0, _top, _sq.width, _top + _band))
-for w in (768, 1280):
-    _sq.resize((w, round(_band * w / _sq.width)), Image.LANCZOS).save(OUT_R / f'tribute-hero-{w}.webp', quality=80, method=6)
+build(SRC / 'rituals' / f'{TRIBUTE}_square.png', OUT_R / 'tribute-square', (320, 640), 80)
+build(SRC / 'rituals' / f'{TRIBUTE}_square.png', OUT_R / 'tribute-hero', (768, 1254), 80, crop=(0, 60, 1254, 896))

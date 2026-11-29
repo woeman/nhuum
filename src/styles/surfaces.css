@@ -53,3 +53,5 @@
   background-image: linear-gradient(180deg, rgba(15, 13, 12, 0) 45%, rgba(15, 13, 12, 0.9) 100%), var(--card-art);
   background-size: cover; background-position: center 50%;
 }
+/* The revised Tribute still has its glyph tokens low in the frame: keep them in the banner. */
+.ritual-card__banner[data-ritual='tribute'] { background-position: center 80%; }
