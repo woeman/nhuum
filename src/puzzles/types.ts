@@ -63,6 +63,23 @@ export interface Ritual<P extends PuzzleBase = PuzzleBase, S = unknown> {
   /** 0..1, for "continue" cards. */
   progress(p: P, s: S): number;
   mount(el: HTMLElement, ctx: BoardContext<P, S>): BoardController;
+  /**
+   * Optional: a ritual with more than one board format (the Order's quick 6×6
+   * and classic 9×9). Puzzles with the same variant follow on from each other.
+   */
+  variantOf?(p: P): string;
+  /** Optional: the ordinary name of this particular puzzle's format, like "Quick Sudoku 6×6". */
+  kindOf?(p: P): string;
+}
+
+/** The ordinary name of a puzzle's format, with its size where the ritual has more than one. */
+export function kindLabel(r: Ritual<any, any>, p: PuzzleBase): string {
+  return r.kindOf?.(p) ?? r.standard;
+}
+
+/** Which board format a puzzle uses within its ritual ('' when the ritual has only one). */
+export function variantOf(r: Ritual<any, any>, p: PuzzleBase): string {
+  return r.variantOf?.(p) ?? '';
 }
 
 export const puzzleKey = (ritual: string, p: PuzzleBase) => `${ritual}:${p.id}@${p.v}`;

@@ -2,14 +2,14 @@
 
 import type { App } from '../app.ts';
 import { RITUALS } from '../puzzles/registry.ts';
-import { DIFFICULTIES, puzzleKey, type Difficulty } from '../puzzles/types.ts';
+import { DIFFICULTIES, kindLabel, puzzleKey, variantOf, type Difficulty, type PuzzleBase } from '../puzzles/types.ts';
 import { ICONS, RITUAL_ART } from '../ui/art.ts';
 import { h } from '../ui/dom.ts';
 import { numeral } from '../glyphs/numerals.ts';
 
 const DIFF_NOTE: Record<string, Record<Difficulty, string>> = {
   tribute: { easy: '6×6, short runs', medium: '8×8', hard: '9×9, long runs' },
-  order: { easy: 'Singles only', medium: 'Fewer givens', hard: 'Needs pairs or more' },
+  order: { easy: 'Quick 6×6 (2×3 boxes) or classic 9×9. Singles only.', medium: 'Classic 9×9, fewer givens', hard: 'Classic 9×9, needs pairs or more' },
   conduit: { easy: '5×5 to 6×5', medium: '6×6 to 7×6', hard: '7×7 to 8×7, few marks' },
 };
 
@@ -28,7 +28,7 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
   };
 
   for (const r of RITUALS) {
-    const solvedCount = r.puzzles.filter((p) => app.progress.solvedKeys.has(puzzleKey(r.id, p))).length;
+    const solvedCount = r.puzzles.filter((p) => app.answered(r, p)).length;
     const card = h('section', { class: 'panel ritual-card', id: `ritual-${r.id}`, 'aria-labelledby': `rh-${r.id}` });
     card.append(
       h(
@@ -58,41 +58,48 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
       });
       note.textContent = DIFF_NOTE[r.id]?.[diff] ?? '';
       grid.replaceChildren();
-      const all = r.puzzles.filter((p) => p.difficulty === diff);
-      // Open far enough to show the first unanswered puzzle.
-      const firstOpen = all.findIndex((p) => !app.progress.solvedKeys.has(puzzleKey(r.id, p)));
-      shown[diff] ??= Math.max(PAGE, Math.ceil((firstOpen + 1) / PAGE) * PAGE);
-      const limit = shown[diff];
-      all
-        .slice(0, limit)
-        .forEach((p) => {
-          const k = puzzleKey(r.id, p);
-          const solved = app.progress.solvedKeys.has(k);
-          const session = app.save.sessions[k];
-          const n = Number(p.id.slice(-3));
-          const b = h(
-            'button',
-            {
-              class: `chip ${solved ? 'chip--solved' : ''} ${session ? 'chip--open' : ''}`,
-              type: 'button',
-              role: 'listitem',
-              'aria-label': `${r.name} ${diff} ${n}${solved ? ', answered' : session ? ', in progress' : ''}`,
-              onclick: () => app.go({ name: 'play', ritual: r.id, puzzle: p.id }),
-            },
-            numeral(n, app.settings.numerals, { variant: 'key' }),
+      const inDiff = r.puzzles.filter((p) => p.difficulty === diff);
+      // A ritual with more than one board format (the Order) shows each as its own labelled group.
+      const groups = new Map<string, PuzzleBase[]>();
+      for (const p of inDiff) groups.set(variantOf(r, p), [...(groups.get(variantOf(r, p)) ?? []), p]);
+      for (const [variant, all] of groups) {
+        const sk = `${diff}:${variant}`;
+        if (groups.size > 1) grid.append(h('p', { class: 'puzzle-grid__group', role: 'presentation' }, kindLabel(r, all[0]), h('span', { class: 'small' }, ` · ${all.length}`)));
+        // Open far enough to show the first unanswered puzzle.
+        const firstOpen = all.findIndex((p) => !app.answered(r, p));
+        shown[sk] ??= Math.max(PAGE, Math.ceil((firstOpen + 1) / PAGE) * PAGE);
+        const limit = shown[sk];
+        all
+          .slice(0, limit)
+          .forEach((p) => {
+            const k = puzzleKey(r.id, p);
+            const solved = app.answered(r, p);
+            const session = app.save.sessions[k];
+            const n = Number(p.id.slice(-3));
+            const b = h(
+              'button',
+              {
+                class: `chip ${solved ? 'chip--solved' : ''} ${session ? 'chip--open' : ''}`,
+                type: 'button',
+                role: 'listitem',
+                'aria-label': `${r.name} ${groups.size > 1 ? `${kindLabel(r, p)} ` : ''}${diff} ${n}${solved ? ', answered' : session ? ', in progress' : ''}`,
+                onclick: () => app.go({ name: 'play', ritual: r.id, puzzle: p.id }),
+              },
+              numeral(n, app.settings.numerals, { variant: 'key' }),
+            );
+            if (solved) b.append(h('span', { class: 'chip__mark', html: ICONS.check }));
+            grid.append(b);
+          });
+        if (all.length > limit) {
+          const left = all.length - limit;
+          grid.append(
+            h(
+              'button',
+              { class: 'link puzzle-grid__more', type: 'button', onclick: () => ((shown[sk] = limit + PAGE), draw()) },
+              `Show ${Math.min(PAGE, left)} more (${left} unseen)`,
+            ),
           );
-          if (solved) b.append(h('span', { class: 'chip__mark', html: ICONS.check }));
-          grid.append(b);
-        });
-      if (all.length > limit) {
-        const left = all.length - limit;
-        grid.append(
-          h(
-            'button',
-            { class: 'link puzzle-grid__more', type: 'button', onclick: () => ((shown[diff] = limit + PAGE), draw()) },
-            `Show ${Math.min(PAGE, left)} more (${left} unseen)`,
-          ),
-        );
+        }
       }
     };
     for (const d of DIFFICULTIES) {

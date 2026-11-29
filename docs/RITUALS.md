@@ -8,11 +8,13 @@
 4. Register it in `src/puzzles/registry.ts`, add `ritual-<name>` to the asset manifest, and add a card mark in `src/ui/art.ts`.
 5. Add a verification block to `tests/banks.test.ts`.
 
+A ritual with more than one board format (the Order's quick 6×6 and classic 9×9) sets `variantOf` and `kindOf` on its `Ritual`: the Rituals screen groups its puzzles by format, labels show the size, and "next puzzle" stays in the same format. See `docs/BALANCE.md`.
+
 The catalogue in the brief (Slitherlink, Nonograms, Hitori, Nurikabe, Futoshiki) fits this shape. Nonograms would mount their own board. Futoshiki could reuse the entry board with inequality marks drawn by `drawStatic`.
 
 ## More puzzles
 
-Append to a bank with new ids. Never change a shipped puzzle in place: give it a new `v`, because completions are keyed by `id@v`.
+Append to a bank with new ids. Never change a shipped puzzle in place: give it a new `v`, because completions are keyed by `id@v`. A puzzle answered at an earlier version still shows as answered (`App.answered`), and answering the new version counts as a fresh first answer.
 
 ## Lore
 

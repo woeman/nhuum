@@ -13,7 +13,7 @@ import { Atmosphere } from './fx/atmosphere.ts';
 import { setMadness } from './fx/mad.ts';
 import { RITUALS } from './puzzles/registry.ts';
 import type { PuzzleBase, Ritual } from './puzzles/types.ts';
-import { puzzleKey } from './puzzles/types.ts';
+import { puzzleKey, variantOf } from './puzzles/types.ts';
 import { archiveScreen } from './screens/archive.ts';
 import { logScreen } from './screens/log.ts';
 import { playScreen } from './screens/play.ts';
@@ -231,8 +231,18 @@ export class App {
       const puzzle = ritual.puzzles.find((p) => p.id === paidToday.puzzleId)!;
       if (ritual && puzzle) return { key, ritual, puzzle, standIn: false, solved: true };
     }
-    const pick = dailyPick(RITUALS, key, this.progress.solvedKeys, this.progress.clearance);
+    const pick = dailyPick(RITUALS, key, this.progress.solvedKeys, this.progress.clearance, this.progress.answeredIds);
     return { key, ...pick, solved: this.progress.solvedKeys.has(puzzleKey(pick.ritual.id, pick.puzzle)) };
+  }
+
+  /**
+   * Has this puzzle been answered? A puzzle whose content was retuned (its
+   * version bumped) still counts as answered if any earlier version was, so a
+   * rebalance never makes old answers look undone. Answering the new version
+   * is still a fresh first answer (see completePuzzle).
+   */
+  answered(ritual: Ritual<any, any>, p: PuzzleBase): boolean {
+    return this.progress.solvedKeys.has(puzzleKey(ritual.id, p)) || this.progress.answeredIds.has(`${ritual.id}:${p.id}`);
   }
 
   /** The next unsolved puzzle after this one: same ritual and difficulty, then gentler kinds. */
@@ -242,9 +252,13 @@ export class App {
     const list = ritual.puzzles;
     const start = after ? list.findIndex((p) => p.id === after.id) + 1 : 0;
     const order = [...list.slice(start), ...list.slice(0, start)];
-    const same = order.find((p) => (!after || p.difficulty === after.difficulty) && !this.progress.solvedKeys.has(puzzleKey(ritual.id, p)));
-    const any = order.find((p) => !this.progress.solvedKeys.has(puzzleKey(ritual.id, p)));
-    const puzzle = same ?? any;
+    const open = (p: PuzzleBase) => !this.answered(ritual, p);
+    // Same board format first (a quick 6×6 Order leads to another 6×6), then same difficulty, then anything.
+    const kind = after ? variantOf(ritual, after) : '';
+    const same = order.find((p) => (!after || (p.difficulty === after.difficulty && variantOf(ritual, p) === kind)) && open(p));
+    const sameDiff = after ? order.find((p) => p.difficulty === after.difficulty && open(p)) : undefined;
+    const any = order.find(open);
+    const puzzle = same ?? sameDiff ?? any;
     return puzzle ? { ritual, puzzle } : null;
   }
 

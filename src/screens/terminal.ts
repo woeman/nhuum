@@ -1,5 +1,7 @@
-// The communications terminal: containment state, covenant progress, the
-// featured tribute, the tribute picker, the latest record and Murmured.
+// The communications terminal. Kept short on purpose: the name and tagline,
+// today's puzzle, the three rituals, then the quiet strip (containment, one
+// Murmured line, the notice board). The premise and the covenant explained in
+// full live in the "What is this place?" sheet (src/ui/about-sheet.ts).
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
@@ -9,10 +11,11 @@ import { murmuredFor } from '../content/murmured.ts';
 import { noticeAt } from '../content/notices.ts';
 import { madText } from '../fx/mad.ts';
 import { RITUALS } from '../puzzles/registry.ts';
-import { puzzleKey, puzzleLabel } from '../puzzles/types.ts';
+import { kindLabel, puzzleKey, puzzleLabel } from '../puzzles/types.ts';
 import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
 import { artImage } from '../assets/manifest.ts';
-import { covenantSheet, setupSheet } from '../ui/covenant-sheet.ts';
+import { covenantSheet } from '../ui/covenant-sheet.ts';
+import { aboutSheet } from '../ui/about-sheet.ts';
 import { h } from '../ui/dom.ts';
 import { toast } from '../ui/sheet.ts';
 import { recordSheet } from './archive.ts';
@@ -62,7 +65,7 @@ function crewCounter(app: App): HTMLElement {
 
 /** Where one tap on a ritual's icon goes: its unfinished puzzle, today's if it is today's, else its next unanswered. */
 function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']>): { route: Parameters<App['go']>[0]; resume: boolean } {
-  const open = Object.values(app.save.sessions)
+  const open = liveSessions(app)
     .filter((s) => s.key.split(':')[0] === ritualId)
     .sort((a, b) => b.updatedAt - a.updatedAt)
     .map((s) => s.key.split(':')[1].split('@')[0])
@@ -71,6 +74,16 @@ function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']
   if (daily.ritual.id === ritualId && !daily.solved) return { route: { name: 'play', ritual: ritualId, puzzle: daily.puzzle.id, daily: true }, resume: false };
   const next = app.nextPuzzle(ritualId);
   return next ? { route: { name: 'play', ritual: ritualId, puzzle: next.puzzle.id }, resume: false } : { route: { name: 'rituals', ritual: ritualId }, resume: false };
+}
+
+/**
+ * Unfinished sessions on puzzles as they are now. A session saved on an
+ * earlier version of a retuned puzzle stays in the save (nothing is deleted)
+ * but cannot be resumed onto the new board, so it is not offered.
+ */
+function liveSessions(app: App) {
+  const live = new Set(RITUALS.flatMap((r) => r.puzzles.map((p) => puzzleKey(r.id, p))));
+  return Object.values(app.save.sessions).filter((s) => live.has(s.key));
 }
 
 function untilText(ms: number): string {
@@ -117,8 +130,6 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
 
   // The tagline, set into the bottom of the window.
   screen.append(h('div', { class: 'tagline' }, 'The debt must be paid in numbers.'));
-  // Before the first tribute, one line of why above the fold (the full premise sits lower down).
-  if (!app.save.completions.length) screen.append(h('p', { class: 'premise-hook' }, 'A sealed room. A terminal. Something in the walls, counting. Solve what it sends and it stays quiet. Why would you stop?'));
 
   // 1. Today's puzzle: the one thing to do.
   const daily = app.daily();
@@ -136,7 +147,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
         { class: 'hero__text' },
         h('p', { class: 'eyebrow' }, daily.solved ? "Today's puzzle · solved" : "Today's puzzle"),
         h('h2', { id: 'hero-h' }, daily.ritual.name),
-        h('p', { class: 'hero__kind' }, `${daily.ritual.standard} · ${diff}`),
+        h('p', { class: 'hero__kind' }, `${kindLabel(daily.ritual, daily.puzzle)} · ${diff}`),
       ),
     ),
   );
@@ -161,7 +172,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           h('span', { class: 'btn__icon', html: ICONS.play }),
           'Play another puzzle',
         ),
-        h('p', { class: 'hero__sub' }, `${next.ritual.name} · ${next.ritual.standard} · ${puzzleLabel(next.puzzle)}`),
+        h('p', { class: 'hero__sub' }, `${next.ritual.name} · ${kindLabel(next.ritual, next.puzzle)} · ${puzzleLabel(next.puzzle)}`),
       );
   }
   screen.append(hero);
@@ -173,6 +184,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   for (const r of RITUALS) {
     const { route, resume } = ritualTarget(app, r.id, daily);
     const all = route.name === 'rituals';
+    // A ritual with two sizes names the size this tap opens ("Sudoku 6×6").
+    const target = route.name === 'play' ? r.puzzles.find((p) => p.id === route.puzzle) : undefined;
+    const sub = r.variantOf && target ? kindLabel(r, target).replace(/^(Quick|Classic) /, '') : r.standard;
     row.append(
       h(
         'button',
@@ -180,7 +194,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           class: `picker__btn${resume ? ' picker__btn--open' : ''}`,
           type: 'button',
           'data-ritual': r.id,
-          'aria-label': `${resume ? 'Continue' : all ? 'Browse' : 'Play'} ${r.name} (${r.standard})`,
+          'aria-label': `${resume ? 'Continue' : all ? 'Browse' : 'Play'} ${r.name} (${sub})`,
           onclick: () => {
             app.sound.play('click');
             app.go(route);
@@ -188,7 +202,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
         },
         h('span', { class: 'picker__icon', html: RITUAL_ART[r.id] ?? '' }),
         h('span', { class: 'picker__name' }, r.name),
-        h('span', { class: 'picker__sub' }, resume ? 'Continue' : r.standard),
+        h('span', { class: 'picker__sub' }, resume ? 'Continue' : sub),
       ),
     );
   }
@@ -196,7 +210,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   screen.append(picker);
 
   // An unfinished puzzle from before.
-  const others = Object.values(app.save.sessions)
+  const others = liveSessions(app)
     .filter((s) => s.key !== key)
     .sort((a, b) => b.updatedAt - a.updatedAt);
   if (others.length) {
@@ -211,7 +225,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           'button',
           { class: 'panel resume', type: 'button', onclick: () => app.go({ name: 'play', ritual: rid, puzzle: pid }) },
           h('span', { class: 'eyebrow' }, 'Unfinished'),
-          h('span', { class: 'resume__name' }, `${ritual.name} · ${ritual.standard} · ${puzzleLabel(puzzle)}`),
+          h('span', { class: 'resume__name' }, `${ritual.name} · ${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}`),
           h('span', { class: 'resume__go', html: ICONS.play }),
         ),
         wipeButton(app, s.key, 'Wipe this unfinished puzzle', 'resume__wipe'),
@@ -219,23 +233,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     }
   }
 
-  // 2. The premise, in plain sentences, for anyone new. Only the room, the
-  // terminal and the voices: nothing about the station's size (no exterior art).
+  // 2. The premise, one tap away rather than on the page (the full text is in the sheet).
   const fresh = app.save.completions.length < 3;
-  if (fresh) {
-    const intro = h('section', { class: 'panel premise premise--room', 'aria-label': 'About Nhuum' });
-    intro.append(
-      h(
-        'div',
-        { class: 'premise__text' },
-        h('p', {}, 'You woke here: no name, a headache, a door that does not open. Did you try knocking? Something in the walls knocked back. In numbers.'),
-        h('p', {}, 'One terminal still answers. It wants numbers, put in their proper places. Solve what it sends. Each answer is a tribute, and each tribute appeases the Constant. Appeases it into what, exactly? Quiet, so far.'),
-        h('p', {}, 'While it is appeased, the room keeps still and the terminal gives back what it remembers. Is that a fair trade? Nobody asked you. Nobody knows to.'),
-        !app.save.profile.onboarded ? h('button', { class: 'link', type: 'button', onclick: () => setupSheet(app, () => app.render()) }, 'Choose your callsign (optional)') : '',
-      ),
-    );
-    screen.append(intro);
-  }
+  screen.append(h('button', { class: 'link about-link', type: 'button', onclick: () => aboutSheet(app) }, 'What is this place?'));
 
   // 3. Everything else, one tap away.
   const unread = LORE.filter((r) => app.save.unlocked[r.id] && !app.save.read[r.id]).length;
@@ -276,8 +276,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   // The latest record, for anyone who has started.
   const unlocked = LORE.filter((r) => app.save.unlocked[r.id]).sort((a, b) => app.save.unlocked[b.id] - app.save.unlocked[a.id] || b.chrono - a.chrono);
   const latest = unlocked[0];
-  if (latest && !fresh) {
-    const isNew = !app.save.read[latest.id];
+  // Only a record nobody has read yet earns a card here; the Archive holds the rest.
+  if (latest && !fresh && !app.save.read[latest.id]) {
+    const isNew = true;
     screen.append(
       h(
         'button',
@@ -288,7 +289,6 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
           { class: 'transmission__text' },
           h('span', { class: 'eyebrow' }, isNew ? 'New record' : 'Latest record'),
           h('span', { class: 'transmission__title' }, latest.title),
-          h('span', { class: 'transmission__body' }, personalise(latest.body[0], app.callsign)),
         ),
       ),
     );
@@ -313,11 +313,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   panel.append(h('div', { class: 'containment__label' }, hasPlan ? 'Containment · covenant' : 'Containment · optional'));
   const lines = h('div', { class: 'containment__lines' });
   if (!hasPlan) {
-    lines.append(
-      h('p', { class: 'containment__title' }, 'Unbound'),
-      h('p', {}, 'No covenant has been made. Tributes still count.'),
-      h('p', { class: 'small' }, 'A covenant binds you to a rhythm of tribute: daily, or so many a week. Keep it and containment holds. Break it and the lights go red. Nothing recovered is ever taken back.'),
-    );
+    // One line; what a covenant is lives in the covenant sheet and "What is this place?".
+    lines.append(h('p', {}, h('strong', { class: 'containment__title' }, 'Unbound.'), ' No covenant. Tributes still count.'));
   } else {
     panel.append(word);
     if (cov.condition === 'unstable' && (cov.deadline || cov.graceStart)) {

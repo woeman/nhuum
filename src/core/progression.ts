@@ -61,6 +61,8 @@ export interface Progress {
   /** Pure-mode tributes per tier; a higher tier counts toward the lower ones. */
   fluency: { dual: number; native: number; dialect: number };
   solvedKeys: Set<string>;
+  /** `ritual:puzzleId` for every puzzle answered at any version (see App.answered). */
+  answeredIds: Set<string>;
   /** Set by updateUnlocks: the save's unlock map, so hints can read the sequence without the save. */
   unlocked?: Record<string, number>;
 }
@@ -157,7 +159,7 @@ function median(xs: number[]): number {
  * - conduit-clean: Conduit tributes at medium or hard with 0 errors and 0 hints.
  * - order-steady: longest run of consecutive Sudoku (Order) tributes, each with no
  *   hints and within 25% of your median hint-free Sudoku tribute time at that
- *   difficulty. A difficulty needs 3 such tributes before it has a median; until
+ *   difficulty (the quick 6×6 counts as its own difficulty). A difficulty needs 3 such tributes before it has a median; until
  *   then its tributes break the run.
  * - tribute-swift: Kakuro (Tribute) tributes at medium or hard under 6 minutes with no hints.
  * - hard-clean: hard tributes of any ritual with 0 hints and 0 errors.
@@ -171,6 +173,7 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
   const byRitual: Record<string, number> = {};
   const byDifficulty: Record<string, number> = {};
   const solvedKeys = new Set<string>();
+  const answeredIds = new Set<string>();
   const behaviour: Record<Behaviour, number> = { 'no-hints': 0, 'late-hour': 0, replay: 0, 'streak-gap': 0, 'same-ritual': 0 };
   const metrics: Record<MasteryMetric, number> = { 'conduit-clean': 0, 'order-steady': 0, 'tribute-swift': 0, 'hard-clean': 0 };
   const fluency = { dual: 0, native: 0, dialect: 0 };
@@ -191,6 +194,7 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
     }
     if (solvedKeys.has(c.key)) continue;
     solvedKeys.add(c.key);
+    answeredIds.add(c.key.split('@')[0]);
     tributes.push(c);
     clearance++;
     byRitual[c.ritual] = (byRitual[c.ritual] ?? 0) + 1;
@@ -221,15 +225,17 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
     if (tier >= 3) fluency.dialect++;
   }
 
-  // order-steady: runs against the median of each difficulty.
+  // order-steady: runs against the median of each difficulty (the quick 6×6
+  // grid keeps its own median, so it never drags the 9×9 one down).
   const steady = tributes.filter((c) => c.ritual === 'order');
+  const pace = (c: CompletionRecord) => (c.puzzleId?.startsWith('order-6') ? `${c.difficulty}:6x6` : c.difficulty);
   const samples: Record<string, number[]> = {};
-  for (const c of steady) if (!c.hints && c.elapsedMs > 0) (samples[c.difficulty] ??= []).push(c.elapsedMs);
+  for (const c of steady) if (!c.hints && c.elapsedMs > 0) (samples[pace(c)] ??= []).push(c.elapsedMs);
   const medians: Record<string, number> = {};
   for (const [d, xs] of Object.entries(samples)) if (xs.length >= STEADY_MIN_SAMPLES) medians[d] = median(xs);
   let steadyRun = 0;
   for (const c of steady) {
-    const med = medians[c.difficulty];
+    const med = medians[pace(c)];
     const ok = med !== undefined && !c.hints && c.elapsedMs > 0 && Math.abs(c.elapsedMs - med) <= STEADY_BAND * med;
     steadyRun = ok ? steadyRun + 1 : 0;
     metrics['order-steady'] = Math.max(metrics['order-steady'], steadyRun);
@@ -255,6 +261,7 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
     masteryMetrics: metrics,
     fluency,
     solvedKeys,
+    answeredIds,
   };
 }
 

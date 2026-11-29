@@ -6,7 +6,8 @@ import * as C from '../src/puzzles/conduit/solver.ts';
 import order from '../src/content/banks/order.json';
 import conduit from '../src/content/banks/conduit.json';
 
-const solved = [...order.puzzles[0].solution].map(Number);
+// A classic 9×9 grid (the quick 6×6 grids, which come first in the bank, are tested in balance.test.ts).
+const solved = [...order.puzzles.find((p) => !('size' in p))!.solution].map(Number);
 
 describe('Sudoku rules', () => {
   it('accepts a valid grid and rejects every kind of invalid one', () => {

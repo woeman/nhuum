@@ -16,18 +16,24 @@ describe('bank identity', () => {
     for (const b of [order, tribute, conduit]) {
       const all = ids(b);
       expect(new Set(all).size).toBe(all.length);
-      for (const p of b.puzzles) expect(p.id).toMatch(/^(order|tribute|conduit)-[emh]\d{3}$/);
+      for (const p of b.puzzles) expect(p.id).toMatch(/^(order-6e|(order|tribute|conduit)-[emh])\d{3}$/);
     }
   });
-  it('has 70 puzzles at each difficulty for each ritual', () => {
-    for (const b of [order, tribute, conduit]) {
+  it('has 70 puzzles at each difficulty for each ritual (the classic 9×9 Order bank is unchanged)', () => {
+    const classic = order.puzzles.filter((p) => !('size' in p));
+    for (const b of [{ puzzles: classic }, tribute, conduit]) {
       for (const d of ['easy', 'medium', 'hard']) expect(b.puzzles.filter((p) => p.difficulty === d)).toHaveLength(70);
     }
   });
+  it('has 40 quick 6×6 Order puzzles, all easy', () => {
+    const quick = order.puzzles.filter((p) => 'size' in p);
+    expect(quick).toHaveLength(40);
+    for (const p of quick) expect(p.difficulty).toBe('easy');
+  });
 });
 
-describe('The Order (Sudoku) bank', () => {
-  for (const p of order.puzzles) {
+describe('The Order (Sudoku) bank, classic 9×9', () => {
+  for (const p of order.puzzles.filter((q) => !('size' in q))) {
     it(`${p.id} has exactly one solution, matching the stored one`, () => {
       const g = [...p.givens].map(Number);
       const sols: number[][] = [];

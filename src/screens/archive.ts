@@ -12,6 +12,7 @@ import { artById, artImage, assetSrcset, assetUrl, type ArtAsset } from '../asse
 import { clipDuration, playStaticClip, type ClipPlayback } from '../audio/static-clip.ts';
 import { madText } from '../fx/mad.ts';
 import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
+import { aboutSheet } from '../ui/about-sheet.ts';
 import { h } from '../ui/dom.ts';
 import { openSheet, typeLines } from '../ui/sheet.ts';
 
@@ -309,6 +310,7 @@ export function archiveScreen(app: App, el: HTMLElement, open?: string): () => v
   const found = recovered.length;
   screen.append(
     h('p', { class: 'lede' }, found ? `${found} record${found === 1 ? '' : 's'} recovered. Recovered records are permanent.` : 'No records recovered yet. Recovered records are permanent.'),
+    h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'What is this place?'),
   );
 
   let kind = 'all';

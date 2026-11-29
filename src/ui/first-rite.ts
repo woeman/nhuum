@@ -22,12 +22,13 @@ const NOTE: Record<string, { voice: string; example: string; caption: string }> 
   },
   order: {
     voice: 'Terminal note: a grid has arrived, out of order. Put it back. Every row, column and box holds each number once.',
-    example: `<svg viewBox="0 0 230 30" width="230" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
-      ${Array.from({ length: 9 }, (_, i) => `<rect x="${2 + i * 25}" y="2" width="25" height="25"/>`).join('')}
-      ${[1, 2, 3, 4, 0, 6, 7, 8, 9].map((n, i) => (n ? `<text x="${14.5 + i * 25}" y="20" font-size="14" fill="currentColor" stroke="none" text-anchor="middle">${n}</text>` : '')).join('')}
-      <rect x="102" y="2" width="25" height="25" stroke-width="2.4"/>
-      <text x="114.5" y="20" font-size="14" fill="currentColor" stroke="none" text-anchor="middle" opacity="0.55">5</text></svg>`,
-    caption: 'This row has every number but one. The empty cell can only be 5.',
+    // A row of the quick 6×6 grid (the 9×9 works the same way, with 1 to 9).
+    example: `<svg viewBox="0 0 160 30" width="160" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+      ${Array.from({ length: 6 }, (_, i) => `<rect x="${2 + i * 25}" y="2" width="25" height="25"/>`).join('')}
+      ${[1, 2, 3, 0, 5, 6].map((n, i) => (n ? `<text x="${14.5 + i * 25}" y="20" font-size="14" fill="currentColor" stroke="none" text-anchor="middle">${n}</text>` : '')).join('')}
+      <rect x="77" y="2" width="25" height="25" stroke-width="2.4"/>
+      <text x="89.5" y="20" font-size="14" fill="currentColor" stroke="none" text-anchor="middle" opacity="0.55">4</text></svg>`,
+    caption: 'This row has every number but one. The empty cell can only be 4.',
   },
   conduit: {
     voice: 'Terminal note: a line must be drawn through every chamber, counting up. It must never cross itself.',

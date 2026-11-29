@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { rng, shuffle } from '../src/core/rng.ts';
 import * as S from '../src/puzzles/sudoku/solver.ts';
+import * as G6 from '../src/puzzles/sudoku/grid.ts';
 import * as K from '../src/puzzles/kakuro/solver.ts';
 import * as C from '../src/puzzles/conduit/solver.ts';
 import { kakuroLayout, uniqueKakuro } from '../src/puzzles/kakuro/generate.ts';
@@ -36,6 +37,14 @@ const existing = (name: string): any[] => {
 const quota = (old: any[], d: Diff, base: number) => (EXTEND ? Math.max(0, EXTEND - old.filter((p) => p.difficulty === d).length) : base);
 const startAt = (old: any[], d: Diff) => old.filter((p) => p.difficulty === d).length;
 const OUT = new URL('../src/content/banks/', import.meta.url);
+/** The shipped bank, whether or not --extend was given. */
+const existingAlways = (name: string): any[] => {
+  try {
+    return JSON.parse(readFileSync(new URL(`${name}.json`, OUT), 'utf8')).puzzles;
+  } catch {
+    return [];
+  }
+};
 const write = (name: string, data: unknown) => {
   writeFileSync(new URL(`${name}.json`, OUT), JSON.stringify(data, null, 1) + '\n');
   console.log(`wrote ${name}.json`);
@@ -46,7 +55,7 @@ type Diff = 'easy' | 'medium' | 'hard';
 // ------------------------------------------------------------------ The Order (Sudoku)
 
 function sudokuBank() {
-  const old = existing('order');
+  const old = existing('order').filter((p) => p.size !== 6);
   const r = rng(EXTEND ? 0x0dde5 ^ 0x5eed2 : 0x0dde5);
   const want: Record<Diff, number> = { easy: quota(old, 'easy', 30), medium: quota(old, 'medium', 30), hard: quota(old, 'hard', 30) };
   const got: Record<Diff, any[]> = { easy: [], medium: [], hard: [] };
@@ -92,8 +101,61 @@ function sudokuBank() {
   const fresh = (Object.keys(got) as Diff[]).flatMap((d) =>
     got[d].map((p, k) => ({ id: `order-${d[0]}${pad(startAt(old, d) + k + 1)}`, v: 1, difficulty: d, ...p })),
   );
-  const puzzles = byDifficulty([...old, ...fresh]);
+  // The 9×9 bank is rebuilt from its seed; the quick 6×6 bank (below) rides along untouched.
+  const quick = existingAlways('order').filter((p) => p.size === 6);
+  const puzzles = [...quick, ...byDifficulty([...old, ...fresh])];
   write('order', { ritual: 'order', version: 1, puzzles });
+}
+
+// ------------------------------------------------------------------ The Order, quick 6×6
+//
+//   npm run banks -- sudoku6
+//
+// 6×6 Sudoku with 2×3 boxes: the Order's quick-play entry. Singles only, 16–20
+// open cells (the 9×9 Easy bank has 43–47), shipped in a gentle ramp: the first
+// chambers have the fewest open cells and the most singles on offer at each
+// step. Existing 6×6 puzzles are kept as shipped; new ones are appended.
+
+function sudoku6Bank() {
+  const all = existingAlways('order');
+  const classic = all.filter((p) => p.size !== 6);
+  const old = all.filter((p) => p.size === 6);
+  const WANT = 40;
+  const r = rng(0x60dde5 + old.length);
+  const seen = new Set<string>(old.map((p) => p.givens));
+  const made: any[] = [];
+  let tries = 0;
+  while (old.length + made.length < WANT && tries < 50000) {
+    tries++;
+    const solution = G6.randomSolution(G6.SIX, r);
+    const givens = solution.slice();
+    // Remove cells in 180°-symmetric pairs while the answer stays unique and the grid stays singles-only.
+    const target = 16 + Math.floor(r() * 5);
+    let open = 0;
+    for (const i of shuffle([...Array(18).keys()], r)) {
+      if (open + 2 > target) break;
+      const j = 35 - i;
+      const keep = [givens[i], givens[j]];
+      givens[i] = 0;
+      givens[j] = 0;
+      const rating = G6.rate(G6.SIX, givens);
+      if (G6.countSolutions(G6.SIX, givens, 2) !== 1 || !rating.logical || rating.level > 1) {
+        givens[i] = keep[0];
+        givens[j] = keep[1];
+      } else open += 2;
+    }
+    if (open < 16) continue;
+    const key = givens.join('');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const rating = G6.rate(G6.SIX, givens);
+    made.push({ givens: key, solution: solution.join(''), rating: { level: rating.level, open, choice: Math.round(rating.choice * 100) / 100 } });
+  }
+  // Gentlest first: fewest open cells, then the most singles on offer.
+  made.sort((a, b) => a.rating.open - b.rating.open || b.rating.choice - a.rating.choice);
+  const fresh = made.map((p, k) => ({ id: `order-6e${pad(old.length + k + 1)}`, v: 1, difficulty: 'easy', size: 6, ...p }));
+  console.log(`sudoku 6×6: ${fresh.length} new in ${tries} tries`);
+  write('order', { ritual: 'order', version: 1, puzzles: [...old, ...fresh, ...classic] });
 }
 
 // ------------------------------------------------------------------ The Tribute (Kakuro)
@@ -238,6 +300,7 @@ function byDifficulty(list: any[]) {
 
 const t0 = Date.now();
 if (!only || only === 'sudoku') sudokuBank();
+if (!only || only === 'sudoku6') sudoku6Bank();
 if (!only || only === 'kakuro') kakuroBank();
 if (!only || only === 'conduit') conduitBank();
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
