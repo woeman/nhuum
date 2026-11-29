@@ -15,6 +15,7 @@
     "rate:easy": "node --experimental-strip-types scripts/rate-easy.ts",
     "archive": "node --experimental-strip-types scripts/validate-archive.ts",
     "e2e": "node scripts/e2e.cjs",
+    "perf": "node scripts/perf.cjs",
     "shots": "node scripts/shots.cjs",
     "art": "python3 scripts/make-art.py"
   },

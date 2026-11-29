@@ -16,6 +16,20 @@ const PLATE_H = 1152;
 /** The planet plate's circle, in planet.webp pixels (from scripts/make-window.py). */
 const PLATE_PLANET = { cx: 1968.7, cy: 2439.1, r: 2328.6, w: 1848, h: 1052 };
 const FPS = 24;
+
+/**
+ * Film speed, 24 frames a second, while someone is looking straight out of
+ * the window. Half that when the window has stepped back behind another
+ * screen (once it has finished stepping back), on Subdued atmosphere, after
+ * three minutes without a touch, or when the battery is low. Everything in it
+ * moves slowly enough that 12 frames carry it; the grain simply turns over
+ * less often.
+ */
+export function framePace(s: { intensity: number; dim: number; settled: boolean; idleFor: number; lowPower: boolean }): number {
+  if (s.intensity < 1 || s.lowPower || s.idleFor > 180) return FPS / 2;
+  if (s.dim >= 0.25 && s.settled) return FPS / 2;
+  return FPS;
+}
 const MOOD_KEY = 'nhuum.window.mood';
 const FIRST_KEY = 'nhuum.window.first';
 
@@ -110,6 +124,8 @@ function load(src: string): Promise<HTMLImageElement> {
   return new Promise((res, rej) => {
     const im = new Image();
     im.decoding = 'async';
+    // Behind the placeholder still; the art on the screen in front comes first.
+    (im as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
     im.onload = () => res(im);
     im.onerror = () => rej(new Error(`could not load ${src}`));
     im.src = src;
@@ -133,6 +149,19 @@ const store = {
   },
 };
 
+/** Calls back with whether the battery is low and not charging, where the browser can tell (not Safari). */
+export function watchBattery(cb: (low: boolean) => void) {
+  const nav = navigator as Navigator & { getBattery?: () => Promise<{ level: number; charging: boolean; addEventListener: (t: string, f: () => void) => void }> };
+  nav.getBattery?.()
+    .then((b) => {
+      const check = () => cb(!b.charging && b.level <= 0.2);
+      check();
+      b.addEventListener('levelchange', check);
+      b.addEventListener('chargingchange', check);
+    })
+    .catch(() => {});
+}
+
 export class WindowScene {
   readonly canvas: HTMLCanvasElement;
   readonly still: HTMLImageElement;
@@ -140,6 +169,9 @@ export class WindowScene {
   private u: Record<string, WebGLUniformLocation | null> = {};
   private ready = false;
   private raf = 0;
+  private timer = 0;
+  /** The battery is low and not charging (where the browser says so). */
+  private lowPower = false;
   private lastDraw = 0;
   private clock = 0;
   private frame = 0;
@@ -182,9 +214,8 @@ export class WindowScene {
     this.still.className = 'window-still';
     this.still.alt = '';
     this.still.setAttribute('aria-hidden', 'true');
+    // Only a placeholder while the plates load; the sharp master is fetched only if WebGL fails.
     this.still.src = art('master-960.webp');
-    this.still.srcset = `${art('master-960.webp')} 960w, ${art('master-2048.webp')} 2048w`;
-    this.still.sizes = 'max(100vw, 178vh)';
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'window-scene';
     this.canvas.setAttribute('aria-hidden', 'true');
@@ -201,6 +232,7 @@ export class WindowScene {
     window.addEventListener('scroll', touch, { passive: true });
     window.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => (document.hidden ? this.stop() : this.wake()));
+    watchBattery((low) => (this.lowPower = low));
     this.init().catch((e) => {
       console.warn('window:', e);
       this.fail();
@@ -299,6 +331,8 @@ export class WindowScene {
     this.ready = false;
     this.stop();
     this.canvas.remove();
+    this.still.sizes = 'max(100vw, 178vh)';
+    this.still.srcset = `${art('master-960.webp')} 960w, ${art('master-2048.webp')} 2048w`;
     document.documentElement.classList.add('no-webgl');
   }
 
@@ -332,14 +366,14 @@ export class WindowScene {
       this.canvas.height = h;
       this.gl.viewport(0, 0, w, h);
     }
-    if (this.ready && !this.raf) this.draw(performance.now());
+    if (this.ready && !this.raf && !this.timer) this.draw(performance.now());
   }
 
   private wake() {
-    if (!this.ready || this.raf || document.hidden) return;
+    if (!this.ready || this.raf || this.timer || document.hidden) return;
     const loop = (now: number) => {
       this.raf = 0;
-      const fps = this.state.intensity < 1 ? FPS / 2 : FPS;
+      const fps = this.fps();
       if (now - this.lastDraw >= 1000 / fps - 4) {
         const gap = now - this.lastDraw;
         this.lastDraw = now;
@@ -354,9 +388,29 @@ export class WindowScene {
         this.tick(gap / 1000);
         this.draw(now);
       }
-      if (this.keepRunning()) this.raf = requestAnimationFrame(loop);
+      if (!this.keepRunning()) return;
+      // Sleep until shortly before the next frame is due instead of waking on
+      // every refresh of the display, so the phone can idle in between.
+      const wait = 1000 / fps - 4 - (performance.now() - this.lastDraw) - 18;
+      if (wait > 4)
+        this.timer = window.setTimeout(() => {
+          this.timer = 0;
+          if (!document.hidden) this.raf = requestAnimationFrame(loop);
+        }, wait);
+      else this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
+  }
+
+  /** Frames a second for now (see framePace). */
+  private fps() {
+    return framePace({
+      intensity: this.state.intensity,
+      dim: this.state.dim,
+      settled: Math.abs(this.dim - this.state.dim) < 0.01,
+      idleFor: this.clock - this.lastInput,
+      lowPower: this.lowPower,
+    });
   }
 
   private keepRunning() {
@@ -368,7 +422,9 @@ export class WindowScene {
 
   private stop() {
     if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.timer) clearTimeout(this.timer);
     this.raf = 0;
+    this.timer = 0;
   }
 
   private tick(step: number) {
