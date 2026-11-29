@@ -1,0 +1,164 @@
+{
+  "art": [
+    {
+      "id": "ev-30-sealed-door-panel",
+      "record": "rp-01",
+      "source": "photograph",
+      "glyph": 0,
+      "status": "final",
+      "note": "Maintenance inspection photo, Set 01 The Room. Source file S01_01_sealed_door_panel.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-31-working-terminal",
+      "record": "rp-02",
+      "source": "photograph",
+      "glyph": 1,
+      "status": "final",
+      "note": "Polaroid, Set 01 The Room. Source file S01_02_working_terminal.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-32-empty-cot",
+      "record": "rp-03",
+      "source": "still",
+      "glyph": 2,
+      "status": "final",
+      "note": "CCTV still, Set 01 The Room. Source file S01_03_empty_cot.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-33-ration-shelf",
+      "record": "rp-04",
+      "source": "photograph",
+      "glyph": 3,
+      "status": "final",
+      "note": "Polaroid inventory photo, Set 01 The Room. Source file S01_04_ration_shelf.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-34-vent-grille-scratches",
+      "record": "rp-05",
+      "source": "photograph",
+      "glyph": 4,
+      "status": "final",
+      "note": "Maintenance inspection photo, Set 01 The Room. Source file S01_05_vent_grille_scratches.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-35-fogged-mirror",
+      "record": "rp-06",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Polaroid, Set 01 The Room. Source file S01_06_fogged_mirror.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-36-wall-tally-marks",
+      "record": "rp-07",
+      "source": "still",
+      "glyph": 6,
+      "status": "final",
+      "note": "CCTV still, Set 01 The Room. Source file S01_07_wall_tally_marks.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-37-warm-cup",
+      "record": "rp-08",
+      "source": "still",
+      "glyph": 7,
+      "status": "final",
+      "note": "CCTV still, Set 01 The Room. Source file S01_08_warm_cup.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-38-tape-recorder",
+      "record": "rp-09",
+      "source": "photograph",
+      "glyph": 8,
+      "status": "final",
+      "note": "Polaroid, Set 01 The Room. Source file S01_09_tape_recorder.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-39-orrin-view",
+      "record": "rp-10",
+      "source": "survey",
+      "glyph": 9,
+      "status": "final",
+      "note": "Survey frame, Set 01 The Room. Source file S01_10_orrin_view.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-40-door-seam-light",
+      "record": "bd-01",
+      "source": "still",
+      "glyph": 0,
+      "status": "final",
+      "note": "CCTV still, Set 02 Beyond the Door. Source file S02_01_door_seam_light.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-41-second-cup-at-threshold",
+      "record": "bd-02",
+      "source": "photograph",
+      "glyph": 1,
+      "status": "final",
+      "note": "Polaroid, Set 02 Beyond the Door. Source file S02_02_second_cup_at_threshold.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-42-scuffs-beyond-door",
+      "record": "bd-03",
+      "source": "still",
+      "glyph": 2,
+      "status": "final",
+      "note": "CCTV still, Set 02 Beyond the Door. Source file S02_03_scuffs_beyond_door.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-43-window-across-interior-gap",
+      "record": "bd-04",
+      "source": "survey",
+      "glyph": 3,
+      "status": "final",
+      "note": "Survey frame, Set 02 Beyond the Door. Source file S02_04_window_across_interior_gap.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-44-card-in-mail-slot",
+      "record": "bd-05",
+      "source": "photograph",
+      "glyph": 4,
+      "status": "final",
+      "note": "Inspection photo, Set 02 Beyond the Door. Source file S02_05_card_in_mail_slot.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-45-outer-porthole-condensation",
+      "record": "bd-06",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Inspection photo, Set 02 Beyond the Door. Source file S02_06_outer_porthole_condensation.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-46-scratched-corridor-sign",
+      "record": "bd-07",
+      "source": "still",
+      "glyph": 6,
+      "status": "final",
+      "note": "CCTV still, Set 02 Beyond the Door. Source file S02_07_scratched_corridor_sign.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-47-duct-junction-dust-trails",
+      "record": "bd-08",
+      "source": "photograph",
+      "glyph": 7,
+      "status": "final",
+      "note": "Inspection photo, Set 02 Beyond the Door. Source file S02_08_duct_junction_dust_trails.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-48-closed-door-terminal-reflection",
+      "record": "bd-09",
+      "source": "photograph",
+      "glyph": 8,
+      "status": "final",
+      "note": "Inspection photo, Set 02 Beyond the Door. Source file S02_09_closed_door_terminal_reflection.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-49-keyhole-amber-point",
+      "record": "bd-10",
+      "source": "photograph",
+      "glyph": 9,
+      "status": "final",
+      "note": "Inspection photo, Set 02 Beyond the Door. Source file S02_10_keyhole_amber_point.png. Burned-in labels kept; shown whole, never cropped."
+    }
+  ]
+}

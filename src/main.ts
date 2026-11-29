@@ -8,6 +8,7 @@ import './styles/boards.css';
 import './styles/home.css';
 import './styles/acceptance.css';
 import './styles/archive.css';
+import './styles/surfaces.css';
 import { App } from './app.ts';
 import { setEphemeral } from './core/storage.ts';
 import { installGlyphs } from './glyphs/numerals.ts';

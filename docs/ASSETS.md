@@ -105,3 +105,11 @@ Artwork pack 1 is installed (above). Remaining art slots (`terminal-bg-alt`, `co
 - `art.json` in 001-first-light records each image's record, source and hidden glyph.
 
 **Likeness check:** before any incoming image goes in, check that no face resembles a real person (actors especially). If one might, withhold it and ask Will.
+
+## Set 01, Set 02, backdrops and ritual card art (Nov 29 2026)
+
+- **Archive stills.** Set 01 The Room (ev-30 to ev-39, Movement 1) and Set 02 Beyond the Door (ev-40 to ev-49, Movement 2) are evidence plates, built by `scripts/make-evidence.py` like the others. Set 01 frames 07 (tally wall) and 10 (Orrin view) are the repaired versions with fainter glyphs; the first versions are not in the repo. Records: `src/content/archive/packages/018-the-room-photographed/` (one texture record per image, opening at tributes 2 to 47). Handoff tables: `art/originals/evidence/README_set_*.md`.
+- **Puzzle backdrops** (`backdrop-<name>` portrait 720/1024 and `backdrop-<name>-wide` landscape 1280/1672, `public/art/backdrops/`). Two per ritual, fixed per puzzle by its id (`src/ui/surfaces.ts`): Tribute = Formica, corkboard; Order = graph paper, green wall; Conduit = brushed steel, dead CRT. A fixed, darkened layer behind the play screen; the board stays opaque, so numerals never sit on the texture. Landscape art is used when the screen is wider than 5:4. Square tile candidates are not used.
+- **Ritual card art** (`card-<ritual>` square 320/640 and `card-<ritual>-hero` 768/1280, `public/art/rituals/`): the square cut on the home picker buttons, the hero still behind Today's puzzle and as a banner on each Rituals card.
+- Build: `python3 scripts/make-surfaces.py` (originals in `art/originals/backdrops/` and `art/originals/rituals/`, with their handoff READMEs).
+- Source zips: `1.zip` in project files is a second copy of the Set 01 repairs, `11.zip` is the Formica backdrop (B01, only delivered there), `111.zip` is a second copy of the corkboard backdrop.

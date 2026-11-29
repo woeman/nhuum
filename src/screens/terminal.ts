@@ -16,6 +16,7 @@ import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
 import { artImage } from '../assets/manifest.ts';
 import { covenantSheet } from '../ui/covenant-sheet.ts';
 import { aboutSheet } from '../ui/about-sheet.ts';
+import { withCardArt } from '../ui/surfaces.ts';
 import { h } from '../ui/dom.ts';
 import { toast } from '../ui/sheet.ts';
 import { recordSheet } from './archive.ts';
@@ -61,6 +62,13 @@ function crewCounter(app: App): HTMLElement {
     if (b.matches(':focus-visible')) toast(line, 6000);
   });
   return b;
+}
+
+/** The picker's picture: the ritual's card art, or its icon until art exists. */
+function cardArt(ritualId: string): HTMLElement {
+  const art = h('span', { class: 'picker__art', 'aria-hidden': 'true' });
+  if (withCardArt(art, ritualId, 'square')) return art;
+  return h('span', { class: 'picker__icon', html: RITUAL_ART[ritualId] ?? '' });
 }
 
 /** Where one tap on a ritual's icon goes: its unfinished puzzle, today's if it is today's, else its next unanswered. */
@@ -143,6 +151,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const inProgress = app.save.sessions[key];
   const diff = daily.puzzle.difficulty[0].toUpperCase() + daily.puzzle.difficulty.slice(1);
   const hero = h('section', { class: 'panel hero', 'aria-labelledby': 'hero-h' });
+  withCardArt(hero, daily.ritual.id, 'hero');
   hero.append(
     h(
       'div',
@@ -206,7 +215,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
             app.go(route);
           },
         },
-        h('span', { class: 'picker__icon', html: RITUAL_ART[r.id] ?? '' }),
+        cardArt(r.id),
         h('span', { class: 'picker__name' }, r.name),
         h('span', { class: 'picker__sub' }, resume ? 'Continue' : sub),
       ),

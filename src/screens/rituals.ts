@@ -4,6 +4,7 @@ import type { App } from '../app.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 import { DIFFICULTIES, kindLabel, puzzleKey, variantOf, type Difficulty } from '../puzzles/types.ts';
 import { ICONS, RITUAL_ART } from '../ui/art.ts';
+import { withCardArt } from '../ui/surfaces.ts';
 import { h } from '../ui/dom.ts';
 import { numeral } from '../glyphs/numerals.ts';
 
@@ -36,6 +37,8 @@ export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => 
   for (const r of RITUALS) {
     const solvedCount = r.puzzles.filter((p) => app.answered(r, p)).length;
     const card = h('section', { class: 'panel ritual-card', id: `ritual-${r.id}`, 'aria-labelledby': `rh-${r.id}` });
+    const banner = h('div', { class: 'ritual-card__banner', 'aria-hidden': 'true' });
+    if (withCardArt(banner, r.id, 'hero')) card.append(banner);
     card.append(
       h(
         'div',

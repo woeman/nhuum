@@ -1,0 +1,364 @@
+{
+  "records": [
+    {
+      "id": "rp-01",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photo: door panel",
+      "from": "Maintenance · inspection photo",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 2
+      },
+      "body": [
+        "Filed: Cabin 12, door panel, 02:06. Panel: no response.",
+        "No inspection is logged for this room. Terminal note: this terminal has no listing for Cabin 12."
+      ],
+      "asset": "ev-30-sealed-door-panel"
+    },
+    {
+      "id": "rp-02",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Polaroid: terminal 01",
+      "from": "Maintenance · Polaroid",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 4
+      },
+      "body": [
+        "Terminal 01, 02:11. Screen: one cursor. Keyboard: worn on ten keys.",
+        "Terminal note: this terminal is terminal 01. The photograph was not taken from any position in this room."
+      ],
+      "asset": "ev-31-working-terminal"
+    },
+    {
+      "id": "rp-03",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "CCTV still: the cot",
+      "from": "Automated · Security",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 5
+      },
+      "body": [
+        "Cabin 12, 02:24. Cot: unoccupied. Blanket: an impression, still warm on the thermal band.",
+        "The camera that took this still is not on the security register."
+      ],
+      "asset": "ev-32-empty-cot"
+    },
+    {
+      "id": "rp-04",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inventory photo: ration shelf",
+      "from": "Stores · inventory photo",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 7
+      },
+      "body": [
+        "Ration shelf, 02:32. Portions counted: one short.",
+        "Portions issued to Cabin 12: none. Stores has recounted. Still one short."
+      ],
+      "asset": "ev-33-ration-shelf"
+    },
+    {
+      "id": "rp-05",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Inspection photo: vent 04",
+      "from": "Maintenance · inspection photo",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 8
+      },
+      "body": [
+        "Vent 04, 02:46. Scratches on the slats, duct side.",
+        "Inspection result: the marks begin behind the grille. Grille fixings: never removed."
+      ],
+      "asset": "ev-34-vent-grille-scratches"
+    },
+    {
+      "id": "rp-06",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Polaroid: wash niche",
+      "from": "Maintenance · Polaroid",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 10
+      },
+      "body": [
+        "Wash niche, 03:01. Mirror fogged. One arc wiped clear, fogging again.",
+        "Terminal note: plan sheet 7/C shows no wash niche."
+      ],
+      "asset": "ev-35-fogged-mirror"
+    },
+    {
+      "id": "rp-07",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "CCTV still: the wall",
+      "from": "Automated · Security",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 12
+      },
+      "body": [
+        "Cabin 12 wall, 03:16. Marks in groups of five. Groups counted: ▒▒▒.",
+        "The count stops at the lower right. The wall continues past the edge of the frame."
+      ],
+      "asset": "ev-36-wall-tally-marks"
+    },
+    {
+      "id": "rp-08",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "security",
+      "title": "CCTV still: the desk",
+      "from": "Automated · Security",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 14
+      },
+      "body": [
+        "Cabin 12 desk, 03:28. One cup. Steam, thin, rising.",
+        "Kettle in this room: not working. Logged."
+      ],
+      "asset": "ev-37-warm-cup"
+    },
+    {
+      "id": "rp-09",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "photograph",
+      "title": "Polaroid: voice log",
+      "from": "Maintenance · Polaroid",
+      "chrono": 310,
+      "unlock": {
+        "type": "tribute",
+        "n": 16
+      },
+      "body": [
+        "Voice log recorder, 03:44. Record lamp: dark. Tape: run to the end.",
+        "Playback: hiss. Then nothing, for about as long as a message would take."
+      ],
+      "asset": "ev-38-tape-recorder"
+    },
+    {
+      "id": "rp-10",
+      "tier": "texture",
+      "movement": 1,
+      "kind": "survey",
+      "title": "Survey frame: cabin view",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 18
+      },
+      "body": [
+        "Cabin view, 04:12. Orrin: grey-brown. Surface lighting: none.",
+        "The cracks near the centre almost settle into a pattern, then do not. Frame retained."
+      ],
+      "asset": "ev-39-orrin-view"
+    },
+    {
+      "id": "bd-01",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "CCTV still: door seam",
+      "from": "Automated · Security",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 20
+      },
+      "body": [
+        "Cabin 12 door seam, 04:26. Light at the foot of the door: amber, steady.",
+        "Corridor lighting at 04:26: off."
+      ],
+      "asset": "ev-40-door-seam-light"
+    },
+    {
+      "id": "bd-02",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Polaroid: threshold",
+      "from": "Maintenance · Polaroid",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 23
+      },
+      "body": [
+        "Threshold, outside, 04:39. One cup on a saucer, chipped like the first.",
+        "Nobody is logged in the corridor. The cup is logged as delivered."
+      ],
+      "asset": "ev-41-second-cup-at-threshold"
+    },
+    {
+      "id": "bd-03",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "CCTV still: floor gap",
+      "from": "Automated · Security",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 26
+      },
+      "body": [
+        "Floor gap, 04:53. Scuffs leading away from the door.",
+        "None leading back."
+      ],
+      "asset": "ev-42-scuffs-beyond-door"
+    },
+    {
+      "id": "bd-04",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "survey",
+      "title": "Survey frame: port east",
+      "from": "Survey Office · automatic",
+      "chrono": 309,
+      "unlock": {
+        "type": "tribute",
+        "n": 29
+      },
+      "body": [
+        "Port east, 05:08. One lit window across the dark, small and steady.",
+        "Survey Office lists no structure on that bearing. Range: not measured."
+      ],
+      "asset": "ev-43-window-across-interior-gap"
+    },
+    {
+      "id": "bd-05",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: mail slot",
+      "from": "Maintenance · inspection photo",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 32
+      },
+      "body": [
+        "Cabin 12 mail slot, 05:21. A card, halfway through. Both faces blank.",
+        "Delivery: not logged. Collection: not logged. The card has not moved."
+      ],
+      "asset": "ev-44-card-in-mail-slot"
+    },
+    {
+      "id": "bd-06",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: porthole",
+      "from": "Maintenance · inspection photo",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 35
+      },
+      "body": [
+        "Cabin 12 porthole, 05:36. Condensation on the outer face.",
+        "Hull monitor reports vacuum on that side. The beads are logged as water."
+      ],
+      "asset": "ev-45-outer-porthole-condensation"
+    },
+    {
+      "id": "bd-07",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "security",
+      "title": "CCTV still: peephole",
+      "from": "Automated · Security",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 38
+      },
+      "body": [
+        "Peephole, Deck C, 05:49. A sign plate across the corridor, its marking scratched down to the metal.",
+        "The plate was left in place. Maintenance holds no order to remove it, or to scratch it."
+      ],
+      "asset": "ev-46-scratched-corridor-sign"
+    },
+    {
+      "id": "bd-08",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: cabin vent 12",
+      "from": "Maintenance · inspection photo",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 41
+      },
+      "body": [
+        "Cabin vent 12, 06:04. Fresh trails in the duct dust, stopping at the bend.",
+        "Air movement in this duct: none since ▒▒▒. The dust moved after."
+      ],
+      "asset": "ev-47-duct-junction-dust-trails"
+    },
+    {
+      "id": "bd-09",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: terminal glass",
+      "from": "Maintenance · inspection photo",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 44
+      },
+      "body": [
+        "Terminal glass, 06:19, powered off. The reflection shows the door ajar.",
+        "Door state at 06:19: sealed. Both records are retained."
+      ],
+      "asset": "ev-48-closed-door-terminal-reflection"
+    },
+    {
+      "id": "bd-10",
+      "tier": "texture",
+      "movement": 2,
+      "kind": "photograph",
+      "title": "Inspection photo: the lock",
+      "from": "Maintenance · inspection photo",
+      "chrono": 311,
+      "unlock": {
+        "type": "tribute",
+        "n": 47
+      },
+      "body": [
+        "Cabin 12 lock, 06:34. Through the keyhole: dark, and one amber point.",
+        "Distance to the point: not resolved. No key for this lock is on any inventory."
+      ],
+      "asset": "ev-49-keyhole-amber-point"
+    }
+  ]
+}

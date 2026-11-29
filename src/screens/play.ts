@@ -18,6 +18,7 @@ import { recordSheet } from './archive.ts';
 import { deeper, layersIn } from '../core/descent.ts';
 import { acceptance, acceptLine } from '../fx/acceptance.ts';
 import { alignEntrance, relative, transformConduit, type Sym } from '../puzzles/conduit/transform.ts';
+import { backdropLayer } from '../ui/surfaces.ts';
 import { hash } from '../core/rng.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
@@ -107,7 +108,9 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   restartBtn.setAttribute('aria-label', 'Restart or wipe this game');
   actions.append(hintBtn, legendBtn, helpBtn, restartBtn);
   if (app.settings.numerals === 'translated') legendBtn.hidden = true;
-  screen.append(header, legend, boardWrap, actions, status);
+  const backdrop = backdropLayer(ritual.id, puzzle.id);
+  if (backdrop) screen.classList.add('play--backdrop');
+  screen.append(...(backdrop ? [backdrop] : []), header, legend, boardWrap, actions, status);
   if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: this tribute was already offered. Answering it again will not count twice.'), boardWrap);
   el.append(screen);
 
