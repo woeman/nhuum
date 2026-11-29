@@ -9,7 +9,7 @@ The same build that runs on GitHub Pages is wrapped with [Capacitor 8](https://c
 | Version | 0.1.0 (Android `versionCode` = CI run number) |
 | Orientation | Portrait only |
 | Minimum OS | iOS 15, Android 7 (API 24); targets Android 16 (API 36) |
-| Permissions | None. No network, no tracking, no data collected. |
+| Permissions | None, not even `INTERNET` (removed Nov 29 2026; Capacitor serves the bundle from inside the app, so nothing goes online). No tracking, no data collected. |
 
 ## What the wrapper adds
 

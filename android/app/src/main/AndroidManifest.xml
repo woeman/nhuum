@@ -30,7 +30,7 @@
         </provider>
     </application>
 
-    <!-- Permissions -->
-
-    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Permissions: none. The game is bundled and never goes online.
+         Capacitor serves the bundle from https://localhost inside the app
+         (intercepted, no network), so INTERNET is not needed. -->
 </manifest>

@@ -83,3 +83,11 @@ describe('native save mirror', () => {
     expect(ls.getItem(SAVE_KEY)).toBeNull();
   });
 });
+
+describe('Android permissions', () => {
+  it('asks for none: the bundled game never goes online', async () => {
+    const { readFileSync } = await import('node:fs');
+    const manifest = readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    expect(manifest).not.toMatch(/<uses-permission/);
+  });
+});
