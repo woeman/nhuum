@@ -8,7 +8,7 @@ These are the answers to give in each console's forms. The forms change wording 
 - No violence, no blood or gore, no weapons, no injury shown. No people are shown (removed on purpose, see `RETIRED_ART` in `src/assets/manifest.ts`).
 - No sexual content, nudity, profanity, drugs, alcohol, tobacco or gambling.
 - No chat, no other players, no user-generated content shared with anyone, no web browsing.
-- No ads, no purchases, no account, no network use at all in the app. (The Android manifest still declares `INTERNET`, which Capacitor adds by default; nothing uses it. Removing that line is a safe follow-up, and Play would then stop listing "full network access".)
+- No ads, no purchases, no account, no network use at all in the app. The Android manifest declares no permissions (the unused `INTERNET` line is removed in a separate PR; until that merges, Play will list "full network access").
 - The only thing a player types is an optional callsign, which never leaves the device.
 
 ## Apple: Age Rating questionnaire (App Store Connect › App Information › Age Rating)
