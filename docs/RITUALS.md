@@ -12,6 +12,10 @@ A ritual with more than one board format (the Order's quick 6×6 and classic 9×
 
 The catalogue in the brief (Slitherlink, Nonograms, Hitori, Nurikabe, Futoshiki) fits this shape. Nonograms would mount their own board. Futoshiki could reuse the entry board with inequality marks drawn by `drawStatic`.
 
+## Layers
+
+A new ritual joins the descent by adding its chain to `CHAINS` in `src/core/descent.ts` (see `docs/DESCENT.md`).
+
 ## More puzzles
 
 Append to a bank with new ids. Never change a shipped puzzle in place: give it a new `v`, because completions are keyed by `id@v`. A puzzle answered at an earlier version still shows as answered (`App.answered`), and answering the new version counts as a fresh first answer.

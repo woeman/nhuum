@@ -45,13 +45,13 @@ const shots = process.argv[3];
     await p.click(`.board [data-i="${i}"]`);
     await p.click(`.keypad [data-d="${kp.solution[i]}"]`);
   }
-  await p.waitForSelector('.sheet--complete', { timeout: 5000 });
+  await p.waitForSelector('.sheet--complete', { timeout: 12000 }); // after the acceptance (about 5–7 s)
   const done = await p.textContent('.sheet--complete');
   assert.match(done, /Transmission accepted/);
   assert.match(done, /Record recovered|Records recovered/);
   assert.match(done, /0 → 1/);
   await snap('kakuro-complete');
-  await p.click('.sheet--complete .btn:not(.btn--primary)');
+  await p.click('.sheet--complete .btn:has-text("Return to terminal")');
   await p.waitForSelector('.terminal');
   await snap('terminal-after');
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
@@ -68,7 +68,7 @@ const shots = process.argv[3];
     await p.click(`.board [data-i="${i}"]`);
     await p.keyboard.press(String(kp.solution[i]));
   }
-  await p.waitForSelector('.sheet--complete');
+  await p.waitForSelector('.sheet--complete', { timeout: 12000 });
   assert.match(await p.textContent('.sheet--complete'), /Practice/);
   const saved2 = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
   assert.equal(saved2.completions.filter((c) => c.eligible).length, 1, 'replay not eligible');
@@ -91,7 +91,7 @@ const shots = process.argv[3];
   }
   await p.mouse.up();
   await snap('conduit-drawn');
-  await p.waitForSelector('.sheet--complete', { timeout: 5000 });
+  await p.waitForSelector('.sheet--complete', { timeout: 12000 }); // after the acceptance (about 5–7 s)
   await snap('conduit-complete');
   await p.keyboard.press('Escape');
 
@@ -140,11 +140,13 @@ const shots = process.argv[3];
     await p.click(`.board [data-i="${i}"]`);
     await p.click(`.keypad .key[data-d="${q.solution[i]}"]`);
   }
-  await p.waitForSelector('.sheet--complete');
+  await p.waitForSelector('.sheet--complete', { timeout: 12000 });
   await snap('sudoku6-complete');
   const after6 = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')).completions);
   assert.equal(after6.length, before6 + 1, '6×6 completion recorded once');
   assert.equal(after6[after6.length - 1].key, 'order:order-6e001@1');
+  // The descent: a quick 6×6 leads down to a classic 9×9, layer 2 of 3.
+  assert.match(await p.textContent('.sheet--complete .btn--deeper'), /layer 2 of 3[\s\S]*Classic Sudoku 9×9/i);
   await p.keyboard.press('Escape');
 
   // 5. Archive shows recovered records and sealed ones.

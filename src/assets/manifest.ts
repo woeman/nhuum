@@ -130,6 +130,7 @@ export const AUDIO: AudioAsset[] = [
   { id: 'score', kind: 'music', path: 'audio/score.mp3', status: 'placeholder', loop: true, gain: 1, fallback: 'Synthesised interim score: distant detuned pads in D minor, a low drone, far-off tones through a long echo, tape wow, flutter and hiss (src/audio/engine.ts)', spec: 'Seamless loop 3–6 min, about -22 LUFS; eerie, distant, dusty 1980s film score; plays under every screen, quieter during puzzles' },
   { id: 'archive-ambient', kind: 'music', path: 'audio/archive-ambient.mp3', status: 'placeholder', loop: true, gain: 1, fallback: 'Synthesised low strings', spec: 'Seamless loop, about -20 LUFS' },
   { id: 'tribute-complete', kind: 'sfx', path: 'audio/tribute-complete.mp3', status: 'placeholder', loop: false, gain: 1, fallback: 'Synthesised choir swell', spec: '3–6 s, dry ending, no clipping' },
+  { id: 'acceptance-groan', kind: 'sfx', path: 'audio/acceptance-groan.mp3', status: 'placeholder', loop: false, gain: 1, fallback: 'Synthesised sub-bass groan with a throat rattle and a tape-stretched tail (engine.accept)', spec: '5–7 s, enormous and low (fundamental 30–50 Hz), guttural and organic, slowly pitching down like stretched tape; long dark tail; no melody, no clipping. Played once as each tribute is accepted.' },
   { id: 'ui-soft-click', kind: 'sfx', path: 'audio/ui-soft-click.mp3', status: 'placeholder', loop: false, gain: 1, fallback: 'Synthesised tick', spec: 'Under 150 ms, quiet, dry' },
 ];
 

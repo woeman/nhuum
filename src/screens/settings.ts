@@ -3,7 +3,7 @@
 
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { clearSave, exportSave, importSave, isEphemeral, type Atmosphere, type MotionPref } from '../core/storage.ts';
+import { clearSave, exportSave, importSave, isEphemeral, type Atmosphere, type MotionPref, type AcceptancePref } from '../core/storage.ts';
 import { ICONS } from '../ui/art.ts';
 import { covenantSheet, numeralChooser } from '../ui/covenant-sheet.ts';
 import { h } from '../ui/dom.ts';
@@ -69,6 +69,13 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
       h('h2', {}, 'Atmosphere and motion'),
       select<Atmosphere>('Atmosphere', s.atmosphere, [['full', 'Full dread'], ['subdued', 'Subdued'], ['minimal', 'Minimal']], (v) => app.updateSettings({ atmosphere: v }), 'Static, signals and things in the dark. Never over the puzzle board.'),
       select<MotionPref>('Reduce motion', s.reducedMotion, [['auto', 'Device setting'], ['on', 'Reduce motion'], ['off', 'Allow motion']], (v) => app.updateSettings({ reducedMotion: v })),
+      select<AcceptancePref>(
+        'When a tribute is taken',
+        s.acceptance,
+        [['auto', 'Full the first time each day'], ['full', 'Always full'], ['short', 'Always short'], ['off', 'Off']],
+        (v) => app.updateSettings({ acceptance: v }),
+        'The room goes dark and one glyph looks back. Tap to skip it.',
+      ),
     ),
   );
 

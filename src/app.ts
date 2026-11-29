@@ -27,7 +27,8 @@ import { closeSheets, toast } from './ui/sheet.ts';
 export type Route =
   | { name: 'terminal' }
   | { name: 'rituals'; ritual?: string }
-  | { name: 'play'; ritual: string; puzzle: string; daily?: boolean }
+  /** depth: how far down a descent this layer is (2 or more; see core/descent.ts). t: the Conduit board's symmetry. */
+  | { name: 'play'; ritual: string; puzzle: string; daily?: boolean; depth?: number; t?: number }
   | { name: 'archive'; record?: string }
   | { name: 'log' }
   | { name: 'settings' };
@@ -268,7 +269,7 @@ export class App {
   complete(
     ritual: Ritual<any, any>,
     puzzle: PuzzleBase,
-    session: { sessionId: string; elapsedMs: number; hints: number; daily?: string; errors?: number; pureMode?: CompletionRecord['pureMode'] },
+    session: { sessionId: string; elapsedMs: number; hints: number; daily?: string; errors?: number; pureMode?: CompletionRecord['pureMode']; depth?: number },
   ): CompletionResult {
     const key = puzzleKey(ritual.id, puzzle);
     const before = { clearance: this.progress.clearance, stage: this.progress.stage, rank: this.progress.rank.index };
@@ -293,6 +294,7 @@ export class App {
       errors: session.errors,
       pureMode: session.pureMode === undefined ? this.settings.numerals : session.pureMode,
       hour: zoned(this.now, this.tz).hh,
+      depth: session.depth && session.depth > 1 ? session.depth : undefined,
     };
     this.save.completions.push(record);
     delete this.save.sessions[key];
@@ -393,7 +395,14 @@ export class App {
 export function routeToHash(r: Route): string {
   switch (r.name) {
     case 'play':
-      return `#/play/${r.ritual}/${r.puzzle}${r.daily ? '?daily' : ''}`;
+      {
+        const q = new URLSearchParams();
+        if (r.daily) q.set('daily', '');
+        if (r.depth && r.depth > 1) q.set('depth', String(r.depth));
+        if (r.t) q.set('t', String(r.t));
+        const s = q.toString().replace(/=(&|$)/g, '$1');
+        return `#/play/${r.ritual}/${r.puzzle}${s ? `?${s}` : ''}`;
+      }
     case 'rituals':
       return r.ritual ? `#/rituals/${r.ritual}` : '#/rituals';
     case 'archive':
@@ -408,7 +417,19 @@ export function hashToRoute(hash: string): Route {
   const parts = path.split('/').filter(Boolean);
   switch (parts[0]) {
     case 'play':
-      if (parts[1] && parts[2]) return { name: 'play', ritual: parts[1], puzzle: parts[2], daily: query === 'daily' };
+      if (parts[1] && parts[2]) {
+        const q = new URLSearchParams(query ?? '');
+        const depth = Math.round(Number(q.get('depth')));
+        const t = Math.round(Number(q.get('t')));
+        return {
+          name: 'play',
+          ritual: parts[1],
+          puzzle: parts[2],
+          daily: q.has('daily'),
+          depth: depth >= 2 && depth <= 9 ? depth : undefined,
+          t: t >= 1 && t <= 7 ? t : undefined,
+        };
+      }
       return { name: 'rituals' };
     case 'rituals':
       return { name: 'rituals', ritual: parts[1] };

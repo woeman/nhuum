@@ -24,7 +24,11 @@ export interface Settings {
   haptics: boolean;
   timer: boolean;
   largeText: boolean;
+  /** The acceptance sequence after a solve: full on the day's first tribute and deeper layers, short otherwise (auto). */
+  acceptance: AcceptancePref;
 }
+
+export type AcceptancePref = 'auto' | 'full' | 'short' | 'off';
 
 export interface CompletionRecord {
   sessionId: string;
@@ -53,6 +57,8 @@ export interface CompletionRecord {
   pureMode?: NumeralMode | null;
   /** Local hour (0–23, covenant time zone) when it was finished. */
   hour?: number;
+  /** Answered as a layer of a descent, this far down (2 or more). */
+  depth?: number;
 }
 
 export interface SessionSave {
@@ -69,6 +75,9 @@ export interface SessionSave {
   mode?: NumeralMode;
   /** Set once the numeral mode changes during the session. */
   mixed?: boolean;
+  /** A layer of a descent: its depth, and the Conduit board's symmetry it was opened with. */
+  depth?: number;
+  t?: number;
 }
 
 export interface Save {
@@ -92,6 +101,7 @@ export const DEFAULT_SETTINGS: Settings = {
   haptics: true,
   timer: true,
   largeText: false,
+  acceptance: 'auto',
 };
 
 export function freshSave(now: number): Save {
@@ -140,6 +150,7 @@ function cleanSettings(v: unknown): Settings {
     haptics: bool(s.haptics, D.haptics),
     timer: bool(s.timer, D.timer),
     largeText: bool(s.largeText, D.largeText),
+    acceptance: oneOf(s.acceptance, ['auto', 'full', 'short', 'off'] as const, D.acceptance),
   };
 }
 
@@ -173,6 +184,7 @@ function cleanCompletion(v: unknown): CompletionRecord | null {
     errors: typeof c.errors === 'number' && Number.isFinite(c.errors) && c.errors >= 0 ? Math.round(c.errors) : undefined,
     pureMode: c.pureMode === null ? null : NUMERAL_MODES.includes(c.pureMode as NumeralMode) ? (c.pureMode as NumeralMode) : undefined,
     hour: Number.isInteger(c.hour) && (c.hour as number) >= 0 && (c.hour as number) <= 23 ? (c.hour as number) : undefined,
+    depth: Number.isInteger(c.depth) && (c.depth as number) >= 2 && (c.depth as number) <= 9 ? (c.depth as number) : undefined,
   };
 }
 
@@ -197,6 +209,8 @@ export function migrate(raw: unknown, now: number): Save {
         errors: typeof s.errors === 'number' && Number.isFinite(s.errors) && s.errors >= 0 ? Math.round(s.errors) : undefined,
         mode: NUMERAL_MODES.includes(s.mode as NumeralMode) ? (s.mode as NumeralMode) : undefined,
         mixed: s.mixed === true ? true : undefined,
+        depth: Number.isInteger(s.depth) && (s.depth as number) >= 2 && (s.depth as number) <= 9 ? (s.depth as number) : undefined,
+        t: Number.isInteger(s.t) && (s.t as number) >= 1 && (s.t as number) <= 7 ? (s.t as number) : undefined,
       };
     }
   }

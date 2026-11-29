@@ -15,6 +15,10 @@ import { fmtDuration, h } from '../ui/dom.ts';
 import { openSheet, toast } from '../ui/sheet.ts';
 import { firstRite } from '../ui/first-rite.ts';
 import { recordSheet } from './archive.ts';
+import { deeper, layersIn } from '../core/descent.ts';
+import { acceptance, acceptLine } from '../fx/acceptance.ts';
+import { alignEntrance, relative, transformConduit, type Sym } from '../puzzles/conduit/transform.ts';
+import { hash } from '../core/rng.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
 const RECENT_LINES: string[] = [];
@@ -41,8 +45,14 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     el.append(h('div', { class: 'screen' }, h('p', {}, 'That tribute could not be found. It may have been withdrawn.'), h('a', { class: 'btn', href: '#/rituals' }, 'Back to rituals')));
     return () => {};
   }
-  const { ritual, puzzle } = found;
-  const key = puzzleKey(ritual.id, puzzle);
+  const { ritual } = found;
+  const key = puzzleKey(ritual.id, found.puzzle);
+  // A descent layer: how deep, and (Conduit) the turn of the board that puts its entrance where the last line ran out.
+  // A saved session keeps the turn it was started with, so its line still fits.
+  const prior = app.save.sessions[key];
+  const depth = prior?.depth ?? route.depth ?? 1;
+  const sym = (ritual.id === 'conduit' ? (prior ? (prior.t ?? 0) : (route.t ?? 0)) : 0) as Sym;
+  const puzzle = sym ? transformConduit(found.puzzle as never, sym) : found.puzzle;
   const alreadyPaid = app.progress.solvedKeys.has(key);
   const todayKey = dateKey(app.now, app.tz);
   const isDaily = !!route.daily && app.daily().puzzle.id === puzzle.id && app.daily().ritual.id === ritual.id;
@@ -52,7 +62,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   let state = saved ? ritual.restoreState(puzzle, saved.state) : null;
   if (!saved || !state) {
     state = ritual.initialState(puzzle);
-    saved = { sessionId: newId(), key, startedAt: app.now, elapsedMs: 0, hints: 0, state, updatedAt: app.now };
+    saved = { sessionId: newId(), key, startedAt: app.now, elapsedMs: 0, hints: 0, state, updatedAt: app.now, depth: depth > 1 ? depth : undefined, t: sym || undefined };
   }
   const session = saved;
   // Fluency: the mode the session started in; any change marks it mixed (see App.updateSettings).
@@ -64,18 +74,20 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   const sol = typeof solString === 'string' ? [...solString].map(Number) : null;
   const valuesOf = (s: unknown) => ((s as { values?: unknown })?.values instanceof Array ? [...(s as { values: number[] }).values] : []);
   let lastValues = valuesOf(state);
+  /** The last digit put down: the glyph the acceptance shows. */
+  let lastPlaced = 0;
   let placing = false;
   let elapsed = session.elapsedMs;
   let tickFrom = performance.now();
   let finished = false;
 
-  const screen = h('div', { class: 'screen play' });
+  const screen = h('div', { class: `screen play${depth > 1 ? ` play--deep play--depth-${Math.min(3, depth)}` : ''}${route.depth && !prior ? ' play--descended' : ''}` });
   const timerEl = h('span', { class: 'timer', 'aria-label': 'Elapsed time' });
   const header = h(
     'header',
     { class: 'play__head' },
     h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Leave (progress is saved)', html: ICONS.back, onclick: () => leave() }),
-    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}${alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
+    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${depth > 1 ? `Layer ${depth} of ${layersIn(ritual.id)} · ` : ''}${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}${alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
     app.settings.timer ? timerEl : h('span'),
   );
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
@@ -139,6 +151,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       state = s;
       if (sol) {
         const v = valuesOf(s);
+        for (let i = 0; i < v.length; i++) if (v[i] && v[i] !== lastValues[i]) lastPlaced = v[i];
         if (placing) for (let i = 0; i < v.length; i++) if (v[i] && v[i] !== lastValues[i] && v[i] !== sol[i]) session.errors = (session.errors ?? 0) + 1;
         lastValues = v;
       }
@@ -274,17 +287,53 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     tick();
     finished = true;
     const pureMode = !session.mixed && session.mode === app.settings.numerals ? session.mode : null;
-    const result = app.complete(ritual, puzzle, { sessionId: session.sessionId, elapsedMs: elapsed, hints: session.hints, daily: isDaily ? todayKey : undefined, errors: session.errors, pureMode });
+    const firstToday = !app.save.completions.some((c) => c.eligible && c.at < app.now && dateKey(c.at, app.tz) === todayKey && c.sessionId !== session.sessionId);
+    const result = app.complete(ritual, puzzle, { sessionId: session.sessionId, elapsedMs: elapsed, hints: session.hints, daily: isDaily ? todayKey : undefined, errors: session.errors, pureMode, depth });
     screen.classList.add('play--solved');
-    app.sound.play('complete');
-    vibrate([20, 80, 20]);
-    resultsTimer = window.setTimeout(() => completionSheet(app, result, ritual.id, puzzle), app.reducedMotion ? 0 : 900);
+    const showResults = () => completionSheet(app, result, ritual.id, found!.puzzle, { depth, exit: exitPoint() });
+    const pref = app.settings.acceptance;
+    if (pref === 'off') {
+      app.sound.play('complete');
+      vibrate([20, 80, 20]);
+      resultsTimer = window.setTimeout(showResults, app.reducedMotion ? 0 : 900);
+      return;
+    }
+    // Full on the day's first tribute and on every deeper layer; short otherwise (Settings can fix it either way).
+    const eligible = result.allocation !== 'practice';
+    const length = pref === 'full' ? 'full' : pref === 'short' ? 'short' : (eligible && firstToday) || depth > 1 ? 'full' : 'short';
+    const conduitEnd = (puzzle as { checkpoints?: Record<number, number> }).checkpoints;
+    const glyph = lastPlaced || (conduitEnd ? Math.max(...Object.values(conduitEnd)) : 0) || 1;
+    resultsTimer = window.setTimeout(() => {
+      app.sound.accept(depth, length);
+      vibrate(length === 'full' ? [30, 60, 90] : [20, 60, 40]);
+      acceptance({
+        glyph,
+        dialect: app.settings.numerals === 'dialect',
+        length,
+        depth,
+        reduced: app.reducedMotion,
+        board: boardWrap.querySelector('.board'),
+        line: acceptLine(depth, hash(key)),
+        onBeat: () => vibrate(depth > 1 ? [50, 110, 80] : [35, 110, 55]),
+      }).then(() => {
+        if (accepted) showResults();
+      });
+    }, app.reducedMotion ? 0 : 280);
+  }
+  let accepted = true;
+
+  /** Where the Conduit line ran out, 0–1 each way (the next layer's entrance goes there). */
+  function exitPoint(): [number, number] | undefined {
+    const p = puzzle as { rows?: number; cols?: number; solution?: unknown };
+    if (ritual.id !== 'conduit' || !Array.isArray(p.solution)) return undefined;
+    return relative(p.rows!, p.cols!, (p.solution as number[])[(p.solution as number[]).length - 1]);
   }
 
   return () => {
     // Leaving before the results panel appears must not leave it to open over the next screen.
     clearTimeout(resultsTimer);
     clearTimeout(riteTimer);
+    accepted = false;
     persist();
     board.destroy();
     clearInterval(timer);
@@ -292,7 +341,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   };
 }
 
-function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }) {
+function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }, run: { depth: number; exit?: [number, number] } = { depth: 1 }) {
   const r = res.record;
   const body = h('div', { class: 'complete' });
   const banner = artImage('ritual-bg', 'complete__art', 'min(100vw, 560px)');
@@ -310,6 +359,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   const stat = (k: string, v: string) => stats.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
   stat('Time', fmtDuration(r.elapsedMs));
   stat('Hints', String(r.hints));
+  if (run.depth > 1) stat('Depth', `Layer ${run.depth} of ${layersIn(ritualId)}`);
   stat('Clearance', res.allocation === 'practice' ? String(app.progress.clearance) : `${res.before.clearance} → ${app.progress.clearance}`);
   if (app.covenant.plan && (app.covenant.plan.kind === 'daily' || app.covenant.plan.kind === 'weekly')) stat('Streak', String(app.covenant.streak));
   const sworn = (p: { kind: string } | null | undefined) => p?.kind === 'daily' || p?.kind === 'weekly';
@@ -340,12 +390,34 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   const next = app.nextPuzzle(ritualId, puzzle as never);
   const row = h('div', { class: 'row row--stack' });
   const sheet = openSheet({ title: res.allocation === 'practice' ? `${ritualById(ritualId)?.name ?? 'Practice'} · practice` : `${ritualById(ritualId)?.name ?? 'Tribute'} · answered`, body, className: 'sheet--complete' });
+  // The descent: a harder layer of the same ritual, linked to this one.
+  const ritual = ritualById(ritualId);
+  const down = ritual ? deeper(ritual, puzzle as never, (q) => app.answered(ritual, q)) : null;
+  if (ritual && down) {
+    const depth = run.depth + 1;
+    const t = ritualId === 'conduit' && run.exit ? alignEntrance(down.puzzle as never, run.exit) : 0;
+    row.append(
+      h(
+        'button',
+        {
+          class: 'btn btn--primary btn--deeper',
+          type: 'button',
+          onclick: () => {
+            sheet.close();
+            descend(app, depth, () => app.go({ name: 'play', ritual: ritualId, puzzle: down.puzzle.id, depth, t: t || undefined }, true));
+          },
+        },
+        h('span', { class: 'btn__eyebrow' }, `Go deeper · layer ${depth} of ${layersIn(ritualId)}`),
+        h('span', {}, `${ritual.variantOf ? kindLabel(ritual, down.puzzle) : ritual.standard} · ${puzzleLabel(down.puzzle)}${app.answered(ritual, down.puzzle) ? ' · practice' : ''}`),
+      ),
+    );
+  } else if (run.depth > 1) body.append(h('p', { class: 'complete__stage' }, 'The lowest layer. Nothing further down answers.'));
   if (next)
     row.append(
       h(
         'button',
         {
-          class: 'btn btn--primary',
+          class: down ? 'btn' : 'btn btn--primary',
           type: 'button',
           onclick: () => {
             sheet.close();
@@ -369,5 +441,22 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
       'Return to terminal',
     ),
   );
-  body.append(row);
+  // The way on (deeper, next, home) sits above any recovered records, so it is never below the fold.
+  body.insertBefore(row, body.querySelector('.unlocks'));
+}
+
+/**
+ * Going down a layer: the room drops away under you and the next board rises
+ * out of the dark (the rise is the .play--descended class on the new screen).
+ */
+function descend(app: App, depth: number, go: () => void) {
+  if (app.reducedMotion) return go();
+  const veil = h('div', { class: 'descend', 'aria-hidden': 'true' }, h('span', { class: 'descend__mark' }, `LAYER ${depth}`));
+  document.body.append(veil);
+  app.sound.play('unlock');
+  document.querySelector('.screen.play')?.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-6%) scale(0.94)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(0.55, 0, 0.9, 0.4)', fill: 'forwards' });
+  veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, fill: 'forwards' }).finished.then(() => {
+    go();
+    veil.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 350, duration: 900, fill: 'forwards' }).finished.then(() => veil.remove());
+  });
 }
