@@ -13,6 +13,7 @@ const DIFF_NOTE: Record<string, Record<Difficulty, string>> = {
   order: { easy: 'Quick 6×6 or classic 9×9', medium: 'Classic 9×9, fewer givens', hard: 'Classic 9×9, needs pairs or more' },
   conduit: { easy: '5×5 to 6×5', medium: '6×6 to 7×6', hard: '7×7 to 8×7, few marks' },
   precedence: { easy: '5×5', medium: '6×6', hard: '7×7, few signs' },
+  redaction: { easy: '5×5, by sight', medium: '6×6, keep it joined', hard: '7×7, think a step ahead' },
 };
 
 /** Notes for a ritual with more than one board size, by ritual:variant then difficulty. */

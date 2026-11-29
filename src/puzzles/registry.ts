@@ -3,6 +3,7 @@ import { conduit } from './conduit/ritual.ts';
 import { tribute } from './kakuro/ritual.ts';
 import { order } from './sudoku/ritual.ts';
 import { precedence } from './futoshiki/ritual.ts';
+import { redaction } from './hitori/ritual.ts';
 import type { PuzzleBase, Ritual } from './types.ts';
 
 // Kakuro first: it is the gentlest way in. These drive the daily pick, the
@@ -13,9 +14,13 @@ export const RITUALS: Ritual<any, any>[] = [tribute, order, conduit, precedence]
 /**
  * Experimental rituals, shown only in the lab: open the game once with ?lab
  * (remembered on this device) and they appear at the end of Rituals; ?lab=off
- * hides them again. Not linked from anywhere in the live game.
+ * hides them again. Not linked from anywhere in the live game. A lab solve is
+ * practice only (App.complete): it never counts as tribute, presses a seal or
+ * moves the covenant, so a preview can change freely before it launches.
+ *
+ * The Redaction (Hitori) joined the lab on Nov 29 2026 as a candidate fifth.
  */
-export const LAB_RITUALS: Ritual<any, any>[] = [];
+export const LAB_RITUALS: Ritual<any, any>[] = [redaction];
 const LAB_KEY = 'nhuum.lab';
 export function labOn(): boolean {
   try {
@@ -31,6 +36,9 @@ export function labOn(): boolean {
 }
 /** What the Rituals screen lists. */
 export const shownRituals = (): Ritual<any, any>[] => (labOn() ? [...RITUALS, ...LAB_RITUALS] : RITUALS);
+
+/** True for a ritual that is only in the lab. */
+export const isLab = (id: string): boolean => LAB_RITUALS.some((r) => r.id === id);
 
 export function ritualById(id: string): Ritual<any, any> | undefined {
   return shownRituals().find((r) => r.id === id);

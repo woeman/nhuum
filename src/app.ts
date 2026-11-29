@@ -13,7 +13,7 @@ import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } 
 import { dateKey, deviceTimeZone, startOfDay, systemClock, zoned, type Clock } from './core/time.ts';
 import { Atmosphere } from './fx/atmosphere.ts';
 import { setMadness } from './fx/mad.ts';
-import { RITUALS, SEAL_POOL, ritualById } from './puzzles/registry.ts';
+import { RITUALS, SEAL_POOL, isLab, ritualById } from './puzzles/registry.ts';
 import { allSealed, sealLineup, sealsFor, type Seal } from './core/seals.ts';
 import type { PuzzleBase, Ritual } from './puzzles/types.ts';
 import { puzzleKey, variantOf } from './puzzles/types.ts';
@@ -299,7 +299,8 @@ export class App {
     if (existing) {
       return { record: existing, allocation: existing.eligible ? (this.covenant.allocations[existing.sessionId] ?? 'extra') : 'practice', unlocked: [], before };
     }
-    const eligible = !this.save.completions.some((c) => c.key === key && c.eligible);
+    // A lab ritual is a preview: its solves are practice, so they never touch tributes, seals or the covenant.
+    const eligible = !isLab(ritual.id) && !this.save.completions.some((c) => c.key === key && c.eligible);
     const record: CompletionRecord = {
       sessionId: session.sessionId,
       key,
@@ -317,6 +318,7 @@ export class App {
       pureMode: session.pureMode === undefined ? this.settings.numerals : session.pureMode,
       hour: zoned(this.now, this.tz).hh,
       depth: session.depth && session.depth > 1 ? session.depth : undefined,
+      lab: isLab(ritual.id) || undefined,
     };
     this.save.completions.push(record);
     delete this.save.sessions[key];

@@ -6,6 +6,7 @@
 //   The Conduit  Easy       →  Medium            →  Hard, and each layer is
 //                turned so that its entrance (1) sits where the last line ran out.
 //   The Precedence  Easy 5×5  →  Medium 6×6  →  Hard 7×7
+//   The Redaction   Easy 5×5  →  Medium 6×6  →  Hard 7×7 (lab only for now)
 //
 // Every layer is an ordinary, verified puzzle from the bank, so uniqueness,
 // hints, saves and tributes work exactly as they do anywhere else: a layer
@@ -46,6 +47,12 @@ export const CHAINS: Record<string, Layer[]> = {
   ],
   // The Precedence: 5×5 → 6×6 → 7×7.
   precedence: [
+    { variant: '', difficulty: 'easy' },
+    { variant: '', difficulty: 'medium' },
+    { variant: '', difficulty: 'hard' },
+  ],
+  // The Redaction (lab): 5×5 → 6×6 → 7×7, the last needing a step of looking ahead.
+  redaction: [
     { variant: '', difficulty: 'easy' },
     { variant: '', difficulty: 'medium' },
     { variant: '', difficulty: 'hard' },

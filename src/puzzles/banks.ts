@@ -26,12 +26,14 @@ const CORE: Record<string, () => Promise<Core>> = {
   order: () => import('../content/banks/order.json?core') as Promise<Core>,
   conduit: () => import('../content/banks/conduit.json?core') as Promise<Core>,
   precedence: () => import('../content/banks/precedence.json?core') as Promise<Core>,
+  redaction: () => import('../content/banks/redaction.json?core') as Promise<Core>,
 };
 const SOLUTIONS: Record<string, () => Promise<Solutions>> = {
   tribute: () => import('../content/banks/tribute.json?solutions') as Promise<Solutions>,
   order: () => import('../content/banks/order.json?solutions') as Promise<Solutions>,
   conduit: () => import('../content/banks/conduit.json?solutions') as Promise<Solutions>,
   precedence: () => import('../content/banks/precedence.json?solutions') as Promise<Solutions>,
+  redaction: () => import('../content/banks/redaction.json?solutions') as Promise<Solutions>,
 };
 
 /** One retry: a dropped connection on a slow network. */

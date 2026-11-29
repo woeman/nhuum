@@ -41,6 +41,12 @@ export const RITUAL_ART: Record<string, string> = {
     '0 0 48 48',
     'ritual-art',
   ),
+  // The Redaction (lab): a grid with two bars struck across it, corner to corner, never side by side.
+  redaction: svg(
+    '<rect x="6" y="6" width="36" height="36"/><path d="M18 6v36M30 6v36M6 18h36M6 30h36" stroke-width="1"/><path d="M8.5 11.5h7M32.5 23.5h7M20.5 35.5h7" stroke-width="5" stroke-linecap="butt"/><circle cx="24" cy="12" r="3.6" stroke-width="1.2"/>',
+    '0 0 48 48',
+    'ritual-art',
+  ),
   conduit: svg(
     '<path d="M10 10h10v10H10v10h20V10h8v28H10" stroke-width="2.4"/><circle cx="10" cy="10" r="3.5" fill="currentColor" stroke="none"/><circle cx="10" cy="38" r="3.5"/>',
     '0 0 48 48',

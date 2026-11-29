@@ -15,7 +15,7 @@ import type { App } from '../app.ts';
 import type { Save } from '../core/storage.ts';
 import { playReel, hasReel, type ReelResult } from '../fx/rite-reel.ts';
 import type { Ritual } from '../puzzles/types.ts';
-import { RITUALS } from '../puzzles/registry.ts';
+import { LAB_RITUALS, RITUALS } from '../puzzles/registry.ts';
 
 export const riteFlag = (id: string) => `rite:${id}`;
 
@@ -37,7 +37,7 @@ export function riteDue(save: Save, ritualId: string, now: number): boolean {
   return !save.completions.some((c) => c.ritual === ritualId);
 }
 
-const names = () => Object.fromEntries(RITUALS.map((r) => [r.id, r.name]));
+const names = () => Object.fromEntries([...RITUALS, ...LAB_RITUALS].map((r) => [r.id, r.name]));
 
 /** Plays one ritual's reel (or several). */
 export function showRite(app: App, ids: string[], opts: { doneLabel?: string; extra?: { label: string; onClick: () => void } } = {}): Promise<ReelResult> {

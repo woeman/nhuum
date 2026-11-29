@@ -112,7 +112,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   stat('Best streak', String(c.best));
   stat('Windows kept', String(c.kept));
   // The descent: the deepest layer ever answered (1 until you go deeper).
-  stat('Deepest descent', `Layer ${Math.max(1, ...app.save.completions.map((x) => x.depth ?? 1))}`);
+  stat('Deepest descent', `Layer ${Math.max(1, ...app.save.completions.filter((x) => !x.lab).map((x) => x.depth ?? 1))}`);
   stat('Recoveries', String(c.recoveries));
   totals.append(dl, h('p', { class: 'small' }, `Covenant: ${describePlan(c.plan)}.`));
   screen.append(totals);
@@ -208,7 +208,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
         ...recs.map((r) => {
           const ritual = ritualById(r.ritual);
           const alloc = r.eligible ? (c.allocations[r.sessionId] ?? 'extra') : 'practice';
-          const tag = { current: 'tribute', 'catch-up': 'catch-up', extra: 'extra', practice: 'practice' }[alloc];
+          const tag = r.lab ? 'lab' : { current: 'tribute', 'catch-up': 'catch-up', extra: 'extra', practice: 'practice' }[alloc];
           return h(
             'li',
             {},

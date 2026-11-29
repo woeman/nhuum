@@ -1,0 +1,7566 @@
+{
+ "ritual": "redaction",
+ "experimental": true,
+ "puzzles": [
+  {
+   "id": "redaction-e001",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5332542315542535124335335",
+   "solution": "1010100000101010000010101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e002",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5455531425525355334235354",
+   "solution": "1010100000100010010010010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e003",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1523323454343251233533543",
+   "solution": "1001000100100010010001001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e004",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5455452314441244143513445",
+   "solution": "1010100000010011000000101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e005",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2241443352213114452351531",
+   "solution": "1000100100010101000000101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e006",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5552543251543355231151342",
+   "solution": "1010100000101000000110100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e007",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4423314123421535321215321",
+   "solution": "0100100100100010010010010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e008",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4144442153123232331224535",
+   "solution": "1010100000010011010000001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e009",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3423332451354445324444325",
+   "solution": "1010100000101010001001000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e010",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3534433254244154251544221",
+   "solution": "0010110000010100000110100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e011",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3432151232422125214123152",
+   "solution": "1000100100010011010000001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e012",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1434324541533523521111323",
+   "solution": "0100100010101000000110100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e013",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5234315313455341355414123",
+   "solution": "0000110100010010010010001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e014",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3431335441211444152132335",
+   "solution": "1000100100010100000110100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e015",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4114443215155351545354331",
+   "solution": "1010100000101010100000010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e016",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1334421435444151532443154",
+   "solution": "1010100000101010000001001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e017",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5325354212455313122235143",
+   "solution": "1000100100010000010110000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e018",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3421442353432422143434223",
+   "solution": "0100000001101000000110100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e019",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1543324345541533331232431",
+   "solution": "0010101000000101010000010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e020",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1441323452113423112241135",
+   "solution": "1010000001010000010101000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e021",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2532151154431215443344532",
+   "solution": "0001010100000010101010000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e022",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2335414221443121254121125",
+   "solution": "0010010010010000000110100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e023",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1514333121254454235133513",
+   "solution": "0010010001010100000001001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e024",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5221425145334553235114431",
+   "solution": "0100000001010101000000101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e025",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4453413214424454531241413",
+   "solution": "1000100010101000000010010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e026",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4441552421445232315455544",
+   "solution": "1010000010010000000010101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e027",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5133442245432544541314234",
+   "solution": "0001010100000011000000101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e028",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3443142143554124531431145",
+   "solution": "1010000010010001001000100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e029",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1542255321525244125343543",
+   "solution": "0001001000100100000010101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e030",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5314122454225314521521125",
+   "solution": "0000110100010000000110100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e031",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3212344312234535453531534",
+   "solution": "1001001000000011010000010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e032",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3542422455125534423554414",
+   "solution": "0010001001000100100000101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e033",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1331525143554114341211252",
+   "solution": "0101000000010100010010001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e034",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1124423411155242251254532",
+   "solution": "1000100010001001000100100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e035",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2211332254234141552114552",
+   "solution": "1001001000000011010000010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e036",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5215554212452522153413413",
+   "solution": "1001000100010010000001010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e037",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4144224153135215251211432",
+   "solution": "1010100000100000010101000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e038",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2224553212454323145334225",
+   "solution": "1010000001001001000000101",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e039",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2253243322234515414551143",
+   "solution": "1000101010000001001000100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e040",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1324531332325222551312132",
+   "solution": "0000010010010010010010001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e041",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3341152443213222155113254",
+   "solution": "0100100100100010101000000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e042",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1352245213153543152223132",
+   "solution": "1010100000010000001001001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e043",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5233523451311343453351143",
+   "solution": "1001000000010101000100100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e044",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3352445135335151325552341",
+   "solution": "0100000001101000100100000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e045",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4431143132235143121513455",
+   "solution": "1001001000000000001001001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e046",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2554311554543123122545254",
+   "solution": "0010001010000000010001001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e047",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4551233511124532123123545",
+   "solution": "0010001010000001000100100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e048",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5431435244134224452354145",
+   "solution": "0100000001000100100010010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e049",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3534234315535142141343531",
+   "solution": "0010010010001000001001000",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e050",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4513352445542211325424545",
+   "solution": "0000110010001000000001001",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e051",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2522421445425131412253521",
+   "solution": "1001000100000001001000100",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e052",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4312114155151425123433435",
+   "solution": "0010010001001000000001010",
+   "passes": 1
+  },
+  {
+   "id": "redaction-e053",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3424445121531331245313111",
+   "solution": "0100100100010010000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e054",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2513552143341232435443114",
+   "solution": "1010100000001010100000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e055",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2244115424113323421443454",
+   "solution": "1010000001101000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e056",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5231145223432322334124151",
+   "solution": "0000110100010010010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e057",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4314341523444112243132124",
+   "solution": "1010100000101010100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e058",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3132442414451222345144333",
+   "solution": "1000000101100100000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e059",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5334113235252151235131121",
+   "solution": "0010101000001011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e060",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1221134125511541543513141",
+   "solution": "1010100000101000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e061",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4142514335335313245444314",
+   "solution": "1000100100100100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e062",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5313233524121413543154114",
+   "solution": "1001001000001011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e063",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5554342513114332245114321",
+   "solution": "1010100000101010100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e064",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5524435224455342341524455",
+   "solution": "0100100100010010000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e065",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1344321325242525143145224",
+   "solution": "0010110000001010100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e066",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4451152541122325135343123",
+   "solution": "1000100100010011010000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e067",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3221242331333425142344231",
+   "solution": "0100100010101000000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e068",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1413345331413441354212312",
+   "solution": "1001000100100100000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e069",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4441445123531535124411345",
+   "solution": "1010100000101010001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e070",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1411453124432432533522345",
+   "solution": "1010100000010100010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e071",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5122143213234445243534554",
+   "solution": "0010101000001011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e072",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2321232532423511341334131",
+   "solution": "1000101010000000101010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e073",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1153315423213213234413512",
+   "solution": "1010100000010100010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e074",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4133445513434243244144122",
+   "solution": "1001000100100010010010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e075",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1514454124323552431531131",
+   "solution": "0010101000001010000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e076",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5342552453355224553134313",
+   "solution": "0010110000010100010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e077",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2443212452554413151442211",
+   "solution": "1010000001101000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e078",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5152542534221153455155311",
+   "solution": "0010110000010100010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e079",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1335325143553151253532525",
+   "solution": "1010100000010010010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e080",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4411152431122333312521553",
+   "solution": "1010100000010101000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e081",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4153445222443223221543242",
+   "solution": "1000000101100100010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e082",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3455431245555215443123515",
+   "solution": "1010100000101010100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e083",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1112524354433425212442214",
+   "solution": "1010000001101000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e084",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3534343122514543454253433",
+   "solution": "1010000001101000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e085",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1353154332322244132532552",
+   "solution": "1001000100010100000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e086",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4434243151234311214355125",
+   "solution": "1001000100010010010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e087",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4414313324432113124532235",
+   "solution": "1001001000001010000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e088",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1343332125213515331431521",
+   "solution": "0100100010010000010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e089",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2514241422233211243551211",
+   "solution": "1000000101010100000001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e090",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1345134244225312124124123",
+   "solution": "0000101010100000010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e091",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2134452241424321442334213",
+   "solution": "0001001000001010100000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e092",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2425243425125422433441432",
+   "solution": "1000100100000010101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e093",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4233155113352155112233452",
+   "solution": "0010010010010000010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e094",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1314334124543112243312531",
+   "solution": "0010101000000010101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e095",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1512241512512541425232145",
+   "solution": "0010101000000101010100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e096",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5414334452352442354322215",
+   "solution": "0001001000100100000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e097",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2241414323254511513151443",
+   "solution": "1010000001010001000100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e098",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5352432151133214513221253",
+   "solution": "1001000100010010000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e099",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3531443135425311333241421",
+   "solution": "0010010010000000101010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e100",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2413513411324315224315423",
+   "solution": "0000010101000100100000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e101",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1224425134423224241234221",
+   "solution": "0100100000010101000100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e102",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4355215441552131253351545",
+   "solution": "0010010010010000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e103",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2435132444314551223423552",
+   "solution": "0000010101000100100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e104",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2542143533245155325352443",
+   "solution": "1000001001001001000100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e105",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5241453543145354144245523",
+   "solution": "0010010001001001001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e106",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2532113353224132412535541",
+   "solution": "1000000101100000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e107",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3254154555413155341235535",
+   "solution": "0000010101000100000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e108",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2154343422422311434212411",
+   "solution": "0000010101010000001010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e109",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5252414335113525445125142",
+   "solution": "1001000100100000101000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e110",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5312234451511352531224423",
+   "solution": "0001001000101000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e111",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2422534124234415124532513",
+   "solution": "1001001000000100010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e112",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4142513421351421152424212",
+   "solution": "0010010010000000101010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e113",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1233112423215443324234245",
+   "solution": "1001001000000101010000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e114",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4522151425534431535424414",
+   "solution": "0001010000001010100000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e115",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3232514353434233314221532",
+   "solution": "1001000100100010100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e116",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3121432142423522421311422",
+   "solution": "1001001000000010010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e117",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2431533534344535124325535",
+   "solution": "0000010010010010000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e118",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5514431415145314541552354",
+   "solution": "0100100010100000010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e119",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4522214452512352431352115",
+   "solution": "0010101000000010010010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e120",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2441545425135545514111532",
+   "solution": "0010010001001000100110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e121",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2435345155425343541331443",
+   "solution": "0000101010100000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e122",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5344424153522153542453234",
+   "solution": "1010100000101000000101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e123",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4335555423514343554324415",
+   "solution": "0010110000001000100100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e124",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2533113154313451352322334",
+   "solution": "0010010001001000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e125",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2341555445543414133212152",
+   "solution": "0000010101000100010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e126",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1234525211343552142323211",
+   "solution": "0000010010001011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e127",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1225433455512314514341545",
+   "solution": "0010010010010000001010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e128",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1443123515415253314242443",
+   "solution": "1010000001001000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e129",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4331332551544234443323154",
+   "solution": "0100100010010001010100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e130",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4113353412344313123552355",
+   "solution": "0101000000101000001010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e131",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5435352434354145131513543",
+   "solution": "1010000001001001001000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e132",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2314144311151234523522152",
+   "solution": "0010010001001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e133",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3355432451112235433451325",
+   "solution": "1001000000010100010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e134",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3544312351522541452225435",
+   "solution": "0010110000010100000101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e135",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1531215543321555143553343",
+   "solution": "1000001010000011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e136",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1345221144124143452211135",
+   "solution": "0000001001101000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e137",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1142235124413442131542511",
+   "solution": "0101000000101010100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e138",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5324445132445335224134423",
+   "solution": "1001000000100100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e139",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1245524153215523511412351",
+   "solution": "0101000000100100010010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e140",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4133533512221442345245343",
+   "solution": "0001001000100100000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e141",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1354121135513451144325214",
+   "solution": "1001001000000010101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e142",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4434554231231454312431451",
+   "solution": "0101000000010011010000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e143",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5331432534341231115325311",
+   "solution": "0010110000000011010000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e144",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5441345435255411442541253",
+   "solution": "0100000101010000010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e145",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4235132514251551355252245",
+   "solution": "0101000000010100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e146",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4335325411131241214333213",
+   "solution": "0100100010100000010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e147",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2543151215512424215544225",
+   "solution": "0000001001101000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e148",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4352244525523424533421433",
+   "solution": "0001010100000011010000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e149",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5313525331332545252313125",
+   "solution": "0100100010010001001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e150",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3352155442321532524324412",
+   "solution": "1000001010000011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e151",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3551553241345323235545325",
+   "solution": "1010100000100000010101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e152",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2542115345544113352443554",
+   "solution": "0001001000001010100000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e153",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2455221451511241213115143",
+   "solution": "1001001000001001000100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e154",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4354251121331543433545234",
+   "solution": "1000000101010001001000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e155",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3311342135324232152312352",
+   "solution": "1010100000010010001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e156",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5144212213153233125123441",
+   "solution": "0001010100000010100000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e157",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4214321411452513122434353",
+   "solution": "1000001001000100010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e158",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5224335232345424332533431",
+   "solution": "0010010001000100100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e159",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3435545521521141135215253",
+   "solution": "1001001000000101010000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e160",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4125423551121131435535135",
+   "solution": "1000000010101000001010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e161",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4421243421143411215421415",
+   "solution": "1000100100010011000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e162",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1323432115245122342121522",
+   "solution": "0100000010101000001010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e163",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1415441423123112543114255",
+   "solution": "1000100100100010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e164",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2331552544331245422145355",
+   "solution": "0010010001010000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e165",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2324442253213442543533512",
+   "solution": "1000100100100100000101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e166",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5443114424321145135425443",
+   "solution": "0010001001001001000100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e167",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4342245331123542353324121",
+   "solution": "1001000100000000101010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e168",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1244211253521143541225511",
+   "solution": "0010110000010100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e169",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3341252243435231322423133",
+   "solution": "0100000101010000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e170",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5512512134432553134535111",
+   "solution": "0100100100000011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e171",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3325453545154311452552533",
+   "solution": "0100000101100000010010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e172",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1545321315112324325242542",
+   "solution": "0001001000100010010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e173",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5554424153132242141242115",
+   "solution": "1010100000001001001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e174",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3342142434235422133434413",
+   "solution": "0100000101100000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e175",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1253441124111422345444115",
+   "solution": "0000001001101000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e176",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4544342231443255313251454",
+   "solution": "1001000100100000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e177",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4441335425453521334522114",
+   "solution": "1010000001010000010010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e178",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5524524524524315414241322",
+   "solution": "1000101010000001001000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e179",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1343224411341454323141124",
+   "solution": "0100000101010000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e180",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3141413554235514512311312",
+   "solution": "0100100100010100000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e181",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1143342535213413454212251",
+   "solution": "1001000100010000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e182",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1343353122435233422145114",
+   "solution": "0100100010010000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e183",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1233514355134412554335244",
+   "solution": "1010000001100100100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e184",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4155454521251245321211343",
+   "solution": "0010110000000100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e185",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4255555342232113141552231",
+   "solution": "0010110000001010001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e186",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2554441423345344315215225",
+   "solution": "0010110000010100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e187",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2144122451533144411234325",
+   "solution": "0010110000001000101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e188",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4521153151123355313131124",
+   "solution": "0000110100000100100100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e189",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3321214345322415233441443",
+   "solution": "1010000010010000010010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e190",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5155324533525143114313525",
+   "solution": "1010000001001000100100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e191",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5254215443523124123453554",
+   "solution": "1000100010010000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e192",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4521251235541242443452453",
+   "solution": "0010010010010000010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e193",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4521314331125321154223351",
+   "solution": "0000010010001011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e194",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5244524113324123312151235",
+   "solution": "1010000010010001010000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e195",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1253321115214525423343323",
+   "solution": "0000101010100000001001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e196",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3512354331242352125313511",
+   "solution": "0000101010100000010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e197",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3425241421233144221142345",
+   "solution": "0010010001001000101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e198",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4433545351424133114153254",
+   "solution": "1010000010100000010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e199",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3253412344342153334521453",
+   "solution": "1000101010000001010100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e200",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2145224353423121252435444",
+   "solution": "1001000100000010100000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e201",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4254351225354113415233235",
+   "solution": "1000000101100100000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e202",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3413152145532544535535411",
+   "solution": "1010000001100000101000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e203",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3255114123255132123513253",
+   "solution": "0001010000001011000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e204",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5552331543532245143124314",
+   "solution": "1010000001100100100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e205",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5345445145253143152131253",
+   "solution": "1000101010000000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e206",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4325524553454323432442314",
+   "solution": "0000101010100000010110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e207",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2334242523554212524434552",
+   "solution": "0100100010010001001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e208",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3414324431325342115213215",
+   "solution": "1001001000000101010000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e209",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1435331445214344512523341",
+   "solution": "0000101010001000000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e210",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5532153113341331253433225",
+   "solution": "1000000101100100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e211",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2453322551531433152513231",
+   "solution": "0001010100000010010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e212",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4551553425311552153455351",
+   "solution": "0010110000010010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e213",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1524225234315235235232454",
+   "solution": "0100100100100000101000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e214",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3255411423221354553144355",
+   "solution": "0001010000010100010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e215",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4521441551241334114212452",
+   "solution": "1000001010000011010000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e216",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5135251145352541242534534",
+   "solution": "1000001001000100100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e217",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5545154412525423325443122",
+   "solution": "1001000100100010100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e218",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2411355424543521325444145",
+   "solution": "0010010001010100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e219",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1325515113215352431232242",
+   "solution": "0000110010001001000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e220",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1244151235341425142135313",
+   "solution": "0010110000000100100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e221",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4351351321414451524222354",
+   "solution": "0000101000100100000110100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e222",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1342241134452233212522343",
+   "solution": "0001010100000100100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e223",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1454241445432525241315225",
+   "solution": "0001010100000010000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e224",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4252512445152122344151132",
+   "solution": "0100100100100010001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e225",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1245353322445524523143542",
+   "solution": "0000001001100100000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e226",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1324235315314154315334234",
+   "solution": "0010010001000100100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e227",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4542412434411325124125315",
+   "solution": "1000100100010100000101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e228",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4215344241123433142533313",
+   "solution": "0000010010010010000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e229",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3123314223231143234435112",
+   "solution": "1000100100000101000100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e230",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5335154321314311352335214",
+   "solution": "1010100000100010101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e231",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1215443141314125453131525",
+   "solution": "0010010001010000010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e232",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4452325442344151315434133",
+   "solution": "0100000101010000010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e233",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1113215241544515215424335",
+   "solution": "1010000001010101000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e234",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3515334254524115351514225",
+   "solution": "1001001000000101000100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e235",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1142143513151322435151152",
+   "solution": "1000101000001010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e236",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2342111424142344541251145",
+   "solution": "0001010100000010010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e237",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2131432552345325114444125",
+   "solution": "0100000101100000010101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e238",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4321553332122533352115131",
+   "solution": "0000001010001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e239",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1443331245543324452235134",
+   "solution": "0101000000000100100110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e240",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2515454253251213454212455",
+   "solution": "0100000010101000100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e241",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1243431524425542111554213",
+   "solution": "0100100000001010101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e242",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1253514133542143154235311",
+   "solution": "0010010010010000000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e243",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3425124425454225134215554",
+   "solution": "0000001010001010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e244",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3251213411453235334214225",
+   "solution": "0000110010001000100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e245",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2431443554242311254333435",
+   "solution": "0100000101100000000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e246",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4321212521544231435224124",
+   "solution": "0000110010010000000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e247",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2534545235134542232434521",
+   "solution": "0010101000000011001000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e248",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3342152354234422115341215",
+   "solution": "0100000010101000100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e249",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2143523112151244351324254",
+   "solution": "0000010010001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e250",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1343212315545315155425543",
+   "solution": "0001010000001001001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e251",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3542151132341534351241355",
+   "solution": "0000001001101000000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e252",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2335434212131425343155122",
+   "solution": "0100000001001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e253",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3512424454343354354253341",
+   "solution": "0000001001101000001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e254",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5341235254242533251121525",
+   "solution": "0000010010001000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e255",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4223331542534555313124351",
+   "solution": "0101000000100100100100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e256",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4513115325324442344353214",
+   "solution": "0000101000001010101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e257",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1454324155354145442151353",
+   "solution": "0100000010001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e258",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5533214523434153311425432",
+   "solution": "0101000000001000101000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e259",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4113351343243154322332451",
+   "solution": "0100100100000001010100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e260",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1354343235514512313454341",
+   "solution": "0100000010100010100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e261",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4413253221214241332424513",
+   "solution": "0100000010100010101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e262",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5415211514514225532143215",
+   "solution": "1000001010000011001000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e263",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3425151414351431213411355",
+   "solution": "0000001001100000010010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e264",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4252311245342525545151424",
+   "solution": "0001001000001001001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e265",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4121533442243514541332314",
+   "solution": "0001010100000001001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e266",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3141145341531421221321334",
+   "solution": "0100100010000000101000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e267",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4522121423243253515323542",
+   "solution": "0001010000000100100110000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e268",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "5254124225151234153222153",
+   "solution": "0010010010001000000001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e269",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3245422511412355451214421",
+   "solution": "0010001010000000010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e270",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2453142121124451225451343",
+   "solution": "0000001001100100100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e271",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3445345325524131221423241",
+   "solution": "0010101000000000101000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e272",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1244224315225514225553124",
+   "solution": "0101000000100100100100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e273",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2544132115534123142415255",
+   "solution": "0010010010000000010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e274",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1352554514454311135452153",
+   "solution": "0010010001001001000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e275",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3415511454435125345115543",
+   "solution": "0001010100000000101000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e276",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "2253451423421142322435142",
+   "solution": "0100100000001011001000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e277",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3453233354124311123345321",
+   "solution": "0001010100000011001000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e278",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "1422434415413514511453241",
+   "solution": "0010101000000011001000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e279",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "4231544554215342311235422",
+   "solution": "0000010101000001001000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-e280",
+   "v": 1,
+   "difficulty": "easy",
+   "n": 5,
+   "grid": "3452121125121134135245254",
+   "solution": "0000001010101000000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m001",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "262252545623453166436611315461414331",
+   "solution": "100101001000100010000101010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m002",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "661424326445315262661252234536656636",
+   "solution": "101001000100100001010100000010101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m003",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "345635542563164312232212321246352125",
+   "solution": "100001010100000010101001000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m004",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "441366315146463354535455652314615636",
+   "solution": "100101010000000101101010000000101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m005",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "124115134256151461465116561623112665",
+   "solution": "101010000000101010000101010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m006",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "221325316124554435624553523245235312",
+   "solution": "010010000100101001000100010001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m007",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "126343642314342265455615153626463533",
+   "solution": "100100010010001000010001000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m008",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "451541146534243264162213442254315426",
+   "solution": "100101010000000101101000010101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m009",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "664254634423216463245356133245656135",
+   "solution": "101000000101101000000010010100100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m010",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "511325153426426644566246642453421512",
+   "solution": "101010000000101010010001000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m011",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "261213231514112233145332225145354524",
+   "solution": "100010001000100101000010101000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m012",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "412415521364155611462231342132235241",
+   "solution": "101010000000101001000100001010100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m013",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "415354453611136343321416341513161236",
+   "solution": "101000000010100101001000100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m014",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "322262163254224616316413423632351442",
+   "solution": "010101000000010100100010001001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m015",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "123214162246151626412632266251434112",
+   "solution": "100100001001100100000001010100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m016",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "224164632341415265311451235314563166",
+   "solution": "100101010000001010010001000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m017",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "356133414625221664325236632651665535",
+   "solution": "100010001000100100010010000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m018",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "421541435135145624546235223256355615",
+   "solution": "100001001010010100000001010100001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m019",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "564233355364215131123561345125231355",
+   "solution": "000010101000000101100010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m020",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "564414155264353153623455241235515544",
+   "solution": "000101010000101010000001000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m021",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "144534164652125144633435513264412514",
+   "solution": "101001000100100001001010000000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m022",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "221623542216635363612524354341364524",
+   "solution": "100010001000100101000010101000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m023",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "522565654213233355626145363542155644",
+   "solution": "010101000000010101100010001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m024",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "355644456312565422633234143635334364",
+   "solution": "010101000000001001010010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m025",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "342355366432453146416124523634334364",
+   "solution": "100001001010100000000101001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m026",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "551546211565362431645616425153434524",
+   "solution": "100100001001100000000101001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m027",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "151336414653344464446231165514135416",
+   "solution": "100010001000010101100000001010100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m028",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "123556355265665431566545134625545533",
+   "solution": "100100001001100000010101000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m029",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "243323361244335112254134622443423421",
+   "solution": "101001000010100100000001010100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m030",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "113543133452341135353161365321625543",
+   "solution": "100101001000100100001001100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m031",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "441636634134553241224263415346454411",
+   "solution": "100001001010010000100100000010101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m032",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "364122235634666241442162146352611234",
+   "solution": "010001000010101000010101000000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m033",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "363532254536113461635314451651446521",
+   "solution": "100010000100101001000100010001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m034",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "226312562343321235235651623222556432",
+   "solution": "101001000100010010001000010101100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m035",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "516531546331443515351413133246462144",
+   "solution": "101001000010010100100010001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m036",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "446651264145256323533244425116433544",
+   "solution": "101000000010100100010010000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m037",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "341115331526164214424152256413543544",
+   "solution": "001010100000001010100101000000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m038",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "235566242633466215214316356542322434",
+   "solution": "001001100010001000100010000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m039",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "316564635441256235166365365152242663",
+   "solution": "101000000010101001010010001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m040",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "664333541643132151411342453214341524",
+   "solution": "100101010000000101001010100000001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m041",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "166543126165255561352616664553341356",
+   "solution": "001001100010010100000001010100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m042",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "462555515435123541334134354212561264",
+   "solution": "000101101000000001101010000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m043",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "545623334211356164316131264451225444",
+   "solution": "001000100001001000100101001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m044",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "452125642151626612165232256546435265",
+   "solution": "101001000100101001000100010001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m045",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "626551642122651642533256142234113466",
+   "solution": "100100001001100000001010010100100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m046",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "143543613415355265532166565342115535",
+   "solution": "001010010000001001100010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m047",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "443134423521135114165251451426511343",
+   "solution": "101001000010100100001001100000001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m048",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "522142452314443423242635534266314464",
+   "solution": "001001100000010101001000100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m049",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "535531541326645534363265423654452665",
+   "solution": "101010000000010101001010100000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m050",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "235661411524154161141256423153662616",
+   "solution": "000010101000000101100010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m051",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "121154543123166442211434234561565116",
+   "solution": "100100000001010100101001000000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m052",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "513443462154145464221615254413234125",
+   "solution": "000101100000000101100010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m053",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "351433232154342661325642423414261231",
+   "solution": "100010001000100101010000000101101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m054",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "152322234161165644246215612652664142",
+   "solution": "101001000100010010100000000101101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m055",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "465252311424635432322163142546313343",
+   "solution": "001001010100000010101000000010101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m056",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "133153241265515545523614125123451233",
+   "solution": "101001000100101001000000010100001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m057",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "432521662234526411646261164651612645",
+   "solution": "001001010100000001101000000101101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m058",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "153155534162416515251224261436512445",
+   "solution": "010101000000010001100100001001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m059",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "222166243516111655356544155324331432",
+   "solution": "101001000000101010000101010000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m060",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "556143421563653653365154131615512634",
+   "solution": "100101000000010101000010101000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m061",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "644633623145411463433462314526363353",
+   "solution": "101001000000010100101010000000101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m062",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "334554362425316343613114452153235635",
+   "solution": "100101001000100001010100000010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m063",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "532123163112122645662411341265411344",
+   "solution": "001001100100001001010010000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m064",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "216345331624336654543663435213424233",
+   "solution": "000000010101101000000101010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m065",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "645245136652353654363522461665442132",
+   "solution": "010001000100100010001001010100100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m066",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "416631315124121555162556254361641611",
+   "solution": "000101010000100101010010000000101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m067",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "342453513652451565365264355421334313",
+   "solution": "100100000010010100100010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m068",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "221312153126441652562242514214145163",
+   "solution": "101001000100010000100101001010100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m069",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "651214431553154563315141464135646624",
+   "solution": "001000100101010000000101001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m070",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "565533132356421135514323621542156515",
+   "solution": "100101010000001010000100010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m071",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "154226356325611344662563524461531355",
+   "solution": "000010010100001001100010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m072",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "445616621353443163163123314542654536",
+   "solution": "010100000001101000000101001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m073",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "312461662142126465141151433621654326",
+   "solution": "000101101000000010100101001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m074",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "225431412322262445223624541463335522",
+   "solution": "100000001010100100010010000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m075",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "422644352564114332234415415436544522",
+   "solution": "101001000100010010001000000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m076",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "422665516433525351321223245613556226",
+   "solution": "010100000001101000010101000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m077",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "621545633664356621561245514362346166",
+   "solution": "000001101010000100101010000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m078",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "425156342564341663632252233415656644",
+   "solution": "000010010000100010001001010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m079",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "636461446135364552243214216364114633",
+   "solution": "001010010000001010100001001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m080",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "523442635125362416364536246321526563",
+   "solution": "010100000001010000100101000010101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m081",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "515524425333122345541223554566231456",
+   "solution": "101000000101010000001010100101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m082",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "241544434215652446612456534561145622",
+   "solution": "010010001000100100001001010100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m083",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "321161432436651243641661516224433542",
+   "solution": "001001100010000000101010000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m084",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "511421163532151236552261236124124115",
+   "solution": "101001000010100000010100000010100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m085",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "513663453214261425124426425354445262",
+   "solution": "001010100000000010010100001001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m086",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "451125655342561243512665112562326551",
+   "solution": "001001010010000000101010010001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m087",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "265414155422124163231256641115213142",
+   "solution": "000100101001000100100000001010100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m088",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "342314536241324663263614466523142426",
+   "solution": "101001000000000101010010001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m089",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "332635526436643154465612126251534461",
+   "solution": "010010001000010010000100010001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m090",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "345465462653342546521633254341664255",
+   "solution": "010001000100101010000001001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m091",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "146553652351431135162523325462534115",
+   "solution": "100100000010010100001001010000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m092",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "324165663263615542233526136221153631",
+   "solution": "000000101010000100010010100100001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m093",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "345213534434321564266441255426462341",
+   "solution": "100000010101000000010101101000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m094",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "263124311325561613352116644231234164",
+   "solution": "000010101000010010000100001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m095",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "223212341652636525521351615246142236",
+   "solution": "010101000000100100001010000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m096",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "153125346541264233215634514122242215",
+   "solution": "000101010000101010000000010010100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m097",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "423556632653565433233645536354355265",
+   "solution": "000010010100100001001000010010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m098",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "126521431263132153412324213655564432",
+   "solution": "100010010000000101101000010010000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m099",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "511466654526621314163141136235435311",
+   "solution": "001001100100000010100100010000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m100",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "513326145113161454641434232615351231",
+   "solution": "001000100010001001010100100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m101",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "534264366442365623241634615354423342",
+   "solution": "000001010010100100000001001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m102",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "641362423224156224423143332451234311",
+   "solution": "100000010101000010101000010000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m103",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "531443346315214342425561552654234141",
+   "solution": "010010000100100010001000100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m104",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "256321426463522664461236623252114546",
+   "solution": "000010101000010010000001010100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m105",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "356242433211636416621544112265414643",
+   "solution": "000100010010101000000010010100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m106",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "322166235246663323561442615653256344",
+   "solution": "001001100000010101000010101000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m107",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "214614521336166564145461613341423152",
+   "solution": "010001000100010010100100001001010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m108",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "541136145442426113154644361154644355",
+   "solution": "001000010010000100101001000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m109",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "224253143566546121323635652616515246",
+   "solution": "010100000001010100101000000101100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m110",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "455144415342241536533512434425364256",
+   "solution": "101001000010000000010101101000000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m111",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "132143643155436231114426232445225612",
+   "solution": "010100000001010000100100001010100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m112",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "256545525615142536516213355524131454",
+   "solution": "000101101000000000001010010100100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m113",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "331536652153352251326445255635563512",
+   "solution": "100010010000001010100100010001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m114",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "445364133416532414436122615532341225",
+   "solution": "100001010010000100010001001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m115",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "351121233142142165634514661261213654",
+   "solution": "000101101000000100010001101010000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m116",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "312161435166526312562235213664226544",
+   "solution": "010100000010010000101000000010101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m117",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "326556553264165141456125651451251651",
+   "solution": "001010010000000101010000001010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m118",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "152436323362221533311652445351431214",
+   "solution": "000000100101010010001000100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m119",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "246615613541223344564223645651451226",
+   "solution": "010100000001101010000100101000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m120",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "635226466514154266546642144146421635",
+   "solution": "000101101000000001010100101010000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m121",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "353132223516423633412434165224564264",
+   "solution": "001010010000001010100001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m122",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "365141515253253635654121523434632264",
+   "solution": "000001101000010010000100001001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m123",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "625234153415632516334354252341141266",
+   "solution": "000100010010100000010101001000100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m124",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "343612424255533421415345556234234556",
+   "solution": "001000100101010000001010100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m125",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "564214641424126542421126254231542443",
+   "solution": "101000000101010000001010000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m126",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "531645422651156412562563163525264456",
+   "solution": "100100001010100000010100000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m127",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "362312452613645126636524316154153425",
+   "solution": "101010000000100010001001000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m128",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "362614512332126231635441433356161545",
+   "solution": "010000001010010001000010010100100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m129",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "635414364343326441411562164622342436",
+   "solution": "000100101001000010001000010001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m130",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "365126562144461565243251134541354113",
+   "solution": "010100000010010100100000001001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m131",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "215322351421134612246116361635126523",
+   "solution": "100001001010100000001010100100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m132",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "133521466335521461633152152411262341",
+   "solution": "001001010100000001010000100101001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m133",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "264253625535311645521314416421251411",
+   "solution": "100000010101001000000010010100001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m134",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "424155365314543615422561515342353436",
+   "solution": "100001000100101010010000001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m135",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "332544531446655341255163423556526435",
+   "solution": "010010000100010010001000010101100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m136",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "253462211326221152631125432335546213",
+   "solution": "100000001010100101001000010101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m137",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "165533324156236355113263152343135441",
+   "solution": "101001000000010010100001000100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m138",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "526542235115542453513423661224365312",
+   "solution": "100001001010100100000001010010100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m139",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "163444126561531436632654246614426132",
+   "solution": "000101101000000010010100001001010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m140",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "163142243543135636131415456326364356",
+   "solution": "100000001010010001101000000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m141",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "451312551226264143315413135564364654",
+   "solution": "001000010010001001100010001000010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m142",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "435316234523323454526326354642262436",
+   "solution": "000100010010100100010001001000100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m143",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "661632335623132646356163436655643215",
+   "solution": "100100010001000100101000010101000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m144",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "443511534126336114465354142634635343",
+   "solution": "010010000000010101101000000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m145",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "514146315245325213112362462532443661",
+   "solution": "010010001000100100010001001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m146",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "366135516534123446455365651312341613",
+   "solution": "001010100000000010010101001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m147",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "354414553241345133236535421565142455",
+   "solution": "000101010000100010010001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m148",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "342136214662251645426632166423353513",
+   "solution": "000010100100010000000101001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m149",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "214641356246663513162534566626414362",
+   "solution": "010010001000010101000000010101001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m150",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "546462242361364155451553253266615533",
+   "solution": "010010001000000010010100100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m151",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "113346346563132621156323215314224125",
+   "solution": "100100001001100010000100010000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m152",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "436623553122621353322524152236226344",
+   "solution": "001001010010000100010010001000010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m153",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "551421411635443261625341255224234151",
+   "solution": "010001001000100101000000101010000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m154",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "443213125534312346452243635321314112",
+   "solution": "100101001000100000001010000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m155",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "225324543132264561461154111645153522",
+   "solution": "100010001000010000000101101000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m156",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "314642421623621416566431152366255446",
+   "solution": "000010010100001001010100000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m157",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "526465226515315216656623162534336112",
+   "solution": "001001010100000010101000000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m158",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "523234462153645522454526232425625645",
+   "solution": "010010000000001010100100001010100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m159",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "221135243563445413153356551624312412",
+   "solution": "101000000001010100001010010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m160",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "322145421461536432443654236614644331",
+   "solution": "010000000101010000100101001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m161",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "356411334142521453123623264331422352",
+   "solution": "000101101000000010010001000100010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m162",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "342621515345451512564311665134152416",
+   "solution": "000010101000010010000101010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m163",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "653146211134526452144225542366425265",
+   "solution": "000001010100100001010100000010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m164",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "162643625341651666564256463125116333",
+   "solution": "010010000000100101010010000000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m165",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "623524363231566142154421146356312361",
+   "solution": "000010101000010000000101101000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m166",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "514563221425552116343522523654631162",
+   "solution": "000100010010100100001001100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m167",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "226311634125543311331354553622216436",
+   "solution": "100101000000001010010100100010001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m168",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "516321254346112562132636361554665153",
+   "solution": "010100000010101000010001000100010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m169",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "514355231153435162112554556141525412",
+   "solution": "100010010100000000010010100100001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m170",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "356164216622133652663515265345322436",
+   "solution": "001000100101001000010100000001101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m171",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "363452434641124515322124516446231536",
+   "solution": "100000001010100100010010000101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m172",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "645663652432314653556154462345426564",
+   "solution": "100010001000000101010010100000001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m173",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "356226632541363313514253623654254446",
+   "solution": "010101000000101001000010100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m174",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "344251253564646511155421426345634642",
+   "solution": "010001000100001010010001000010101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m175",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "656446362145121561535661546312654551",
+   "solution": "101010000000001001100010000000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m176",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "123566352261211356613426362145236622",
+   "solution": "000001101010010000001001000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m177",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "314356326524364146614131541623115442",
+   "solution": "101000000010101001010100000000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m178",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "461336562123135266555442243645642336",
+   "solution": "010010001000000001101010010000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m179",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "662645345651263466632521445161516134",
+   "solution": "100100001001010010001000010001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m180",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "413126253461546122241345326634334351",
+   "solution": "000100101001000010010000001010100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m181",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "313641215154523436623211456315144423",
+   "solution": "001001010010001000010010000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m182",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "162463336114664324421436315132453141",
+   "solution": "000010100100010001000100010010100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m183",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "553622544321631356546516225413426435",
+   "solution": "100010010000000101101000010010000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m184",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "153541513223412651366426556134645614",
+   "solution": "010001001010010000001001100000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m185",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "264123231425321543513412344236652116",
+   "solution": "000010100100001001000010101000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m186",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "465136331256653212242665346554523645",
+   "solution": "000001100100001001100100010010000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m187",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "623154433532514424165415245631411462",
+   "solution": "000000101010000101101000000000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m188",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "155463314156513261451132643311335541",
+   "solution": "001010010000000001010100001001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m189",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "664153424531312153231436321642143255",
+   "solution": "100010001000100101001010010000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m190",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "253525261153556216125634431255362146",
+   "solution": "100101001000010101000000000010010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m191",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "341512623426432265655323235634461544",
+   "solution": "001000100010000100001001010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m192",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "226134145652532433531124365221214616",
+   "solution": "100001001000010010100100000010010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m193",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "335462251414521445546231112522162554",
+   "solution": "100100001001100100000000101001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m194",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "614223435321142435121442216354142142",
+   "solution": "010010000100010000100101000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m195",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "253515612544544521451266116451625564",
+   "solution": "010100000001010100000010010001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m196",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "223345433155245331624623161233355412",
+   "solution": "100100001001000010010100100001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m197",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "122665653461355266516121422153633541",
+   "solution": "001010100000010010000101010000001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m198",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "534336613453656535443125233645241562",
+   "solution": "010010001000100101010000001001100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m199",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "264533511423136466352346513264423316",
+   "solution": "000001010100001001000100100010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m200",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "521325156143364563635612612135165155",
+   "solution": "010001000100010001100000000100101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m201",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "263546164551333625645441356164446253",
+   "solution": "010000000101101000010010001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m202",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "635141326312544623513663364152132233",
+   "solution": "000100100001001000100101000000010101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m203",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "413254165316462526154431536412543145",
+   "solution": "100000010010001001100100000000101010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m204",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "132424461554643542244643462362524536",
+   "solution": "001001100100010000001010010001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m205",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "325661131462215326613613455123362532",
+   "solution": "001010100000000010010101001000100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m206",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "661255413162354156516614164431435241",
+   "solution": "010001000100000010010100001001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m207",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "442265241446425613651254613545514521",
+   "solution": "100100010010000000101010000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m208",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "524464152643356445421312211544644251",
+   "solution": "010101000000010010001001010010001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m209",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "653154145642113255542314661653421533",
+   "solution": "000010010000101010000001100100001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m210",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "261241226134423516154411145134624325",
+   "solution": "100001010010000000101010000101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m211",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "465364623215462643441236235561556644",
+   "solution": "100010000100010010100000001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m212",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "242543526641314134445126356616231354",
+   "solution": "100010001000100101010000000101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m213",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "324331441523631153356512245356544261",
+   "solution": "100101010000001001000100010010001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m214",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "554356365541331522213465622652351632",
+   "solution": "010010000100101001000000010101100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m215",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "161332515423241115421234422514532642",
+   "solution": "001010100000001010010001101000000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m216",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "634144342316543411622354124632412243",
+   "solution": "101001000100010010001000010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m217",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "124142314165612421436412231653161344",
+   "solution": "101001000100010010000100010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m218",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "355423633312234166462613365234525344",
+   "solution": "001001010100000001010010100000001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m219",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "422155126665541362366125655231225433",
+   "solution": "010001001010000000010101001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m220",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "332115623134636142514264415321651535",
+   "solution": "010100000010100100000001010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m221",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "524512645142342332211364316423443151",
+   "solution": "000101010000100101010000000001010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m222",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "414564165432424215461265246113152541",
+   "solution": "101010000000100101010000000010100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m223",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "414652331261524316351143346511363236",
+   "solution": "001000100101000000101000000010101001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m224",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "563235113635145662416113435514351446",
+   "solution": "001001100010000100010010101000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m225",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "215443346114163425254116454331341633",
+   "solution": "100100010010000000010100001010100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m226",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "646542655243464311535163525456415625",
+   "solution": "100010001000100010001001100010001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m227",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "163224655123235142341162514631152512",
+   "solution": "000010010100001001000100010000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m228",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "356442432246412533323255242635164331",
+   "solution": "000010101000000010100101001000100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m229",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "523112114362266433516243445166344654",
+   "solution": "100101010000001001000000010010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m230",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "662431144625256311355116466532614466",
+   "solution": "010010001000000001010010001000100101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m231",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "646213411615354464321456655446165534",
+   "solution": "100000001010100101000000010101001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m232",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "632624652331212255543162251535224526",
+   "solution": "101000000010101001000000010100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m233",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "162153146425324362656236655362213653",
+   "solution": "100010010000000101101000010010000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m234",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "232564613251425366265523312146514133",
+   "solution": "001010010000001001100100010000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m235",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "525123164521133451413215241234545314",
+   "solution": "001010100000001001000010010100100001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m236",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "152364613223243153125133631265165512",
+   "solution": "000000100101001000100101000010101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m237",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "231615462351156543542221415322551232",
+   "solution": "001000100101010000001010000001100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m238",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "634561435356321551356243646145533415",
+   "solution": "100000010010000101100000001010010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m239",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "432246113642244335126432254123366431",
+   "solution": "001010100000001010000101100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m240",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "265442561644423416254213243351642415",
+   "solution": "100100010010000100100010001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m241",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "655432141553154122261445416251524624",
+   "solution": "010000001010100001000100010000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m242",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "152245644231241335461152562411314624",
+   "solution": "001001010100000010001000010001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m243",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "355224634562253546523453542464451235",
+   "solution": "010100000010000100101000000101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m244",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "114463636123153242312415244532456351",
+   "solution": "100100001001000100010000001001010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m245",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "245345612154413224345641662212156432",
+   "solution": "001010010000000101010000101001000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m246",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "524513535422236234641321315516433251",
+   "solution": "000100100010010100000001001010010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m247",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "266461125246531623611264132164362512",
+   "solution": "010010000100010000001010100001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m248",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "644533433645446251125264566163243416",
+   "solution": "010001001010100000000100001010010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m249",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "643312226656216345363424432264451256",
+   "solution": "000100101001000000001001100100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m250",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "154534231254262411645125156141415312",
+   "solution": "010001000100100001001000100100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m251",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "142635656222512253243154325512651542",
+   "solution": "000000100101001010010000000101010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m252",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "114623251262452566642251426142165632",
+   "solution": "100000000101010010001000100001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m253",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "152362326552235266215645361453624631",
+   "solution": "000001010100100010001000100010000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m254",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "213425451466134246214531545663226654",
+   "solution": "100000000101001000010000001010100100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m255",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "662155433216524536611523616356153262",
+   "solution": "100010001000000101010000100001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m256",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "324566312116561332235614426224646251",
+   "solution": "100001010010000100000000010101001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m257",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "456351142246351465644533663445532612",
+   "solution": "010000001010000001010010100100000001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m258",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "312245162436253612625621164132422543",
+   "solution": "001000010010000001010100100000001010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m259",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "416356324232244563356121645146561214",
+   "solution": "001000100101001000000100010001001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m260",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "536613235346362654451453433565146635",
+   "solution": "001001010000000100100010010001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m261",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "263144351242316422632266524631132533",
+   "solution": "000010100100000001101010000000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m262",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "422654256242442316615425164542465461",
+   "solution": "101000000101100000001000000010010100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m263",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "326435242362253145532551654524561534",
+   "solution": "000010101000000001100100010001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m264",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "642312422156562425226441123654324225",
+   "solution": "001000010010001001010100000000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m265",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "433325654131236414165316241265362551",
+   "solution": "010100000001000100010010100001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m266",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "156614364351526643141245452416315452",
+   "solution": "001010100000000100100010010100000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m267",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "532664424653161246351426436333645361",
+   "solution": "000010100100001001000000010101100000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m268",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "541344246543432551614134115264153225",
+   "solution": "010001000010000100010001100000000101",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m269",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "241564136245445423143112332415524161",
+   "solution": "010010000000010100100010010001000100",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m270",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "265543346626134251526361453622225436",
+   "solution": "101000000101100000001001000010010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m271",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "154526512623315112241215253166125351",
+   "solution": "010000000010010100100010000001101000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m272",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "516632134624651214412436261341461565",
+   "solution": "010100000001001000100010001000010001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m273",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "451356151612235161552145642255356524",
+   "solution": "010000001010000100010001001010010000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m274",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "251143223433413262362123146234542316",
+   "solution": "000100101001000100001001010010000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m275",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "425134464563264361344152566452613245",
+   "solution": "100100001010010000001001010010000000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m276",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "313532366215136654254432122341561443",
+   "solution": "100010010000001000000101101000000010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m277",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "226324361342615421421625542336354253",
+   "solution": "010010000100010000001010000100100010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m278",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "326552134261235354452131341543525146",
+   "solution": "010100000001010010000100100010001000",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m279",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "324611622114141245416523541412232142",
+   "solution": "000010010100001010000000010010001001",
+   "passes": 2
+  },
+  {
+   "id": "redaction-m280",
+   "v": 1,
+   "difficulty": "medium",
+   "n": 6,
+   "grid": "136241523324254142421456264431632543",
+   "solution": "000001010100100010000100001000010010",
+   "passes": 2
+  },
+  {
+   "id": "redaction-h001",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5755322135624743236551214356546236474632127633573",
+   "solution": "1010101000000001010101000100001000101001001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h002",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2776737472375615547675654417544762432316456335477",
+   "solution": "0010101010000000101011001000001010110000000010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h003",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5352243142532215446214712116162715121744351264761",
+   "solution": "1001001001001010010000010100100000100010001010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h004",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3711214142375657776617735717266134746625634242134",
+   "solution": "0101010000000001010101000101001000001000101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h005",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2337554124653711721423522674575311776371652275361",
+   "solution": "1010101000000010101010001000100010100010100100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h006",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7625377742256342556112234116213632263712526767242",
+   "solution": "1000101001000000010100100100101000100001001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h007",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3643174753134321667233572665176643424474612216351",
+   "solution": "1010000000010110100000100010000100101001001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h008",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3251173127735615635436734755741573127124634336313",
+   "solution": "0100101001000010001010100010001010010000000010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h009",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2573312463172313514643615674713644215665373743223",
+   "solution": "1001000001001010010010100000000010101010001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h010",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7624724743522514456724143361527134455144362567444",
+   "solution": "1010001000101001000000010101100001001010000000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h011",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2221426532746426257222414315613457254625514565212",
+   "solution": "1010010000010010100010101010000000010101000001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h012",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1143477425513733724665734266444731316733647531742",
+   "solution": "1000101000100010100100000001101010000010101010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h013",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7174336546633743644737663564323376137517422517125",
+   "solution": "1000010001010010010010010010100100000001001010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h014",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3347277436235755667267753541642551154743626714446",
+   "solution": "0101001000010010100010100100000100101000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h015",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4354171456121436273412665716317532552764276746657",
+   "solution": "0001001101001000001000100001100100000100101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h016",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3345145164267341573151422654523675467346176751467",
+   "solution": "1010001000010000100101001001001001001001001000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h017",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5135772526714377415521442156423677126632177712237",
+   "solution": "1010101000000001000100010100010001000101001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h018",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2277152675733223475773473675753166457723317617725",
+   "solution": "1001001010010000010101010000000010000100101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h019",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3655727243131273452161324423376263621665472216676",
+   "solution": "0001001101001000000000101010100010100100001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h020",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5255732213336454273553612357511624725344727355424",
+   "solution": "1001001001010010000100010100010000110001000010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h021",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4776553524363353574127574527776454116153347411764",
+   "solution": "0100100000100110000000010101100100000100101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h022",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3463736417762627342565233117377461476213432614474",
+   "solution": "1001001001010010000010010010010100000001000101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h023",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4163642635472477354224756735447164152271632523326",
+   "solution": "1000101000100001000100010100100101000100001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h024",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3623157615467354274766245617152266326675417446427",
+   "solution": "1010001000010001010101000000001010101000000010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h025",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1575625114663732354722433245474135253234443354164",
+   "solution": "0001001100010000100011001010001000001001011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h026",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2653512551643155725421235567244765231456724567355",
+   "solution": "0000101101000001001010001000101010100000000101010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h027",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7253453751466257632423116744373161526716376125176",
+   "solution": "1010001000010001010010010010100100000101000100001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h028",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7667556132467566456167162577761243247532661461426",
+   "solution": "1010101000000001001011000010010100000000011010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h029",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3664321772356123216241477151516626717675321245312",
+   "solution": "0010101100000000100101001001001001001001001000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h030",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6174461132673463777233236641235137546133572732423",
+   "solution": "1000101010000000101011001000010000100001001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h031",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2411732171314514334547364531252256333256745246516",
+   "solution": "0010001100010001010010000010101010001000000000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h032",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3426274774335153674225532432712436466515431664521",
+   "solution": "0010001100010000000101010101000100001001000010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h033",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7642773234461335256611412231423135615263217363342",
+   "solution": "1000100001000101001001001001000010000100010100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h034",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4155372135572241366257213562317175616474312543677",
+   "solution": "1001001001001001001000001001010010010100000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h035",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3373225331462746272313455172544374367534125163357",
+   "solution": "1001010010000000001001010001010101000000001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h036",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3716655631145756737243166713743526434455164564777",
+   "solution": "1001010001000000001001010010000000101010001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h037",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1151733316477247613622433661277321663152435242123",
+   "solution": "0101001000010000100011001010010010000000010101000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h038",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2232742266733537624514525644416526576563724311527",
+   "solution": "1001001001010000000001001010001000101000101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h039",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1534237527632364321354425113124451131667424317253",
+   "solution": "0010000010100100000100100100100101000100001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h040",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7442231654327524134336367514123513756612413664725",
+   "solution": "0010100100000101010100010000100001000101010100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h041",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1246744475734443125763464173364445163234134141632",
+   "solution": "0010001100101000000001001010001010001000011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h042",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3374351413574623133454231665145262346733733562417",
+   "solution": "1000100001001001010001000101000100010101010000000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h043",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1154571637752441672251461714372567177461562556477",
+   "solution": "0100101000100000100101001001000001001010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h044",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5732546277146243143521427215125271361352273421576",
+   "solution": "0000100010100110001000010010100100000101000100001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h045",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4733242467737241776343212466633472163465277451167",
+   "solution": "1010001000101010100000001010010000010000100001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h046",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7224365452677336754343441552334235727736517236413",
+   "solution": "0100000001001010001000010010100010000100101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h047",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6722455243257536112565143762447634123141136256134",
+   "solution": "0001001100010001010100000000010101000101011000000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h048",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2622277754326157545266673431522177323176543324516",
+   "solution": "1010101000000010001000101001001001000000000101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h049",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7643345116752251423126735617771243642214632774633",
+   "solution": "0010100010000100010100100100100001000101000100001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h050",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6571423274461555421325442735432657141623275663277",
+   "solution": "0100010001000010010100010001100001000010001010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h051",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6167435646613335311262154616173426475135327271352",
+   "solution": "0010000100101000101000100001000100001000101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h052",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3371542436557245214277416313531736111235561734655",
+   "solution": "0101001000010010000100010100010000110101000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h053",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4515263762515243672216432411642375352712461113664",
+   "solution": "1001001001001000001000100001100100000001001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h054",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5523144543251353622454656772374352322647572635421",
+   "solution": "1000010001010010010000100010000100110101000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h055",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1677551647231575447125164675756514477637561356246",
+   "solution": "1010010000000010010100010001010001010101000000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h056",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2131461236447166247156171325371622411466316253646",
+   "solution": "1001001000010010010010100000000001001010011000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h057",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2577364734522647465476312475226277346175214426677",
+   "solution": "0001000010001010101010000000100101000100001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h058",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4116325551457167412511752162723142655771343621143",
+   "solution": "0010000010010100010000100101000101010100000000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h059",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7213362132373657213323357124515514523465117577613",
+   "solution": "0001001010001000101000100000101010100000101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h060",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4754623163625345421363477264417435556224174347547",
+   "solution": "0001000010010110000000001001101001000010001010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h061",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7152363113424252246374763334354517464725214426217",
+   "solution": "0000100010100100100001001010010000100010000100101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h062",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7763243463557366534377716374342661215745264243266",
+   "solution": "0101000000010101010001000010000100101000001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h063",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7442263244637143747213637416453275651236271364231",
+   "solution": "0100100001000110001000010001010100000000100101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h064",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7363224271736512755216231517535261164516327577156",
+   "solution": "0100010000100001001011001000001001000001001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h065",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2662452521466331567465755164154136574765316677275",
+   "solution": "0101001000001000010001010010000100100100001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h066",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7267661654216356652344661327712664374267122713316",
+   "solution": "1010100000001010100000100100000100110100000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h067",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5113325653174776531372273651122557231447653327112",
+   "solution": "0101001000010000010010100000001010100010001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h068",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3354654513776444531663226245364727445274132431577",
+   "solution": "1010001000100001000101010100000100110000000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h069",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4234557444167521754551445132757426157613411337144",
+   "solution": "0001010101000000010010100100001000100010001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h070",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2325462741634161431123522144661517311647332134654",
+   "solution": "1001001001001001001000010001100010001000010001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h071",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7753524537324574357733746152641547555543774632217",
+   "solution": "0100100000100110100100000000010101010100010000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h072",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4212753662311513422672537516554363157743114677214",
+   "solution": "0001000010001000101000100010100100100100101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h073",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2515234524776312233456412351413512573645621166174",
+   "solution": "0100101000100001001010010000010100000000101010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h074",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2135146211553747613265376433354727634476577252464",
+   "solution": "1000101010100000000010100010100100000100010100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h075",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4246454114356765514437514136561513455617441437525",
+   "solution": "0010101100000001010100000100101001001000010000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h076",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6462335615552347341221337156461623126535412251171",
+   "solution": "1000010001010010000100010100010000100100001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h077",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1257611535213436362411126373372451624677351147351",
+   "solution": "1001001001001010010000100100001001000010001000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h078",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6772757152674337717323262474334462624371635443117",
+   "solution": "0100101000000010101000001001101010000000010100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h079",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3543261332471746121271177423574154243145751247754",
+   "solution": "1000000010100100100101001000001010010000010010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h080",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2467623465713324413655366776362471661712244225644",
+   "solution": "1000100000100101000000010101010000000010101010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h081",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5257365327234651567127315622646567326214672726514",
+   "solution": "1000001010010000100100001001100010000100101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h082",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7413556564562165741623156373361675477514331255341",
+   "solution": "0010010010100000000101010101000100010000100010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h083",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6412533666231327413652231134326514715534561324654",
+   "solution": "0001001101010000000001001010010010000100101000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h084",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2716653746251222716555117325652516325352412352462",
+   "solution": "1000101000100010000100010001000101001001001000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h085",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3424715534716367351714511733217232426172437417516",
+   "solution": "0100100000100101001000010001000101010100000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h086",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7345565657315236267552735576526334433162477753663",
+   "solution": "0001001010000010010100100100000101001000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h087",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2114743423616463114414726531446736635425175512474",
+   "solution": "0010010100100000101010000000101001000001000101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h088",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6523751221421734524562751254247623676455237337522",
+   "solution": "0000010101010001000100010100100000100001001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h089",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2162372662345762374232416726171663255712547537643",
+   "solution": "0001001100010000100101001000001010001000100001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h090",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5325756542117374351554156247672225475674614674515",
+   "solution": "1010010000010001010101000000001010010000100001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h091",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3132461442757122651531665326253163252117467156511",
+   "solution": "0010001100001001010000010001100001000010000100101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h092",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4113565771612517476532334266263577762471342567722",
+   "solution": "0010001010010000010001010010000010100100001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h093",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6334426372145126137162412436576235243712652244671",
+   "solution": "0100101000100000100011000100010101000000001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h094",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1337666127135634556476113277261563151611223136542",
+   "solution": "0010101100000000010100100001001010001010011000000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h095",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1237752436755151662722313545642613754714331547313",
+   "solution": "0101000000001010100010100100000100001000101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h096",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4661367732346175141161741634314651455137421451215",
+   "solution": "0100010000100010100100001001001001001000001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h097",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5736122151632734121756611573217546252617143157133",
+   "solution": "1001010001000000001001010010010000100010001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h098",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2425773763654736343572344164517253646673145357724",
+   "solution": "1000100010000100101000101001000010001000011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h099",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7143353215336753521353164171543371737256344612563",
+   "solution": "0101001000010010100100100100000100110000000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h100",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6726166211376452743423417425443267215641733322537",
+   "solution": "1001010001000000010010100000100101000001001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h101",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5657243436651452366575432316712356165452313521525",
+   "solution": "1000100001000110010000010010000010101000000010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h102",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4133423355756453615435114732147223342534715762365",
+   "solution": "1001001001010010000010100000000101000001001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h103",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5445221714452336237555471735671635224571471572167",
+   "solution": "1010010000100010000100100101000100001000010010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h104",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7457677654175373231454547213571274711265221765232",
+   "solution": "1001001010000000010100010001010010010100010000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h105",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1431677342616456124466651471557426673162123167315",
+   "solution": "1000010010100000001010101000100001000101001000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h106",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5334122652742347513334364517146526514433567127347",
+   "solution": "0100010001000010001010001000101000101001000001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h107",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5621755371742617735651126447456323774226155352162",
+   "solution": "1010001000100001000011000100000100100100001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h108",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4713262565512472464212364612526571311572366142751",
+   "solution": "0000100101001001001000010001000101001000000010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h109",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7467312324565572564327543564632115726745224771656",
+   "solution": "1000000010101000000011010100000101010000010010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h110",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1267665445627544746122641356135514651643477742634",
+   "solution": "0010100100000101010000000101101000000000101010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h111",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7365517127373417216375436621224617431256467714372",
+   "solution": "1001000001001010001010001000010000100101000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h112",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4517156442537531452171336715576347177134427274652",
+   "solution": "0010010100100000000101010001000101001001001000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h113",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7513162715465763533314671123447573335461155361412",
+   "solution": "0000101101000001010100000100101000101000100001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h114",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3143453364561765471632312615577632362527342752544",
+   "solution": "1010001000010010100000001010010000100010001010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h115",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4524214437172557461465216741271713424243776153477",
+   "solution": "1010001000010010010100010000010010010010100000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h116",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5571644737234577274515614257323726341543715415716",
+   "solution": "1000010001010010010000000010101010000010011010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h117",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3514311713235447517263715561226717752174461275542",
+   "solution": "1010001000010001000010010100010100100000100101000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h118",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5341625166251434134633154247266524154267163233656",
+   "solution": "1000000001001001010011000010010010000000011010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h119",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4243112653572145241233167154147744576613422314131",
+   "solution": "1000101010000000010100000100010101000100000100101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h120",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1677124412627435134422317461174536553347763427536",
+   "solution": "1001000001000110001000010010000100001000101001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h121",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4762475544316617114626327252735451315167366631147",
+   "solution": "0100100001001010010000010001010010000100011000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h122",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3523676413726522417161624423175443555722145233145",
+   "solution": "0101001000000001000101010100000100110001000010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h123",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4122551456427156416431557327174516563754524266234",
+   "solution": "0010101100000000101000100001100100000000101010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h124",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4277211541234651375636531741774152117251376261157",
+   "solution": "0101001000001010101000000001010100000001011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h125",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5357717517413372416512511416152776317165323166217",
+   "solution": "1001001010001000010000010010010010110000000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h126",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4134572551352254253613221615365414523656134374255",
+   "solution": "0001000100010100010001010010000100101001001000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h127",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4255764753745655271732634737174261773672541135362",
+   "solution": "0001001100001001010000010100100000100010001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h128",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1612272753511265413244562175216316422517461323427",
+   "solution": "1001001010010000010010100010001010010000000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h129",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3271627627511731635325344156564375374126651151242",
+   "solution": "0100001001010010010000010010100000100001000101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h130",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6623137251677133457155311234775363277623436412322",
+   "solution": "1000010001010001000010010010100100001001000001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h131",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4124676631462556632111542163172631246324514273416",
+   "solution": "1001001000010001010101000000001001010010010000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h132",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6166242577142656751643447212641557242542674366731",
+   "solution": "1001001001000010000100100100000100110001000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h133",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5224734476351336573261344267246645332143771512747",
+   "solution": "0101000000000101001001001001001010010000010010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h134",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7514427547226473263524132714672254122575332267374",
+   "solution": "1000100000100100101000100001000100001001011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h135",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3263544477541354137377752564164325611543754574325",
+   "solution": "0001001101000000010010100100000000110101000001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h136",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3775522164557277621244276714612737123413477614267",
+   "solution": "0100101000100010000100010001010001000101000100001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h137",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1167214442457175422172277635574642763537626215177",
+   "solution": "1000010010100000001010101000001000110010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h138",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3262213724623144257545412633137742512574442732164",
+   "solution": "0101001000010001010010000010100100001001010001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h139",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2612512573466174614752436437614764262156745533744",
+   "solution": "1010001000010001000100010100100001000001001010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h140",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1224331615137474156453531446174726124361474466515",
+   "solution": "0100101000100001000010010010100100000000100101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h141",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4633441137536467733463146732745465337644134332576",
+   "solution": "1001010010000000101011000000000101001001010010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h142",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6221757217357766725455646352741462646372612254335",
+   "solution": "0100100001000110001000100010000100101000001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h143",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5615716413632725576427473665437242665172365562371",
+   "solution": "1010001000010001010010010100100001000000010101000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h144",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7332265142362747613736511734537211367653216257213",
+   "solution": "0101000000001001001011001000010001000100001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h145",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5252344273611443241355413674311255335752641445626",
+   "solution": "1001001000010001010000000001101010000010010100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h146",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1433261624661343367537335326572657436721451565361",
+   "solution": "0010001100100001000010010100100101000000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h147",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4647235552334773425656755324225113753651722216471",
+   "solution": "0010010100010001000010010000010010100010001010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h148",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7557763164254724762517235176411472447564125226676",
+   "solution": "1010100000001010010000000010101000100001000101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h149",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4435376233156654677313553611352664361523542613321",
+   "solution": "0100100001000100001000101001100010000100001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h150",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2456741415563415676536433577327427543167647563176",
+   "solution": "0100100001000101001000001001010001010010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h151",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6157744466571371366217426237134651647614572553664",
+   "solution": "0100101001000000010011010000000101010000010010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h152",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3262713612743737364542211646364455173421656422336",
+   "solution": "1001000001000110001000101001001001000000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h153",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7122734751742627114423256137342562512453721373221",
+   "solution": "1010010000100000101011000000000101001000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h154",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6172234435721444347313114727724265512263557166472",
+   "solution": "0100100000000110010100100100000100101000101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h155",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2254313637443547251271447162346375325736275521473",
+   "solution": "1001001010010000100010100100000100100100100100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h156",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6216471275371451372532317726376427264215173622341",
+   "solution": "1010010000010000100101001000010010000000101010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h157",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1133562112447373324552615752475322662263126471735",
+   "solution": "1001001010010000100011000010000010010100010000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h158",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6321655175766457124371635177667424545366152161573",
+   "solution": "1001001010010000000011010010010100000001010100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h159",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4732213731326342647723643625237645316437426721447",
+   "solution": "0000101010100010001010101000000010100100000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h160",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7253137166173431152732616345143164373263511714511",
+   "solution": "1000010010100000100010001000101001000001001010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h161",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7266544235674473361262742161461121562224521415672",
+   "solution": "1001001000001001010001000100001001001010011000000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h162",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2466322621574347322572346724275314635236743162663",
+   "solution": "1001010000000001010001000101000101010000000010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h163",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6343677147762371251662644412727136445361323262431",
+   "solution": "0100101001000001000100010101100000000101000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h164",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2447346175762335717144366543511633764331324573214",
+   "solution": "0100010000100000100101001001010010000010100100001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h165",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1552331325516716174341647772673142545245361475615",
+   "solution": "1010010000100010001000101010000000001010101000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h166",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7131571275362142513577324666146521653457123317222",
+   "solution": "1001001000001000100000100101001001000010000100101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h167",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2764542315253443172716673252121545756423213324312",
+   "solution": "0001001100010000010010100100001001000010000100101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h168",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6712157756141251562421253361261332463745267431233",
+   "solution": "0010001100100000100011000100000101010000000010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h169",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5125753373245173346624473245447113435176241445471",
+   "solution": "0001010100000000101000100010101010100000000100101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h170",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3246477762313621454646671257677441253476611763532",
+   "solution": "0010001010001000101001000001001010000000100101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h171",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7112642721536466761326547331512441524115661254627",
+   "solution": "1010101000000010010100000100010100100100100100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h172",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5324662651736437562276236743475322646235737362636",
+   "solution": "0010010100000001001000001001101001000010000100101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h173",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6335227413167714377321524315374524156226433153765",
+   "solution": "0010100010000100101001000001000101000101001000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h174",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2474136675147566215477164552372624655424615533622",
+   "solution": "0001000010000110010100000100001000101001001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h175",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2413354521177447567712613143114462314345523527316",
+   "solution": "1001001001001001001000010001100100001000100000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h176",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2271144213733562213573651762671256713452345532421",
+   "solution": "1001001001010001000000001010100000100100101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h177",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6237654237253726514714145761171473634116263546412",
+   "solution": "0000100101001000010000010001100010000100011000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h178",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6556773547341221533476314537632216746317753662461",
+   "solution": "1010010000010000010010100000100100100001000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h179",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4754365712533634126777726245655372426372741263573",
+   "solution": "0001001101010000000100100100001000110000100001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h180",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6252751673423557314747546323146733711276513174546",
+   "solution": "1001010001000001000010000100100101001000010001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h181",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2135527457216516172743257664341115665437211162422",
+   "solution": "0001010010000010010010000010101010000000000101010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h182",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1374131723645327215166735322543731225431671355631",
+   "solution": "0100101001000010000100100101001000000000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h183",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3246137131174664233451154273516373735234624735224",
+   "solution": "0000010101010000010100100000000100110100000000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h184",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5474354734125666341721466513653341322353414226734",
+   "solution": "0101010000000010100000001010001000101001000010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h185",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5322477166457345371132457751613532667231156611454",
+   "solution": "0010010010000000001010001010101000000000101010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h186",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5173524113154642653763753266453663264217536363455",
+   "solution": "0000100010100100100000001001101010000000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h187",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4557264614356767543354325612722133562664733462257",
+   "solution": "1010000000001010001010010000010001010100000000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h188",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6714321142465117626475156214754616576411734235714",
+   "solution": "0000001100100001001000010010000100110101000000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h189",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5447724476521322544562171645742252631534721123754",
+   "solution": "0100101000000010101010100000001001000010000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h190",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5567241554467713542221735162616213426214232411373",
+   "solution": "1000000010101000001011000000001010010000100001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h191",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4356651324251114452337136645275412615144725157334",
+   "solution": "0010100010000100100100101000000001010010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h192",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4274274541672367411527461264515754637254374375566",
+   "solution": "1010101000000000010000100010100010001000100001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h193",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2423517173543555122737631342256273531652633243126",
+   "solution": "1000000000101001001010010000000100110100000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h194",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4752557157432554676341355622215674363155743551437",
+   "solution": "0010101010000000001011010010000000001010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h195",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5276243117755432427152767411544563777147644353276",
+   "solution": "0000100101001001000000001010101000001001010001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h196",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3351514576413212346432532716275677346733715413254",
+   "solution": "1010010000000000010011010000010010000010101000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h197",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2617237735637137415523377446616472714275332466174",
+   "solution": "1001000010001000001001001010001000100000100101000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h198",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6523476711664457433424627134413465767742653475723",
+   "solution": "1000000010010100010101010000000100001000100010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h199",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4362214435576134162755117542612415765453671275731",
+   "solution": "1000100010101000000000010100010000110010000000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h200",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2155724517271675414625725545135427363472252211653",
+   "solution": "0010010010010000100001001001010000000001001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h201",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5654535574325163325574431576445364311767423165734",
+   "solution": "1010100000001000101000100000100101001001000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h202",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4253416122156663654212271445651323654363723443651",
+   "solution": "0000100010100110000000100100000100100001000101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h203",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1135747576545145467373427315765216521542536241526",
+   "solution": "0100001000101000101001000000010000100101001000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h204",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4325274416475275243653552137563117552476431142556",
+   "solution": "1010010000100000000010101010100010000100000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h205",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4354157166527346165322742257517521631267757131724",
+   "solution": "1000010010010000010001000101010100000000100100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h206",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6746232162553342136272371265213514632774556272115",
+   "solution": "1000100000101001000001010001000010000100010100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h207",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4241155136762451247354616572373625124451345564413",
+   "solution": "1000101001000010000100001000100001000100011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h208",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1326445145165262335115167443721636636536212755166",
+   "solution": "0000010101000000010010000100010100110001000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h209",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7521472625222716731427612673516772422557652742135",
+   "solution": "1000001010101000001000100010000010010100010001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h210",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1574371374422545752262611477113755251627437615544",
+   "solution": "1010000000101001001000010010010010000000000101010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h211",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3661764677235126737451127577546627441574327337412",
+   "solution": "0100010001000000001000101010001000100001000101001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h212",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3523725451236754712747764564657533176541236344632",
+   "solution": "0101010000000000100011001010010010000000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h213",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6423217477637135274637412523271164611426361367477",
+   "solution": "0010000010001000001010101000001000110001000001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h214",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7126126346735165712445517746132463247361633125317",
+   "solution": "0010101100000000000100101000001001000010010100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h215",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1462552227763135562546357142414334627514647626517",
+   "solution": "0000101100100000100100000000100101000100011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h216",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7423652566451262554662167563637311536155331526724",
+   "solution": "0000001010010010010100010000000101010001010010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h217",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6523621562337647154363346254725413333525476435214",
+   "solution": "1010000000100110000000100101000001010100000001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h218",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7764613747212613224654176221612375722336743635277",
+   "solution": "1000100001001000010000100100001000110010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h219",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2325274214432574351526612513625721744622375643741",
+   "solution": "1000100001001000010000100010100010101010000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h220",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2554713331724434527474711516647375116473251432166",
+   "solution": "0010000100101001001000010010010010000000001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h221",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4472157576625335271212651433267734513257544713276",
+   "solution": "1010000000101000101001000001010100000000100100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h222",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6355276375147222441336632614547561152647536167375",
+   "solution": "1010000000001001010011000100000101010000000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h223",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7217375264513257332515167273335676735514267136522",
+   "solution": "1001000000000110101000000010100100100100000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h224",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7535426212526551132471745512234457133671567472215",
+   "solution": "0001000100010101000000001010001010001000011000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h225",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3162735134377664151732626342277654435741621355631",
+   "solution": "1000100010001000001001001001001001000000001001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h226",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7451361224617543174521631724256457341432726561434",
+   "solution": "0001000101001000001010001000010001010001000010001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h227",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4371273264773112635143627655174224663174523446625",
+   "solution": "0100010000100010000000101010001010000000001010101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h228",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4175326354372247535476325135136257775152437246417",
+   "solution": "0000000010101010001010101000000000100010101010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h229",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6573324532677152431626677275366477274256174737456",
+   "solution": "0001000101001000000011010010010010000000011001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h230",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6752147427652627136241224753251647533642753644152",
+   "solution": "0100100000101010000000101010001000110000100001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h231",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5436416457753134455671453766117425626452747262175",
+   "solution": "0100001001010001010000000010100000100101000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h232",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5565457265173422553135142377672475274245413417161",
+   "solution": "1001010000000010101000000001001010001010000000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h233",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6263553614753434167471733455647551352472767654341",
+   "solution": "1000101001000001000010001010100010001010000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h234",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3457426262572117772654216175373153153246374461153",
+   "solution": "0100000001001001010010000100101000100000101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h235",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4235477772231575532742327446167243356611363526127",
+   "solution": "0000101100100001000100010100000001001001010010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h236",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4451573746151615764315744366173514713251513142665",
+   "solution": "0100100000100110000000010010010010010010010000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h237",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7167352653242753557347313253475213122421712644513",
+   "solution": "1000010000100010100100100001000010010010010010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h238",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7643417453363155164327144376147426312671456423733",
+   "solution": "1000100000101001000000010010010100110000000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h239",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1434352413732773123657721534241557425732415223647",
+   "solution": "0100100001000100001001000000001010110010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h240",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4325513213451743362527551326627773335627615514274",
+   "solution": "0100100000001010101000100000001010100000100101000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h241",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1753236614253314332252525314327577151154616634157",
+   "solution": "1001000000001000101001001000001001001010011000000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h242",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2536162147732611632473677224672675757124637547625",
+   "solution": "1000010000100010001000010010010100100000000101010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h243",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2171536537677342531327235141613271325653273657435",
+   "solution": "0100000001010101000100000100001001010010000010010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h244",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3772436672321535377631724737543633272651432355622",
+   "solution": "0100010001000010010010100100001001000000001001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h245",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2624775226711363212527225635473751635632653153724",
+   "solution": "0010100100001000101000100001000100010100010001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h246",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6654243716263142734514223163534576665243722735637",
+   "solution": "1001000000010110010000100001000101000100000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h247",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7245517653524316267543562373567132173541425162435",
+   "solution": "1001000010000100010001010100010000100000101001000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h248",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3656466426571314617721744265761235723726715314167",
+   "solution": "0101010000000010101000001010000000101010100010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h249",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7524256527371224417633726343654414531623571236676",
+   "solution": "0010010010010000100000000101010101010000000001001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h250",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7233151562542366577213167565256434742126376473416",
+   "solution": "0001001100001001010000010001000100001000011000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h251",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6445267624367114773353527564433644247617222554736",
+   "solution": "0010010100000001010100000100101001000001010100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h252",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5315122376754146137515625316157612342216676737215",
+   "solution": "1010010000100010000010101010000010000100100100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h253",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2746771542516346341173664475411367767123541173256",
+   "solution": "0100010000100010001010101000001001000000000101010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h254",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3412665245745625644234366573564425762252147731662",
+   "solution": "0000100010001010001000010001100100000101001000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h255",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3514266455772111744367422345154316727361575527743",
+   "solution": "0000010010010010010010010010010010000000010101000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h256",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6531343576645114276627641127461647571765645234717",
+   "solution": "0010001100100000100100001001010010010010000000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h257",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "2171354347267516361525343726135624266214311164424",
+   "solution": "0100010001000010010000100010000000101010001000101",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h258",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4556772415245771233563715464322753326437165176621",
+   "solution": "0010100100001001010000000100101001000000010101000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h259",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4657215431267424763776341123272413731254671177556",
+   "solution": "0010000100001000100010100100101000100000000101010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h260",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3145633143775573764125671365646775345635113514176",
+   "solution": "1000001010101000100000100001001010001000100000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h261",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5661324412145564173357745141465216112335762343637",
+   "solution": "0010000100100100001001010001010010000010000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h262",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3362447723224565144124715722274453652236763267664",
+   "solution": "1000010010100000101000100001000100001000010010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h263",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4736566765436264567545623271136722463557273171625",
+   "solution": "0001010010000010100010000100010001000101000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h264",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7572213676125726564676465421361157214436665377146",
+   "solution": "1000100001000101000101000100000100001001010010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h265",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5164772454772142443457521536531241767552174615143",
+   "solution": "1000010001010010010100100000000001000010011010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h266",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1234752746231157763133751654757223663672422543767",
+   "solution": "0100000000101000101000100010100010000100010100100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h267",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1674213723337172516426123744243661744153454547125",
+   "solution": "0000010101010001000000001010000010001010101000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h268",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1142473526274431461262355447653422642233511473512",
+   "solution": "1010000000101001000010010100100001001010000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h269",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "6541575455713367546363473651266574266134255235724",
+   "solution": "0100001001001010001000001000010010110000000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h270",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "3315472257733455362211247677752413177422133157241",
+   "solution": "1000000000101001001000001010010000110101000000001",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h271",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5321143166423256472564515746711246565756162461673",
+   "solution": "0001001010010010000010001010001000001001010010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h272",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7463521665534646116534745266321276723726171276174",
+   "solution": "0000000010100100101001000010010010000010011010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h273",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5747226175456224736311261373312671546255267662134",
+   "solution": "0100010001000000000101010100000001000101010100000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h274",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "1276743446535243274617432126571413761137357521474",
+   "solution": "0000100010001010100000000010010010000100101000100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h275",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "7423627423426552417352465617461455263761431726324",
+   "solution": "0010001010100000000010100100100001001010000000010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h276",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5247766665274314565324733236256342624416573621165",
+   "solution": "0010101010000000100000001010100000101000000001010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h277",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4317125257425114234571732464261471362151747742576",
+   "solution": "0010000100101000001001001001001000000001000100010",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h278",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4167253761473511737266751345322735152321177366214",
+   "solution": "0001010100000001001000000001001010001000100010100",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h279",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "5637443367625113251476223144613456147663653571736",
+   "solution": "0010010010000000001000010010100000100010101010000",
+   "passes": 3
+  },
+  {
+   "id": "redaction-h280",
+   "v": 1,
+   "difficulty": "hard",
+   "n": 7,
+   "grid": "4213626632476236753413242367143267725773347426473",
+   "solution": "0100100001001000001001001000000000100101000100010",
+   "passes": 3
+  }
+ ]
+}
