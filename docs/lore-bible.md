@@ -615,3 +615,21 @@ Edited from the ChatGPT co-writer's forty logs. Released Nov 29.
 - This terminal files its own session and the second session both under "current" (d22-tn-02).
 - The kettle in C-7, which has no element, is reported warm again in the present (d22-fr-01). Never give a cause.
 - A sheet with "I counted again" in two hands, one crossed out, and "which is fine" in different ink, is filed with this terminal's input buffer (d22-fr-02). Never say whose hands.
+
+### Nov 29: the suggestion box (023-the-suggestion-box)
+
+Goofier paperwork drop. Released Nov 29.
+
+- Pre-Severance, the Survey Office held quiz nights. A team called The Measurers answered "39" to "how many of us are there" and lost a point; the recount is still pending (d23-qz-01, S−031).
+- C-7's chair came with ten of its eleven screws. The instructions say not to take one from the other chair, then that there is no other chair (d23-ch-01).
+- A vending unit stands in Corridor C. Its display apologises in escalating capitals and once apologised before any selection was made (d23-vd-01).
+- Domestic services refused to clean the outside of C-7's port, then upheld an appeal that "the smudge is coming closer" (d23-pt-01). Adds to contradiction 6.
+- Recreation · Section C ran karaoke and a poetry competition in the crew era. The karaoke sheet had 38 lines, no names and songs written as numbers (d23-kr-01). The only poem is short one syllable by the judges' count (d23-ha-01).
+- The Section C bulletin printed a crossword. A thirty-ninth completed grid arrived before the issue was printed (d23-cw-01).
+- The galley suggestion box held more suggestions than were posted, all in one hand (d23-sb-01).
+- All 38 nominations for crew member of the month named the same blank nominee (d23-mo-01).
+- Present day: the Ninth Residential Circular has a single-sign horoscope (issue 29) and a book club reading the Ninth Residential directory, which has no ending (issue 35). The Ninth Residential has a library and a school that sets counting worksheets; parents sign by tapping.
+- The Long Concourse's posts all read HERE and NEARER (Long Concourse Circular, issue 25).
+- The Tithe Office runs a satisfaction survey: 1,100 issued, 1,100 returned, all very satisfied (d23-ts-01).
+- Roster forms: form 77 (transfer request, four reasons), form D-2 (report of a duplicate, supplied in duplicate).
+- This terminal keeps a junk filter for the internal band. It receives prize notices for a prize it did not enter (d23-jk-01).

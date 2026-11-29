@@ -1,0 +1,641 @@
+{
+  "records": [
+    {
+      "id": "d23-qz-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 6,
+      "kind": "survey",
+      "title": "Quiz night, answer sheet",
+      "from": "Survey Office · filed before the Severance",
+      "chrono": -31,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Survey Office quiz night, round three. Question 7: what is the weather on Orrin. Answer given: none. Accepted.",
+        "Question 8: what is under Orrin. Answer given: Orrin. Accepted, after a discussion that went on past the bar's hours.",
+        "Question 9: how many of us are there. Team 'The Measurers' answered 39 and lost a point.",
+        "They have asked for a recount. The recount is pending. It has been pending since the quiz."
+      ]
+    },
+    {
+      "id": "d23-ch-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 9,
+      "kind": "note",
+      "title": "Assembly instructions: chair, C-7",
+      "from": "Stores · enclosed in the packaging",
+      "chrono": -12,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Chair, standard, one. Parts: seat, back, four legs, eleven screws. Screws supplied: ten.",
+        "Step 1. Lay out the parts. Step 2. Count the screws. Step 3. Do not take the eleventh screw from the other chair.",
+        "There is no other chair. Please disregard step 3.",
+        "Step 4. Sit. A correctly assembled chair stays where it was left."
+      ]
+    },
+    {
+      "id": "d23-nt-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 14,
+      "kind": "note",
+      "title": "Descaling certificate: kettle, C-7",
+      "from": "Maintenance · inventory, Section C",
+      "chrono": 5,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Item: kettle, one, C-7. Element: none, see tag. Scale: none. Water: half, as before.",
+        "The kettle has passed every test it was able to sit. It also passed two it was not able to sit.",
+        "Those two have been removed from the form, so that the form can pass as well.",
+        "Next descaling due when it boils."
+      ]
+    },
+    {
+      "id": "d23-pt-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 18,
+      "kind": "note",
+      "title": "Cleaning request: port, C-7",
+      "from": "Domestic services · Section C",
+      "chrono": 12,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Request: clean the outside of the port in C-7. Refused: the outside of the port is in orbit.",
+        "Appeal: the smudge is on the outside. Refused: the smudge is at an altitude of 1,904 km.",
+        "Second appeal: the smudge is coming closer. Upheld.",
+        "Cleaning will go ahead when the smudge arrives."
+      ]
+    },
+    {
+      "id": "d23-gr-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 22,
+      "kind": "note",
+      "title": "Maintenance ticket: grille, C-7",
+      "from": "Maintenance · tickets, Section C",
+      "chrono": 8,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Reported: the ventilation grille in C-7 hums. Inspected. The grille does not hum.",
+        "Something behind the grille hums. Ticket passed to the department responsible for behind the grille.",
+        "There is no department responsible for behind the grille. Ticket returned to Maintenance.",
+        "Ticket returned humming."
+      ]
+    },
+    {
+      "id": "d23-vd-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 27,
+      "kind": "note",
+      "title": "Vending unit, Corridor C: display log",
+      "from": "Automated · vending unit, Corridor C",
+      "chrono": 318,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "VEND 001. WE ARE SORRY. YOUR SELECTION COULD NOT BE DISPENSED.",
+        "VEND 002. WE ARE VERY SORRY. YOUR SELECTION HAS BEEN DISPENSED. PLEASE CHECK THE TRAY. PLEASE CHECK THE TRAY AGAIN.",
+        "VEND 003. WE ARE SORRY TO A DEGREE THIS DISPLAY CANNOT SHOW. A REFUND HAS BEEN ISSUED IN A COIN WE DO NOT STOCK.",
+        "VEND 004. NO SELECTION MADE. WE ARE SORRY IN ADVANCE."
+      ]
+    },
+    {
+      "id": "d23-tn-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 31,
+      "kind": "note",
+      "title": "Morale routine, scheduled",
+      "from": "This terminal",
+      "chrono": 301,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Terminal note: the morale routine has run as scheduled. Joke selected: 'Why did the survey station cross the orbit.'",
+        "Punchline unavailable. External communications unavailable.",
+        "This terminal does not know why the station crossed the orbit. The station has not crossed the orbit. Altitude: 1,904 km.",
+        "Morale: logged."
+      ]
+    },
+    {
+      "id": "d23-sv-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 36,
+      "kind": "survey",
+      "title": "Altitude instrument: annual calibration",
+      "from": "Survey Office",
+      "chrono": 20,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Altitude instrument checked against the instrument used to check it. Both read 1,904 km.",
+        "Checked against a third instrument, borrowed for the purpose. 1,904 km.",
+        "The third instrument has been returned to where it was borrowed from, which was the first instrument.",
+        "The second calibration took longer."
+      ]
+    },
+    {
+      "id": "d23-ro-01",
+      "tier": "texture",
+      "movement": 1,
+      "seq": 39,
+      "kind": "roster",
+      "title": "Birthday cards: Section C",
+      "from": "Roster office · Section C",
+      "chrono": 13,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Birthdays in Section C this month: 37. Cards ordered: 38, to be safe. Cake: not applicable.",
+        "Every card has been signed by everyone. One card has been signed by everyone twice.",
+        "One card is addressed to ▒▒▒, relocated, voluntary. It has been signed and put back in the tray.",
+        "Please do not sign the spare card. It is full."
+      ]
+    },
+    {
+      "id": "d23-wt-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 111,
+      "kind": "note",
+      "title": "Plant watering rota, galley",
+      "from": "Domestic services · Section C",
+      "chrono": 15,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Week 1. Watering: whoever is nearest. Thank you.",
+        "Week 2. Watering: whoever was nearest in week 1. They know who they are. Thank you.",
+        "Week 3. The fern has been watered nine times this week by nobody on the rota. The fern is now standing in water, as is the rota.",
+        "Week 4. Watering suspended. The soil is still damp. Thank you to whoever has been watering the rota."
+      ]
+    },
+    {
+      "id": "d23-al-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 116,
+      "kind": "note",
+      "title": "Allergy register, updated",
+      "from": "Catering · Section C",
+      "chrono": 16,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Allergies declared. Nuts: 1. Shellfish: none. Dairy: 2. The thirty-ninth tray: 38.",
+        "The thirty-ninth tray is not food and is not on the menu. It is listed under equipment, and an allergy to equipment cannot be recorded.",
+        "The 38 declarations have been moved to Equipment, where they are now listed as faults."
+      ]
+    },
+    {
+      "id": "d23-sb-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 126,
+      "kind": "note",
+      "title": "Suggestion box: contents, week 3",
+      "from": "Office of the Captain · suggestion box",
+      "chrono": 19,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Suggestions posted: 4. Suggestions found in the box: 11.",
+        "Posted: 'Could someone fix the door panel in C-7.' Found: 'Could someone leave the door panel in C-7.'",
+        "Posted: 'More chairs in the galley.' Found: 'Count the chairs in the galley.'",
+        "Posted: 'Could the box be emptied more often.' Found: 'The box would prefer not.'",
+        "All eleven are in the same hand. The box has been thanked for its input."
+      ]
+    },
+    {
+      "id": "d23-ha-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 136,
+      "kind": "note",
+      "title": "Poetry competition: the view",
+      "from": "Recreation · Section C",
+      "chrono": 21,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Theme: the view. One entry received, unsigned, in the approved form.",
+        "'Orrin in the glass / a little nearer each day / the glass does not move'",
+        "Judges' note: counted at eighteen syllables. It has seventeen.",
+        "The judges have not found the eighteenth. The author is asked to collect it from the galley."
+      ]
+    },
+    {
+      "id": "d23-kr-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 146,
+      "kind": "note",
+      "title": "Karaoke night: sign-up sheet",
+      "from": "Recreation · Section C",
+      "chrono": 18,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Karaoke night, galley, 20:00. Please write your name, then your song.",
+        "Lines filled: 38. Names given: none. Every song has been written as a number. Most of them are nine.",
+        "The galley does not have a numbered songbook. Recreation has ordered one, to be safe.",
+        "The machine reports one hour and eleven minutes of use. Nobody has said they went. The microphone is warm."
+      ]
+    },
+    {
+      "id": "d23-cw-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 156,
+      "kind": "note",
+      "title": "Section C bulletin, issue 4: crossword",
+      "from": "Section C bulletin",
+      "chrono": 20,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "1 across. Corridor C, in metres (4). Answer: 41.2. Readers who wrote 44.0 have also been marked correct.",
+        "2 down. Thirty-eight, or thirty-nine (4). Answer: crew.",
+        "5 down. It does not change (8). Answer withheld at the request of the Survey Office.",
+        "Completed grids received: 38. A thirty-ninth arrived before the issue was printed. It is correct, including 5 down."
+      ]
+    },
+    {
+      "id": "d23-ms-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 171,
+      "kind": "note",
+      "title": "Muster drill: result",
+      "from": "Office of the Captain",
+      "chrono": 23,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Muster drill, Section C, 10:00. Count at the muster point: 39, corrected to 38.",
+        "Thank you to the wardens for an accurate count.",
+        "The wardens report that nobody arrived late and nobody left early.",
+        "At the next drill, please muster once each."
+      ]
+    },
+    {
+      "id": "d23-ic-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 176,
+      "kind": "announcement",
+      "title": "Notice beside each intercom panel",
+      "from": "Office of the Captain",
+      "chrono": 24,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "The intercom is for announcements only. It is not for counting aloud, for tapping, or for finishing another crew member's announcement.",
+        "Several crew have asked who has been finishing theirs. That question has been noted.",
+        "This notice was read over the intercom at 08:00 by the duty officer. It was finished at 07:59."
+      ]
+    },
+    {
+      "id": "d23-mo-01",
+      "tier": "texture",
+      "movement": 2,
+      "seq": 186,
+      "kind": "note",
+      "title": "Crew member of the month",
+      "from": "Office of the Captain",
+      "chrono": 26,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Nominations for crew member of the month, Section C: 38. All 38 name the same nominee.",
+        "The nominee's name has been left blank on all 38.",
+        "The certificate has been printed blank and pinned up in the galley.",
+        "It has been signed for."
+      ]
+    },
+    {
+      "id": "d23-hs-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 411,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 29",
+      "from": "Ninth Residential Circular",
+      "chrono": 331,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Stars. This column has been reduced to one sign, as all readers now share it.",
+        "This week: a good week for counting. Avoid odd numbers after 03:12. You will not meet a tall stranger, as there are none left to meet.",
+        "Lucky number: 9. Unlucky number: the one before it. Compatible with: everyone in the building.",
+        "Next week's stars are attached. They are the same."
+      ]
+    },
+    {
+      "id": "d23-hw-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 426,
+      "kind": "district",
+      "title": "Counting practice, sheet 4",
+      "from": "Ninth Residential school · worksheet",
+      "chrono": 334,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Name: left blank, as instructed.",
+        "1. Count the chairs in the picture. Answer: 9. There are eight chairs in the picture. Marked correct.",
+        "2. There are 38 beds and 37 people. How many beds are warm? Answer: 38. Marked correct.",
+        "3. Count to ten. The answer stops at nine. Marked correct, with a star.",
+        "Parent's signature: tapped."
+      ]
+    },
+    {
+      "id": "d23-ts-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 449,
+      "kind": "district",
+      "title": "Satisfaction survey: results",
+      "from": "Tithe Office",
+      "chrono": 340,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Annual satisfaction survey. Forms issued: 1,100. Forms returned: 1,100. Every box ticked: very satisfied.",
+        "Question 4, 'Who offered your tribute', has been removed from next year's form. Nobody could answer it, and everybody tried.",
+        "The Office thanks residents for their time. Their time has been logged as received."
+      ]
+    },
+    {
+      "id": "d23-lc-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 466,
+      "kind": "newsletter",
+      "title": "Long Concourse Circular, issue 25",
+      "from": "Long Concourse Circular",
+      "chrono": 344,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Wayfinding. Every post on the Concourse now reads HERE, after complaints that the old signs were inaccurate.",
+        "Residents asked for distances. Each post now also reads NEARER.",
+        "Residents asked nearer to what. The question has been sent on to the far end of the Concourse.",
+        "It has not arrived."
+      ]
+    },
+    {
+      "id": "d23-pe-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 486,
+      "kind": "census",
+      "title": "Census, supplementary: pets",
+      "from": "Automated census",
+      "chrono": 327,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Pets declared: 0. Bowls set out: 1,100. Bowls found refilled overnight: 1,100.",
+        "Residents are reminded that a pet must be an animal. Struck off: a clock, the fern, a coat on a hook (declared twice, from two cabins).",
+        "Bowls will go on being refilled until a pet is found to account for it."
+      ]
+    },
+    {
+      "id": "d23-bk-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 506,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 35",
+      "from": "Ninth Residential Circular",
+      "chrono": 352,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Book club. This month: the Ninth Residential directory, volume one.",
+        "Members found it gripping but long, and disagreed about the ending. There is no ending. The directory goes on into volume two.",
+        "Volume two also has no ending.",
+        "Next month: volume two. Spoilers are not possible."
+      ]
+    },
+    {
+      "id": "d23-nz-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 526,
+      "kind": "security",
+      "title": "Noise log, Ninth Residential",
+      "from": "Automated · Security",
+      "chrono": 338,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Complaint received: tapping from the cabin above. Investigated. There is no cabin above on any plan.",
+        "Complaint closed. The tapping resumed at a lower volume.",
+        "Security has recorded this as cooperation."
+      ]
+    },
+    {
+      "id": "d23-tf-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 546,
+      "kind": "roster",
+      "title": "Transfer request, form 77",
+      "from": "Roster office · transfers, Long Concourse",
+      "chrono": 347,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Reason for transfer (tick one): promotion. Family. Relocated, voluntary. Other.",
+        "Form 77 returned with every box ticked, including Other. Under Other is written 'yes'.",
+        "The transfer has been approved on all four grounds. It has been scheduled for each of them in turn."
+      ]
+    },
+    {
+      "id": "d23-jk-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 571,
+      "kind": "note",
+      "title": "Junk filter report",
+      "from": "This terminal",
+      "chrono": 371,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Terminal note: items filtered from the internal band this session: 214. Circulars: 120. Prize notices: 93. Other: 1.",
+        "Each prize notice says this terminal has won. The prize is not named. This terminal did not enter.",
+        "The other item has been opened, read and deleted. We have not kept a copy."
+      ]
+    },
+    {
+      "id": "d23-lp-01",
+      "tier": "texture",
+      "movement": 3,
+      "seq": 586,
+      "kind": "note",
+      "title": "Stores notice: the long tape",
+      "from": "Stores · Section C",
+      "chrono": 356,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Would whoever keeps returning the long tape please stop. Stores does not have the long tape.",
+        "Stores has measured the drawer the long tape is not in. The drawer is shorter than the tape.",
+        "Stores did not use the tape to find this out, and asks that nobody does."
+      ]
+    },
+    {
+      "id": "d23-lb-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 3410,
+      "kind": "note",
+      "title": "Overdue notice",
+      "from": "Ninth Residential library",
+      "chrono": 405,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Card holder: {callsign}. Item: Counting for Beginners, copy 1 of 1.",
+        "Returned at 15:00 at the Concourse desk. Also returned at 15:00 at the Residential desk.",
+        "Both returns have been accepted. The library now holds copy 1 of 1, twice.",
+        "No fine is owed. The library has not decided by whom."
+      ]
+    },
+    {
+      "id": "d23-gx-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 3420,
+      "kind": "roster",
+      "title": "Gift exchange, Section C",
+      "from": "Roster office · Section C",
+      "chrono": 398,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Names in the tin: 38. Names drawn: 38. No name left over.",
+        "Entry 640 drew entry 640. Entry 640 also drew entry 640.",
+        "The rules do not forbid this. Two gifts have been handed in. They are identical, and each tag reads 'from me'."
+      ]
+    },
+    {
+      "id": "d23-sp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 3430,
+      "kind": "note",
+      "title": "Spelling check, session log",
+      "from": "This terminal",
+      "chrono": 402,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Terminal note: the spelling check has flagged one word in the session log. The word is {callsign}.",
+        "Suggested replacement: {callsign}. This terminal has accepted the suggestion.",
+        "Nothing has changed. Logged."
+      ]
+    },
+    {
+      "id": "d23-dp-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 3440,
+      "kind": "roster",
+      "title": "Form D-2: report of a duplicate",
+      "from": "Roster office · forms",
+      "chrono": 410,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Form D-2 is supplied in duplicate. Please return both copies.",
+        "Both copies have been returned, filled in identically, in the same hand.",
+        "Each copy reports the other.",
+        "Both reports have been upheld. The office is filing them together, so that neither is left out."
+      ]
+    },
+    {
+      "id": "d23-rv-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 3450,
+      "kind": "roster",
+      "title": "Annual review: Section C",
+      "from": "Roster office · reviews",
+      "chrono": 415,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Line: {callsign}, Section C. Status: relocated, voluntary. Also present.",
+        "Attendance: 200 per cent. Punctuality: early, by a margin the clock does not support.",
+        "Strengths: counting. Areas for development: none recorded, twice.",
+        "The review has no assigned reviewer."
+      ]
+    },
+    {
+      "id": "d23-tw-01",
+      "tier": "texture",
+      "movement": 4,
+      "seq": 3460,
+      "kind": "census",
+      "title": "Census, supplementary: names",
+      "from": "Automated census",
+      "chrono": 420,
+      "unlock": {
+        "type": "sequence"
+      },
+      "body": [
+        "Question 12. Do you share a name with another resident. Yes: 0. No: not totalled. Both: 1.",
+        "The form has no box for both. The answer was written in the margin.",
+        "It was written in the margin twice, in the same hand, at the same time."
+      ]
+    }
+  ]
+}
