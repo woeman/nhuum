@@ -18,11 +18,16 @@ OUT_R.mkdir(parents=True, exist_ok=True)
 
 BACKDROPS = {'B01_formica': 'formica', 'B02_crt': 'crt', 'B03_corkboard': 'corkboard',
              'B04_brushed_steel': 'steel', 'B05_green_wall': 'green-wall', 'B06_graph_paper': 'graph-paper'}
-RITUALS = {'R01_the_tribute': 'tribute', 'R02_the_order': 'order', 'R03_the_conduit': 'conduit'}
+RITUALS = {'R02_the_order': 'order', 'R03_the_conduit': 'conduit'}
+# The Tribute revision (Nov 29, alien glyphs on the tokens) came as square and
+# portrait only: its hero is a 3:2 cut of the square, centred on the tray.
+TRIBUTE = 'R01_the_tribute_alien_glyphs'
 
 
-def build(src: Path, out: Path, widths, quality):
+def build(src: Path, out: Path, widths, quality, crop=None):
     im = Image.open(src).convert('RGB')
+    if crop:
+        im = im.crop(crop)
     for w in widths:
         h = round(im.height * w / im.width)
         im.resize((w, h), Image.LANCZOS).save(f'{out}-{w}.webp', quality=quality, method=6)
@@ -35,3 +40,6 @@ for src, name in BACKDROPS.items():
 for src, name in RITUALS.items():
     build(SRC / 'rituals' / f'{src}_square.png', OUT_R / f'{name}-square', (320, 640), 80)
     build(SRC / 'rituals' / f'{src}_hero.png', OUT_R / f'{name}-hero', (768, 1280), 80)
+
+build(SRC / 'rituals' / f'{TRIBUTE}_square.png', OUT_R / 'tribute-square', (320, 640), 80)
+build(SRC / 'rituals' / f'{TRIBUTE}_square.png', OUT_R / 'tribute-hero', (768, 1254), 80, crop=(0, 60, 1254, 896))
