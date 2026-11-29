@@ -1026,6 +1026,161 @@
    ],
    "pair": "tapping-desk",
    "label": "10:37"
+  },
+  {
+   "id": "ev-70-orrin-bearing-018-early",
+   "file": "S05_01_orrin_terminator_wide.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Survey frame",
+   "glyph": 0,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey frame: Orrin, grey-brown and unlit, filling most of the plate against black.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "bearing-018",
+   "label": "11:04"
+  },
+  {
+   "id": "ev-71-orrin-bearing-018-later",
+   "file": "S05_02_orrin_closer_same_bearing.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Survey frame",
+   "glyph": 1,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey frame: the same bearing, with Orrin closer and its cracks larger in the plate.",
+   "widths": [
+    640,
+    1024
+   ],
+   "pair": "bearing-018",
+   "label": "11:18"
+  },
+  {
+   "id": "ev-72-orrin-limb-dust-arc",
+   "file": "S05_03_orrin_limb_dust_ring.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Survey plate",
+   "glyph": 2,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey plate: the curve of Orrin against black, a faint thin arc above the limb.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-73-ruled-crack",
+   "file": "S05_04_ruled_crack_system.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Telemetry plate",
+   "glyph": 3,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Telemetry plate: close over Orrin, one immense crack running dead straight across it.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-74-bearing-041-no-contact",
+   "file": "S05_05_bearing_041_no_contact.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Telemetry plate",
+   "glyph": 4,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Telemetry plate: an empty starfield on bearing 041, one region slightly too dark.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-75-moon-wrong-shadow",
+   "file": "S05_06_orrin_moon_wrong_shadow.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Survey plate",
+   "glyph": 5,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey plate: a small grey moon crossing Orrin; its shadow is too narrow and angular.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-76-derelict-probe",
+   "file": "S05_07_derelict_probe_alone.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "EVA camera",
+   "glyph": 6,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "EVA camera: a derelict survey probe adrift in black, its long antenna pointing away.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-77-orrin-nightside-glow",
+   "file": "S05_08_orrin_nightside_single_crack_glow.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Telemetry plate",
+   "glyph": 7,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Telemetry plate: Orrin's night side, unlit except one faint hairline of light along a crack.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-78-craters-in-rows",
+   "file": "S05_09_craters_in_rows.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Survey plate",
+   "glyph": 8,
+   "fit": "contain",
+   "w": 1024,
+   "h": 1536,
+   "alt": "Survey plate: a crater field on Orrin, the craters spaced almost in rows.",
+   "widths": [
+    640,
+    1024
+   ]
+  },
+  {
+   "id": "ev-79-bearing-000-port",
+   "file": "S05_10_observation_window_backdrop.png",
+   "pack": "Set 05 Exterior Plates",
+   "source": "Survey frame",
+   "glyph": 9,
+   "fit": "contain",
+   "w": 1672,
+   "h": 941,
+   "alt": "Survey frame: Orrin and black space through a port; a dark edge of the frame in one corner.",
+   "widths": [
+    640,
+    1024,
+    1536
+   ]
   }
  ],
  "withheld": [

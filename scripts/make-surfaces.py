@@ -43,3 +43,8 @@ for src, name in RITUALS.items():
 
 build(SRC / 'rituals' / f'{TRIBUTE}_square.png', OUT_R / 'tribute-square', (320, 640), 80)
 build(SRC / 'rituals' / f'{TRIBUTE}_square.png', OUT_R / 'tribute-hero', (768, 1254), 80, crop=(0, 60, 1254, 896))
+
+# The Precedence card (Nov 29): square and portrait only; the hero is a 3:2 cut
+# of the square, centred on the row of weights.
+build(SRC / 'rituals' / 'R04_the_precedence_square.png', OUT_R / 'precedence-square', (320, 640), 80)
+build(SRC / 'rituals' / 'R04_the_precedence_square.png', OUT_R / 'precedence-hero', (768, 1254), 80, crop=(0, 260, 1254, 1096))

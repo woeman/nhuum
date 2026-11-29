@@ -1,0 +1,84 @@
+{
+  "art": [
+    {
+      "id": "ev-70-orrin-bearing-018-early",
+      "record": "xp-01",
+      "source": "survey",
+      "glyph": 0,
+      "status": "final",
+      "note": "Survey frame, Set 05 Exterior Plates. Source file S05_01_orrin_terminator_wide.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-71-orrin-bearing-018-later",
+      "record": "xp-01",
+      "source": "survey",
+      "glyph": 1,
+      "status": "final",
+      "note": "Survey frame, Set 05 Exterior Plates. Source file S05_02_orrin_closer_same_bearing.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-72-orrin-limb-dust-arc",
+      "record": "xp-02",
+      "source": "survey",
+      "glyph": 2,
+      "status": "final",
+      "note": "Survey plate, Set 05 Exterior Plates. Source file S05_03_orrin_limb_dust_ring.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-73-ruled-crack",
+      "record": "xp-03",
+      "source": "survey",
+      "glyph": 3,
+      "status": "final",
+      "note": "Telemetry plate, Set 05 Exterior Plates. Source file S05_04_ruled_crack_system.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-74-bearing-041-no-contact",
+      "record": "xp-04",
+      "source": "survey",
+      "glyph": 4,
+      "status": "final",
+      "note": "Telemetry plate, Set 05 Exterior Plates. Source file S05_05_bearing_041_no_contact.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-75-moon-wrong-shadow",
+      "record": "xp-05",
+      "source": "survey",
+      "glyph": 5,
+      "status": "final",
+      "note": "Survey plate, Set 05 Exterior Plates. Source file S05_06_orrin_moon_wrong_shadow.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-76-derelict-probe",
+      "record": "xp-06",
+      "source": "survey",
+      "glyph": 6,
+      "status": "final",
+      "note": "EVA camera, Set 05 Exterior Plates. Source file S05_07_derelict_probe_alone.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-77-orrin-nightside-glow",
+      "record": "xp-07",
+      "source": "survey",
+      "glyph": 7,
+      "status": "final",
+      "note": "Telemetry plate, Set 05 Exterior Plates. Source file S05_08_orrin_nightside_single_crack_glow.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-78-craters-in-rows",
+      "record": "xp-08",
+      "source": "survey",
+      "glyph": 8,
+      "status": "final",
+      "note": "Survey plate, Set 05 Exterior Plates. Source file S05_09_craters_in_rows.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-79-bearing-000-port",
+      "record": "xp-09",
+      "source": "survey",
+      "glyph": 9,
+      "status": "final",
+      "note": "Survey frame, Set 05 Exterior Plates. Source file S05_10_observation_window_backdrop.png. Burned-in labels kept; shown whole, never cropped."
+    }
+  ]
+}

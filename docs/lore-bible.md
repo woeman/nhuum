@@ -588,3 +588,8 @@ Later packages append new canon here: one line each, with the package id, what w
 
 - Ten more plates (ev-60 to ev-69), Movement 3: a signal room still receiving (recorders turning, a scope with one spike every sweep, a teleprinter printing X without end on one roll, nine headsets for eight listeners, five aerials agreeing on bearing 041, a punched-tape loop with no splice, tallies in groups that are never five, a blacked-out board where only "4" survives), and the tapping desk that gains a groove between 09:13 and 10:37 with nobody logged there.
 - The burned-in night now runs 02:06 to 10:37. Never point this out.
+
+### Nov 29: Set 05 Exterior Plates (021-exterior-plates)
+
+- Ten survey and telemetry plates (ev-70 to ev-79), Movement 3, on named bearings: Orrin closer between 11:04 and 11:18 at bearing 018 with the altitude unchanged; a dust arc logged as grain twice; a dead-straight fracture filed under terrain; no contact and missing stars at 041; the moon's shadow has corners; a derelict probe not on the inventory, receiver on; one hairline of light on the night side (the only lit plate, kept); craters in rows, already numbered; bearing 000, which the instrument cannot take.
+- The station is never seen from outside, except the dark edge of a port frame (bearing 000).
