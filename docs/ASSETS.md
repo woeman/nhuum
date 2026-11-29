@@ -115,3 +115,4 @@ Artwork pack 1 is installed (above). Remaining art slots (`terminal-bg-alt`, `co
 - Source zips: `1.zip` in project files is a second copy of the Set 01 repairs, `11.zip` is the Formica backdrop (B01, only delivered there), `111.zip` is a second copy of the corkboard backdrop.
 - Tribute card art revised (Nov 29 later): the tokens now carry the ten glyphs, not digits. Supplied as square and portrait only; the hero (`tribute-hero`, 768/1254) is a 3:2 cut of the square. The portrait original is kept in `art/originals/rituals/` but not used yet.
 - Set 03 The Long Corridor (Nov 29): ev-50 to ev-59, package `019-the-long-corridor` (lc-01 to lc-09, tributes 22 to 46). Frames 01 and 10 are one record with a 05:13 / 07:48 toggle (pair `service-corridor`).
+- Set 04 The Signal Room (Nov 29): ev-60 to ev-69, package `020-the-signal-room` (sr-01 to sr-09, tributes 41 to 65, Movement 3). Frames 05 and 10 are one record with a 09:13 / 10:37 toggle (pair `tapping-desk`).
