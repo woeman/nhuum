@@ -22,13 +22,13 @@ export interface CachePlan {
 }
 
 /**
- * Never fetched on install: the archive's evidence, the landscape cuts only
+ * Never fetched on install: video (the worker leaves it to the network), the archive's evidence, the landscape cuts only
  * wide screens use, and the large home-screen icons (the phone fetches those
  * itself when the app is installed). Also the long ambient loops (2–3 MB
  * each): sound is off by default, so a phone downloads them only once a player
  * turns sound on.
  */
-const LAZY = [/^art\/evidence\//, /-landscape-\d+\.webp$/, /^icons\/icon-/, /^audio\/[a-z-]+-ambient\.mp3$/];
+const LAZY = [/\.mp4$/, /^art\/evidence\//, /-landscape-\d+\.webp$/, /^icons\/icon-/, /^audio\/[a-z-]+-ambient\.mp3$/];
 
 export function fnv(s: string | Uint8Array): string {
   let h = 0x811c9dc5;

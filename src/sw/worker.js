@@ -184,6 +184,8 @@ self.addEventListener('fetch', (e) => {
   if (path === null) return;
   if (req.mode === 'navigate') return e.respondWith(page(req));
   if (path === './sw.js') return;
+  // The filmed window: leave video to the network (it is never precached).
+  if (path.endsWith('.mp4')) return;
   const range = req.headers && req.headers.get ? req.headers.get('range') : null;
   if (range && path.startsWith('./audio/')) return e.respondWith(ranged(e, req, path, range));
   e.respondWith(file(req, path));

@@ -7,6 +7,7 @@
 
 import { FRAG, VERT } from './window.glsl.ts';
 import { RadarScreen } from './radar-screen.ts';
+import { WindowReel } from './window-reel.ts';
 import { Anomalies, TentacleCycle, easeMood, envelope, lighting, type Anomaly } from './window-director.ts';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
@@ -198,6 +199,8 @@ export class WindowScene {
   private boost = 1;
   /** No mood remembered from last time: take the first real one as it is. */
   private moodFresh = false;
+  /** The filmed window: a rare ten-second plate over the live one (window-reel.ts). */
+  private reel: WindowReel;
 
   constructor(host: HTMLElement, state: WindowState) {
     this.state = state;
@@ -224,12 +227,14 @@ export class WindowScene {
     this.canvas.setAttribute('aria-hidden', 'true');
     host.prepend(this.canvas);
     host.prepend(this.still);
+    this.reel = new WindowReel(this.canvas);
 
     const touch = () => {
       this.lastInput = this.clock;
       this.tentacle.touch(this.clock);
       this.anomalies.touch(this.clock);
       this.radar.director.touch(this.clock);
+      this.reel.touch();
     };
     for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const) window.addEventListener(ev, touch, { passive: true });
     window.addEventListener('scroll', touch, { passive: true });
@@ -445,6 +450,7 @@ export class WindowScene {
     this.tentacle.step(this.clock, dt, idle, this.mood, this.state.stage);
     this.anomaly = this.anomalies.step(this.clock, idle, this.mood);
     this.radarMix = this.radar.update(this.clock, dt, idle, this.mood);
+    this.reel.step({ animated: this.animated, full: this.state.intensity >= 1, focus: this.state.focus, dim: this.dim, lowPower: this.lowPower, idleFor: idle, now: this.clock });
     if (this.clock - this.savedAt > 10) {
       this.savedAt = this.clock;
       store.set(MOOD_KEY, this.mood.toFixed(3));
@@ -454,6 +460,8 @@ export class WindowScene {
   private draw(now: number) {
     const gl = this.gl;
     if (!gl || !this.ready) return;
+    // Under the filmed window there is nothing to draw.
+    if (this.reel.covering) return;
     const t = this.clock + this.seed * 10;
     const W = this.canvas.width;
     const H = this.canvas.height;
@@ -563,7 +571,10 @@ export class WindowScene {
       this.boost = 6;
       what = what.slice(0, -1);
     }
-    if (['code', 'rain', 'glyphs', 'stare'].includes(what)) {
+    if (what === 'reel') {
+      this.lastInput = this.clock - 60;
+      this.reel.play(this.clock);
+    } else if (['code', 'rain', 'glyphs', 'stare'].includes(what)) {
       this.radar.director.force(what as 'code', this.clock);
     } else if (what === 'tentacle') {
       this.tentacle = new TentacleCycle(Math.random, this.clock);
