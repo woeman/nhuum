@@ -16,6 +16,7 @@ Browsers may leave a few milliseconds of MP3 encoder padding at the loop point. 
 ## How they play (Nov 29 playtest fixes)
 
 - Each file plays through a media element routed into the Web Audio graph (`createMediaElementSource` → its own gain → the ambience, music or sfx bus). The volume sliders, the acceptance's duck and the 0.6 to 1.5 s crossfades between screens therefore apply to the Suno files, and iOS (which ignores a media element's `volume`) mixes them at the right level.
+- The synthesised interim score is silent on any screen whose Suno loop plays (Will, Nov 29). It returns only where a loop is synthesised or failed to load.
 - `tribute-complete` plays as the results panel rises after the acceptance. Before this fix it only played with the acceptance set to Off.
 - The service worker stores each ambient loop whole the first time it plays (the long loops are not precached), then answers later range requests from the cache, so music works offline after one play. A loop that cannot load (offline, never played) falls back to its synthesised stand-in.
 
