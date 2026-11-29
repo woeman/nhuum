@@ -1,0 +1,21 @@
+{
+  "records": [
+    {
+      "id": "d25-st-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "newsletter",
+      "title": "Ninth Residential Circular, issue 34",
+      "from": "Ninth Residential Circular",
+      "chrono": 400,
+      "unlock": {
+        "type": "tribute",
+        "n": 115
+      },
+      "body": [
+        "Story hour at the library. This week: The Kettle Who Would Not, read aloud by tap.",
+        "The library has withdrawn the book twice as unsuitable. Both mornings it was back on the shelf, warm."
+      ]
+    }
+  ]
+}

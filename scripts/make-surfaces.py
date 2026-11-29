@@ -17,7 +17,9 @@ OUT_B.mkdir(parents=True, exist_ok=True)
 OUT_R.mkdir(parents=True, exist_ok=True)
 
 BACKDROPS = {'B01_formica': 'formica', 'B02_crt': 'crt', 'B03_corkboard': 'corkboard',
-             'B04_brushed_steel': 'steel', 'B05_green_wall': 'green-wall', 'B06_graph_paper': 'graph-paper'}
+             'B04_brushed_steel': 'steel', 'B05_green_wall': 'green-wall', 'B06_graph_paper': 'graph-paper',
+             # The Precedence's own pair (Nov 29 later)
+             'B07_wardroom_slate': 'slate', 'B08_oxblood_leatherette': 'leatherette'}
 RITUALS = {'R02_the_order': 'order', 'R03_the_conduit': 'conduit'}
 # The Tribute revision (Nov 29, alien glyphs on the tokens) came as square and
 # portrait only: its hero is a 3:2 cut of the square, centred on the tray.

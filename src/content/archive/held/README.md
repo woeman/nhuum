@@ -20,6 +20,7 @@ Unreleased living-archive packages. Same format as `../packages/` (see `docs/liv
 | `015-the-unplanned` | Lind's numbered corridors | `unplanned` (hard tributes) |
 | `016-the-briefing-room` | the nine upper ranks | `briefing-room` (order-steady) |
 | `017-the-count-continues` | open-ended Movement 4: lost things return to C-7 | `count-continues` (tribute counts) |
+| `026-story-hour` | one record held back from 025-the-welcome-pack: the kettle book | none: Movement 3, tribute 115 |
 
 Drops 010 to 017 carry a hidden layer across all eight: see `HIDDEN.md` (writers only, never explain it in game).
 

@@ -9,6 +9,10 @@
 //
 // Routing: layers → their bus (ambience | music) → master; sfx → sfx bus → master → compressor → out;
 // interface sounds (src/audio/kit.ts) → ui bus → master, under their own volume slider.
+// Delivered files (the Suno loops and stings) play through the same buses: each
+// media element feeds its own gain node, so the sliders, the acceptance's duck
+// and the crossfades between screens apply to them too (and iOS, which ignores
+// a media element's volume, still mixes them at the right level).
 
 import { assetUrl, audioById } from '../assets/manifest.ts';
 import type { Settings } from '../core/storage.ts';
@@ -17,7 +21,15 @@ import { MIN_GAP, UI_SLOTS, voice, type UiSound } from './kit.ts';
 export type Scene = 'terminal' | 'ritual' | 'archive' | 'silent';
 export type Sfx = 'click' | 'place' | 'erase' | 'note' | 'step' | 'invalid' | 'complete' | 'unlock' | 'whisper';
 
+/** A delivered file playing through the graph; `want` is false while it fades out. */
+interface FileTrack {
+  el: HTMLAudioElement;
+  gain: GainNode | null;
+  want: boolean;
+}
+
 const SCENE_TRACK: Record<Exclude<Scene, 'silent'>, string> = { terminal: 'terminal-ambient', ritual: 'ritual-ambient', archive: 'archive-ambient' };
+const SCENE_IDS = new Set(Object.values(SCENE_TRACK));
 
 export class Sound {
   private ctx: AudioContext | null = null;
@@ -30,7 +42,9 @@ export class Sound {
   private layers = new Map<string, { gain: GainNode; stop: () => void }>();
   private containment: { gain: GainNode; stop: () => void } | null = null;
   private score: { gain: GainNode; stop: () => void } | null = null;
-  private files = new Map<string, HTMLAudioElement>();
+  private files = new Map<string, FileTrack>();
+  /** Files that would not load (offline before they were ever cached): their synthesised stand-in plays instead. */
+  private failed = new Set<string>();
   private scene: Scene = 'silent';
   private severity = 0;
   private stage = 0;
@@ -50,10 +64,10 @@ export class Sound {
     if (!this.ctx) return;
     if (hidden) {
       this.ctx.suspend().catch(() => {});
-      this.files.forEach((a) => a.pause());
+      this.files.forEach((f) => f.el.pause());
     } else if (this.settings.enabled) {
       this.ctx.resume().catch(() => {});
-      this.files.forEach((a) => a.loop && a.play().catch(() => {}));
+      this.files.forEach((f) => f.want && f.el.loop && f.el.play().catch(() => {}));
     }
   }
 
@@ -103,7 +117,7 @@ export class Sound {
     this.settings = { ...s };
     if (!s.enabled) {
       this.ctx?.suspend().catch(() => {});
-      this.files.forEach((a) => a.pause());
+      this.files.forEach((f) => f.el.pause());
       return;
     }
     if (!this.ensure()) return;
@@ -125,7 +139,55 @@ export class Sound {
     this.buses.music.gain.setTargetAtTime(s.music, t, 0.1);
     this.buses.sfx.gain.setTargetAtTime(s.sfx, t, 0.05);
     this.buses.ui.gain.setTargetAtTime(s.ui, t, 0.05);
-    this.files.forEach((a, id) => (a.volume = this.fileVolume(id)));
+    // Unrouted elements (no Web Audio graph for media) follow the sliders by volume.
+    this.files.forEach((f, id) => !f.gain && (f.el.volume = this.fileVolume(id)));
+  }
+
+  /** The URL of a delivered file, unless it already failed to load this session. */
+  private fileUrl(id: string): string | null {
+    return this.failed.has(id) ? null : assetUrl(audioById(id));
+  }
+
+  /**
+   * A delivered file wired into its bus, silent until faded in. If the element
+   * cannot be routed it plays on its own at the computed volume.
+   */
+  private openFile(id: string, url: string, loop: boolean, onFail?: () => void): FileTrack {
+    const c = this.ctx!;
+    const el = new Audio(url);
+    el.loop = loop;
+    el.preload = 'auto';
+    const kind = audioById(id)?.kind;
+    const bus = kind === 'sfx' ? this.buses.sfx : kind === 'music' ? this.buses.music : this.buses.ambience;
+    let gain: GainNode | null = c.createGain();
+    gain.gain.value = 0;
+    try {
+      c.createMediaElementSource(el).connect(gain).connect(bus);
+    } catch {
+      gain = null;
+      el.volume = this.fileVolume(id);
+    }
+    const track: FileTrack = { el, gain, want: true };
+    el.addEventListener('error', () => {
+      this.failed.add(id);
+      if (this.files.get(id) === track) this.files.delete(id);
+      gain?.disconnect();
+      onFail?.();
+    });
+    return track;
+  }
+
+  /** Fade a file to `level` (0 to 1, times its manifest gain), playing it if that is above zero. */
+  private fadeFile(id: string, f: FileTrack, level: number, tau = 0.8) {
+    const g = (audioById(id)?.gain ?? 1) * level;
+    f.want = level > 0;
+    if (f.gain && this.ctx) {
+      const t = this.ctx.currentTime;
+      f.gain.gain.cancelScheduledValues(t);
+      f.gain.gain.setTargetAtTime(g, t, tau);
+    } else f.el.volume = Math.max(0, Math.min(1, this.fileVolume(id) * level));
+    if (f.want) f.el.play().catch(() => {});
+    else window.setTimeout(() => !f.want && f.el.pause(), f.gain ? tau * 5000 : 0);
   }
 
   private fileVolume(id: string) {
@@ -148,9 +210,9 @@ export class Sound {
     if (!this.settings.enabled || !this.ensure()) return;
     const want = scene === 'silent' ? null : SCENE_TRACK[scene];
     for (const [id, layer] of this.layers) if (id !== want) this.fadeOut(id, layer);
-    for (const [id, el] of this.files) if (id !== want && el.loop) el.pause();
+    for (const [id, f] of this.files) if (id !== want && SCENE_IDS.has(id)) this.fadeFile(id, f, 0, 0.6);
     if (want && !this.layers.has(want) && !this.files.has(want)) this.startTrack(want);
-    else if (want && this.files.has(want)) this.files.get(want)!.play().catch(() => {});
+    else if (want && this.files.has(want)) this.fadeFile(want, this.files.get(want)!, 1);
     this.updateScore();
     this.updateContainment();
   }
@@ -165,13 +227,15 @@ export class Sound {
 
   private startTrack(id: string) {
     const asset = audioById(id);
-    const url = assetUrl(asset);
+    const url = this.fileUrl(id);
     if (url) {
-      const el = new Audio(url);
-      el.loop = !!asset?.loop;
-      el.volume = this.fileVolume(id);
-      el.play().catch(() => {});
-      this.files.set(id, el);
+      const f = this.openFile(id, url, !!asset?.loop, () => {
+        // Offline before this loop was ever cached: the stand-in takes over.
+        if (this.scene !== 'silent' && SCENE_TRACK[this.scene] === id && !this.layers.has(id)) this.startTrack(id);
+        this.updateScore();
+      });
+      this.files.set(id, f);
+      this.fadeFile(id, f, 1, 1.2);
       return;
     }
     const bus = asset?.kind === 'music' ? this.buses.music : this.buses.ambience;
@@ -367,21 +431,19 @@ export class Sound {
    */
   private updateScore() {
     if (!this.ctx) return;
-    const level = { terminal: 1, archive: 0.8, ritual: 0.42, silent: 0 }[this.scene];
+    // Under a delivered Suno loop the interim score stays silent (Will, Nov 29): the loops stand alone.
+    // It still plays on a screen whose loop is synthesised, or failed to load.
+    const sceneFile = this.scene !== 'silent' && !!this.fileUrl(SCENE_TRACK[this.scene]);
+    const level = sceneFile ? 0 : { terminal: 1, archive: 0.8, ritual: 0.42, silent: 0 }[this.scene];
     const id = 'score';
-    const url = assetUrl(audioById(id));
+    const url = this.fileUrl(id);
     if (url) {
-      let el = this.files.get(id);
-      if (!el && level) {
-        el = new Audio(url);
-        el.loop = true;
-        this.files.set(id, el);
+      let f = this.files.get(id);
+      if (!f && level) {
+        f = this.openFile(id, url, true, () => this.updateScore());
+        this.files.set(id, f);
       }
-      if (el) {
-        el.volume = this.fileVolume(id) * level;
-        if (level) el.play().catch(() => {});
-        else el.pause();
-      }
+      if (f) this.fadeFile(id, f, level, 1.5);
       return;
     }
     if (!level) {
@@ -526,19 +588,14 @@ export class Sound {
     const want = this.severity > 0 && this.scene !== 'silent';
     const id = 'containment-ambient';
     const asset = audioById(id);
-    const url = assetUrl(asset);
+    const url = this.fileUrl(id);
     if (url) {
-      let el = this.files.get(id);
-      if (want && !el) {
-        el = new Audio(url);
-        el.loop = true;
-        this.files.set(id, el);
+      let f = this.files.get(id);
+      if (want && !f) {
+        f = this.openFile(id, url, !!asset?.loop, () => this.updateContainment());
+        this.files.set(id, f);
       }
-      if (el) {
-        el.volume = this.fileVolume(id) * (want ? 0.4 + this.severity * 0.6 : 0);
-        if (want) el.play().catch(() => {});
-        else el.pause();
-      }
+      if (f) this.fadeFile(id, f, want ? 0.4 + this.severity * 0.6 : 0, 1.5);
       return;
     }
     if (want && !this.containment) {
@@ -688,12 +745,9 @@ export class Sound {
       g.setValueAtTime(was * 0.12, t + dur - 1.2);
       g.linearRampToValueAtTime(was, t + dur + 1.5);
     }
-    const url = assetUrl(audioById('acceptance-groan'));
+    const url = this.fileUrl('acceptance-groan');
     if (url) {
-      const a = new Audio(url);
-      a.volume = this.fileVolume('acceptance-groan');
-      a.playbackRate = 1 - heavy * 0.08;
-      a.play().catch(() => {});
+      this.oneShot('acceptance-groan', url, 1 - heavy * 0.08);
       return;
     }
     const out = c.createGain();
@@ -850,17 +904,24 @@ export class Sound {
     return null;
   }
 
+  /** A delivered sting, once, through its bus; released when it ends. */
+  private oneShot(id: string, url: string, rate = 1) {
+    const f = this.openFile(id, url, false);
+    f.el.playbackRate = rate;
+    if (f.gain) f.gain.gain.value = audioById(id)?.gain ?? 1;
+    f.el.addEventListener('ended', () => f.gain?.disconnect(), { once: true });
+    f.el.play().catch(() => {});
+  }
+
   play(kind: Sfx) {
     const KIT: Partial<Record<Sfx, UiSound>> = { click: 'tick', place: 'place', note: 'note', erase: 'erase', step: 'step', invalid: 'refused' };
     const k = KIT[kind];
     if (k) return this.ui(k);
     if (!this.settings.enabled || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
     const fileId = kind === 'complete' ? 'tribute-complete' : null;
-    const url = fileId ? assetUrl(audioById(fileId)) : null;
+    const url = fileId ? this.fileUrl(fileId) : null;
     if (url && fileId) {
-      const a = new Audio(url);
-      a.volume = this.fileVolume(fileId);
-      a.play().catch(() => {});
+      this.oneShot(fileId, url);
       return;
     }
     const c = this.ctx;

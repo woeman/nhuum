@@ -1,0 +1,84 @@
+{
+  "art": [
+    {
+      "id": "ev-80-cabin-gallery-near",
+      "record": "nr-01",
+      "source": "photograph",
+      "glyph": 0,
+      "status": "final",
+      "note": "District record, Set 06 The Ninth Residential. Source file S06_01_cabin_gallery.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-81-made-family-beds",
+      "record": "nr-02",
+      "source": "photograph",
+      "glyph": 1,
+      "status": "final",
+      "note": "Archive photo, Set 06 The Ninth Residential. Source file S06_02_made_family_beds.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-82-two-kettles",
+      "record": "nr-03",
+      "source": "photograph",
+      "glyph": 2,
+      "status": "final",
+      "note": "District record, Set 06 The Ninth Residential. Source file S06_03_two_steaming_kettles.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-83-empty-schoolroom",
+      "record": "nr-04",
+      "source": "survey",
+      "glyph": 3,
+      "status": "final",
+      "note": "Survey plate, Set 06 The Ninth Residential. Source file S06_04_empty_schoolroom.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-84-laundry-1500",
+      "record": "nr-05",
+      "source": "photograph",
+      "glyph": 4,
+      "status": "final",
+      "note": "District record, Set 06 The Ninth Residential. Source file S06_05_laundry_1500.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-85-grey-fern-garden",
+      "record": "nr-06",
+      "source": "photograph",
+      "glyph": 5,
+      "status": "final",
+      "note": "Archive photo, Set 06 The Ninth Residential. Source file S06_06_grey_fern_garden.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-86-clocks-in-agreement",
+      "record": "nr-07",
+      "source": "survey",
+      "glyph": 6,
+      "status": "final",
+      "note": "Survey plate, Set 06 The Ninth Residential. Source file S06_07_clocks_in_agreement.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-87-family-entry-alcove",
+      "record": "nr-08",
+      "source": "photograph",
+      "glyph": 7,
+      "status": "final",
+      "note": "District record, Set 06 The Ninth Residential. Source file S06_08_family_entry_alcove.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-88-district-noticeboard",
+      "record": "nr-09",
+      "source": "photograph",
+      "glyph": 8,
+      "status": "final",
+      "note": "Archive photo, Set 06 The Ninth Residential. Source file S06_09_district_noticeboard.png. Burned-in labels kept; shown whole, never cropped."
+    },
+    {
+      "id": "ev-89-cabin-gallery-far",
+      "record": "nr-01",
+      "source": "survey",
+      "glyph": 9,
+      "status": "final",
+      "note": "Survey plate, Set 06 The Ninth Residential. Source file S06_10_gallery_continuation.png. Burned-in labels kept; shown whole, never cropped."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "records": [
+    {
+      "id": "nr-01",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: the cabin gallery",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 95
+      },
+      "body": [
+        "Plate 01, 14:06, looking along the gallery. Plate 10, 16:41, from the far end. The survey walked for two hours and thirty-five minutes between them.",
+        "The far end is more gallery. Plate 10 has been filed as a duplicate of plate 01."
+      ],
+      "compare": [
+        "ev-80-cabin-gallery-near",
+        "ev-89-cabin-gallery-far"
+      ]
+    },
+    {
+      "id": "nr-02",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Archive photo: a family cabin",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 98
+      },
+      "body": [
+        "One large bed and two small, all made tight. A child's blanket folded with care at the foot.",
+        "The pillow on one small bed still holds a dent. The survey did not smooth it."
+      ],
+      "asset": "ev-81-made-family-beds"
+    },
+    {
+      "id": "nr-03",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: two kettles",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 101
+      },
+      "body": [
+        "A cabin kitchenette, 14:39. Two kettles, both steaming. Two cups set out.",
+        "Cabin power on this level had been off since the survey arrived."
+      ],
+      "asset": "ev-82-two-kettles"
+    },
+    {
+      "id": "nr-04",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Survey plate: the schoolroom",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 104
+      },
+      "body": [
+        "Small desks in rows, facing the board. The board is covered in the ten figures, practised over and over in a child's hand.",
+        "The chalk dust in the tray is fresh. The desks are not dusty."
+      ],
+      "asset": "ev-83-empty-schoolroom"
+    },
+    {
+      "id": "nr-05",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: the laundry, 15:00",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 107
+      },
+      "body": [
+        "District laundry, 15:00. The circular says the laundry runs at 15:00.",
+        "One machine is tagged out of service. It is the only one running."
+      ],
+      "asset": "ev-84-laundry-1500"
+    },
+    {
+      "id": "nr-06",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Archive photo: the garden of grey ferns",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 110
+      },
+      "body": [
+        "Ferns under the grow-lamps. There is no green in any frond, on any plate.",
+        "The watering can on the path was still dripping when the plate was exposed. Nobody on the survey carried water."
+      ],
+      "asset": "ev-85-grey-fern-garden"
+    },
+    {
+      "id": "nr-07",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Survey plate: clocks that agree",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 113
+      },
+      "body": [
+        "A corridor of clocks, 15:37. Every clock shows the same time as every other.",
+        "None of them shows 15:37."
+      ],
+      "asset": "ev-86-clocks-in-agreement"
+    },
+    {
+      "id": "nr-08",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "District record: the coat hooks",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 116
+      },
+      "body": [
+        "An entry alcove. Coats for adults and coats for children. Boots paired beneath.",
+        "One hook is empty. Its paint is worn to bare metal, the way a hook wears when it is used every day."
+      ],
+      "asset": "ev-87-family-entry-alcove"
+    },
+    {
+      "id": "nr-09",
+      "tier": "texture",
+      "movement": 3,
+      "kind": "district",
+      "title": "Archive photo: the notice board",
+      "from": "District archive · Ninth Residential",
+      "chrono": 12,
+      "unlock": {
+        "type": "tribute",
+        "n": 119
+      },
+      "body": [
+        "The district notice board, 16:19. Circulars and lost-property cards.",
+        "None of it is legible at plate resolution. The survey noted that it did not try to read them."
+      ],
+      "asset": "ev-88-district-noticeboard"
+    }
+  ]
+}
