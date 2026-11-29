@@ -27,9 +27,39 @@ if (root) new App(root).start();
 // Not inside a native wrapper (Capacitor ships the files with the app, so there is nothing to cache).
 const native = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
 if ('serviceWorker' in navigator && import.meta.env.PROD && location.protocol === 'https:' && !params.has('fresh') && !native) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
+  window.addEventListener('load', () => keepCurrent(navigator.serviceWorker));
+}
+
+/**
+ * Registers the worker and keeps an open app on the newest build. Phones leave
+ * the app open for days, so it looks for a new build whenever it comes back to
+ * the front (at most every 20 minutes). When a new build takes over and this
+ * page is older, it reloads the next time the app goes to the background,
+ * after the save is written, so nobody sees it happen.
+ */
+function keepCurrent(sw: ServiceWorkerContainer) {
+  const me = new URL(import.meta.url).pathname.split('/').pop() ?? '';
+  let stale = false;
+  sw.register('./sw.js', { updateViaCache: 'none' })
+    .then((reg) => {
+      let checked = Date.now();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden || Date.now() - checked < 20 * 60_000) return;
+        checked = Date.now();
+        reg.update().catch(() => {});
+      });
+    })
+    .catch(() => {
       /* offline play is a bonus */
     });
+  sw.addEventListener('message', (e: MessageEvent) => {
+    const d = e.data as { type?: string; shell?: string[] } | null;
+    if (d?.type !== 'nhuum:build' || !me) return;
+    stale = !(d.shell ?? []).some((f) => f.endsWith(`/${me}`));
+  });
+  sw.addEventListener('controllerchange', () => sw.controller?.postMessage('nhuum:build?'));
+  document.addEventListener('visibilitychange', () => {
+    // Every other hidden handler (the save, the puzzle) runs first.
+    if (document.hidden && stale) setTimeout(() => document.hidden && location.reload(), 300);
   });
 }

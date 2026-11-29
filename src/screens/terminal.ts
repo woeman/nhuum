@@ -151,7 +151,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const inProgress = app.save.sessions[key];
   const diff = daily.puzzle.difficulty[0].toUpperCase() + daily.puzzle.difficulty.slice(1);
   const hero = h('section', { class: 'panel hero', 'aria-labelledby': 'hero-h' });
-  withCardArt(hero, daily.ritual.id, 'hero');
+  withCardArt(hero, daily.ritual.id, 'hero', true);
   hero.append(
     h(
       'div',

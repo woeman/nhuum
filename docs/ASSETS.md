@@ -6,7 +6,7 @@ Every external asset has a stable id in `src/assets/manifest.ts`. The game never
 
 1. Convert and optimise it (see the formats below), then save it under `public/` at the entry's `path`. For example, `terminal-bg` goes to `public/art/terminal-bg.webp`.
 2. In `src/assets/manifest.ts`, change that entry's `status` from `'placeholder'` to `'final'` and fill in `provenance` (tool, prompt, date, licence notes).
-3. Run `npm run build` (or open a PR). The service worker picks up everything in `public/`, so the file also works offline.
+3. Run `npm run build` (or open a PR). The service worker knows every file in `public/` by its content: the smallest size of each image (outside the evidence) is fetched on install, larger sizes when a screen first asks for them, and a changed file is fetched again on the next visit. See docs/PERFORMANCE.md.
 
 ## Artwork (ChatGPT or an artist)
 

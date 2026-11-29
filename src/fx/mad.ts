@@ -49,7 +49,7 @@ function ensure() {
 
 function tick() {
   for (const el of live) if (!el.isConnected) live.delete(el);
-  if (reduced || level <= 0) return;
+  if (reduced || level <= 0 || document.hidden) return;
   for (const el of live) {
     if (Math.random() > 0.15 + level * 0.5) continue;
     const chars = [...el.querySelectorAll<HTMLElement>('.mad__ch')].filter((c) => c.dataset.ch && c.dataset.ch.trim());

@@ -24,6 +24,7 @@ export class GlyphRain {
   private sprites: HTMLCanvasElement[] = [];
   private drops: Drop[] = [];
   private raf = 0;
+  private timer = 0;
   private last = 0;
   private on = false;
   private density = 1;
@@ -100,20 +101,32 @@ export class GlyphRain {
   }
 
   private wake() {
-    if (this.raf || !this.on || document.hidden) return;
+    if (this.raf || this.timer || !this.on || document.hidden) return;
     const loop = (now: number) => {
-      this.raf = requestAnimationFrame(loop);
-      if (now - this.last < 1000 / FPS - 3) return;
-      const dt = Math.min(0.2, (now - this.last) / 1000);
-      this.last = now;
-      this.frame(dt);
+      this.raf = 0;
+      if (now - this.last >= 1000 / FPS - 3) {
+        const dt = Math.min(0.2, (now - this.last) / 1000);
+        this.last = now;
+        this.frame(dt);
+      }
+      if (document.hidden) return;
+      // Sleep until just before the next frame rather than waking on every display refresh.
+      const wait = 1000 / FPS - 3 - (performance.now() - this.last) - 18;
+      if (wait > 4)
+        this.timer = window.setTimeout(() => {
+          this.timer = 0;
+          if (!document.hidden) this.raf = requestAnimationFrame(loop);
+        }, wait);
+      else this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
   }
 
   private stop() {
     if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.timer) clearTimeout(this.timer);
     this.raf = 0;
+    this.timer = 0;
   }
 
   private frame(dt: number) {
