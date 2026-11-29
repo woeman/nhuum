@@ -35,3 +35,16 @@ for src, name in BACKDROPS.items():
 for src, name in RITUALS.items():
     build(SRC / 'rituals' / f'{src}_square.png', OUT_R / f'{name}-square', (320, 640), 80)
     build(SRC / 'rituals' / f'{src}_hero.png', OUT_R / f'{name}-hero', (768, 1280), 80)
+
+# The Tribute glyph revision (Nov 29): the tokens carry the ten canonical glyphs
+# instead of ordinary digits. It came as square and portrait only, so its hero
+# is a 3:2 band cut from the square around the token rows (the one exception to
+# "never cropped here"). The digit originals stay in art/originals/rituals/.
+GLYPH_TRIBUTE = SRC / 'rituals' / 'R01_the_tribute_glyphs_square.png'
+build(GLYPH_TRIBUTE, OUT_R / 'tribute-square', (320, 640), 80)
+_sq = Image.open(GLYPH_TRIBUTE).convert('RGB')
+_band = round(_sq.width * 2 / 3)
+_top = 230
+_sq = _sq.crop((0, _top, _sq.width, _top + _band))
+for w in (768, 1280):
+    _sq.resize((w, round(_band * w / _sq.width)), Image.LANCZOS).save(OUT_R / f'tribute-hero-{w}.webp', quality=80, method=6)
