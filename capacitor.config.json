@@ -3,6 +3,30 @@
   "appName": "Nhuum",
   "webDir": "dist",
   "backgroundColor": "#070605",
-  "android": { "backgroundColor": "#070605" },
-  "ios": { "backgroundColor": "#070605", "contentInset": "never" }
+  "android": {
+    "backgroundColor": "#070605",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "backgroundColor": "#070605",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    },
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 4000,
+      "launchFadeOutDuration": 600,
+      "backgroundColor": "#070605",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP",
+      "splashFullScreen": false,
+      "splashImmersive": false
+    }
+  }
 }

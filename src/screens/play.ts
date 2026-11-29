@@ -21,6 +21,7 @@ import { acceptance, acceptLine } from '../fx/acceptance.ts';
 import { alignEntrance, relative, transformConduit, type Sym } from '../puzzles/conduit/transform.ts';
 import { backdropLayer } from '../ui/surfaces.ts';
 import { hash } from '../core/rng.ts';
+import { buzz } from '../core/haptics.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
 const RECENT_LINES: string[] = [];
@@ -136,13 +137,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   };
 
   const vibrate = (ms: number | number[]) => {
-    if (app.settings.haptics && 'vibrate' in navigator) {
-      try {
-        navigator.vibrate(ms);
-      } catch {
-        /* unsupported */
-      }
-    }
+    if (app.settings.haptics) buzz(ms);
   };
 
   const board: BoardController = ritual.mount(boardWrap, {

@@ -235,6 +235,40 @@ export function migrate(raw: unknown, now: number): Save {
 
 let memory: string | null = null;
 let ephemeral = false;
+
+/**
+ * A second home for the save, outside the WebView. The native wrapper sets this
+ * (Capacitor Preferences), because iOS can clear a WebView's localStorage under
+ * storage pressure. The web build never sets it.
+ */
+export interface SaveMirror {
+  write(raw: string): void;
+  clear(): void;
+}
+let mirror: SaveMirror | null = null;
+export function setSaveMirror(m: SaveMirror | null) {
+  mirror = m;
+}
+export const SAVE_KEY = KEY;
+
+/** Puts a mirrored save back into localStorage when the WebView lost its copy. Returns true if it restored one. */
+export function restoreSave(raw: string | null): boolean {
+  if (!raw || ephemeral) return false;
+  try {
+    JSON.parse(raw);
+  } catch {
+    return false;
+  }
+  try {
+    if (localStorage.getItem(KEY)) return false;
+    localStorage.setItem(KEY, raw);
+    return true;
+  } catch {
+    // Storage blocked: play from the mirrored copy in memory instead.
+    memory ??= raw;
+    return true;
+  }
+}
 export function setEphemeral(on: boolean) {
   ephemeral = on;
 }
@@ -263,6 +297,7 @@ export function writeSave(save: Save): boolean {
   const raw = JSON.stringify(save);
   memory = raw;
   if (ephemeral) return true;
+  mirror?.write(raw);
   try {
     localStorage.setItem(KEY, raw);
     return true;
@@ -273,6 +308,7 @@ export function writeSave(save: Save): boolean {
 
 export function clearSave(): void {
   memory = null;
+  if (!ephemeral) mirror?.clear();
   try {
     localStorage.removeItem(KEY);
   } catch {

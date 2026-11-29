@@ -61,6 +61,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 | `src/fx/` | Atmosphere canvas and corrupted headings |
 | `src/screens/` | Terminal, Rituals, Play, Archive, Log, Settings |
 | `docs/` | Decisions, covenant rules, asset handoff |
+| `ios/`, `android/`, `src/native/` | The Capacitor app wrappers and the native-only code (see docs/NATIVE.md) |
 
 ## Docs
 
@@ -68,6 +69,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 - [docs/COVENANT.md](docs/COVENANT.md): the covenant, grace period and boundary cases
 - [docs/ASSETS.md](docs/ASSETS.md): how to deliver ChatGPT artwork and Suno music
 - [docs/RITUALS.md](docs/RITUALS.md): how to add a new puzzle type, puzzles or lore
+- [docs/NATIVE.md](docs/NATIVE.md): the iOS and Android apps, installing the APK, and the account steps for TestFlight and Play
 
 ## Data
 

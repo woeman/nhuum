@@ -35,16 +35,19 @@ export class Sound {
   constructor(settings: Settings['sound']) {
     this.settings = { ...settings };
     if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', () => {
-        if (!this.ctx) return;
-        if (document.hidden) {
-          this.ctx.suspend().catch(() => {});
-          this.files.forEach((a) => a.pause());
-        } else if (this.settings.enabled) {
-          this.ctx.resume().catch(() => {});
-          this.files.forEach((a) => a.loop && a.play().catch(() => {}));
-        }
-      });
+      document.addEventListener('visibilitychange', () => this.background(document.hidden));
+    }
+  }
+
+  /** Silences everything while the app is out of sight; the native wrapper calls this on pause and resume too. */
+  background(hidden: boolean) {
+    if (!this.ctx) return;
+    if (hidden) {
+      this.ctx.suspend().catch(() => {});
+      this.files.forEach((a) => a.pause());
+    } else if (this.settings.enabled) {
+      this.ctx.resume().catch(() => {});
+      this.files.forEach((a) => a.loop && a.play().catch(() => {}));
     }
   }
 
