@@ -16,14 +16,24 @@ const shots = process.argv[3];
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
-  // The first visit to each ritual opens the terminal's lesson; close it with Begin.
+  // The first visit to each ritual plays its reel. The first one is watched to
+  // the end (and must not count toward the solve time); the rest are skipped.
+  let watched = false;
   const rite = async (expect) => {
-    const found = await p.waitForSelector('.sheet--howto', { timeout: 2000 }).catch(() => null);
-    if (expect) assert.ok(found, 'first-run lesson shown');
-    if (found) {
-      await p.click('.sheet--howto .first-rite__go');
-      await p.waitForSelector('.sheet--howto', { state: 'detached' });
-    }
+    const found = await p.waitForSelector('.reel', { timeout: 2500 }).catch(() => null);
+    if (expect) assert.ok(found, 'first-run reel shown');
+    if (!found) return;
+    if (!watched) {
+      watched = true;
+      await p.waitForSelector('.reel .reel__line.is-on', { timeout: 3000 });
+      await snap('reel-mid');
+      await p.waitForSelector('.reel__go', { state: 'visible', timeout: 16000 });
+      await snap('reel-end');
+      await p.click('.reel__go');
+      const t = await p.textContent('.timer').catch(() => '');
+      if (t) assert.match(t, /^0:0[0-3]$/, `timer held during the reel (${t})`);
+    } else await p.click('.reel__skip');
+    await p.waitForSelector('.reel', { state: 'detached' });
   };
   const snap = async (name) => shots && p.screenshot({ path: `${shots}/e2e-${name}.png` });
 
@@ -157,6 +167,17 @@ const shots = process.argv[3];
   await p.waitForSelector('.sheet--record');
   await p.waitForTimeout(1500);
   await snap('record');
+
+  // 6. Settings replays all three reels; Escape closes; the board reels never replay by themselves.
+  await p.goto(base + '#/settings');
+  await p.click('button:has-text("Watch them again")');
+  await p.waitForSelector('.reel');
+  assert.equal(await p.locator('.reel__tick').count(), 3, 'three reels queued');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.reel', { state: 'detached' });
+  await p.goto(base + '#/play/conduit/conduit-e002');
+  await p.waitForSelector('.board--conduit');
+  assert.equal(await p.waitForSelector('.reel', { timeout: 1200 }).catch(() => null), null, 'reel plays only once');
 
   console.log(errors.length ? errors : 'e2e passed with no page errors');
   await b.close();

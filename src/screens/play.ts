@@ -13,7 +13,8 @@ import { kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzz
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
 import { openSheet, toast } from '../ui/sheet.ts';
-import { firstRite } from '../ui/first-rite.ts';
+import { firstRite, showRite } from '../ui/first-rite.ts';
+import { hasReel } from '../fx/rite-reel.ts';
 import { recordSheet } from './archive.ts';
 import { deeper, layersIn } from '../core/descent.ts';
 import { acceptance, acceptLine } from '../fx/acceptance.ts';
@@ -175,10 +176,11 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   // A session saved already solved (the page closed mid-celebration) completes now.
   if (ritual.isSolved(puzzle, state)) setTimeout(() => solved(), 0);
 
-  // Timer: counts only while the page is visible.
+  // Timer: counts only while the page is visible, and not while a reel plays.
+  let watching = false;
   const tick = () => {
     const nowT = performance.now();
-    if (!document.hidden && !finished) elapsed += nowT - tickFrom;
+    if (!document.hidden && !finished && !watching) elapsed += nowT - tickFrom;
     tickFrom = nowT;
     timerEl.textContent = fmtDuration(elapsed);
   };
@@ -220,7 +222,9 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   function help() {
     const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
     body.append(h('p', { class: 'small' }, 'Listen gives you one correct step (a hint). Hints are noted in your log and never reduce what you earn.'));
-    openSheet({ title: `${ritual.name} · ${ritual.standard}`, body });
+    const sheet = openSheet({ title: `${ritual.name} · ${ritual.standard}`, body });
+    if (hasReel(ritual.id))
+      body.append(h('button', { class: 'btn', type: 'button', onclick: () => (sheet.close(), watch(showRite(app, [ritual.id], { doneLabel: 'Back to it' }))) }, 'Watch it done'));
   }
 
   function restart() {
@@ -282,7 +286,15 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   }
 
   // The first time a ritual is opened, the terminal teaches it.
-  const riteTimer = alreadyPaid ? 0 : window.setTimeout(() => firstRite(app, ritual), 350);
+  const watch = (p: Promise<unknown>) => {
+    tick();
+    watching = true;
+    p.finally(() => {
+      tick();
+      watching = false;
+    });
+  };
+  const riteTimer = alreadyPaid ? 0 : window.setTimeout(() => watch(firstRite(app, ritual, help)), 350);
 
   let resultsTimer = 0;
   function solved() {

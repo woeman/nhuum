@@ -1,6 +1,9 @@
 // Settings: numerals, sound, motion and atmosphere, board aids, covenant,
 // callsign, and local data (export, import, reset).
 
+import { hasReel } from '../fx/rite-reel.ts';
+import { RITUALS } from '../puzzles/registry.ts';
+import { showRite } from '../ui/first-rite.ts';
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
 import { clearSave, exportSave, importSave, isEphemeral, type Atmosphere, type MotionPref, type AcceptancePref } from '../core/storage.ts';
@@ -39,6 +42,17 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
   screen.append(h('header', { class: 'topbar topbar--plain' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Back', html: ICONS.back, onclick: () => (history.length > 1 ? history.back() : app.go({ name: 'terminal' })) }), h('h1', { class: 'page-title' }, 'Settings'), h('span')));
 
   screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Numerals'), numeralChooser(app, undefined, { dialect: true })));
+
+  const reels = RITUALS.filter((r) => hasReel(r.id)).map((r) => r.id);
+  screen.append(
+    h(
+      'section',
+      { class: 'panel' },
+      h('h2', {}, 'How it is done'),
+      h('p', { class: 'small' }, 'Each ritual, shown once more. About ten seconds each. Your progress is untouched.'),
+      h('button', { class: 'btn', type: 'button', onclick: () => showRite(app, reels, { doneLabel: 'Close' }) }, 'Watch them again'),
+    ),
+  );
 
   const sound = h('section', { class: 'panel' }, h('h2', {}, 'Sound'));
   const snd = () => app.settings.sound;

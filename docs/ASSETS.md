@@ -113,3 +113,4 @@ Artwork pack 1 is installed (above). Remaining art slots (`terminal-bg-alt`, `co
 - **Ritual card art** (`card-<ritual>` square 320/640 and `card-<ritual>-hero` 768/1280, `public/art/rituals/`): the square cut on the home picker buttons, the hero still behind Today's puzzle and as a banner on each Rituals card.
 - Build: `python3 scripts/make-surfaces.py` (originals in `art/originals/backdrops/` and `art/originals/rituals/`, with their handoff READMEs).
 - Source zips: `1.zip` in project files is a second copy of the Set 01 repairs, `11.zip` is the Formica backdrop (B01, only delivered there), `111.zip` is a second copy of the corkboard backdrop.
+- Tribute card art revised (Nov 29 later): the tokens now carry the ten glyphs, not digits. Supplied as square and portrait only; the hero (`tribute-hero`, 768/1254) is a 3:2 cut of the square. The portrait original is kept in `art/originals/rituals/` but not used yet.

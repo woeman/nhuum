@@ -7,6 +7,7 @@ import './styles/app.css';
 import './styles/boards.css';
 import './styles/home.css';
 import './styles/acceptance.css';
+import './styles/reel.css';
 import './styles/archive.css';
 import './styles/surfaces.css';
 import { App } from './app.ts';
