@@ -2,7 +2,6 @@
 // it began in the lab, see src/puzzles/registry.ts). A Latin square with signs between some
 // neighbours; the sign's point always faces the smaller sign.
 
-import bank from '../../content/banks/precedence.json';
 import { mountEntryBoard, emptyEntryState, restoreEntryState, type EntryState } from '../entry-board.ts';
 import type { PuzzleBase, Ritual } from '../types.ts';
 import { conflicts, isSolved, peersOf, type FutoshikiShape } from './solver.ts';
@@ -58,7 +57,7 @@ export const precedence: Ritual<FutoshikiPuzzle, EntryState> = {
   ],
   controls: ['Tap a cell, then a number. Tap the same number again to clear it.', 'Notes toggles pencil marks. Keyboard: digits, arrows, N for notes, Backspace to erase, Ctrl+Z to undo.'],
   icon: 'ritual-order',
-  puzzles: bank.puzzles as FutoshikiPuzzle[],
+  puzzles: [] as FutoshikiPuzzle[],
   initialState: (p) => emptyEntryState(p.n * p.n, (i) => Number(p.givens[i])),
   restoreState: (p, saved) => restoreEntryState(p.n * p.n, saved, (i) => Number(p.givens[i]), (i) => p.givens[i] === '0'),
   isSolved: (p, s) => isSolved(p, s.values),

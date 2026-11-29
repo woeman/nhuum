@@ -1,4 +1,5 @@
 // Phone performance check against the built site (npm run build && npx vite preview --port 4173).
+// The first screen is the Terminal's row of seals (the home hero was retired on Nov 29 2026).
 // Measures, on a 390×844 phone viewport:
 //   1. first load over a throttled "slow 4G" link: bytes, requests, time to the first screen
 //   2. what the service worker would download on install (from dist/sw.js)
@@ -68,8 +69,9 @@ function precache() {
     cdp.on('Network.responseReceived', (e) => { byType[e.response.url] = e.type; });
     const t0 = Date.now();
     await p.goto(base + '?fresh#/terminal', { waitUntil: 'commit' });
-    await p.waitForSelector('.hero', { timeout: 60000 });
+    await p.waitForSelector('.seals__row', { timeout: 60000 });
     const firstScreen = Date.now() - t0;
+    const kbFirstScreen = Math.round(bytes / 1024);
     await p.waitForSelector('.window-scene--on', { timeout: 60000 }).catch(() => null);
     const windowOn = Date.now() - t0;
     await p.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => null);
@@ -80,7 +82,7 @@ function precache() {
       new PerformanceObserver((l) => { for (const e of l.getEntries()) { v = e.startTime; el = (e.element?.className || e.element?.tagName || '') + (e.url ? ' ' + e.url.split('/').pop() : ''); } }).observe({ type: 'largest-contentful-paint', buffered: true });
       setTimeout(() => res([Math.round(v), el]), 300);
     }));
-    out.firstLoad = { firstScreenMs: firstScreen, windowMs: windowOn, networkIdleMs: idle, lcpMs: lcp[0], lcpElement: lcp[1], kb: Math.round(bytes / 1024), requests: reqs };
+    out.firstLoad = { firstScreenMs: firstScreen, windowMs: windowOn, networkIdleMs: idle, lcpMs: lcp[0], lcpElement: lcp[1], kb: Math.round(bytes / 1024), kbFirstScreen, requests: reqs };
     await ctx.close();
   }
 
@@ -106,7 +108,7 @@ function precache() {
     await cdp.send('Performance.enable');
     const mainMs = async () => (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'TaskDuration').value * 1000;
     await p.goto(base + '?fresh#/terminal');
-    await p.waitForSelector('.hero');
+    await p.waitForSelector('.seals__row');
     await p.waitForSelector('.window-scene--on', { timeout: 20000 }).catch(() => null);
     await p.waitForTimeout(2500);
     const measure = async () => {
@@ -133,8 +135,8 @@ function precache() {
     }
     // A puzzle on screen.
     await p.evaluate(() => (location.hash = '#/terminal'));
-    await p.waitForSelector('.hero .btn--primary');
-    await p.click('.hero .btn--primary');
+    await p.waitForSelector('.seal--open');
+    await p.click('.seal--open');
     await p.waitForSelector('.board');
     const lesson = await p.waitForSelector('.sheet--howto .first-rite__go', { timeout: 2000 }).catch(() => null);
     if (lesson) await lesson.click();
@@ -154,7 +156,7 @@ function precache() {
     // Reduced motion.
     await p.emulateMedia({ reducedMotion: 'reduce' });
     await p.reload();
-    await p.waitForSelector('.hero');
+    await p.waitForSelector('.seals__row');
     await p.waitForTimeout(2500);
     cpu.reducedMotion = await measure();
     out.idle = cpu;

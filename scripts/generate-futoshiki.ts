@@ -24,7 +24,7 @@ import { allSigns, countSolutions, logicSolve, randomLatin } from '../src/puzzle
 type Diff = 'easy' | 'medium' | 'hard';
 const EXTEND = process.argv.includes('--extend');
 const PER = EXTEND ? 0 : Number(process.argv[2] ?? 30);
-const EXTEND_TO: Record<Diff, number> = { easy: 280, medium: 70, hard: 70 };
+const EXTEND_TO: Record<Diff, number> = { easy: 280, medium: 280, hard: 280 };
 const SIZE: Record<Diff, number> = { easy: 5, medium: 6, hard: 7 };
 /** Share of removable clues an easy/medium/hard puzzle keeps anyway. */
 const KEEP: Record<Diff, number> = { easy: 0.35, medium: 0.12, hard: 0 };

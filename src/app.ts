@@ -1,6 +1,7 @@
 // The app shell: owns the save, derives covenant and progression state, routes
 // between screens and handles puzzle sessions and completions.
 
+import { loadSolutions, solutionsReady } from './puzzles/banks.ts';
 import { Sound } from './audio/engine.ts';
 import { evaluate, requestPlan, type CovenantState, type Plan } from './core/covenant.ts';
 import { dailyPick } from './core/daily.ts';
@@ -366,6 +367,15 @@ export class App {
         break;
       case 'play':
         scene = 'ritual';
+        if (!solutionsReady()) {
+          // A board needs its solution; on a first visit they may still be on the way.
+          this.main.append(h('p', { class: 'small', role: 'status', style: 'padding:2rem;opacity:.6' }, 'Listening\u2026'));
+          loadSolutions().then(
+            () => this.route === r && this.render(),
+            () => this.route === r && (this.main.textContent = 'The room is not answering. Check the connection and try again.'),
+          );
+          break;
+        }
         this.cleanup = playScreen(this, this.main, r);
         break;
       case 'archive':

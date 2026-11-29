@@ -1,4 +1,3 @@
-import bank from '../../content/banks/tribute.json';
 import { numeral } from '../../glyphs/numerals.ts';
 import { h } from '../../ui/dom.ts';
 import { mountEntryBoard, emptyEntryState, restoreEntryState, type EntryState } from '../entry-board.ts';
@@ -28,7 +27,7 @@ export const tribute: Ritual<KakuroPuzzle, EntryState> = {
   ],
   controls: ['Tap a cell, then a digit. The strip above the board lists the sums that fit the selected runs.', 'Keyboard: 1–9, arrows, N for notes, Backspace, Ctrl+Z.'],
   icon: 'ritual-tribute',
-  puzzles: bank.puzzles as unknown as KakuroPuzzle[],
+  puzzles: [] as KakuroPuzzle[],
   initialState: (p) => emptyEntryState(p.rows * p.cols, () => 0),
   restoreState: (p, saved) => restoreEntryState(p.rows * p.cols, saved, () => 0, (i) => p.layout[i] === '.'),
   isSolved: (p, s) => isSolved(p, s.values),

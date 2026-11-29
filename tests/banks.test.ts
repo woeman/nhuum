@@ -19,10 +19,10 @@ describe('bank identity', () => {
       for (const p of b.puzzles) expect(p.id).toMatch(/^(order-6e|(order|tribute|conduit)-[emh])\d{3}$/);
     }
   });
-  it('has 70 puzzles at each difficulty (Easy Kakuro, the first layer, has 280; the classic 9×9 Order bank is unchanged)', () => {
+  it('has 280 puzzles at each difficulty (Hard classic 9×9 Order, outside the descent, has 70)', () => {
     const classic = order.puzzles.filter((p) => !('size' in p));
     for (const b of [{ puzzles: classic }, tribute, conduit]) {
-      for (const d of ['easy', 'medium', 'hard']) expect(b.puzzles.filter((p) => p.difficulty === d)).toHaveLength(b === tribute && d === 'easy' ? 280 : 70);
+      for (const d of ['easy', 'medium', 'hard']) expect(b.puzzles.filter((p) => p.difficulty === d)).toHaveLength(b !== tribute && b !== conduit && d === 'hard' ? 70 : 280);
     }
   });
   it('has 280 quick 6×6 Order puzzles, all easy', () => {
