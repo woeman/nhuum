@@ -22,6 +22,7 @@ import { settingsScreen } from './screens/settings.ts';
 import { terminalScreen } from './screens/terminal.ts';
 import { ICONS } from './ui/art.ts';
 import { clear, h } from './ui/dom.ts';
+import { closeReel } from './fx/rite-reel.ts';
 import { closeSheets, toast } from './ui/sheet.ts';
 
 export type Route =
@@ -315,12 +316,14 @@ export class App {
     this.route = route;
     // Sheets live on <body>, outside the routed screen: a route change dismisses them.
     closeSheets();
+    closeReel();
     this.render();
   }
 
   private fromHash() {
     this.route = hashToRoute(location.hash);
     closeSheets();
+    closeReel();
     this.render();
   }
 
