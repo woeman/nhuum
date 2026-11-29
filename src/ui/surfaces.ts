@@ -13,8 +13,7 @@ export const BACKDROPS: Record<string, [string, string]> = {
   tribute: ['formica', 'corkboard'],
   order: ['graph-paper', 'green-wall'],
   conduit: ['steel', 'crt'],
-  // The Precedence borrows two surfaces until it has its own.
-  precedence: ['green-wall', 'formica'],
+  precedence: ['slate', 'leatherette'],
 };
 
 function hash(s: string): number {
