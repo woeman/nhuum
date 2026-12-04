@@ -9,10 +9,10 @@ texture (ink loss, speckle, a few scratches), so every build is identical.
 Writes:
   art/originals/icon/sigil-master.png   2048 transparent sigil (master)
   art/originals/icon/icon-master.png    1024 full square icon (master)
-  public/icons/*                        PWA, apple-touch and favicon PNGs, maskable
   public/art/emblem-{96,256}.webp       the top-bar sigil (transparent)
-  public/art/icon-512.webp              the icon for in-app use
-  assets/*.png                          sources for `npm run native:assets`
+  assets/splash*.png                    splash sources for `npm run native:assets`
+
+The installed app icon is no longer the sigil: see scripts/make-app-icon.py.
 
     python3 scripts/make-icon.py   (needs Pillow and numpy)
 """
@@ -113,27 +113,12 @@ os.makedirs('assets', exist_ok=True)
 
 master_sigil = sigil(2048)
 master_sigil.save('art/originals/icon/sigil-master.png', optimize=True)
-master = icon(1024)
-master.save('art/originals/icon/icon-master.png', optimize=True)
 
-# Web icons. Small sizes are drawn fresh at their own size, without the fine wear, so they stay crisp.
-for size, name in [(192, 'icon-192.png'), (512, 'icon-512.png'), (180, 'apple-touch-icon.png')]:
-    master.resize((size, size), Image.LANCZOS).save(f'public/icons/{name}', optimize=True)
-for size, name in [(32, 'favicon-32.png'), (64, 'favicon-64.png')]:
-    small = ground(size)
-    small.alpha_composite(sigil(size, 1.08, worn=False))
-    small.convert('RGB').save(f'public/icons/{name}', optimize=True)
-icon(512, 0.78).save('public/icons/icon-maskable-512.png', optimize=True)  # inside the 80% safe circle
-master.resize((512, 512), Image.LANCZOS).save('public/art/icon-512.webp', quality=86, method=6)
+# The installed app icon, favicons and adaptive layers now come from scripts/make-app-icon.py (Dec 4 2026).
 for size in (96, 256):
     master_sigil.resize((size, size), Image.LANCZOS).save(f'public/art/emblem-{size}.webp', quality=90, method=6)
 
-# Native sources: full icon, adaptive foreground inside the 66% safe zone, plain ground behind, splash.
-master.save('assets/icon-only.png', optimize=True)
-fg = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0))
-fg.alpha_composite(sigil(1024, 0.62))
-fg.save('assets/icon-foreground.png', optimize=True)
-ground(1024).convert('RGB').save('assets/icon-background.png', optimize=True)
+# Native splash. The launcher icon sources are written by scripts/make-app-icon.py.
 for name in ['splash.png', 'splash-dark.png']:
     sp = Image.new('RGBA', (2732, 2732), BG + (255,))
     s = sigil(560)

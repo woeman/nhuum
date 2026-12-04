@@ -22,7 +22,7 @@ The art prompt pack is in the project files (`art/nhuum-chatgpt-prompt-pack.md`)
 | captain-portrait, captain-portrait-late, crew-portrait-{varga,tolliver,kessler,lind,hart,oyelaran} | WebP 800×1000 | Record headers for that character |
 | ritual-order, ritual-tribute, ritual-conduit | SVG, single colour | Ritual cards and the featured tribute |
 | archive-* (9 images) | WebP, about 1200 px on the long side | Archive record headers |
-| app-icon | Square PNG, 1024+ | Home-screen icon, favicon and maskable icon, built by `npm run art`. |
+| app-icon | Square PNG, 1024+ | Home-screen icon, favicon, maskable and monochrome (themed) icons and the Android adaptive layers, drawn by `scripts/make-app-icon.py`: cracked Orrin with the limb across it. The themed icon is a separate silhouette (planet disc, cracks cut through, limb cut free by a gap) so it survives Android's single-colour themed icons. |
 
 Puzzle boards are opaque panels, so no artwork ever sits behind a board.
 
