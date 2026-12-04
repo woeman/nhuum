@@ -164,7 +164,7 @@ export const ART: ArtAsset[] = [
   archive('archive-biological', 'Drawers of labelled sample jars.'),
   { id: 'archive-unplanned', kind: 'archive', path: 'art/unmeasured-{w}.webp', widths: [640, 1024], status: 'final', alt: 'A walkway of carved stone runs out over nothing.', fallback: 'Canvas atmosphere', spec: 'WebP 640/1024 from the original PNG (scripts/make-art.py)', focus: '30% 80%', provenance: { source: 'Nhuum artwork pack 1 (ChatGPT image generation), supplied by Will', date: '2026-11-28', licence: 'Commissioned for Nhuum by The Dismal Studio', notes: 'Original PNG kept in art/originals/01_unmeasured.png' } },
   archive('archive-duplicate-chamber', 'This room, again, from behind your own chair.'),
-  { id: 'app-icon', kind: 'icon', path: 'art/icon-512.webp', status: 'final', alt: 'Nhuum', fallback: 'n/a', spec: 'PNG 32/64/180/192/512 + maskable 512, native sources in assets/ (scripts/make-icon.py)', provenance: { source: 'Drawn in-house from the Lexicon (scripts/make-icon.py)', date: '2026-11-29', licence: 'The Dismal Studio', notes: 'Master kept in art/originals/icon/icon-master.png. The pack-1 icon (02_app_icon.png) is retired.' } },
+  { id: 'app-icon', kind: 'icon', path: 'art/icon-512.webp', status: 'final', alt: 'Nhuum', fallback: 'n/a', spec: 'PNG 32/64/180/192/512, maskable + monochrome 192/512, Android adaptive layers with a themed layer (scripts/make-app-icon.py)', provenance: { source: 'Drawn in-house: cracked Orrin and the limb (scripts/make-app-icon.py)', date: '2026-12-04', licence: 'The Dismal Studio', notes: 'Masters in art/originals/icon/app-icon-master.png and app-icon-monochrome.png. The sigil (make-icon.py) stays as the emblem and splash. The pack-1 icon (02_app_icon.png) is retired.' } },
   ...evidence(),
 ];
 

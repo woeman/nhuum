@@ -20,7 +20,7 @@
     "shots": "node scripts/shots.cjs",
     "art": "python3 scripts/make-art.py",
     "icon": "python3 scripts/make-icon.py",
-    "native:assets": "python3 scripts/make-icon.py && capacitor-assets generate --android --ios --iconBackgroundColor '#070605' --iconBackgroundColorDark '#070605' --splashBackgroundColor '#070605' --splashBackgroundColorDark '#070605'",
+    "native:assets": "python3 scripts/make-icon.py && capacitor-assets generate --android --ios --iconBackgroundColor '#070605' --iconBackgroundColorDark '#070605' --splashBackgroundColor '#070605' --splashBackgroundColorDark '#070605' && python3 scripts/make-app-icon.py",
     "native:sync": "npm run build && cap sync",
     "android:apk": "npm run native:sync && cd android && ./gradlew assembleDebug",
     "ios:open": "npm run native:sync && cap open ios"
