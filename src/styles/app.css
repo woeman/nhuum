@@ -160,7 +160,8 @@ html[data-motion='reduced'] * { animation: none !important; transition: none !im
 .intercom__tag { color: var(--crimson-glow); letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.68rem; flex: none; }
 .intercom__line { opacity: 0; transition: opacity 1.6s ease; }
 .intercom__line--on { opacity: 1; }
-.presence { position: fixed; left: 0; right: 0; top: 38%; text-align: center; color: var(--bone); font-size: 0.95rem; letter-spacing: 0.1em; opacity: 0; transition: opacity 3s ease; pointer-events: none; z-index: 3; text-shadow: 0 0 12px #000; }
+/* Over the window, clear of the seals (they moved up when the home hero went). */
+.presence { position: fixed; left: 0; right: 0; top: 21%; padding: 0 16px; text-wrap: balance; text-align: center; color: var(--bone); font-size: 0.95rem; letter-spacing: 0.1em; opacity: 0; transition: opacity 3s ease; pointer-events: none; z-index: 3; text-shadow: 0 0 12px #000; }
 .presence--on { opacity: 0.7; }
 
 /* Bottom navigation */
