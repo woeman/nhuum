@@ -23,6 +23,8 @@ import { backdropLayer } from '../ui/surfaces.ts';
 import { hash } from '../core/rng.ts';
 import { buzz } from '../core/haptics.ts';
 import { UI_HAPTICS } from '../audio/kit.ts';
+import { returnFrame, type ReturnFrame } from '../puzzles/return-frame.ts';
+import { mountReturn } from '../return/play.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
 const RECENT_LINES: string[] = [];
@@ -141,13 +143,27 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     if (app.settings.haptics) buzz(ms);
   };
 
+  // The surface is optional. If rendering fails, keep the puzzle and its save
+  // intact and fall back to the original acceptance.
+  let scene: ReturnType<typeof mountReturn> | undefined;
+  function visual<T>(draw: () => T): T | undefined {
+    try {
+      return draw();
+    } catch (error) {
+      console.warn('Nhuum could not render the board effect.', error);
+      scene?.destroy();
+      scene = undefined;
+      return undefined;
+    }
+  }
+  let frame: ReturnFrame | undefined;
   const board: BoardController = ritual.mount(boardWrap, {
     puzzle,
     state,
     numerals: app.settings.numerals,
     showConflicts: app.settings.conflicts,
     reducedMotion: app.reducedMotion,
-    onChange: (s) => {
+    onChange: (s, move) => {
       state = s;
       if (sol) {
         const v = valuesOf(s);
@@ -157,6 +173,10 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       }
       placing = false;
       persist();
+      if (scene && !finished) {
+        frame = returnFrame(key, ritual.id, puzzle, s, move);
+        visual(() => scene?.update(frame!));
+      }
     },
     onSolved: () => solved(),
     onFeedback: (kind) => {
@@ -169,8 +189,15 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     announce: (t) => (status.textContent = t),
   });
 
+  const grid = boardWrap.querySelector<HTMLElement>('.board');
+  if (grid && !isLab(ritual.id)) {
+    frame = returnFrame(key, ritual.id, puzzle, state);
+    scene = visual(() => mountReturn(app, screen, grid, frame!));
+    if (frame.i >= 0) lastPlaced = frame.values[frame.i];
+  }
+
   // A session saved already solved (the page closed mid-celebration) completes now.
-  if (ritual.isSolved(puzzle, state)) setTimeout(() => solved(), 0);
+  const resumeSolved = ritual.isSolved(puzzle, state) ? window.setTimeout(solved, 0) : 0;
 
   // Timer: counts only while the page is visible, and not while a reel plays.
   let watching = false;
@@ -198,8 +225,11 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 
   function doHint() {
     if (finished) return;
+    // The board may synchronously finish inside hint(), so count it before
+    // the final placement is persisted and the completion record is written.
+    session.hints++;
     if (board.hint()) {
-      session.hints++;
+      if (finished) return;
       persist();
       app.sound.play('note');
       // The hint arrives through the wall. Never explained.
@@ -212,7 +242,10 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
         'The answer was already written there, faintly. You traced it.',
       ];
       toast(HEARD[(session.hints - 1) % HEARD.length], 2600);
-    } else toast('The wall is silent. Nothing left to hear.');
+    } else {
+      session.hints--;
+      toast('The wall is silent. Nothing left to hear.');
+    }
   }
 
   function help() {
@@ -224,6 +257,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   }
 
   function restart() {
+    if (finished) return;
     const body = h(
       'div',
       {},
@@ -289,7 +323,9 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       watching = false;
     });
   };
-  const riteTimer = alreadyPaid ? 0 : window.setTimeout(() => watch(firstRite(app, ritual, help)), 350);
+  const riteTimer = alreadyPaid ? 0 : window.setTimeout(() => {
+    if (!finished) watch(firstRite(app, ritual, help));
+  }, 350);
 
   let resultsTimer = 0;
   function solved() {
@@ -302,15 +338,35 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     screen.classList.add('play--solved');
     const showResults = () => completionSheet(app, result, ritual.id, found!.puzzle, { depth, exit: exitPoint() });
     const pref = app.settings.acceptance;
-    if (pref === 'off') {
-      app.sound.play('complete');
-      vibrate([20, 80, 20]);
-      resultsTimer = window.setTimeout(showResults, app.reducedMotion ? 0 : 900);
-      return;
-    }
     // Full on the day's first tribute and on every deeper layer; short otherwise (Settings can fix it either way).
     const eligible = result.allocation !== 'practice';
     const length = pref === 'full' ? 'full' : pref === 'short' ? 'short' : (eligible && firstToday) || depth > 1 ? 'full' : 'short';
+    const onBeat = () => vibrate(app.theme === 'terminal' ? (depth > 1 ? [50, 110, 80] : [35, 110, 55]) : (depth > 1 ? [18, 70, 12] : 18));
+    const done = () => {
+      if (!accepted) return;
+      app.sound.play('complete');
+      showResults();
+    };
+    // Record the solved route immediately after the gameplay save, even for
+    // quiet sessions. A missing effect can never block the next puzzle.
+    const motionOff = pref === 'off' || app.reducedMotion;
+    const sequence = frame && visual(() => scene?.finish(frame!, {
+      length: motionOff ? 'off' : length,
+      durationMs: motionOff ? 0 : length === 'full' ? 4800 : 1550,
+      depth,
+      practice: !eligible,
+      onBeat,
+    }));
+    if (motionOff) {
+      vibrate([20, 80, 20]);
+      done();
+      return;
+    }
+    if (sequence) {
+      vibrate(length === 'full' ? 18 : 10);
+      void sequence.then(done, done);
+      return;
+    }
     const conduitEnd = (puzzle as { checkpoints?: Record<number, number> }).checkpoints;
     const glyph = lastPlaced || (conduitEnd ? Math.max(...Object.values(conduitEnd)) : 0) || 1;
     resultsTimer = window.setTimeout(() => {
@@ -322,16 +378,11 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
         length,
         depth,
         reduced: app.reducedMotion,
-        board: boardWrap.querySelector('.board'),
+        board: grid,
         line: acceptLine(depth, hash(key)),
-        onBeat: () => vibrate(depth > 1 ? [50, 110, 80] : [35, 110, 55]),
-      }).then(() => {
-        if (!accepted) return;
-        // The tribute sting answers as the results rise, after the groan has had its say.
-        app.sound.play('complete');
-        showResults();
-      });
-    }, app.reducedMotion ? 0 : 280);
+        onBeat,
+      }).then(done, done);
+    }, 280);
   }
   let accepted = true;
 
@@ -345,8 +396,10 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   return () => {
     // Leaving before the results panel appears must not leave it to open over the next screen.
     clearTimeout(resultsTimer);
+    clearTimeout(resumeSolved);
     clearTimeout(riteTimer);
     accepted = false;
+    scene?.destroy();
     persist();
     board.destroy();
     clearInterval(timer);

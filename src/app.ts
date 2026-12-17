@@ -209,6 +209,7 @@ export class App {
     const html = document.documentElement;
     const theme = this.theme;
     html.dataset.theme = theme;
+    this.sound.setTheme(theme);
     try {
       // Read by the inline script in index.html, so the first paint is already in this look.
       localStorage.setItem('nhuum.theme', theme);
@@ -419,6 +420,7 @@ export class App {
     this.sound.setScene(scene);
     // A different screen warms up like an old monitor (not on a re-render of the same one).
     if (this.lastScreen && this.lastScreen !== r.name) this.sound.ui('hum');
+    if (this.lastScreen && this.lastScreen !== r.name) this.main.firstElementChild?.classList.add('return-arrive');
     this.lastScreen = r.name;
     // The observation window is behind every screen (see docs/ASSETS.md).
     this.atmosphere.setRoute(r.name);

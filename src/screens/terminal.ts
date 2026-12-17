@@ -4,6 +4,7 @@
 // full live in the "Explanation" sheet (src/ui/about-sheet.ts).
 
 import type { App } from '../app.ts';
+import { mountOrb } from '../return/orb.ts';
 import { describePlan } from '../core/covenant.ts';
 import { isHeld, LORE, LORE_PER_DAY, nextSequenceIn, personalise, releaseAwaitsTribute, releasedToday, wholeTributes } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
@@ -126,7 +127,8 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
     soundToggle(app),
     h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
   );
-  screen.append(head, h('div', { class: 'terminal__window', 'aria-hidden': 'true' }));
+  const viewport = h('div', { class: 'terminal__window', 'aria-hidden': 'true' });
+  screen.append(head, viewport);
   // The tagline, set into the bottom of the window.
   screen.append(h('div', { class: 'tagline' }, 'Owed in numbers.'));
 
@@ -391,7 +393,9 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   }, 5000);
 
   el.append(screen);
+  const releaseOrb = mountOrb(app, viewport);
   return () => {
+    releaseOrb();
     clearInterval(idleTimer);
     clearInterval(noticeTimer);
     window.removeEventListener('pointerdown', bump);

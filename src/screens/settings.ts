@@ -125,14 +125,14 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
       'section',
       { class: 'panel' },
       h('h2', {}, 'Atmosphere and motion'),
-      select<Atmosphere>('Atmosphere', s.atmosphere, [['full', 'Full dread'], ['subdued', 'Subdued'], ['minimal', 'Minimal']], (v) => app.updateSettings({ atmosphere: v }), 'Static, signals and things in the dark. Never over the puzzle board.'),
+      select<Atmosphere>('Atmosphere', s.atmosphere, [['full', 'Full'], ['subdued', 'Subdued'], ['minimal', 'Minimal']], (v) => app.updateSettings({ atmosphere: v }), 'Choose how much moves around the board. Minimal keeps the sky still.'),
       select<MotionPref>('Reduce motion', s.reducedMotion, [['auto', 'Device setting'], ['on', 'Reduce motion'], ['off', 'Allow motion']], (v) => app.updateSettings({ reducedMotion: v })),
       select<AcceptancePref>(
         'When a tribute is taken',
         s.acceptance,
-        [['auto', 'Full the first time each day'], ['full', 'Always full'], ['short', 'Always short'], ['off', 'Off']],
+        [['auto', 'First tribute and deeper layers'], ['full', 'Always full'], ['short', 'Always short'], ['off', 'Off']],
         (v) => app.updateSettings({ acceptance: v }),
-        'The room goes dark and one glyph looks back. Tap to skip it.',
+        'Play the full animation, keep it brief or go straight to the result. Tap to skip.',
       ),
     ),
   );

@@ -5,6 +5,7 @@
 // damaged save degrades instead of crashing the game.
 
 import type { PlanChange } from './covenant.ts';
+import { readReturns, type Returns } from '../return/memory.ts';
 
 export const SCHEMA = 1;
 const KEY = 'nhuum.save.v1';
@@ -98,6 +99,8 @@ export interface SessionSave {
 }
 
 export interface Save {
+  /** Optional visual history. Older saves start with no replays. */
+  returns?: Returns;
   schema: number;
   /** The wipe epoch this save was made in (see WIPE_EPOCH). */
   epoch: number;
@@ -255,6 +258,7 @@ export function migrate(raw: unknown, now: number): Save {
     covenant: { changes: (Array.isArray(obj(r.covenant).changes) ? (obj(r.covenant).changes as unknown[]) : []).map(cleanPlanChange).filter((c): c is PlanChange => !!c) },
     completions: (Array.isArray(r.completions) ? r.completions : []).map(cleanCompletion).filter((c): c is CompletionRecord => !!c),
     sessions,
+    returns: readReturns(r.returns),
     unlocked: numRecord(r.unlocked),
     read: numRecord(r.read),
     flags: numRecord(r.flags),

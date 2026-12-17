@@ -4,6 +4,8 @@
 // between cadences.
 
 import type { App } from '../app.ts';
+import { reachDial, revealMeasures } from '../return/ambient.ts';
+import { historyButton } from '../return/history.ts';
 import { describePlan } from '../core/covenant.ts';
 import { LOGS } from '../content/archive/index.ts';
 import { formatClearance, MOVEMENTS, REACH_STAGES, releaseAwaitsTribute, sealedHint, wholeTributes, type LoreRecord } from '../core/progression.ts';
@@ -42,6 +44,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const reach = h(
     'section',
     { class: 'panel reach' },
+    reachDial(app, frac),
     h('p', { class: 'eyebrow' }, 'Reach'),
     h('h2', { class: 'reach__stage' }, st.name),
     h('p', { class: 'reach__line' }, st.line),
@@ -55,6 +58,8 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   if (p.stage > 0)
     reach.append(h('ol', { class: 'reach__stages' }, ...REACH_STAGES.slice(0, p.stage).map((x) => h('li', {}, h('span', { class: 'reach__name' }, x.name), h('span', { class: 'small' }, x.line)))));
   screen.append(reach);
+  const button = historyButton(app);
+  if (button) screen.append(button);
 
   // The terminal's own log of the one using it: entries unseal as you play and stay.
   const asRec = (l: (typeof LOGS)[number]) => l as unknown as LoreRecord;
@@ -225,5 +230,5 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   } else done.append(h('p', { class: 'small' }, 'No tributes yet.'));
   screen.append(done);
   el.append(screen);
-  return () => {};
+  return revealMeasures(screen, app);
 }

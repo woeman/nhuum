@@ -1,9 +1,10 @@
 // Phone performance check against the built site (npm run build && npx vite preview --port 4173).
-// The first screen is the Terminal's row of seals (the home hero was retired on Nov 29 2026).
+// First screen measures time until the Terminal's seals are ready. Artwork timing is separate.
 // Measures, on a 390×844 phone viewport:
 //   1. first load over a throttled "slow 4G" link: bytes, requests, time to the first screen
 //   2. what the service worker would download on install (from dist/sw.js)
 //   3. CPU use per screen while idle, summed over every browser process (a battery proxy)
+//   4. visible Return canvas redraws and backing pixels per second
 //   node scripts/perf.cjs [baseUrl] [--json out.json]
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -13,6 +14,7 @@ const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.inde
 const SECS = Number(process.env.PERF_SECS || 12);
 
 function cpuTicks() {
+  if (!fs.existsSync('/proc/self/stat')) return null;
   // Sum utime+stime over every browser process (renderer, GPU, browser).
   const all = fs.readdirSync('/proc').filter((d) => /^\d+$/.test(d));
   const kids = new Map();
@@ -57,7 +59,7 @@ function precache() {
 
   // 1. Cold first load, slow 4G (Lighthouse mobile: 150 ms RTT, 1.6 Mb/s down).
   {
-    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, reducedMotion: 'no-preference', colorScheme: 'light' });
     const p = await ctx.newPage();
     const cdp = await ctx.newCDPSession(p);
     await cdp.send('Network.enable');
@@ -72,7 +74,7 @@ function precache() {
     await p.waitForSelector('.seals__row', { timeout: 60000 });
     const firstScreen = Date.now() - t0;
     const kbFirstScreen = Math.round(bytes / 1024);
-    await p.waitForSelector('.window-scene--on', { timeout: 60000 }).catch(() => null);
+    await p.waitForSelector('.return-orb:visible, .window-scene--on:visible', { timeout: 60000 }).catch(() => null);
     const windowOn = Date.now() - t0;
     await p.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => null);
     const idle = Date.now() - t0;
@@ -88,14 +90,31 @@ function precache() {
 
   // 2. CPU while idle on each screen, and while the app is in the background.
   {
-    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, reducedMotion: 'no-preference', colorScheme: 'light' });
     // Count the window's frames and the pixels it shades: the GPU work, whatever the hardware.
     // This machine draws WebGL in software, far slower than a phone's GPU, which would
     // make the window drop frames and resolution. So by default the draw call itself is
     // skipped and the numbers show the work the app asks a phone to do.
     // PERF_DRAW=1 really draws (CPU then includes software rendering).
     await ctx.addInitScript((real) => {
-      const w = (window.__perf = { frames: 0, px: 0 });
+      const w = (window.__perf = { frames: 0, px: 0, returnFrames: 0, returnPx: 0 });
+      // The art engine clears once per draw. Ignore offscreen texture buffers,
+      // scrolled-out canvases and hidden tabs. Keep the real 2D work enabled.
+      const clear = CanvasRenderingContext2D.prototype.clearRect;
+      CanvasRenderingContext2D.prototype.clearRect = function (x, y, width, height) {
+        const c = this.canvas;
+        if (!document.hidden && x === 0 && y === 0 && width === c.width && height === c.height &&
+            c.isConnected && c.closest('.return-orb, .return-sky, .return-finale')) {
+          const rect = c.getBoundingClientRect();
+          if (rect.width && rect.height && rect.top < innerHeight && rect.bottom > 0 &&
+              rect.left < innerWidth && rect.right > 0 &&
+              (c.checkVisibility ? c.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : getComputedStyle(c).visibility === 'visible')) {
+            w.returnFrames++;
+            w.returnPx += width * height;
+          }
+        }
+        return clear.apply(this, arguments);
+      };
       const draw = WebGLRenderingContext.prototype.drawArrays;
       WebGLRenderingContext.prototype.drawArrays = function (...a) {
         w.frames++;
@@ -109,7 +128,7 @@ function precache() {
     const mainMs = async () => (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'TaskDuration').value * 1000;
     await p.goto(base + '?fresh#/terminal');
     await p.waitForSelector('.seals__row');
-    await p.waitForSelector('.window-scene--on', { timeout: 20000 }).catch(() => null);
+    await p.waitForSelector('.return-orb:visible, .window-scene--on:visible', { timeout: 20000 }).catch(() => null);
     await p.waitForTimeout(2500);
     const measure = async () => {
       const a = cpuTicks();
@@ -120,8 +139,10 @@ function precache() {
       const secs = (Date.now() - t) / 1000;
       const g1 = await p.evaluate(() => ({ ...window.__perf }));
       return {
-        cpuPct: +((cpuTicks() - a) / secs).toFixed(1), // % of one core, every browser process
+        cpuPct: a === null ? null : +((cpuTicks() - a) / secs).toFixed(1), // % of one core, every browser process
         mainMsPerSec: +(((await mainMs()) - m0) / secs).toFixed(1), // main-thread busy time
+        returnFps: +((g1.returnFrames - g0.returnFrames) / secs).toFixed(1),
+        returnMpxPerSec: +((g1.returnPx - g0.returnPx) / secs / 1e6).toFixed(2),
         windowFps: +((g1.frames - g0.frames) / secs).toFixed(1),
         windowMpxPerSec: +((g1.px - g0.px) / secs / 1e6).toFixed(2), // shader work
       };
@@ -138,8 +159,10 @@ function precache() {
     await p.waitForSelector('.seal--open');
     await p.click('.seal--open');
     await p.waitForSelector('.board');
-    const lesson = await p.waitForSelector('.sheet--howto .first-rite__go', { timeout: 2000 }).catch(() => null);
+    const lesson = await p.waitForSelector('.reel__skip, .sheet--howto .first-rite__go', { timeout: 4000 }).catch(() => null);
     if (lesson) await lesson.click();
+    await p.waitForSelector('.reel', { state: 'detached' });
+    await p.waitForSelector('.return-sky');
     await p.waitForTimeout(2500);
     cpu.puzzle = await measure();
     // Background: another tab in front.

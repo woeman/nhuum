@@ -1,0 +1,144 @@
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
+import { setTimeout as delay } from 'node:timers/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+import { createServer } from 'vite';
+import { expect, it } from 'vitest';
+
+const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
+
+// Injected by the test server only. A real iframe avoids desktop Chrome's minimum
+// window width. Use the game's own input, route, save and restore paths.
+const scenario = String.raw`
+async function exercise(app) {
+  const q = s => document.querySelector(s);
+  const frame = window.frameElement;
+  const check = (ok, why) => { if (!ok) throw new Error(app.theme + ': ' + why); };
+  async function waitFor(fn, name) {
+    const start = performance.now();
+    while (!fn()) {
+      check(performance.now() - start < 13500, 'waiting for ' + name);
+      await new Promise(resolve => setTimeout(resolve, 45));
+    }
+  }
+  const sample = document.createElement('canvas');
+  sample.width = sample.height = 48;
+  const ctx = sample.getContext('2d', { willReadFrequently: true });
+  function painted(selector) {
+    const c = q(selector);
+    if (!c || !c.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    const r = c.getBoundingClientRect();
+    if (!r.width || !r.height || r.top >= innerHeight || r.bottom <= 0) return false;
+    ctx.clearRect(0, 0, 48, 48);
+    ctx.drawImage(c, 0, 0, 48, 48);
+    const pixels = ctx.getImageData(0, 0, 48, 48).data;
+    return new Set(new Uint32Array(pixels.buffer)).size > 4;
+  }
+  const route = {name:'play', ritual:'order', puzzle:'order-6e001'};
+  app.save.flags['rite:order'] = Date.now();
+  for (const [theme,w,h] of [['swiss',360,780],['archive',390,844],['glass',430,932],['ink',390,844]]) {
+    frame.width = w;
+    frame.height = h;
+    await waitFor(() => innerWidth === w, 'viewport ' + w);
+    app.updateSettings({theme, reducedMotion:'off', acceptance:'full', haptics:false});
+    app.go({ name:'terminal' }, true);
+    await waitFor(() => painted('.return-orb'), 'terminal art');
+    check(document.documentElement.scrollWidth <= w + 1, 'terminal overflow');
+    app.go(route, true);
+    await waitFor(() => painted('.return-sky'), 'board weather');
+    const box = q('.board').getBoundingClientRect();
+    check(box.width > 0 && box.left >= -1 && box.right <= w + 1 && document.documentElement.scrollWidth <= w + 1, 'board overflow');
+    check(getComputedStyle(q('.return-sky')).pointerEvents === 'none', 'blocked input');
+  }
+  const hint = q('[aria-label^="Listen:"]');
+  hint.click();
+  app.flush();
+  const read = () => reloadForTest(Date.now());
+  check(Object.values(read().sessions).some(s => s.hints === 1), 'unfinished board lost');
+  for (let i = 0; i < 36 && !app.save.completions.length; i++) hint.click();
+  await waitFor(() => painted('.return-finale canvas'), 'finale');
+  check(read().returns?.history?.length === 1, 'missing saved finale');
+  q('.return-skip').click();
+  await waitFor(() => q('.sheet--complete'), 'results');
+  check(read().completions.length === 1 && !q('.return-finale'), 'skip changed the award');
+  app.go({ name:'log' }, true);
+  await waitFor(() => q('.return-history-link'), 'replay entry');
+  q('.return-history-link').click();
+  await waitFor(() => painted('.return-replay'), 'saved replay');
+  q('.return-history .return-row:last-child button').click();
+  check(read().completions.length === 1 && read().returns.history[0].theme === 'ink', 'replay changed original');
+  app.updateSettings({ reducedMotion:'on' });
+  app.go(route, true);
+  await waitFor(() => q('.board'), 'reopened puzzle');
+  check(!q('.return-sky, .return-finale, .return-replay'), 'motion persisted in quiet mode');
+  check(!localStorage.getItem('nhuum.save.v1'), 'fresh run leaked a save');
+}
+const report = status => fetch('/__result', {method:'POST', body:status});
+window.addEventListener('error', event => report(event.message));
+window.addEventListener('unhandledrejection', event => report(String(event.reason)));
+const game = new App(root);
+game.start();
+exercise(game).then(() => report('ok'), error => report(String(error)));
+`;
+
+it.skipIf(!chrome)('paints four looks and preserves the award at phone sizes', async () => {
+  let report!: (result: string) => void;
+  const done = new Promise<string>(resolve => { report = resolve; });
+  const server = await createServer({
+    server: { host: '127.0.0.1', port: 0, hmr: false, cors: false },
+    plugins: [{
+      name: 'nhuum-browser-smoke',
+      enforce: 'pre',
+      transform(code, id) {
+        if (id.endsWith('/src/main.ts')) return "import { loadSave as reloadForTest } from './core/storage.ts';\n" +
+          code.replace('new App(root).start();', () => scenario);
+      },
+      configureServer(vite) {
+        vite.middlewares.use('/__screen', (_req, res) => {
+          res.setHeader('Content-Type', 'text/html');
+          res.end('<!doctype html><body style="margin:0"><iframe width="360" height="780" src="/?fresh#/terminal"></iframe>');
+        });
+        vite.middlewares.use('/__result', (req, res) => {
+          if (req.method !== 'POST') { res.writeHead(405).end(); return; }
+          let message = '';
+          req.on('data', (chunk: Buffer) => { message += String(chunk).slice(0, 600 - message.length); });
+          req.on('end', () => { res.end(); report(message); });
+        });
+      },
+    }],
+  });
+  const profile = mkdtempSync(join(tmpdir(), 'nhuum-return-'));
+  try {
+    await server.listen();
+    const address = server.httpServer?.address();
+    if (!address || typeof address === 'string') throw new Error('Vite did not start');
+    const child = spawn(chrome!, ['--headless', '--no-first-run', '--user-data-dir=' + profile,
+      'http://127.0.0.1:' + address.port + '/__screen'], { stdio: 'ignore' });
+    const closed = once(child, 'close');
+    const timeout = setTimeout(() => report('Browser timed out'), 55000);
+    try {
+      expect(await Promise.race([done, closed.then(([code]) => 'Chromium exited ' + code)])).toBe('ok');
+    } finally {
+      clearTimeout(timeout);
+      child.kill();
+      await closed;
+    }
+  } finally {
+    await server.close();
+    // The Chrome parent can exit before its last profile writer. Retry
+    // the entire private profile, including any files written during cleanup.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await rm(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 125 });
+        break;
+      } catch (error) {
+        if (attempt >= 5 || !['EBUSY', 'ENOTEMPTY', 'EPERM'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error;
+        await delay(180 * (attempt + 1));
+      }
+    }
+  }
+}, 75000);

@@ -10,13 +10,28 @@ export type Pattern = number | number[];
 export type HapticDriver = (pattern: number[]) => void;
 
 let driver: HapticDriver | null = null;
+let lastLight = -Infinity;
+let lastMedium = -Infinity;
 export function setHapticDriver(d: HapticDriver | null) {
   driver = d;
+  lastLight = lastMedium = -Infinity;
 }
 
 export function buzz(pattern: Pattern): void {
   const steps = typeof pattern === 'number' ? [pattern] : pattern;
-  if (!steps.length) return;
+  if (!steps.length || (typeof document !== 'undefined' && document.hidden)) return;
+  // Sliding across a long Conduit path should feel like discrete taps.
+  // Keep composed patterns intact, including the seal and the teleprinter.
+  if (steps.length === 1) {
+    const now = performance.now();
+    if (steps[0] > 0 && weight(steps[0]) === 'light') {
+      if (now - lastLight < 65) return;
+      lastLight = now;
+    } else if (weight(steps[0]) === 'medium') {
+      if (now - lastMedium < 120) return;
+      lastMedium = now;
+    }
+  }
   if (driver) {
     try {
       driver(steps);

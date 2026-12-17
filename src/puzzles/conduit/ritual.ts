@@ -151,8 +151,11 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     clearBtn.disabled = !st.path.length || solved;
   }
 
-  function setPath(next: number[], record: boolean) {
+  function setPath(next: number[], record: boolean, hint = false) {
     if (solved) return;
+    const shorter = next.length < st.path.length;
+    const kind = hint ? 'hint' : shorter ? 'retract' : 'step';
+    const i = (shorter ? st.path : next).at(-1) ?? -1;
     if (record) {
       st.history.push(st.path.slice());
       if (st.history.length > 100) st.history.shift();
@@ -162,12 +165,12 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     if (!solved && isSolved(p, st.path)) {
       solved = true;
       draw();
-      ctx.onChange(st);
+      ctx.onChange(st, { kind, i });
       ctx.onSolved(st);
       return;
     }
     draw();
-    ctx.onChange(st);
+    ctx.onChange(st, { kind, i });
   }
 
   /** Can the line step from its end into cell j? */
@@ -208,7 +211,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     st.path = prev;
     cursor = prev.length ? prev[prev.length - 1] : cellOfCheckpoint(p, 1);
     draw();
-    ctx.onChange(st);
+    ctx.onChange(st, { kind: 'undo', i: cursor });
   }
 
   // ---- pointer: drag to draw, tap to step or cut
@@ -321,7 +324,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
       while (k < st.path.length && st.path[k] === p.solution[k]) k++;
       const next = p.solution.slice(0, Math.min(p.solution.length, Math.max(k, 0) + 1));
       st.hinted++;
-      setPath(next, true);
+      setPath(next, true, true);
       ctx.announce(k < st.path.length ? 'The line strayed. It has been cut back and extended one step.' : 'One step revealed.');
       return true;
     },
@@ -331,7 +334,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
       st.history = [];
       cursor = cellOfCheckpoint(p, 1);
       draw();
-      ctx.onChange(st);
+      ctx.onChange(st, { kind: 'restart', i: -1 });
     },
     setNumerals(m) {
       mode = m;

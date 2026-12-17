@@ -1,0 +1,173 @@
+/* The live board uses the same pigments as the animated canvas. The original
+   Terminal and the fallback illustrations keep their own material and type. */
+html[data-theme='swiss'] {
+  --return-ground: #f6f6f1;
+  --return-ink: #161815;
+  --return-accent: #bd3415;
+  --return-rule: rgb(22 24 21 / 48%);
+  --return-panel: rgb(246 246 241 / 32%);
+}
+
+html[data-theme='archive'] {
+  --return-ground: #14110f;
+  --return-ink: #f2e9d6;
+  --return-accent: #e8b570;
+  --return-rule: rgb(242 233 214 / 34%);
+  --return-panel: rgb(20 17 15 / 38%);
+}
+
+html[data-theme='ink'] {
+  --return-ground: #f5e6ce;
+  --return-ink: #282523;
+  --return-accent: #9f311c;
+  --return-rule: rgb(40 37 35 / 37%);
+  --return-panel: rgb(245 230 206 / 34%);
+
+  /* Use the label face for numbers, including the numeral beside each glyph.
+     The serif display face has an ambiguous 1 on some devices. */
+  --t-num: 'Gill Sans', 'Lato', 'Trebuchet MS', sans-serif;
+  & :is(.num, .chip, .key, .timer, .legend__num, .stats dd) {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+html[data-theme='glass'] {
+  --return-ground: #062d36;
+  --return-ink: #f1fcf8;
+  --return-accent: #a3f1dd;
+  --return-rule: rgb(241 252 248 / 34%);
+  --return-panel: rgb(6 45 54 / 41%);
+}
+
+html:is([data-theme='swiss'], [data-theme='ink'], [data-theme='archive'], [data-theme='glass']) .play {
+  --t-ink: var(--return-ink);
+  --t-player: var(--return-accent);
+  --t-label-track: 0.055em;
+  --cyan: var(--return-accent);
+  color: var(--return-ink);
+
+  /* Let tall phones breathe. Keep the grid usable on short landscape screens
+     by allowing vertical scrolling instead of shrinking it below finger size. */
+  & .board {
+    --room: calc(100dvh - var(--safe-t) - var(--safe-b) - 298px);
+    --size: min(100%, 560px, max(288px, calc(var(--room) * var(--cols) / var(--rows))));
+    --cyan: var(--return-accent);
+  }
+  & .board--conduit { --room: calc(100dvh - var(--safe-t) - var(--safe-b) - 232px); }
+  & .play__head { grid-template-columns: auto minmax(0, 1fr) auto; }
+  & .play__title h1 {
+    font-size: clamp(1.18rem, 5.7vw, 1.5rem);
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+  & .play__title p { margin-top: 3px; line-height: 1.35; text-wrap: pretty; }
+  & .timer { letter-spacing: normal; padding-right: 0; }
+  & :is(.board-info, .tools, .keypad, .play__actions, .legend) {
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+  & .board-info { line-height: 1.35; margin-block: clamp(4px, 1.25dvh, 14px); }
+  & .run__combos { min-width: 0; overflow-wrap: anywhere; }
+  & .run__dir { color: var(--return-accent); }
+
+  /* All moving light stays below the glyphs. BoardSky already veils the
+     interior. Add just one translucent sheet, with solid backing for signs. */
+  &:has(.return-sky) .board:not(.board--redaction) {
+    background-color: var(--return-panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  &:has(.return-sky) .board--kakuro .cell--entry { background-color: transparent; }
+  &:has(.return-sky) .board--futoshiki .sign { background-color: var(--return-ground); }
+  & .board .cell:focus-visible { outline: 2px dashed var(--return-ink); outline-offset: -4px; }
+  & .board .cell--entry .num--board .glyph { --glyph-stroke: 2; }
+  & .board .cell--given .num--board .glyph { --glyph-stroke: 2.55; }
+  & .num.num--dual .num__label { font-variant-numeric: lining-nums tabular-nums; }
+  & .board--entry .num--board.num--dual .num__label { color: var(--return-ink); opacity: 1; }
+  & .board--entry .note { color: var(--return-ink); }
+
+  /* Keyboard and touch have the same layout. Native labels stay attached to
+     their keys when nine glyphs share a narrow phone. */
+  & .keypad {
+    gap: clamp(2px, 0.75vw, 4px);
+    background: transparent;
+    padding: 0;
+    border: 0;
+    margin-top: clamp(10px, 1.8dvh, 22px);
+  }
+  & .keypad .key {
+    min-width: 0;
+    min-height: clamp(48px, 8.25dvh, 74px);
+    color: var(--return-ink);
+    background-color: transparent;
+    border: 1px solid var(--return-rule);
+    font-size: clamp(1.25rem, 6vw, 1.6rem);
+    line-height: 1.1;
+    touch-action: manipulation;
+  }
+  & .keypad .key .num__label { color: var(--t-ink-2) !important; }
+  & .keypad .key:active {
+    color: var(--return-accent);
+    border-color: var(--return-accent);
+    background-color: var(--t-accent-soft);
+  }
+  & .keypad .key--spent {
+    opacity: 0.54;
+    background-image: linear-gradient(to top right, transparent 48%, var(--t-ink-3) 48% 52%, transparent 52%);
+  }
+  & .tool { min-height: 48px; line-height: 1.25; letter-spacing: normal; }
+  & .play__actions {
+    border-top: 1px solid var(--return-rule);
+    padding-top: 4px;
+  }
+  & .play__actions:has(.tool[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  & .play__actions .tool[hidden] { display: none; }
+  & .play__actions .tool:first-child { color: var(--return-accent); }
+  & .tool[aria-pressed='true'] { color: var(--return-accent); border-color: var(--return-accent); }
+}
+
+html[data-theme='swiss'] .play {
+  & .play__head { border-bottom: 1px solid var(--return-ink); padding-bottom: 6px; }
+  & .cell--selected { background: var(--t-select) !important; box-shadow: inset 0 0 0 2px var(--return-accent); }
+  & .board .cell.block {
+    background: linear-gradient(var(--return-rule) 0 0) center / 7% 7% no-repeat, rgb(22 24 21 / 8%) !important;
+  }
+}
+
+html[data-theme='ink'] .play {
+  & .board .cell.block {
+    background: repeating-linear-gradient(120deg, transparent 0 5px, rgb(40 37 35 / 9%) 5px 6px), rgb(40 37 35 / 8%) !important;
+  }
+}
+
+html:is([data-theme='archive'], [data-theme='glass']) .play {
+  & .board .cell.block {
+    background: radial-gradient(circle closest-side, transparent 13%, var(--return-rule) 14% 17%, transparent 18%), rgb(241 239 226 / 7%) !important;
+  }
+}
+
+html[data-theme='glass'] .play {
+  & .board--kakuro .cell { border-radius: 12%; }
+  & .keypad .key { border-radius: 999px; }
+}
+
+@media (prefers-contrast: more) {
+  html[data-theme]:not([data-theme='terminal']) .play {
+    --return-rule: var(--return-ink);
+    --return-panel: var(--return-ground);
+  }
+}
+
+@media (max-width: 430px) {
+  html[data-theme]:not([data-theme='terminal']) .play .play__actions .tool {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme]:not([data-theme='terminal'])[data-motion='full'] .play .key {
+    & .num { transition: transform 150ms var(--ease-surface); }
+    &:active .num { transform: scale(0.9); }
+  }
+}
