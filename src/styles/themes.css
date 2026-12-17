@@ -1,0 +1,753 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Four looks from ChatGPT's mockups (Dec 2026): Swiss, Archive, Ink and Glass.
+   html[data-theme] is set by app.ts from Settings > Look (Auto is Ink, or
+   Archive when the device is dark). Terminal keeps the original CRT screen,
+   untouched: nothing in this file applies to it.
+
+   Each look sets a few --t-* tokens; the shared rules below map the old
+   tokens onto them and then restyle every component that hard-coded a
+   colour, a glow or a typeface. Signature details for each look come last,
+   with the same specificity as the shared rules (hence the :not()), so they win.
+   Loaded after every other stylesheet.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── The four palettes ─────────────────────────────────────────────────── */
+
+html[data-theme='ink'] {
+  color-scheme: light;
+  --t-bg: #f4e5ca;
+  --t-surface: rgba(250, 241, 222, 0.7);
+  --t-surface-solid: #f8ecd4;
+  --t-raised: #efdcbd;
+  --t-ink: #272320;
+  --t-ink-2: #5e503c;
+  --t-ink-3: #85755d;
+  --t-line: rgba(39, 35, 32, 0.2);
+  --t-line-2: rgba(39, 35, 32, 0.62);
+  --t-accent: #ac321d;
+  --t-accent-2: #8c2614;
+  --t-accent-soft: rgba(172, 50, 29, 0.1);
+  --t-on-accent: #fbf1df;
+  --t-player: #235777;
+  --t-ok: #3f6b3a;
+  --t-danger: #ac321d;
+  --t-board: #f8ecd4;
+  --t-board-alt: #f8ecd4;
+  --t-peer: rgba(214, 140, 96, 0.13);
+  --t-same: rgba(35, 87, 119, 0.1);
+  --t-select: rgba(214, 140, 96, 0.22);
+  --t-block: #e6d3b1;
+  --t-shadow: none;
+  --t-radius: 0px;
+  --t-pill: 0px;
+  --t-display: 'Baskerville', 'Libre Baskerville', 'Baskerville Old Face', Georgia, serif;
+  --t-body: 'Baskerville', 'Libre Baskerville', Georgia, serif;
+  --t-label: 'Gill Sans', 'Gill Sans MT', 'Lato', 'Segoe UI', sans-serif;
+  --t-num: 'Baskerville', 'Libre Baskerville', Georgia, serif;
+  --t-display-weight: 400;
+  --t-display-case: none;
+  --t-display-track: 0.01em;
+  --t-label-case: uppercase;
+  --t-label-track: 0.16em;
+}
+
+html[data-theme='archive'] {
+  color-scheme: dark;
+  --t-bg: #0c0c0c;
+  --t-surface: rgba(21, 21, 19, 0.92);
+  --t-surface-solid: #151513;
+  --t-raised: #1c1b18;
+  --t-ink: #f2e9d6;
+  --t-ink-2: #b6ac99;
+  --t-ink-3: #8a8273;
+  --t-line: rgba(242, 233, 214, 0.13);
+  --t-line-2: rgba(232, 181, 112, 0.5);
+  --t-accent: #e8b570;
+  --t-accent-2: #c9944f;
+  --t-accent-soft: rgba(232, 181, 112, 0.12);
+  --t-on-accent: #0c0c0c;
+  --t-player: #e8b570;
+  --t-ok: #a8c38a;
+  --t-danger: #e57a62;
+  --t-board: #111110;
+  --t-board-alt: #151513;
+  --t-peer: rgba(232, 181, 112, 0.05);
+  --t-same: rgba(232, 181, 112, 0.1);
+  --t-select: rgba(232, 181, 112, 0.14);
+  --t-block: #090909;
+  --t-shadow: none;
+  --t-radius: 0px;
+  --t-pill: 0px;
+  --t-display: 'Didot', 'Bodoni 72', 'Bodoni Moda', 'Didot LT STD', Georgia, serif;
+  --t-body: 'Didot', 'Bodoni 72', 'Bodoni Moda', Georgia, serif;
+  --t-label: 'Menlo', 'IBM Plex Mono', ui-monospace, monospace;
+  --t-num: 'Didot', 'Bodoni 72', 'Bodoni Moda', Georgia, serif;
+  --t-display-weight: 400;
+  --t-display-case: uppercase;
+  --t-display-track: 0.08em;
+  --t-label-case: uppercase;
+  --t-label-track: 0.22em;
+}
+
+html[data-theme='swiss'] {
+  color-scheme: light;
+  --t-bg: #f6f6f1;
+  --t-surface: #f6f6f1;
+  --t-surface-solid: #ffffff;
+  --t-raised: #ecece6;
+  --t-ink: #151716;
+  --t-ink-2: #50554e;
+  --t-ink-3: #767b73;
+  --t-line: rgba(21, 23, 22, 0.16);
+  --t-line-2: #151716;
+  --t-accent: #f34217;
+  --t-accent-2: #b23310;
+  --t-accent-soft: rgba(243, 66, 23, 0.1);
+  --t-on-accent: #ffffff;
+  --t-player: #c93512;
+  --t-ok: #2f6b3b;
+  --t-danger: #b23310;
+  --t-board: #ffffff;
+  --t-board-alt: #ffffff;
+  --t-peer: rgba(21, 23, 22, 0.045);
+  --t-same: rgba(243, 66, 23, 0.08);
+  --t-select: rgba(243, 66, 23, 0.13);
+  --t-block: #e4e4de;
+  --t-shadow: none;
+  --t-radius: 0px;
+  --t-pill: 0px;
+  --t-display: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --t-body: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --t-label: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --t-num: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --t-display-weight: 700;
+  --t-display-case: none;
+  --t-display-track: -0.02em;
+  --t-label-case: none;
+  --t-label-track: 0;
+}
+
+html[data-theme='glass'] {
+  color-scheme: dark;
+  --t-bg: #04232b;
+  --t-surface: rgba(182, 213, 213, 0.08);
+  --t-surface-solid: #0c353b;
+  --t-raised: rgba(182, 213, 213, 0.12);
+  --t-ink: #f1fcf8;
+  --t-ink-2: #b6d5d5;
+  --t-ink-3: #86abab;
+  --t-line: rgba(182, 213, 213, 0.16);
+  --t-line-2: rgba(182, 213, 213, 0.36);
+  --t-accent: #a3f1dd;
+  --t-accent-2: #74d8c0;
+  --t-accent-soft: rgba(163, 241, 221, 0.14);
+  --t-on-accent: #04232b;
+  --t-player: #a3f1dd;
+  --t-ok: #a3f1dd;
+  --t-danger: #ff9f8f;
+  --t-board: rgba(4, 35, 43, 0.35);
+  --t-board-alt: rgba(4, 35, 43, 0.35);
+  --t-peer: rgba(163, 241, 221, 0.06);
+  --t-same: rgba(163, 241, 221, 0.12);
+  --t-select: rgba(163, 241, 221, 0.2);
+  --t-block: rgba(2, 20, 25, 0.75);
+  --t-shadow: 0 10px 30px rgba(0, 12, 16, 0.35);
+  --t-radius: 16px;
+  --t-pill: 999px;
+  --t-display: 'Avenir Next', Avenir, 'Nunito Sans', 'Segoe UI', sans-serif;
+  --t-body: 'Avenir Next', Avenir, 'Nunito Sans', 'Segoe UI', sans-serif;
+  --t-label: 'Avenir Next', Avenir, 'Nunito Sans', 'Segoe UI', sans-serif;
+  --t-num: 'Avenir Next', Avenir, 'Nunito Sans', 'Segoe UI', sans-serif;
+  --t-display-weight: 400;
+  --t-display-case: none;
+  --t-display-track: 0.01em;
+  --t-label-case: none;
+  --t-label-track: 0.02em;
+}
+
+/* ── Shared: every look but the Terminal ───────────────────────────────── */
+
+html[data-theme]:not([data-theme='terminal']) {
+  /* The old tokens, pointed at the look's own. */
+  --bg: var(--t-bg);
+  --bg-deep: var(--t-bg);
+  --panel: var(--t-surface);
+  --panel-solid: var(--t-surface-solid);
+  --board: var(--t-board);
+  --board-alt: var(--t-board-alt);
+  --line: var(--t-line);
+  --line-strong: var(--t-line-2);
+  --steel: var(--t-ink-3);
+  --steel-dim: var(--t-ink-3);
+  --bone: var(--t-ink);
+  --bone-dim: var(--t-ink-2);
+  --crimson: var(--t-accent);
+  --crimson-glow: var(--t-accent);
+  --crimson-soft: var(--t-accent-soft);
+  --cyan: var(--t-accent);
+  --cyan-soft: var(--t-accent-soft);
+  --ok: var(--t-ok);
+  --amber: var(--t-accent);
+  --amber-hi: var(--t-accent);
+  --amber-dim: var(--t-accent-2);
+  --bronze-line: var(--t-line);
+  --bronze-line-strong: var(--t-line-2);
+  --stone: var(--t-surface);
+  --stone-hi: var(--t-surface);
+  --r: var(--t-radius);
+  --font-head: var(--t-display);
+  --font-serif: var(--t-body);
+  --font-term: var(--t-body);
+  --font-type: var(--t-body);
+  --font-crt: var(--t-label);
+  --font-mono: var(--t-num);
+  --crt-bloom: 0 0 0 transparent;
+  --crt-smear: 0 0 0 transparent;
+  background: var(--t-bg);
+
+  /* No glow, bleed or jolt anywhere: these looks are still until you move. */
+  & *, & *::before, & *::after { text-shadow: none !important; }
+  & body {
+    background: var(--t-bg); color: var(--t-ink); font-family: var(--t-body); font-size: 16px; letter-spacing: 0;
+    font-variant-numeric: lining-nums;
+  }
+  &.large-text body { font-size: 18px; }
+
+  /* The observation window, the rain, the film and the painted backdrops belong to the Terminal. */
+  & .window-scene, & .window-still, & .window-reel, & .glyph-rain, & body::before, & .play__backdrop, & .presence { display: none !important; }
+
+  /* Type */
+  & :is(h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .complete__head, .unlock__title, .sheet__title,
+    .record-row__title, .seal__name, .containment__title, .reel__title, .descend__mark, .complete__seal, .tlog__title) {
+    font-family: var(--t-display) !important; font-weight: var(--t-display-weight); text-transform: var(--t-display-case);
+    letter-spacing: var(--t-display-track) !important; font-variation-settings: normal; font-synthesis: weight style;
+    filter: none; animation: none; color: var(--t-ink); line-height: 1.15;
+  }
+  & :is(.eyebrow, .containment__label, .tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag,
+    .tile__label, .tagline, .notice-board__tag, .murmured__tag, .seals__count, .record__meta, .record-row__day, .plate__id, .readout, .topbar__crew,
+    .steps li, .evidence__caption, .clip__btn, .clip__head, .tlog__no, .reach__name, .puzzle-grid__group, .btn__eyebrow, .reel__skip) {
+    font-family: var(--t-label) !important; font-weight: 500; text-transform: var(--t-label-case); letter-spacing: var(--t-label-track) !important;
+    font-variation-settings: normal; color: var(--t-ink-2); filter: none;
+  }
+  & :is(.eyebrow, .containment__label, .tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .intercom__tag, .notice-board__tag,
+    .murmured__tag, .seals__count, .record__meta, .record-row__day, .plate__id, .steps li, .clip__head, .puzzle-grid__group, .btn__eyebrow) {
+    font-size: 0.72rem !important;
+  }
+  & :is(.filter, .choice__label, .tile__label, .readout, .topbar__crew, .evidence__caption, .clip__btn, .tlog__no, .reach__name) { font-size: 0.84rem !important; }
+  & .choice__label { color: var(--t-ink); }
+  & .tagline { font-size: 0.8rem !important; }
+  & :is(.murmured__line, .record__text, .transmission__body, .intercom, .intercom__text, .record-row__from, .hero__kind, .first-rite__voice, .tlog__body, .clip__transcript) {
+    font-family: var(--t-body) !important; font-variation-settings: normal; letter-spacing: 0;
+  }
+  &:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-size: 1rem; line-height: 1.55; }
+  & .wordmark { font-size: 2rem; letter-spacing: var(--t-display-track) !important; color: var(--t-ink); white-space: nowrap; }
+  & .page-title { font-size: 1.9rem; }
+  & h2 { font-size: 1.35rem; }
+  & h3, & .sheet__title { font-size: 1.25rem; }
+  & .complete__head { font-size: 1.9rem; }
+  & .containment__word { font-size: 1.9rem; }
+  & .containment:not(.containment--unstable):not(.containment--lapsed) .containment__word { font-size: 1.2rem; color: var(--t-ink-2); }
+  & .containment__title { font-size: 1.15rem !important; }
+  & :is(.transmission__title, .unlock__title, .record-row__title, .tlog__title) { font-size: 1.05rem; }
+  & .seal__name { font-size: 1rem; }
+  & .reel__title { font-size: 1.3rem; color: var(--t-ink); }
+  & .small, & .lede, & .sub, & .hero__note, & .hero__sub, & .tile__sub, & .seal__sub, & .choice__sub, & .record__from, & .event__when, & .c__meta { color: var(--t-ink-2); }
+  & a, & .link { color: var(--t-accent-2); text-decoration-color: currentColor; }
+  & :focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+  & .warn, & .event--missed .event__what, & .event--lapsed .event__what, & .link--armed { color: var(--t-danger); }
+  & .ok, & .event--recovered .event__what { color: var(--t-ok); }
+  /* Headings no longer turn to lookalike letters; the wordmark reads Nhuum. */
+  & .mad__ch--wrong { color: inherit; }
+
+  /* Ambient motion off: no breathing seals, ember or drifting stills. */
+  & :is(.seal--open, .topbar__sigil--art, .containment--unstable .containment__word, .complete__art, .murmured) { animation: none !important; }
+
+  /* Buttons */
+  & .btn {
+    background: var(--t-surface-solid); border: 1px solid var(--t-line-2); color: var(--t-ink); border-radius: var(--t-pill);
+    box-shadow: none; letter-spacing: 0.02em; font-family: var(--t-label);
+  }
+  & .btn:hover { border-color: var(--t-ink); }
+  & :is(.btn--primary, .btn--hero) {
+    background: var(--t-accent); border-color: var(--t-accent); color: var(--t-on-accent); box-shadow: none; font-weight: 600;
+  }
+  & :is(.btn--primary, .btn--hero):hover { background: var(--t-accent-2); border-color: var(--t-accent-2); }
+  & .btn--ghost, & .btn--quiet { background: transparent; border-color: var(--t-line-2); color: var(--t-ink); }
+  & .btn--danger { background: transparent; border-color: var(--t-danger); color: var(--t-danger); }
+  & .icon-btn { color: var(--t-ink); border-radius: var(--t-pill); }
+  & .icon-btn:hover { border-color: var(--t-line); }
+
+  /* Panels: plain surfaces. Corner ticks only in Archive. */
+  & .panel, & .record-row, & .tile, & .seal, & .hero, & .containment {
+    background: var(--t-surface); background-image: none; border: 1px solid var(--t-line); border-radius: var(--t-radius);
+    box-shadow: var(--t-shadow); color: var(--t-ink); backdrop-filter: none;
+  }
+  & .panel::before, & .panel::after { display: none; }
+  & button.panel:hover, & .tile:hover, & .record-row:hover { border-color: var(--t-line-2); }
+  & .hero { border-color: var(--t-line-2); }
+  & .hero__art .ritual-art, & .featured__art .ritual-art, & .ritual-card__art .ritual-art, & .tile__icon { color: var(--t-accent); filter: none; }
+  & .hero h2 { color: var(--t-ink); font-size: 1.7rem; }
+  & .hero__kind { color: var(--t-accent-2); font-size: 0.95rem !important; }
+  & .welcome, & .transmission--new, & .record-row--new, & .tlog__item--new { border-color: var(--t-accent); }
+  & .transmission--new .eyebrow { color: var(--t-accent-2); }
+  & .notice { border-left-color: var(--t-line-2); color: var(--t-ink-2); }
+  & .explain { border-left-color: var(--t-accent); color: var(--t-ink-2); }
+  & .dot { background: var(--t-accent); box-shadow: none; }
+  & .tile__badge, & .tab__badge { background: var(--t-accent); color: var(--t-on-accent); }
+  & .resume__go { color: var(--t-accent); }
+
+  /* Pictures: the archive's paintings stay, quietly framed. */
+  & :is(.plate img, .card-art img, .complete__art, .transmission__thumb img, .welcome__art img, .premise__art) { filter: none; }
+  & .transmission__thumb, & .plate, & .plate--evidence { background: var(--t-raised); border-color: var(--t-line); }
+  & .plate--placeholder { background: repeating-linear-gradient(135deg, var(--t-line) 0 1px, transparent 1px 8px), var(--t-raised); }
+  & .plate__mark { color: var(--t-ink-2); }
+  & .redacted { color: var(--t-line-2); }
+  & :is(.welcome__art, .setup__hero, .complete__art) { border-color: var(--t-line); }
+
+  /* The home screen: Orrin hangs where the window was. */
+  & .terminal__window {
+    height: clamp(180px, 36vh, 340px); margin: 0 auto 8px;
+    background: center / contain no-repeat;
+  }
+  & .tagline { margin: 0 0 16px; color: var(--t-ink-2); }
+  & .topbar__crew { opacity: 1; color: var(--t-ink-2); }
+  & .topbar__crew .k { color: var(--t-ink-3); }
+  & .topbar__crew .v { color: var(--t-ink); font-family: var(--t-display); font-size: 1.3rem; }
+  & .topbar__crew-mark { color: var(--t-accent); }
+  & .topbar__sigil .sigil { color: var(--t-accent); filter: none; }
+  & .topbar__sigil--art { filter: none; border-radius: 50%; overflow: hidden; width: 32px; height: 32px; }
+  & .wordmark .mad__ch + .mad__ch { text-transform: lowercase; }
+  & .readout { background: transparent; border-color: var(--t-line); color: var(--t-ink-2); }
+  & .readout--contact .readout__scope { color: var(--t-ok); }
+  & .premise-hook { color: var(--t-ink-2); }
+  & :is(.murmured, .intercom) { color: var(--t-ink-2); border-top-color: var(--t-line); }
+  & .murmured__tag, & .intercom__tag { color: var(--t-accent-2); }
+  & .murmured__dot { color: var(--t-ink-3); }
+  & .about-link, & .hero__wipe, & .resume__wipe { color: var(--t-ink-2); }
+
+  /* Today's tributes: no paintings behind the words in the light looks; tone them in the dark ones. */
+  & .seals__head { background: none; padding: 0; margin: 0 0 8px; }
+  & .seals__head .eyebrow { color: var(--t-ink); }
+  & .seals__all { color: var(--t-accent-2); text-decoration-color: currentColor; }
+  & .seal__name { color: var(--t-ink); }
+  & .seal--open { border-color: var(--t-line-2); box-shadow: var(--t-shadow); }
+  & .seal--open .seal__name, & .seal--resume .seal__sub { color: var(--t-accent-2); }
+  & .seal__icon { color: var(--t-accent); }
+  & .seal--sealed { background: var(--t-raised); border-color: var(--t-line); }
+  & .seal--sealed .seal__name { color: var(--t-ink-3); }
+  & .seal--sealed .seal__sub { color: var(--t-ink-2); font-family: var(--t-label); font-size: 0.72rem; }
+  & .seal__wax { background: var(--t-accent); color: var(--t-on-accent); box-shadow: none; filter: none; border-radius: var(--t-wax, 50%); }
+  & .seal__wax::before { display: none; }
+  & .seal__wax svg { filter: none; }
+  & .seals--appeased .seals__head .eyebrow { color: var(--t-ink-2); }
+  & .picker__art {
+    background-image: linear-gradient(180deg, transparent 55%, var(--t-surface-solid) 100%), var(--card-art);
+    filter: var(--t-art-filter, none);
+  }
+  & .seal--sealed .picker__art { filter: grayscale(1) opacity(0.45); }
+  & .hero.has-card-art {
+    background-image: linear-gradient(90deg, var(--t-surface-solid) 0%, var(--t-surface-solid) 46%, color-mix(in srgb, var(--t-surface-solid) 40%, transparent) 100%), var(--card-art);
+    background-size: cover; background-position: 70% 45%;
+  }
+  & .ritual-card__banner {
+    background-image: linear-gradient(180deg, transparent 40%, var(--t-surface-solid) 100%), var(--card-art);
+    filter: var(--t-art-filter, none); border-radius: var(--t-radius) var(--t-radius) 0 0;
+  }
+
+  /* The covenant panel */
+  & .containment { background: var(--t-surface); }
+  & .containment > .containment__bg { opacity: 0.12; filter: grayscale(1); }
+  & .containment__label { color: var(--t-ink-3) !important; }
+  & .containment__title { color: var(--t-ink) !important; }
+  & .containment--unstable { border-color: var(--t-danger); box-shadow: inset 0 0 0 1px var(--t-danger); }
+  & .containment--unstable .containment__word { color: var(--t-danger); }
+  & .containment--lapsed .containment__word { color: var(--t-danger); }
+  & .containment__foot { border-top-color: var(--t-line); color: var(--t-ink-2); }
+  & .pips span { border-color: var(--t-line-2); }
+  & .pips span.on { background: var(--t-accent); border-color: var(--t-accent); }
+  & .meter { background: var(--t-raised); border-color: var(--t-line); }
+  & .meter > span { background: var(--t-accent); }
+  & .meter--grace > span { background: var(--t-danger); }
+
+  /* Bottom navigation */
+  & .tabs { background: var(--t-bg); border-top: 1px solid var(--t-line); }
+  & .tab { color: var(--t-ink-3); }
+  & .tab--on { color: var(--t-ink); }
+  & .tab--on .tab__label { color: var(--t-ink); }
+  & .tab--on::before { background: var(--t-accent); box-shadow: none; }
+
+  /* Sheets, toasts and forms */
+  & .sheet { background: var(--t-surface-solid); color: var(--t-ink); border-color: var(--t-line-2); border-radius: max(6px, var(--t-radius)) max(6px, var(--t-radius)) 0 0; }
+  & .sheet__head { background: var(--t-surface-solid); border-bottom-color: var(--t-line); }
+  & .sheet::backdrop { background: color-mix(in srgb, var(--t-bg) 55%, rgba(0, 0, 0, 0.45)); }
+  & .toast { background: var(--t-ink); color: var(--t-bg); border-color: var(--t-ink); border-radius: var(--t-pill); }
+  & .choice { background: var(--t-surface-solid); border-color: var(--t-line); border-radius: var(--t-radius); color: var(--t-ink); }
+  & .choice--on { background: var(--t-accent-soft); border-color: var(--t-accent); box-shadow: inset 0 0 0 1px var(--t-accent); }
+  & :is(input[type='text'], input[type='search'], select) { background: var(--t-surface-solid); color: var(--t-ink); border-color: var(--t-line-2); border-radius: var(--t-radius); }
+  & :is(input[type='range'], input[type='checkbox']) { accent-color: var(--t-accent-2); }
+  & .setting { border-bottom-color: var(--t-line); }
+  & .steps li { border-top-color: var(--t-line); color: var(--t-ink-3); }
+  & .steps li.on { color: var(--t-ink); border-color: var(--t-accent); }
+  & .steps li.done { color: var(--t-ink-2); border-color: var(--t-ink-2); }
+  & .unlock { background: var(--t-accent-soft); border-color: var(--t-accent); border-radius: var(--t-radius); }
+  & .complete__sub, & .complete__stage { color: var(--t-accent-2); }
+  & .complete__seal { color: var(--t-ink-2); }
+  & .first-rite__voice { color: var(--t-ink-2); }
+  & .first-rite__example { background: var(--t-board); border-color: var(--t-line); color: var(--t-ink); border-radius: var(--t-radius); }
+
+  /* Rituals (level select) */
+  & .seg { border-color: var(--t-line-2); border-radius: var(--t-pill); }
+  & .seg__btn { color: var(--t-ink-2); font-family: var(--t-label); }
+  & .seg__btn + .seg__btn { border-left-color: var(--t-line-2); }
+  & .seg--on { background: var(--t-accent-soft); color: var(--t-ink); box-shadow: inset 0 -2px 0 var(--t-accent); }
+  & .ritual-card__summary { color: var(--t-ink-2); }
+  & .how summary { color: var(--t-accent-2); }
+  & .chip {
+    background: var(--t-surface-solid); border-color: var(--t-line); color: var(--t-ink); border-radius: var(--t-radius);
+    font-family: var(--t-num); font-size: 1.15rem; font-variant-numeric: lining-nums tabular-nums;
+  }
+  & .chip--solved { background: var(--t-surface); color: var(--t-ink-2); border-color: var(--t-line); }
+  & .chip--open { border-color: var(--t-accent); color: var(--t-accent-2); }
+  & .chip--open::after { background: var(--t-accent); }
+  & .chip__mark { color: var(--t-ink-3); }
+  & .legend__item { background: var(--t-board); border-color: var(--t-line); color: var(--t-ink); }
+  & .legend__num { color: var(--t-ink-3); }
+
+  /* Archive and Log */
+  & .filter { background: var(--t-surface-solid); border-color: var(--t-line); color: var(--t-ink-2); border-radius: 999px; }
+  & .filter[aria-pressed='true'] { background: var(--t-ink); color: var(--t-bg); border-color: var(--t-ink); }
+  & .record-row__lock svg, & .record-row__clip svg { color: var(--t-ink-3); }
+  & .record-row__chain, & .archive__quiet { color: var(--t-ink-3); }
+  & .record--transmission .record__text p:not(:last-child), & .record--radar .record__text p:first-child { color: var(--t-accent-2); font-family: var(--t-label); font-size: 1rem; }
+  & .typed--live::after { color: var(--t-accent); }
+  & .clip { background: var(--t-surface-solid); border-color: var(--t-line); }
+  & .clip__btn { border-color: var(--t-line-2); color: var(--t-ink); border-radius: var(--t-pill); }
+  & .clip__track { background: var(--t-line); }
+  & .clip__bar { background: var(--t-accent); }
+  & .clip__line { color: var(--t-ink-2); }
+  & .evidence__tab { color: var(--t-ink-2); border-color: var(--t-line); border-radius: var(--t-pill); }
+  & .evidence__tab[aria-selected='true'] { color: var(--t-ink); border-color: var(--t-accent); background: var(--t-accent-soft); }
+  & .stats div { border-bottom-color: var(--t-line); }
+  & .mastery th, & .mastery td, & .events li, & .completions li { border-bottom-color: var(--t-line); }
+  & .tlog__item { background: var(--t-surface); border-color: var(--t-line); border-radius: var(--t-radius); }
+  & .tlog__no { color: var(--t-accent-2); }
+  & .tlog__item[open] summary { border-bottom-color: var(--t-line); }
+  & .tlog__sealed { border-color: var(--t-line); }
+  & .reach__stages { border-top-color: var(--t-line); }
+
+  /* ── Puzzles ── */
+  & .play__title h1 { font-size: 1.45rem; letter-spacing: var(--t-display-track) !important; }
+  & .play__title p, & .timer { color: var(--t-ink-2); font-family: var(--t-label); font-size: 0.78rem; text-transform: var(--t-label-case); letter-spacing: var(--t-label-track); }
+  & .timer { font-variant-numeric: lining-nums tabular-nums; }
+  & .board-info, & .run__combos, & .run__total, & .run__sep { color: var(--t-ink-2); }
+  & .board {
+    background: var(--t-board); border: 1.5px solid var(--t-line-2); box-shadow: var(--t-shadow); border-radius: var(--t-board-radius, 0);
+    font-family: var(--t-num); font-variant-numeric: lining-nums;
+  }
+  & .cell { border-right-color: var(--t-line); border-bottom-color: var(--t-line); color: var(--t-ink); font-family: var(--t-num); }
+  & .cell.edge-r { border-right: 1.5px solid var(--t-line-2); }
+  & .cell.edge-b { border-bottom: 1.5px solid var(--t-line-2); }
+  & .cell--given { color: var(--t-ink); }
+  & .cell--entry { color: var(--t-player); }
+  & .cell--peer { background: var(--t-peer) !important; }
+  & .cell--same { background: var(--t-same) !important; }
+  & .cell--selected { background: var(--t-select) !important; box-shadow: inset 0 0 0 2px var(--t-accent); }
+  & .cell--revealed { color: var(--t-ink-2); }
+  & .cell--revealed::before { border-color: var(--t-ink-3); }
+  & .cell--conflict { color: var(--t-danger) !important; background: var(--t-accent-soft) !important; }
+  & .cell--conflict::after { background: var(--t-danger); }
+  & .note { color: var(--t-ink-2); }
+  & :is(.num--board.num--dual .num__label, .num--key.num--dual .num__label, .num--inline.num--dual .num__label) { color: var(--t-ink-3); font-family: var(--t-num); font-variant-numeric: lining-nums; }
+  & .cell--entry .num__label { color: inherit; opacity: 0.8; }
+  & .board--kakuro { background: var(--t-board); }
+  & .board--kakuro .cell--entry { background: var(--t-board); }
+  & .cell.block { background: repeating-linear-gradient(135deg, var(--t-block) 0 3px, color-mix(in srgb, var(--t-block) 70%, var(--t-ink)) 3px 4px) !important; }
+  & .cell.clue { background: var(--t-raised) !important; color: var(--t-ink); }
+  & .clue__slash { background: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--t-line-2) calc(50% - 0.6px), var(--t-line-2) calc(50% + 0.6px), transparent calc(50% + 0.6px)); }
+  & .num--clue.num--dual .num__label { color: var(--t-ink); }
+  & .tool { background: transparent; border-color: transparent; color: var(--t-ink); font-family: var(--t-label); border-radius: var(--t-pill); }
+  & .tool--on { color: var(--t-accent-2); border-color: var(--t-accent); background: var(--t-accent-soft); }
+  & .key {
+    background: var(--t-surface-solid); border: 1px solid var(--t-line-2); color: var(--t-ink); border-radius: var(--t-key-radius, var(--t-radius));
+    font-family: var(--t-num);
+  }
+  & .key:active { background: var(--t-select); }
+  & .key--spent { background-image: linear-gradient(to top right, transparent 48%, var(--t-ink-3) 48%, var(--t-ink-3) 52%, transparent 52%); }
+  & .board--conduit { background: var(--t-board); --conduit: var(--t-accent); --conduit-hi: var(--t-accent-2); --conduit-glow: transparent; }
+  & .cell--path.cell--visited { background: var(--t-peer); }
+  & .cell--path.cell--head { background: var(--t-select); }
+  & .cell.wall-r { border-right-color: var(--t-ink); }
+  & .cell.wall-b { border-bottom-color: var(--t-ink); }
+  & .checkpoint { background: var(--t-ink); color: var(--t-bg); box-shadow: 0 0 0 2px var(--t-board); }
+  & .checkpoint .num--board.num--dual .num__label { color: var(--t-bg); opacity: 0.75; }
+  & .checkpoint--passed { background: var(--t-accent); color: var(--t-on-accent); }
+  & .checkpoint--passed .num__label { color: var(--t-on-accent) !important; }
+  & .checkpoint--next { box-shadow: 0 0 0 2px var(--t-board), 0 0 0 4px var(--t-accent); }
+  & .conduit__line polyline { filter: none; opacity: 0.9; }
+  & .board--solved, & .play--solved .board, & .board--conduit.board--solved, & .play--solved .board.board--conduit { border-color: var(--t-accent); box-shadow: var(--t-shadow); }
+  & .board--solved .conduit__line polyline { stroke: var(--t-accent-2); }
+  & .play--solved .cell--entry { color: var(--t-ink); }
+  & .board--futoshiki .sign { color: var(--t-ink); background: var(--t-board); }
+  & .board--redaction { background: var(--t-board); --redact-a: var(--t-ink-2); --redact-b: var(--t-ink); }
+  & .board--redaction .cell { color: var(--t-ink); }
+  & .cell--struck .redact__fig { color: var(--t-bg); }
+  & .cell--kept { background: var(--t-raised); color: var(--t-ink); }
+  & .cell--kept .redact__fig::before { border-color: var(--t-accent); }
+  & .board--keeping { border-color: var(--t-ink-3); }
+  & .board--redaction.board--solved .cell:not(.cell--struck) { background: var(--t-board); color: var(--t-ink); }
+  & .play--depth-2 .board, & .play--depth-3 .board { box-shadow: var(--t-shadow); }
+  & .play--deep .play__title p { color: var(--t-accent-2); }
+
+  /* The solve: the same beat, in the look's own colours. */
+  & .accept__veil { background: var(--t-bg); }
+  & .accept__vignette, & .accept__grain, & .accept__layer--red, & .accept__layer--cyan { display: none; }
+  & .accept__core::before { background: radial-gradient(circle, var(--t-accent-soft) 0, transparent 66%); filter: none; }
+  & .accept__layer--bone, & .accept--d2 .accept__layer--bone, & .accept--d3 .accept__layer--bone { color: var(--t-ink); filter: none; }
+  & .accept__echo { color: var(--t-accent); filter: blur(2px); }
+  & .accept__ghost { color: var(--t-ink-3); filter: none; }
+  & .accept__line { color: var(--t-ink-2); font-family: var(--t-label); }
+  & .descend { background: var(--t-bg); }
+  & .descend__mark { color: var(--t-accent-2); animation: none; }
+
+  /* The rite reels (first-run lessons) */
+  & .reel { color: var(--t-ink); }
+  & .reel__veil { background: color-mix(in srgb, var(--t-bg) 97%, transparent); backdrop-filter: blur(6px); }
+  & .reel__grain { display: none; }
+  & .reel__tick { background: var(--t-line); }
+  & .reel__tick.is-on { background: var(--t-accent); }
+  & .reel__line { color: var(--t-ink); font-family: var(--t-body); }
+  & .reel__skip { color: var(--t-ink-2); font-family: var(--t-label); }
+  & .reel__board, & .reel__board--conduit, & .reel__board--redaction { background: var(--t-board); border-color: var(--t-line-2); }
+  & .reel__cell, & .reel__board--conduit .reel__cell, & .reel__board--redaction .reel__cell { background: var(--t-board); border-color: var(--t-line); color: var(--t-ink); }
+  & .reel__clue { background: var(--t-raised); }
+  & .reel__cell.is-sel { background: var(--t-select); box-shadow: inset 0 0 0 2px var(--t-accent); }
+  & :is(.reel__clue.is-call, .reel__cell.is-paid, .reel__board--order .is-glow, .reel__board--precedence .is-glow, .reel__sign.is-call) { color: var(--t-accent-2); filter: none; box-shadow: none; }
+  & .reel__clue.is-call .glyph { filter: none; }
+  & .reel__cell.is-run { box-shadow: inset 0 -2px 0 var(--t-accent); }
+  & .reel__cell.is-clash { color: var(--t-danger); background: var(--t-accent-soft); }
+  & .reel__cell.is-clash::after { background: var(--t-danger); }
+  & :is(.reel__board--order, .reel__board--precedence, .reel__board--redaction) .is-lit { background: var(--t-peer); box-shadow: inset 0 0 0 1px var(--t-line-2); }
+  & .reel__board--order.is-settled .reel__cell, & .reel__board--precedence.is-kept .reel__cell, & .reel__board--redaction.is-kept .reel__cell:not(.is-struck) { color: var(--t-player); box-shadow: none; }
+  & .reel__board--conduit .reel__cell.is-on { background: var(--t-select); }
+  & .reel__board--conduit.is-whole .reel__cell { box-shadow: none; }
+  & .reel__wire polyline { stroke: var(--t-accent); }
+  & .reel__board--conduit.is-whole polyline { stroke: var(--t-accent-2); filter: none; }
+  & .reel__mark { background: var(--t-ink); color: var(--t-bg); }
+  & .reel__sign { background: var(--t-board); color: var(--t-ink-2); }
+  & .reel__sum { color: var(--t-ink-2); }
+  & .reel__key { background: var(--t-surface-solid); border-color: var(--t-line-2); color: var(--t-ink); border-radius: var(--t-key-radius, var(--t-radius)); }
+  & .reel__key.is-hit { background: var(--t-accent); color: var(--t-on-accent); }
+  & .reel__cell.is-struck .num { color: var(--t-bg); }
+  & .reel__bar { background: repeating-conic-gradient(var(--t-ink-2) 0 25%, var(--t-ink) 0 50%) 0 0 / 3px 3px; box-shadow: none; }
+  & .reel__touch::before { background: radial-gradient(circle, color-mix(in srgb, var(--t-accent) 45%, transparent) 0, color-mix(in srgb, var(--t-accent) 15%, transparent) 55%, transparent 72%); border-color: color-mix(in srgb, var(--t-accent) 50%, transparent); }
+  & .reel__touch::after { border-color: var(--t-accent); }
+
+  /* The look picker's own swatches always show each look's colours. */
+}
+
+/* ── The look picker (Settings) ────────────────────────────────────────── */
+.looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.look { position: relative; }
+.look__swatch { display: flex; gap: 0; width: 100%; height: 22px; margin-bottom: 6px; border: 1px solid rgba(128, 128, 128, 0.35); overflow: hidden; }
+.look__swatch > span { flex: 1; }
+.look--auto .look__swatch > span:nth-child(1) { background: #f4e5ca; }
+.look--auto .look__swatch > span:nth-child(2) { background: linear-gradient(135deg, #f4e5ca 50%, #0c0c0c 50%); }
+.look--auto .look__swatch > span:nth-child(3) { background: #0c0c0c; }
+.look--ink .look__swatch > span:nth-child(1) { background: #f4e5ca; }
+.look--ink .look__swatch > span:nth-child(2) { background: #272320; }
+.look--ink .look__swatch > span:nth-child(3) { background: #ac321d; }
+.look--archive .look__swatch > span:nth-child(1) { background: #0c0c0c; }
+.look--archive .look__swatch > span:nth-child(2) { background: #f2e9d6; }
+.look--archive .look__swatch > span:nth-child(3) { background: #e8b570; }
+.look--swiss .look__swatch > span:nth-child(1) { background: #f6f6f1; }
+.look--swiss .look__swatch > span:nth-child(2) { background: #151716; }
+.look--swiss .look__swatch > span:nth-child(3) { background: #f34217; }
+.look--glass .look__swatch > span:nth-child(1) { background: #04232b; }
+.look--glass .look__swatch > span:nth-child(2) { background: #b6d5d5; }
+.look--glass .look__swatch > span:nth-child(3) { background: #a3f1dd; }
+.look--terminal .look__swatch > span:nth-child(1) { background: #0b0c0e; }
+.look--terminal .look__swatch > span:nth-child(2) { background: #d79a52; }
+.look--terminal .look__swatch > span:nth-child(3) { background: #b3161e; }
+
+/* ── Ink: paper, brush and blue ink ────────────────────────────────────── */
+html[data-theme='ink']:not([data-theme='terminal']) {
+  /* Orrin, from ChatGPT's Ink title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
+  & .terminal__window { background-image: url('../assets/themes/ink-orrin.webp'); }
+  --t-art-filter: sepia(0.55) saturate(0.7) contrast(0.95);
+  --t-wax: 2px;
+  --t-key-radius: 0;
+  & body {
+    background-color: #f4e5ca;
+    /* Faint paper grain. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .16 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.6), transparent 60%);
+    background-attachment: fixed;
+  }
+  & .terminal__window { height: clamp(220px, 44vh, 420px); -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
+  & .page-title { font-style: italic; font-size: 1.5rem; }
+  & .wordmark { font-size: 2.3rem; }
+  & .hero h2, & .ritual-card h2 { font-size: 1.85rem; }
+  & .panel, & .tile, & .seal, & .hero, & .record-row, & .containment { background: rgba(250, 242, 225, 0.55); border-color: var(--t-line); }
+  & .btn--hero, & .btn--primary { background: transparent; color: var(--t-accent); border: 0; border-top: 1px solid var(--t-line-2); border-bottom: 1px solid var(--t-line-2); font-family: var(--t-display); font-style: italic; font-size: 1.35rem; font-weight: 400; }
+  & .btn--hero:hover, & .btn--primary:hover { background: var(--t-accent-soft); }
+  & .btn--primary:disabled { color: var(--t-ink-3); }
+  & .tab__label, & .seg__btn { font-family: var(--t-display); text-transform: none; letter-spacing: 0.01em !important; font-size: 1rem !important; }
+  & .tab--on::before { left: calc(50% - 3px); right: auto; width: 6px; height: 6px; top: 8px; border-radius: 50%; }
+  & .seg { border: 0; border-bottom: 1px solid var(--t-line); }
+  & .seg__btn + .seg__btn { border-left: 0; }
+  & .seg--on { background: transparent; font-style: italic; color: var(--t-ink); box-shadow: inset 0 -2px 0 var(--t-accent); }
+  /* The red brush ring marks the selected cell and the current puzzle. */
+  & .cell--selected { background: var(--t-select) !important; box-shadow: none; }
+  & .cell--selected:not(.cell--conflict)::after, & .chip--open::after {
+    content: ''; position: absolute; inset: 8%; left: 8%; right: 8%; bottom: 8%; height: auto; background: none; pointer-events: none;
+    border: 2.5px solid var(--t-accent); border-left-color: rgba(172, 50, 29, 0.55); border-top-color: rgba(172, 50, 29, 0.85);
+    border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%; transform: rotate(-14deg);
+  }
+  & .chip--open { border-color: var(--t-line); }
+  & .chip { background: transparent; border-color: transparent; font-size: 1.45rem; }
+  & .chip--solved { background: transparent; }
+  & .puzzle-grid { gap: 2px; }
+  & .board { border-width: 1px; border-color: var(--t-ink); }
+  & .cell.edge-r { border-right-color: var(--t-ink); }
+  & .cell.edge-b { border-bottom-color: var(--t-ink); }
+  & .tools .tool { border: 0; }
+  /* The keypad sits between two hairlines, keys parted by thin rules. */
+  & .keypad { gap: 0; border-top: 1px solid var(--t-ink); border-bottom: 1px solid var(--t-ink); padding: 4px 0; }
+  & .key { background: transparent; border: 0; border-radius: 0; }
+  & .key + .key { border-left: 1px solid var(--t-line); }
+  & .key:active { background: var(--t-peer); }
+  & .rituals::after {
+    content: ''; display: block; height: 160px; margin: 12px calc(-1 * var(--gutter)) 0;
+    background: url('../assets/themes/ink-hills.webp') center bottom / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%); mask-image: linear-gradient(180deg, transparent, #000 40%);
+  }
+  & .seal__wax { width: 36px; height: 36px; margin-left: -18px; transform: rotate(-4deg); }
+  & .topbar__sigil--art { border-radius: 2px; outline: 2px solid var(--t-accent); outline-offset: 1px; filter: sepia(0.6) saturate(1.4) hue-rotate(-20deg); }
+}
+
+/* ── Archive: black, brass, plates in corner brackets ──────────────────── */
+html[data-theme='archive']:not([data-theme='terminal']) {
+  /* Orrin, from ChatGPT's Archive title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
+  & .terminal__window { background-image: url('../assets/themes/archive-orrin.webp'); }
+  --t-art-filter: sepia(0.35) saturate(0.75) brightness(0.9);
+  --t-key-radius: 0;
+  & body { background: radial-gradient(ellipse at 50% 20%, #17150f 0%, #0c0c0c 60%) fixed, #0c0c0c; }
+  & .terminal__window { -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 58%, transparent 72%); mask-image: radial-gradient(circle at 50% 50%, #000 58%, transparent 72%); }
+  & .wordmark { font-size: 1.9rem; letter-spacing: 0.18em !important; }
+  & .wordmark .mad__ch + .mad__ch { text-transform: none; }
+  & .page-title { font-size: 1.15rem; letter-spacing: 0.4em !important; font-family: var(--t-label) !important; }
+  & .panel::before, & .panel::after { display: block; border-color: var(--t-accent); width: 12px; height: 12px; }
+  & .btn--hero, & .btn--primary { background: transparent; color: var(--t-accent); border: 1px solid var(--t-line-2); font-family: var(--t-display); font-size: 1.3rem; font-weight: 400; letter-spacing: 0.04em; }
+  & .btn--hero:hover, & .btn--primary:hover { background: var(--t-accent-soft); }
+  & .board { border-width: 1px; border-color: var(--t-line-2); }
+  /* Corner brackets round the board, like a mounted plate. */
+  & .board::before, & .board::after { content: ''; position: absolute; width: 14px; height: 14px; border: 1px solid var(--t-accent); pointer-events: none; z-index: 3; }
+  & .board::before { top: -8px; left: -8px; border-width: 1px 0 0 1px; }
+  & .board::after { bottom: -8px; right: -8px; border-width: 0 1px 1px 0; }
+  & .cell--selected { background: var(--t-select) !important; box-shadow: inset 0 0 0 1.5px var(--t-accent); }
+  & .key { background: transparent; border-color: var(--t-line-2); }
+  & .chip { background: transparent; font-size: 1.5rem; }
+  & .chip--open { background: var(--t-accent-soft); }
+  & .seg--on { background: transparent; color: var(--t-accent); }
+  & .seg__btn { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.78rem; }
+  & .tab__label { font-size: 0.7rem !important; }
+  & .seal__wax { background: transparent; border: 1px solid var(--t-accent); color: var(--t-accent); }
+}
+
+/* ── Swiss: white, black, one orange square ────────────────────────────── */
+html[data-theme='swiss']:not([data-theme='terminal']) {
+  /* Orrin, from ChatGPT's Swiss title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
+  & .terminal__window { background-image: url('../assets/themes/swiss-orrin.webp'); }
+  --t-art-filter: grayscale(1) contrast(1.1);
+  --t-wax: 0;
+  --t-key-radius: 0;
+  & .topbar { border-bottom: 1.5px solid var(--t-ink); padding-bottom: 6px; }
+  & .wordmark { font-size: 1.15rem; font-weight: 500; letter-spacing: 0 !important; }
+  & .terminal__window { height: clamp(200px, 38vh, 360px); margin-top: 6px; }
+  & .tagline { text-align: left; font-size: 0.95rem !important; color: var(--t-ink); }
+  & .page-title { font-size: 2.4rem; font-weight: 700; }
+  & .panel, & .tile, & .seal, & .record-row, & .containment, & .hero { background: transparent; border: 0; border-top: 1.5px solid var(--t-ink); padding-left: 0; padding-right: 0; }
+  & .seal, & .tile { padding-left: 8px; padding-right: 8px; border-top-width: 1px; }
+  & :is(.ritual-card__banner, .welcome__art) { margin-left: 0; margin-right: 0; width: 100%; }
+  & .seal--open { border-top-color: var(--t-accent); border-top-width: 3px; }
+  & .hero h2 { font-size: 2rem; }
+  & .btn--hero { background: transparent; color: var(--t-ink); border: 0; border-top: 1.5px solid var(--t-ink); border-bottom: 1px solid var(--t-line); justify-content: space-between; font-size: 1.5rem; font-weight: 500; padding: 0; }
+  & .btn--hero .btn__icon { color: var(--t-accent); }
+  & .btn--hero:hover { background: transparent; color: var(--t-accent-2); }
+  & .btn--primary { border-radius: 0; }
+  & .seg { border: 0; border-bottom: 1px solid var(--t-line-2); }
+  & .seg__btn + .seg__btn { border-left: 0; }
+  & .seg--on { background: transparent; color: var(--t-ink); box-shadow: inset 0 -3px 0 var(--t-accent); font-weight: 600; }
+  /* Level select: one ruled grid, the current puzzle an orange square. */
+  & .puzzle-grid { gap: 0; border-top: 1px solid var(--t-line-2); }
+  & .chip { border: 0; border-bottom: 1px solid var(--t-line); background: transparent; justify-items: start; padding-left: 6px; font-size: 1.35rem; }
+  & .chip--open { background: var(--t-select); box-shadow: inset 0 0 0 2px var(--t-accent); }
+  & .chip--open::after { display: none; }
+  & .chip__mark { color: var(--t-ink); }
+  & .board { border: 2px solid var(--t-ink); }
+  & .cell.edge-r { border-right: 2px solid var(--t-ink); }
+  & .cell.edge-b { border-bottom: 2px solid var(--t-ink); }
+  & .cell--selected { background: var(--t-select) !important; box-shadow: inset 0 0 0 2px var(--t-accent); }
+  /* The keypad is one black bar. */
+  & .keypad { gap: 0; background: var(--t-ink); padding: 0; }
+  & .key { background: transparent; color: #ffffff; border: 0; border-radius: 0; }
+  & .key + .key { border-left: 1px solid rgba(255, 255, 255, 0.22); }
+  & .key:active { background: var(--t-accent); }
+  & .key .num__label { color: rgba(255, 255, 255, 0.75) !important; }
+  & .tab--on::before { left: 0; right: 0; height: 3px; }
+  & .toast { border-radius: 0; }
+  & .seal__wax { background: var(--t-accent); }
+}
+
+/* ── Glass: deep water, frosted panes, pills ───────────────────────────── */
+html[data-theme='glass']:not([data-theme='terminal']) {
+  /* Orrin, from ChatGPT's Glass title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
+  & .terminal__window { background-image: url('../assets/themes/glass-orrin.webp'); }
+  --t-art-filter: saturate(0.6) hue-rotate(140deg) brightness(0.9);
+  --t-key-radius: 999px;
+  --t-board-radius: 18px;
+  & body {
+    background:
+      linear-gradient(115deg, transparent 30%, rgba(163, 241, 221, 0.05) 42%, transparent 55%),
+      linear-gradient(100deg, transparent 50%, rgba(163, 241, 221, 0.035) 60%, transparent 70%),
+      radial-gradient(ellipse at 50% -10%, #0e4a52 0%, #072f38 40%, #04232b 75%) fixed;
+    background-attachment: fixed;
+  }
+  & .panel, & .tile, & .seal, & .record-row, & .containment, & .hero, & .tlog__item, & .clip {
+    background: var(--t-surface); border-color: rgba(182, 213, 213, 0.18); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  }
+  & .sheet { background: #0b3239; }
+  & .sheet__head { background: #0b3239; }
+  & .terminal__window { height: clamp(220px, 42vh, 400px); -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 60%, transparent 74%); mask-image: radial-gradient(circle at 50% 50%, #000 60%, transparent 74%); }
+  & .wordmark { font-size: 2rem; font-weight: 300; letter-spacing: 0.04em !important; }
+  & .page-title { font-size: 1.6rem; font-weight: 400; }
+  & .btn { border-radius: 999px; }
+  & .btn--hero, & .btn--primary { background: rgba(163, 241, 221, 0.1); color: var(--t-ink); border: 1px solid rgba(163, 241, 221, 0.45); font-weight: 500; }
+  & .btn--hero .btn__icon, & .btn--primary .btn__icon { color: var(--t-accent); }
+  & .btn--hero:hover, & .btn--primary:hover { background: rgba(163, 241, 221, 0.18); border-color: var(--t-accent); }
+  & .icon-btn { border: 1px solid var(--t-line-2); background: rgba(182, 213, 213, 0.06); }
+  & .seg { border-radius: 999px; padding: 3px; gap: 3px; border-color: var(--t-line-2); background: rgba(182, 213, 213, 0.06); }
+  & .seg__btn { border-radius: 999px; min-height: 40px; }
+  & .seg__btn + .seg__btn { border-left: 0; }
+  & .seg--on { background: var(--t-accent); color: var(--t-on-accent); box-shadow: none; font-weight: 600; }
+  /* Level select: round glass bubbles, the current one filled mint. */
+  & .puzzle-grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 10px; }
+  & .chip { border-radius: 50%; aspect-ratio: 1; min-height: 0; background: rgba(182, 213, 213, 0.08); border-color: var(--t-line-2); }
+  & .chip--open { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); box-shadow: 0 0 0 4px rgba(163, 241, 221, 0.18); }
+  & .chip--open::after { display: none; }
+  & .chip__mark { top: auto; bottom: 6%; right: auto; left: 50%; transform: translateX(-50%); color: var(--t-ink-2); }
+  /* The board: frosted panes, the selected cell a mint outline. */
+  & .board { border: 1px solid rgba(182, 213, 213, 0.28); overflow: hidden; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  & .cell { background-color: rgba(182, 213, 213, 0.05); }
+  & .cell.edge-r { border-right: 4px solid rgba(4, 35, 43, 0.85); }
+  & .cell.edge-b { border-bottom: 4px solid rgba(4, 35, 43, 0.85); }
+  & .cell--selected { background: var(--t-select) !important; box-shadow: inset 0 0 0 2px var(--t-accent); border-radius: 8px; }
+  & .key { background: rgba(182, 213, 213, 0.08); border-color: var(--t-line-2); min-height: 56px; }
+  & .keypad { gap: 6px; }
+  & .key:active { background: rgba(163, 241, 221, 0.25); }
+  & .tool { flex-direction: column; gap: 2px; }
+  & .tab--on::before { left: calc(50% - 3px); right: auto; width: 6px; height: 6px; top: 8px; border-radius: 50%; box-shadow: 0 0 8px var(--t-accent); }
+  & .filter[aria-pressed='true'] { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); }
+  & .seal__wax { background: var(--t-accent); color: var(--t-on-accent); }
+  & .topbar__sigil--art { filter: saturate(0.4) hue-rotate(140deg); }
+}

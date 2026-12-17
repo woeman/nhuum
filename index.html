@@ -17,8 +17,20 @@
     <meta name="apple-mobile-web-app-title" content="Nhuum" />
     <meta property="og:title" content="Nhuum" />
     <meta property="og:description" content="Every solution brings you closer to becoming one." />
+    <script>
+      // The chosen look before the first paint (app.ts writes nhuum.theme): Ink, or Archive on a dark device.
+      try {
+        var t = localStorage.getItem('nhuum.theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'archive' : 'ink';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <style>
       html, body { background: #050506; margin: 0; min-height: 100dvh; }
+      html[data-theme='ink'], html[data-theme='ink'] body { background: #f4e5ca; }
+      html[data-theme='swiss'], html[data-theme='swiss'] body { background: #f6f6f1; }
+      html[data-theme='archive'], html[data-theme='archive'] body { background: #0c0c0c; }
+      html[data-theme='glass'], html[data-theme='glass'] body { background: #04232b; }
     </style>
   </head>
   <body>
