@@ -1,5 +1,7 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
+import { setTimeout as delay } from 'node:timers/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
@@ -19,7 +21,7 @@ async function exercise(app) {
   async function waitFor(fn, name) {
     const start = performance.now();
     while (!fn()) {
-      check(performance.now() - start < 9000, 'waiting for ' + name);
+      check(performance.now() - start < 13500, 'waiting for ' + name);
       await new Promise(resolve => setTimeout(resolve, 45));
     }
   }
@@ -63,6 +65,16 @@ async function exercise(app) {
   q('.return-skip').click();
   await waitFor(() => q('.sheet--complete'), 'results');
   check(read().completions.length === 1 && !q('.return-finale'), 'skip changed the award');
+  app.go({ name:'log' }, true);
+  await waitFor(() => q('.return-history-link'), 'replay entry');
+  q('.return-history-link').click();
+  await waitFor(() => painted('.return-replay'), 'saved replay');
+  q('.return-history .return-row:last-child button').click();
+  check(read().completions.length === 1 && read().returns.history[0].theme === 'ink', 'replay changed original');
+  app.updateSettings({ reducedMotion:'on' });
+  app.go(route, true);
+  await waitFor(() => q('.board'), 'reopened puzzle');
+  check(!q('.return-sky, .return-finale, .return-replay'), 'motion persisted in quiet mode');
   check(!localStorage.getItem('nhuum.save.v1'), 'fresh run leaked a save');
 }
 const report = status => fetch('/__result', {method:'POST', body:status});
@@ -117,6 +129,16 @@ it.skipIf(!chrome)('paints four looks and preserves the award at phone sizes', a
     }
   } finally {
     await server.close();
-    rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
+    // The Chrome parent can exit before its last profile writer. Retry
+    // the entire private profile, including any files written during cleanup.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await rm(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 125 });
+        break;
+      } catch (error) {
+        if (attempt >= 5 || !['EBUSY', 'ENOTEMPTY', 'EPERM'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error;
+        await delay(180 * (attempt + 1));
+      }
+    }
   }
 }, 75000);
