@@ -656,6 +656,7 @@ html[data-theme='archive']:not([data-theme='terminal']) {
 
 /* ── Swiss: white, black, one orange square ────────────────────────────── */
 html[data-theme='swiss']:not([data-theme='terminal']) {
+  & .topbar__sigil--art { filter: grayscale(1) contrast(1.6) brightness(0.55); }
   /* Orrin, from ChatGPT's Swiss title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
   & .terminal__window { background-image: url('../assets/themes/swiss-orrin.webp'); }
   --t-art-filter: grayscale(1) contrast(1.1);
