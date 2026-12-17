@@ -1,0 +1,73 @@
+/* Finite, content-led movement. CSS supplies the motion, the DOM keeps the
+   same text, focus order and board coordinates from the very first frame. */
+.reach-dial {
+  float: right;
+  width: clamp(54px, 18%, 74px);
+  margin: -2px 0 6px 12px;
+  color: var(--t-accent);
+  pointer-events: none;
+}
+.reach:has(.reach-dial) > .meter { clear: both; }
+.dial-engraving { color: var(--t-ink); opacity: .81; }
+.covenant-cadence {
+  max-width: 330px;
+  margin: 6px auto;
+  color: var(--t-accent);
+  pointer-events: none;
+}
+.covenant-cadence:empty { display: none; }
+.reach-dial svg, .covenant-cadence svg { width: 100%; display: block; }
+.cadence-line { color: var(--t-ink); }
+html[data-theme="ink"] .cadence-line { stroke-linecap: round; }
+
+html[data-theme="swiss"]   { --arrive-x: 10px; --dial-angle: -45deg; }
+html[data-theme="archive"] { --arrive-y: 7px; --dial-angle: -96deg; }
+html[data-theme="ink"]     { --arrive-x: -8px; --dial-angle: 32deg; }
+html[data-theme="glass"]   { --arrive-y: -7px; --dial-angle: 69deg; }
+
+html[data-motion="full"]:not([data-theme="terminal"]):not([data-atmosphere="minimal"]) {
+  & .return-arrive:not(.play) > .topbar, & .return-arrive > .reach { animation: nh-arrive 225ms ease-out; }
+  & .return-arrive > .topbar :is(.page-title, .wordmark) {
+    animation: nh-heading 340ms var(--ease-surface);
+  }
+  & .return-arrive.play:not(.play--descended) > .play__head {
+    animation: nh-arrive 190ms ease-out;
+  }
+  & .reach.measured .dial-engraving {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: nh-engrave 1150ms var(--ease-surface);
+  }
+  & .reach.measured .dial-ticks { animation: nh-appear 480ms 240ms ease-out backwards; }
+  & .reach.measured .dial-trace { animation: nh-trace 830ms 55ms var(--ease-surface) backwards; }
+  & .reach.measured .meter > span {
+    transform-origin: left;
+    animation: nh-measure 830ms 55ms var(--ease-surface) backwards;
+  }
+  & .log .measured.stats dd, & .log .measured.mastery tbody tr {
+    animation: nh-stat 370ms var(--ease-surface) backwards;
+  }
+  & .log .measured.stats > :nth-child(2n) dd, & .log .measured.mastery tbody tr:nth-child(2) { animation-delay: 55ms; }
+  & .log .measured.mastery tbody tr:nth-child(3) { animation-delay: 110ms; }
+  & .log .measured.mastery tbody tr:nth-child(4) { animation-delay: 165ms; }
+  & .covenant .choice { transition: border-color 170ms, background-color 170ms; }
+  & .covenant .beat-mark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nh-mark 390ms var(--ease-surface) backwards;
+  }
+  & .covenant .cadence-line {
+    stroke-dasharray: 1 1;
+    animation: nh-write 580ms var(--ease-surface);
+  }
+}
+
+@keyframes nh-arrive { from { opacity: .62; } }
+@keyframes nh-heading { from { transform: translate(var(--arrive-x, 0), var(--arrive-y, 0)); } }
+@keyframes nh-engrave { from { opacity: .08; transform: rotate(var(--dial-angle)) scale(.68); } }
+@keyframes nh-appear { from { opacity: 0; } }
+@keyframes nh-trace { from { stroke-dasharray: 0 100; } }
+@keyframes nh-measure { from { transform: scaleX(0); } }
+@keyframes nh-stat { from { transform: translateY(4px); opacity: .68; } }
+@keyframes nh-mark { from { transform: scale(.4); opacity: 0; } }
+@keyframes nh-write { from { stroke-dashoffset: 1; } }

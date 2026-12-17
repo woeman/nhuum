@@ -14,7 +14,7 @@ const shots = process.argv[3];
 
 (async () => {
   const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false, colorScheme: 'light', reducedMotion: 'no-preference' });
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
@@ -39,16 +39,29 @@ const shots = process.argv[3];
   };
   const snap = async (name) => shots && p.screenshot({ path: `${shots}/e2e-${name}.png` });
 
+  const returnArt = (selector) => p.waitForFunction((selector) => {
+    const el = document.querySelector(selector);
+    if (!el) return false;
+    const c = el.matches('canvas') ? el : el.querySelector('canvas');
+    if (!c || !c.width || !c.height || !c.getClientRects().length) return false;
+    const box = c.getBoundingClientRect();
+    return box.width > 0 && box.height > 0 && getComputedStyle(el).opacity !== '0' && getComputedStyle(c).visibility === 'visible';
+  }, selector, { timeout: 8000 });
+
   // 1. First visit: the featured tribute is an easy Kakuro.
   await p.goto(base + '#/terminal');
   await p.waitForSelector('.seals');
   assert.equal(await p.locator('.seal--open').count(), 3, 'three open seals on a fresh day');
   assert.equal(await p.getAttribute('.seal >> nth=0', 'data-ritual'), 'tribute', 'Kakuro first');
+  assert.equal(await p.getAttribute('html', 'data-theme'), 'ink', 'light device defaults to Ink');
+  await returnArt('.return-orb');
   await snap('terminal-fresh');
   await p.click('.seal[data-ritual="tribute"]');
   await p.waitForSelector('.board--kakuro');
   assert.match(await p.evaluate(() => location.hash), /daily/, 'the Kakuro seal opens the featured daily');
   await rite(true);
+  await returnArt('.return-sky');
+  assert.equal(await p.locator('.return-sky').first().evaluate((el) => getComputedStyle(el).pointerEvents), 'none', 'weather leaves gestures to the board');
   const hash = await p.evaluate(() => location.hash);
   const pid = hash.split('/')[3].split('?')[0];
   const kp = tribute.puzzles.find((x) => x.id === pid);
@@ -58,7 +71,13 @@ const shots = process.argv[3];
     await p.click(`.board [data-i="${i}"]`);
     await p.click(`.keypad [data-d="${kp.solution[i]}"]`);
   }
-  await p.waitForSelector('.sheet--complete', { timeout: 12000 }); // after the acceptance (about 5–7 s)
+  // The award must already be durable when the player skips the finale.
+  await returnArt('.return-finale');
+  const credited = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')).completions);
+  assert.equal(credited.length, 1, 'committed before the finale exits');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.return-finale', { state: 'detached', timeout: 3000 });
+  await p.waitForSelector('.sheet--complete', { timeout: 3000 });
   const done = await p.textContent('.sheet--complete');
   assert.match(done, /Transmission accepted/);
   assert.match(done, /Record recovered/);
@@ -71,6 +90,8 @@ const shots = process.argv[3];
   await snap('terminal-after');
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
   assert.equal(saved.completions.length, 1, 'one completion recorded');
+  assert.equal(saved.completions[0].sessionId, credited[0].sessionId, 'skip preserves the original award');
+  assert.equal(await p.locator('.return-sky, .return-finale').count(), 0, 'no puzzle layers left on the terminal');
   assert.equal(saved.completions[0].eligible, true);
   assert.ok(saved.unlocked['tn-001'], 'first story record unlocked');
   assert.ok(!saved.unlocked['ri-tribute'], 'one release a day: the ritual record waits');
@@ -198,7 +219,7 @@ const shots = process.argv[3];
     await p.click(`.board [data-i="${i}"]`);
     await p.click(`.keypad .key[data-d="${fp.solution[i]}"]`);
   }
-  await p.waitForSelector('.accept__veil', { timeout: 4000 });
+  await returnArt('.return-finale');
   await p.waitForSelector('.sheet--complete', { timeout: 12000 });
   assert.match(await p.textContent('.sheet--complete .btn--deeper'), /layer 2 of 3/i);
   await snap('precedence-complete');
@@ -263,6 +284,21 @@ const shots = process.argv[3];
   await p.goto(base + '#/play/conduit/conduit-e002');
   await p.waitForSelector('.board--conduit');
   assert.equal(await p.waitForSelector('.reel', { timeout: 1200 }).catch(() => null), null, 'reel plays only once');
+
+  // Exercise all four looks at phone widths from the actual Settings picker.
+  for (const [look, width, height] of [['swiss', 360, 780], ['archive', 390, 844], ['glass', 430, 932], ['ink', 390, 844]]) {
+    await p.setViewportSize({ width, height });
+    await p.goto(base + '#/settings');
+    await p.click('.look--' + look);
+    await p.goto(base + '#/terminal');
+    await returnArt('.return-orb');
+    assert.equal(await p.getAttribute('html', 'data-theme'), look);
+    await p.goto(base + '#/play/conduit/conduit-e002');
+    await returnArt('.return-sky');
+    const bounds = await p.locator('.board--conduit').boundingBox();
+    assert.ok(bounds && bounds.x >= -1 && bounds.x + bounds.width <= width + 1, look + ' board fits horizontally');
+    await snap(look + '-' + width);
+  }
 
   console.log(errors.length ? errors : 'e2e passed with no page errors');
   await b.close();

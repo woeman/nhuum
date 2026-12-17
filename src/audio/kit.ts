@@ -14,6 +14,8 @@
 // Every voice has an asset slot in src/assets/manifest.ts (UI_SLOTS below). A
 // delivered file replaces the synthesis with no code change.
 
+import type { Theme } from '../core/storage.ts';
+
 export type UiSound = 'tick' | 'place' | 'note' | 'erase' | 'step' | 'refused' | 'seal' | 'teleprinter' | 'hum';
 
 /** The manifest slot that can override each voice. */
@@ -53,6 +55,7 @@ export const UI_HAPTICS: Partial<Record<UiSound, number | number[]>> = {
 
 export interface VoiceOpts {
   rand?: () => number;
+  theme?: Exclude<Theme, 'auto'>;
   /** Conduit only: how far along the line this step is. */
   step?: number;
 }
@@ -140,8 +143,17 @@ function relay(c: Ctx, out: AudioNode, t: number, rand: () => number, weight: nu
  */
 const TRIM: Record<UiSound, number> = { tick: 2, place: 1.6, note: 2.8, erase: 1.7, step: 1.5, refused: 1, seal: 1, teleprinter: 1.4, hum: 1.5 };
 
+// Keep the same contact under every placement, but let the material respond.
+const CONTACT = {
+  swiss: { cutoff: 4000, pitch: 1.04, hz: 330, tail: .045 },
+  archive: { cutoff: 2450, pitch: .77, hz: 146.83, tail: .125 },
+  ink: { cutoff: 1900, pitch: .89, hz: 220, tail: .069 },
+  glass: { cutoff: 4400, pitch: 1.07, hz: 587.33, tail: .145 },
+};
+
 export function voice(c: Ctx, dest: AudioNode, kind: UiSound, t: number, opts: VoiceOpts = {}): number {
   const rand = opts.rand ?? Math.random;
+  const material = opts.theme && opts.theme !== 'terminal' ? CONTACT[opts.theme] : undefined;
   const out = c.createGain();
   out.gain.value = TRIM[kind];
   out.connect(dest);
@@ -154,8 +166,16 @@ export function voice(c: Ctx, dest: AudioNode, kind: UiSound, t: number, opts: V
       return 0.03;
     }
     case 'place': {
-      relay(c, dusty(c, out), t, rand, 1);
-      return 0.07;
+      const o = dusty(c, out, material?.cutoff);
+      relay(c, o, t, rand, material ? .86 : 1, material?.pitch);
+      if (!material) return .07;
+      const p = material.hz * drift(rand, .015);
+      if (opts.theme === 'ink') {
+        burst(c, o, t, { freq: 1600, sweepTo: 680, dur: .055, level: .021, attack: .009 });
+      } else {
+        tone(c, o, t + .004, { freq: p, dur: material.tail, level: .012, attack: .004 });
+      }
+      return Math.max(.07, material.tail + .03);
     }
     case 'note': {
       // A pencil mark: a smaller, lighter relay with no armature.
@@ -174,8 +194,8 @@ export function voice(c: Ctx, dest: AudioNode, kind: UiSound, t: number, opts: V
     }
     case 'step': {
       // The Conduit line: a relay, and under it a faint resonance that climbs a dark scale as the line grows.
-      const o = dusty(c, out, 3800);
-      relay(c, o, t, rand, 0.75, 0.9);
+      const o = dusty(c, out, material?.cutoff ?? 3800);
+      relay(c, o, t, rand, 0.75, 0.9 * (material?.pitch ?? 1));
       const scale = [0, 1, 3, 5, 6, 8, 10];
       const n = opts.step ?? 0;
       const semis = scale[n % 7] + 12 * Math.floor((n % 21) / 7);

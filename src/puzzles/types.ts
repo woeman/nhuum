@@ -2,6 +2,7 @@
 // a solver, a verified bank in src/content/banks/, a view, and one entry in
 // src/puzzles/registry.ts. Nothing else in the app needs to know its rules.
 
+import type { ReturnMove } from './return-frame.ts';
 import type { NumeralMode } from '../core/storage.ts';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
@@ -21,7 +22,7 @@ export interface BoardContext<P extends PuzzleBase, S> {
   showConflicts: boolean;
   reducedMotion: boolean;
   /** Called after every change the player makes (autosave). */
-  onChange(state: S): void;
+  onChange(state: S, move?: ReturnMove): void;
   /** Called once when the board reaches a valid solution. */
   onSolved(state: S): void;
   /** For haptics and sound. */

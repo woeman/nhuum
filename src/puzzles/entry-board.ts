@@ -6,13 +6,19 @@ import type { NumeralMode } from '../core/storage.ts';
 import { numeral } from '../glyphs/numerals.ts';
 import { clear, h } from '../ui/dom.ts';
 import type { BoardController } from './types.ts';
+import { movePlacement, restoreOrder, type ReturnMove } from './return-frame.ts';
+
+// Previous position in the placement order is needed only for an overwritten
+// value. The first three fields remain compatible with older undo histories.
+type Change = [cell: number, previousValue: number, previousNotes: number, position?: number];
 
 export interface EntryState {
   values: number[];
   notes: number[];
   /** Cells revealed by a hint (drawn differently, never editable afterwards). */
   revealed: number[];
-  history: Array<Array<[number, number, number]>>; // [cell, prevValue, prevNotes]
+  history: Change[][];
+  order?: number[];
 }
 
 export interface EntrySpec {
@@ -61,14 +67,16 @@ export function restoreEntryState(n: number, saved: unknown, given: (i: number) 
   const notes = s.notes.map((v, i) => (editable(i) && Number.isInteger(v) ? v & 0x3fe : 0));
   const revealed = Array.isArray(s.revealed) ? s.revealed.filter((i) => Number.isInteger(i) && editable(i)) : [];
   const history = Array.isArray(s.history) ? s.history.slice(-200) : [];
-  return { values, notes, revealed, history };
+  const state = { values, notes, revealed, history, order: s.order };
+  state.order = restoreOrder(state, editable);
+  return state;
 }
 
 export interface EntryCtx {
   state: EntryState;
   numerals: NumeralMode;
   showConflicts: boolean;
-  onChange(s: EntryState): void;
+  onChange(s: EntryState, move?: ReturnMove): void;
   onSolved(s: EntryState): void;
   onFeedback(kind: 'place' | 'erase' | 'note' | 'invalid' | 'step' | 'select'): void;
   announce(text: string): void;
@@ -77,7 +85,8 @@ export interface EntryCtx {
 export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx): BoardController {
   const n = spec.rows * spec.cols;
   const D = spec.digits ?? 9;
-  let st = ctx.state;
+  const st = ctx.state;
+  const order = (st.order = restoreOrder(st, spec.editable));
   let mode = ctx.numerals;
   let showConflicts = ctx.showConflicts;
   let notesMode = false;
@@ -218,12 +227,20 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     ctx.onFeedback('select');
   }
 
-  function commit(changes: Array<[number, number, number]>) {
+  function commit(changes: Change[], kind: 'note' | 'place' | 'erase' | 'hint') {
     if (!changes.length) return;
-    st.history.push(changes);
-    if (st.history.length > 200) st.history.shift();
+    // Only the target's value changes. The other edits clear peer notes.
+    const [i, previous] = changes[0];
+    if (st.values[i] !== previous) {
+      const pos = movePlacement(order, i, st.values[i]);
+      if (pos >= 0) changes[0][3] = pos;
+    }
+    if (kind !== 'hint') {
+      st.history.push(changes);
+      if (st.history.length > 200) st.history.shift();
+    }
     draw();
-    ctx.onChange(st);
+    ctx.onChange(st, { kind, i });
     if (!solved && spec.isSolved(st.values)) {
       solved = true;
       draw();
@@ -231,7 +248,7 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     }
   }
 
-  function setCell(i: number, value: number, notes: number, changes: Array<[number, number, number]>) {
+  function setCell(i: number, value: number, notes: number, changes: Change[]) {
     if (st.values[i] === value && st.notes[i] === notes) return;
     changes.push([i, st.values[i], st.notes[i]]);
     st.values[i] = value;
@@ -247,7 +264,7 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
       ctx.onFeedback('invalid');
       return;
     }
-    const changes: Array<[number, number, number]> = [];
+    const changes: Change[] = [];
     if (notesMode) {
       if (st.values[selected]) return;
       setCell(selected, 0, st.notes[selected] ^ (1 << d), changes);
@@ -260,15 +277,15 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
       ctx.onFeedback(next ? 'place' : 'erase');
       ctx.announce(next ? `${spec.position(selected)}: ${next}` : `${spec.position(selected)} cleared`);
     }
-    commit(changes);
+    commit(changes, notesMode ? 'note' : st.values[selected] ? 'place' : 'erase');
   }
 
   function erase() {
     if (locked(selected)) return;
-    const changes: Array<[number, number, number]> = [];
+    const changes: Change[] = [];
     setCell(selected, 0, 0, changes);
     ctx.onFeedback('erase');
-    commit(changes);
+    commit(changes, 'erase');
   }
 
   function toggleNotes() {
@@ -282,12 +299,14 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     const last = st.history.pop();
     if (!last) return;
     for (let k = last.length - 1; k >= 0; k--) {
-      const [i, v, nn] = last[k];
+      const [i, v, nn, pos] = last[k];
+      if (st.revealed.includes(i)) continue;
+      if (st.values[i] !== v) movePlacement(order, i, v, pos ?? 0);
       st.values[i] = v;
       st.notes[i] = nn;
     }
     draw();
-    ctx.onChange(st);
+    ctx.onChange(st, { kind: 'undo', i: last[0]?.[0] ?? -1 });
     ctx.onFeedback('erase');
   }
 
@@ -309,16 +328,12 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
       }
     }
     if (target < 0) return false;
-    const changes: Array<[number, number, number]> = [];
+    const changes: Change[] = [];
     setCell(target, spec.solution[target], 0, changes);
     st.revealed.push(target);
     selected = target;
     ctx.announce(`Revealed ${spec.position(target)}: ${spec.solution[target]}`);
-    commit(changes);
-    // Revealed cells are permanent, so the hint itself is not undoable.
-    st.history.pop();
-    draw();
-    ctx.onChange(st);
+    commit(changes, 'hint');
     return true;
   }
 
@@ -330,9 +345,10 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     }
     st.revealed = [];
     st.history = [];
+    order.length = 0;
     solved = false;
     draw();
-    ctx.onChange(st);
+    ctx.onChange(st, { kind: 'restart', i: -1 });
   }
 
   function move(dr: number, dc: number) {

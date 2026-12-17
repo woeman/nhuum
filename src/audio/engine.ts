@@ -15,7 +15,8 @@
 // a media element's volume, still mixes them at the right level).
 
 import { assetUrl, audioById } from '../assets/manifest.ts';
-import type { Settings } from '../core/storage.ts';
+import type { Settings, Theme } from '../core/storage.ts';
+import { playFinale, type FinaleTheme } from './finale.ts';
 import { MIN_GAP, UI_SLOTS, voice, type UiSound } from './kit.ts';
 
 export type Scene = 'terminal' | 'ritual' | 'archive' | 'silent';
@@ -51,6 +52,9 @@ export class Sound {
   private settings: Settings['sound'];
   private noise: AudioBuffer | null = null;
   private step = 0;
+  private theme: Exclude<Theme, 'auto'> = 'terminal';
+  private stopFinale?: () => void;
+  private hidden = false;
 
   constructor(settings: Settings['sound']) {
     this.settings = { ...settings };
@@ -61,6 +65,8 @@ export class Sound {
 
   /** Silences everything while the app is out of sight; the native wrapper calls this on pause and resume too. */
   background(hidden: boolean) {
+    this.hidden = hidden;
+    if (hidden) this.stopFinale?.();
     if (!this.ctx) return;
     if (hidden) {
       this.ctx.suspend().catch(() => {});
@@ -69,6 +75,10 @@ export class Sound {
       this.ctx.resume().catch(() => {});
       this.files.forEach((f) => f.want && f.el.loop && f.el.play().catch(() => {}));
     }
+  }
+
+  setTheme(theme: Exclude<Theme, 'auto'>) {
+    this.theme = theme;
   }
 
   get enabled() {
@@ -116,6 +126,7 @@ export class Sound {
     const was = this.settings.enabled;
     this.settings = { ...s };
     if (!s.enabled) {
+      this.stopFinale?.();
       this.ctx?.suspend().catch(() => {});
       this.files.forEach((f) => f.el.pause());
       return;
@@ -206,6 +217,7 @@ export class Sound {
 
   setScene(scene: Scene) {
     if (scene === this.scene) return;
+    this.stopFinale?.();
     this.scene = scene;
     if (!this.settings.enabled || !this.ensure()) return;
     const want = scene === 'silent' ? null : SCENE_TRACK[scene];
@@ -720,6 +732,21 @@ export class Sound {
     src.stop(t + dur + 0.1);
   }
 
+  /** The four visual finales have a gentler response than the Terminal's groan. */
+  finale(theme: FinaleTheme, kind: number, seed: number, durationMs: number): () => void {
+    this.stopFinale?.();
+    this.step = 0;
+    if (this.hidden || !this.settings.enabled || !this.settings.master || !this.settings.sfx ||
+        !this.ensure() || !this.ctx || this.ctx.state !== 'running') return () => {};
+    const stop = playFinale(this.ctx, this.buses.sfx, theme, kind, seed, durationMs);
+    const release = () => {
+      stop();
+      if (this.stopFinale === release) this.stopFinale = undefined;
+    };
+    this.stopFinale = release;
+    return release;
+  }
+
   // ------------------------------------------------------------------ the acceptance
 
   /**
@@ -856,7 +883,7 @@ export class Sound {
    * turned down so a long session never wears on the ear.
    */
   ui(kind: UiSound) {
-    if (!this.settings.enabled || !this.settings.ui || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
+    if (this.hidden || !this.settings.enabled || !this.settings.ui || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
     const c = this.ctx;
     const t = c.currentTime;
     if (t - (this.uiLast.get(kind) ?? -1) < MIN_GAP[kind]) return;
@@ -880,7 +907,7 @@ export class Sound {
       src.start(t);
       len = file.duration;
     } else {
-      len = voice(c, out, kind, t, { step: kind === 'step' ? this.step++ : undefined });
+      len = voice(c, out, kind, t, { theme: this.theme, step: kind === 'step' ? this.step++ : undefined });
     }
     window.setTimeout(() => out.disconnect(), (len + 0.5) * 1000);
   }
@@ -916,6 +943,7 @@ export class Sound {
   play(kind: Sfx) {
     const KIT: Partial<Record<Sfx, UiSound>> = { click: 'tick', place: 'place', note: 'note', erase: 'erase', step: 'step', invalid: 'refused' };
     const k = KIT[kind];
+    if (this.hidden) return;
     if (k) return this.ui(k);
     if (!this.settings.enabled || !this.ensure() || !this.ctx || this.ctx.state !== 'running') return;
     const fileId = kind === 'complete' ? 'tribute-complete' : null;

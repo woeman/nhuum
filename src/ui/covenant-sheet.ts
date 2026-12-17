@@ -8,6 +8,7 @@ import type { NumeralMode } from '../core/storage.ts';
 import { deviceTimeZone, formatDateTime, isValidTimeZone } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
 import { numeral } from '../glyphs/numerals.ts';
+import { drawCadence } from '../return/ambient.ts';
 import { h } from './dom.ts';
 import { openSheet } from './sheet.ts';
 
@@ -80,6 +81,7 @@ export function covenantSheet(app: App, onDone?: () => void) {
   const customInput = h('input', { type: 'range', min: 1, max: 7, step: 1, value: custom, 'aria-label': 'Tributes per week' }) as HTMLInputElement;
   const customOut = h('output', { class: 'custom-out' }, String(custom));
   customRow.append(customInput, customOut);
+  const cadence = h('div', { class: 'covenant-cadence', 'aria-hidden': 'true' });
   const explanation = h('div', { class: 'explain', 'aria-live': 'polite' });
   const tzRow = h('p', { class: 'small tz-row' });
   const confirm = h('button', { class: 'btn btn--primary', type: 'button' }, 'Make this covenant');
@@ -94,6 +96,7 @@ export function covenantSheet(app: App, onDone?: () => void) {
     customInput.value = String(custom);
     customOut.textContent = String(custom);
     const plan = planFor(choice, custom);
+    if (app.theme !== 'terminal') drawCadence(cadence, app.theme, plan);
     explanation.replaceChildren(...explain(plan, app, tz).map((t) => h('p', {}, t)));
     tzRow.replaceChildren(
       `Time zone: ${tz.replace(/_/g, ' ')}. `,
@@ -133,7 +136,7 @@ export function covenantSheet(app: App, onDone?: () => void) {
   }
   if (app.covenant.plan?.kind === 'paused') extra.append(h('p', { class: 'small' }, 'The covenant is paused. Choose a plan above to resume it from the next local midnight.'));
 
-  body.append(intro, options, customRow, explanation, tzRow, confirm, extra);
+  body.append(intro, options, customRow, cadence, explanation, tzRow, confirm, extra);
   const sheet = openSheet({ title: 'Tribute Covenant', body, onClose: onDone });
   confirm.addEventListener('click', () => {
     app.setPlan(planFor(choice, custom), tz);
