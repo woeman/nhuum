@@ -6,7 +6,7 @@ import { RITUALS } from '../puzzles/registry.ts';
 import { showRite } from '../ui/first-rite.ts';
 import type { App } from '../app.ts';
 import { describePlan } from '../core/covenant.ts';
-import { clearSave, exportSave, importSave, isEphemeral, type Atmosphere, type MotionPref, type AcceptancePref } from '../core/storage.ts';
+import { clearSave, exportSave, importSave, isEphemeral, type Atmosphere, type MotionPref, type AcceptancePref, type Theme } from '../core/storage.ts';
 import { ICONS } from '../ui/art.ts';
 import { covenantSheet, numeralChooser } from '../ui/covenant-sheet.ts';
 import { h } from '../ui/dom.ts';
@@ -36,11 +36,51 @@ function select<T extends string>(label: string, value: T, options: Array<[T, st
   return h('label', { class: 'setting' }, h('span', { class: 'setting__text' }, h('span', {}, label), note ? h('span', { class: 'small' }, note) : ''), sel);
 }
 
+const LOOKS: Array<[Theme, string, string]> = [
+  ['auto', 'Automatic', 'Ink, or Archive when your device is dark'],
+  ['ink', 'Ink', 'Paper and brush'],
+  ['archive', 'Archive', 'Black, brass and plates'],
+  ['swiss', 'Swiss', 'White, black and one orange'],
+  ['glass', 'Glass', 'Deep water and frosted panes'],
+  ['terminal', 'Terminal', 'The original screen'],
+];
+
+/** The look picker: one card per theme, each with a small swatch of its colours. */
+function lookChooser(app: App) {
+  const grid = h('div', { class: 'choices looks', role: 'radiogroup', 'aria-label': 'Look' });
+  const draw = () => {
+    grid.replaceChildren(
+      ...LOOKS.map(([id, name, sub]) => {
+        const on = app.settings.theme === id;
+        return h(
+          'button',
+          {
+            class: `choice look look--${id}${on ? ' choice--on' : ''}`,
+            type: 'button',
+            role: 'radio',
+            'aria-checked': on ? 'true' : 'false',
+            onclick: () => {
+              app.updateSettings({ theme: id });
+              draw();
+            },
+          },
+          h('span', { class: 'look__swatch', 'aria-hidden': 'true' }, h('span'), h('span'), h('span')),
+          h('span', { class: 'choice__label' }, name),
+          h('span', { class: 'choice__sub' }, sub),
+        );
+      }),
+    );
+  };
+  draw();
+  return grid;
+}
+
 export function settingsScreen(app: App, el: HTMLElement): () => void {
   const s = app.settings;
   const screen = h('div', { class: 'screen settings' });
   screen.append(h('header', { class: 'topbar topbar--plain' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Back', html: ICONS.back, onclick: () => (history.length > 1 ? history.back() : app.go({ name: 'terminal' })) }), h('h1', { class: 'page-title' }, 'Settings'), h('span')));
 
+  screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Look'), lookChooser(app)));
   screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Numerals'), numeralChooser(app, undefined, { dialect: true })));
 
   const reels = RITUALS.filter((r) => hasReel(r.id)).map((r) => r.id);

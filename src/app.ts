@@ -9,7 +9,10 @@ import { computeProgress, LORE, LORE_PER_DAY, updateUnlocks, type LoreRecord, ty
 import { LOGS } from './content/archive/index.ts';
 
 const LORE_IDS = new Set(LORE.map((r) => r.id));
-import { loadSave, writeSave, type CompletionRecord, type Save, type Settings } from './core/storage.ts';
+import { loadSave, writeSave, type CompletionRecord, type Save, type Settings, type Theme } from './core/storage.ts';
+
+/** The browser bar colour for each look. */
+const THEME_COLOR: Record<Exclude<Theme, 'auto'>, string> = { ink: '#f4e5ca', archive: '#0c0c0c', swiss: '#f6f6f1', glass: '#04232b', terminal: '#0b0c0e' };
 import { dateKey, deviceTimeZone, startOfDay, systemClock, zoned, type Clock } from './core/time.ts';
 import { Atmosphere } from './fx/atmosphere.ts';
 import { setMadness } from './fx/mad.ts';
@@ -78,6 +81,7 @@ export class App {
   route: Route = { name: 'terminal' };
   private saveTimer = 0;
   private motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  private darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
 
   constructor(root: HTMLElement, clock: Clock = systemClock) {
     this.root = root;
@@ -96,6 +100,7 @@ export class App {
       lapsed: false,
     });
     this.motionQuery?.addEventListener?.('change', () => this.applySettings());
+    this.darkQuery?.addEventListener?.('change', () => this.applySettings());
     window.addEventListener('hashchange', () => this.fromHash());
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
@@ -163,7 +168,9 @@ export class App {
   }
 
   applyAtmosphere() {
-    const intensity = { full: 1, subdued: 0.5, minimal: 0 }[this.settings.atmosphere];
+    // The four new looks are calm: the observation window, the glyph rain and the
+    // corrupted headings belong to the original Terminal look only.
+    const intensity = this.theme === 'terminal' ? { full: 1, subdued: 0.5, minimal: 0 }[this.settings.atmosphere] : 0;
     let severity = this.covenant.condition === 'unstable' ? 0.15 + this.covenant.severity * 0.85 : 0;
     let stage = this.progress.stage;
     // ?haunt=STAGE[,SEVERITY] previews the later atmosphere without touching the save.
@@ -190,9 +197,27 @@ export class App {
     html.dataset.unstable = severity > 0 ? 'yes' : 'no';
   }
 
+  /** The look in use: Auto follows the device, Ink when light and Archive when dark. */
+  get theme(): Exclude<Theme, 'auto'> {
+    const t = this.settings.theme;
+    if (t !== 'auto') return t;
+    return this.darkQuery?.matches ? 'archive' : 'ink';
+  }
+
   applySettings() {
     const s = this.settings;
     const html = document.documentElement;
+    const theme = this.theme;
+    html.dataset.theme = theme;
+    try {
+      // Read by the inline script in index.html, so the first paint is already in this look.
+      localStorage.setItem('nhuum.theme', theme);
+    } catch {
+      /* storage blocked: the page still themes once the app starts */
+    }
+    const dark = theme !== 'ink' && theme !== 'swiss';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', dark ? 'dark' : 'light');
     html.dataset.numerals = s.numerals;
     html.dataset.motion = this.reducedMotion ? 'reduced' : 'full';
     html.dataset.atmosphere = s.atmosphere;

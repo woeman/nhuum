@@ -25,12 +25,16 @@ export type NumeralMode = 'translated' | 'dual' | 'native' | 'dialect';
 export const NUMERAL_MODES: readonly NumeralMode[] = ['translated', 'dual', 'native', 'dialect'];
 export type MotionPref = 'auto' | 'on' | 'off';
 export type Atmosphere = 'full' | 'subdued' | 'minimal';
+/** The look. Auto is Ink on a light device and Archive on a dark one; Terminal is the original CRT look. */
+export type Theme = 'auto' | 'ink' | 'archive' | 'swiss' | 'glass' | 'terminal';
+export const THEMES: readonly Theme[] = ['auto', 'ink', 'archive', 'swiss', 'glass', 'terminal'];
 
 export interface Settings {
   numerals: NumeralMode;
   sound: { enabled: boolean; master: number; ambience: number; music: number; sfx: number; ui: number };
   reducedMotion: MotionPref;
   atmosphere: Atmosphere;
+  theme: Theme;
   conflicts: boolean;
   haptics: boolean;
   timer: boolean;
@@ -112,6 +116,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: { enabled: false, master: 0.8, ambience: 0.7, music: 0.6, sfx: 0.7, ui: 0.6 },
   reducedMotion: 'auto',
   atmosphere: 'full',
+  theme: 'auto',
   conflicts: true,
   haptics: true,
   timer: true,
@@ -163,6 +168,7 @@ function cleanSettings(v: unknown): Settings {
     },
     reducedMotion: oneOf(s.reducedMotion, ['auto', 'on', 'off'] as const, D.reducedMotion),
     atmosphere: oneOf(s.atmosphere, ['full', 'subdued', 'minimal'] as const, D.atmosphere),
+    theme: oneOf(s.theme, THEMES, D.theme),
     conflicts: bool(s.conflicts, D.conflicts),
     haptics: bool(s.haptics, D.haptics),
     timer: bool(s.timer, D.timer),
