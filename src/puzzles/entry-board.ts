@@ -76,6 +76,7 @@ export interface EntryCtx {
   state: EntryState;
   numerals: NumeralMode;
   showConflicts: boolean;
+  notesMode?: boolean;
   onChange(s: EntryState, move?: ReturnMove): void;
   onSolved(s: EntryState): void;
   onFeedback(kind: 'place' | 'erase' | 'note' | 'invalid' | 'step' | 'select'): void;
@@ -89,7 +90,7 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
   const order = (st.order = restoreOrder(st, spec.editable));
   let mode = ctx.numerals;
   let showConflicts = ctx.showConflicts;
-  let notesMode = false;
+  let notesMode = ctx.notesMode ?? false;
   let solved = false;
   let selected = [...Array(n).keys()].find((i) => spec.editable(i) && !st.values[i]) ?? [...Array(n).keys()].find((i) => spec.editable(i)) ?? 0;
 
@@ -135,11 +136,13 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     keys.push(b);
     keypad.append(b);
   }
+  const original = document.documentElement.dataset.theme === 'terminal';
   const tools = h('div', { class: 'tools', role: 'group', 'aria-label': 'Tools' });
-  const notesBtn = h('button', { class: 'tool', type: 'button', 'aria-pressed': 'false', onclick: () => toggleNotes() }, h('span', { class: 'tool__icon', html: ICON_NOTES }), h('span', {}, 'Notes'));
-  const eraseBtn = h('button', { class: 'tool', type: 'button', onclick: () => erase() }, h('span', { class: 'tool__icon', html: ICON_ERASE }), h('span', {}, 'Erase'));
-  const undoBtn = h('button', { class: 'tool', type: 'button', onclick: () => undo() }, h('span', { class: 'tool__icon', html: ICON_UNDO }), h('span', {}, 'Undo'));
-  tools.append(notesBtn, eraseBtn, undoBtn);
+  const notesBtn = h('button', { class: 'tool', type: 'button', 'aria-pressed': 'false', onclick: () => toggleNotes() }, h('span', { class: 'tool__icon', html: original ? ICON_NOTES : PENCIL }), h('span', {}, 'Notes'));
+  const eraseBtn = h('button', { class: 'tool', type: 'button', onclick: () => erase() }, h('span', { class: 'tool__icon', html: original ? ICON_ERASE : ERASER }), h('span', {}, 'Erase'));
+  const undoBtn = h('button', { class: 'tool', type: 'button', onclick: () => undo() }, h('span', { class: 'tool__icon', html: original ? ICON_UNDO : UNDO }), h('span', {}, 'Undo'));
+  if (original) tools.append(notesBtn, eraseBtn, undoBtn);
+  else tools.append(undoBtn, notesBtn, eraseBtn);
   root.append(info, board, tools, keypad);
   clear(el);
   el.append(root);
@@ -420,3 +423,10 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
 export const ICON_NOTES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 export const ICON_ERASE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h11 M5 15l9-9 5 5-6 6H9z M10 10l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 export const ICON_UNDO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H4v-5 M4 7a8.5 8.5 0 1 1-1 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+
+
+const toolIcon = (path: string) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const UNDO = toolIcon('M7 3 2 8l5 5M2 8h13a6 6 0 1 1 0 12H7');
+const PENCIL = toolIcon('m3 21 1-5L17 3l4 4L8 20zM14 6l4 4');
+const ERASER = toolIcon('M7.5 20 2 14.5 13.5 3l7 7L10.5 20ZM8 8.5l7 7M8 20h14');

@@ -3,6 +3,7 @@
 // mastery by ritual and difficulty, and every completed puzzle. No rankings
 // between cadences.
 
+import { statistics } from '../edition/records.ts';
 import type { App } from '../app.ts';
 import { reachDial, revealMeasures } from '../return/ambient.ts';
 import { historyButton } from '../return/history.ts';
@@ -32,7 +33,9 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const p = app.progress;
   const c = app.covenant;
   const tz = app.tz;
-  const screen = h('div', { class: 'screen log' });
+  const edition = app.theme !== 'terminal';
+  if (edition) el.append(statistics(app));
+  const screen = h('div', { class: 'screen log' + (edition ? ' record-more' : '') });
   screen.append(
     h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'The Measure of You'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })),
   );
@@ -113,7 +116,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   stat('Days appeased', String(appeasedDays(SEAL_POOL, app.save.completions, tz).length));
   stat('Practice solves', String(p.replays));
   stat('Without hints', String(p.behaviour['no-hints']));
-  stat('Current streak', String(c.streak));
+  stat(edition ? 'Covenant streak' : 'Current streak', String(c.streak));
   stat('Best streak', String(c.best));
   stat('Windows kept', String(c.kept));
   // The descent: the deepest layer ever answered (1 until you go deeper).

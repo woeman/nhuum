@@ -62,12 +62,12 @@ export function covenantSheet(app: App, onDone?: () => void) {
   let tz = app.tz;
 
   const body = h('div', { class: 'covenant' });
-  const intro = h(
-    'div',
-    {},
-    h('p', { class: 'lede' }, 'The Constant asks for tribute. You decide how often. It does not care which rhythm you choose. It cares when you break it.'),
-    h('p', { class: 'small' }, 'Keep it and containment holds. Break it and the lights go red. Nothing recovered is ever taken back.'),
-  );
+  const lead = 'The Constant asks for tribute. You decide how often.';
+  const detail = 'It does not care which rhythm you choose. It cares when you break it.';
+  const note = h('p', { class: 'small' }, 'Keep it and containment holds. Break it and the lights go red. Nothing recovered is ever taken back.');
+  const intro = app.theme === 'terminal'
+    ? h('div', {}, h('p', { class: 'lede' }, lead + ' ' + detail), note)
+    : h('details', {}, h('summary', { class: 'lede' }, lead), h('p', {}, detail), note);
   const options = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': 'Covenant' });
   const opts: Array<[Choice, string, string]> = [
     ['daily', 'Daily', 'One tribute every day'],
@@ -104,6 +104,9 @@ export function covenantSheet(app: App, onDone?: () => void) {
         ? h('button', { class: 'link', type: 'button', onclick: () => ((tz = deviceTimeZone()), draw()) }, `Use this device (${deviceTimeZone().replace(/_/g, ' ')})`)
         : '',
     );
+    // The daily and weekly notices already name the active zone. Keep the
+    // second line when it offers an action, or in the original Terminal.
+    tzRow.hidden = app.theme !== 'terminal' && (plan.kind === 'daily' || plan.kind === 'weekly') && !tzRow.querySelector('button');
     confirm.textContent = plan.kind === 'casual' ? 'Play casually' : 'Make this covenant';
   };
   for (const [c, label, sub] of opts) {
@@ -137,7 +140,7 @@ export function covenantSheet(app: App, onDone?: () => void) {
   if (app.covenant.plan?.kind === 'paused') extra.append(h('p', { class: 'small' }, 'The covenant is paused. Choose a plan above to resume it from the next local midnight.'));
 
   body.append(intro, options, customRow, cadence, explanation, tzRow, confirm, extra);
-  const sheet = openSheet({ title: 'Tribute Covenant', body, onClose: onDone });
+  const sheet = openSheet({ title: 'Tribute Covenant', body, className: 'sheet--covenant', onClose: onDone });
   confirm.addEventListener('click', () => {
     app.setPlan(planFor(choice, custom), tz);
     sheet.close();
@@ -244,6 +247,7 @@ export function setupSheet(app: App, onDone: () => void) {
   body.append(steps, panel, foot);
   const sheet = openSheet({
     title: 'Terminal setup',
+    className: 'sheet--setup',
     body,
     onClose: () => {
       app.save.profile.onboarded = true;

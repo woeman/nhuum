@@ -16,7 +16,7 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     host.classList.remove('return-orb-ready');
     host.removeAttribute('style');
   };
-  const layer = surface(canvas, 600, (ctx, art, t, dt) => {
+  const layer = surface(canvas, 960, (ctx, art, t, dt) => {
     const theme = app.theme;
     if (theme === 'terminal') return 0;
     const calm = app.reducedMotion || app.settings.atmosphere === 'minimal';
@@ -40,6 +40,11 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
       }
     }
     if (t - start > 8) rare = -1;
+    // At rest the printed texture shows through the live weather. The same
+    // renderer takes over on contact and stays vivid through the entire spin.
+    const rest = { swiss: .057, archive: .145, ink: .15, glass: .17 }[theme];
+    const energy = Math.max(force * 1.9, Math.abs(velocity) * .82, rare >= 0 ? 1 : 0);
+    canvas.style.setProperty('--energy', (calm ? 0 : unit(rest + energy)).toFixed(2));
     art.orb(ctx, { ...state, ...sky, theme, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
       speed: unit(Math.abs(velocity) / 4), rare, rareProgress: unit((t - start) / 8),
       intensity: calm ? .14 : sky.intensity * (muted ? .45 : 1) });

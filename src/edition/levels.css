@@ -1,0 +1,434 @@
+/* The bank and its catalogue own the whole viewport, including the pager.
+   Use a bounded portrait column on tablets and let short screens scroll. */
+html[data-route='rituals']:not([data-theme='terminal']) .main {
+  container-type: inline-size;
+  max-width: 520px;
+  padding: var(--safe-t) 0 var(--safe-b);
+}
+
+:is(.level-index, .levels) button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:is(.level-index, .levels) button:disabled { cursor: default; }
+:is(.level-index, .levels) :is(button, a):active { opacity: .68; }
+.levels, .level-index {
+  position: relative;
+  isolation: isolate;
+  font-variant-numeric: lining-nums;
+  color: var(--t-ink);
+}
+.level-index {
+  min-height: calc(100dvh - var(--safe-t) - var(--safe-b));
+  padding-bottom: 3rem;
+}
+.level-index__list { padding: 7% 6% 0; }
+.level-index .ritual-card {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border-top: 1px solid var(--t-line);
+}
+.level-index .ritual-card:last-child { border-bottom: 1px solid var(--t-line); }
+.level-index .level-index__link {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  flex: 1;
+  min-width: 0;
+  padding: clamp(16px, 4.6dvh, 32px) 0;
+  color: var(--t-ink);
+  text-decoration: none;
+}
+html .level-index .ritual-card .ritual-card__banner {
+  display: block;
+  width: 22%;
+  flex: 0 0 22%;
+  aspect-ratio: 1;
+  margin: 0;
+  background-image: var(--card-art);
+  background-position: center;
+  border-radius: var(--t-radius);
+}
+.level-index__copy { flex: 1; min-width: 0; }
+.level-index__name {
+  color: var(--t-ink);
+  display: block;
+  font: var(--t-display-weight) min(6.4cqi, 1.65rem)/1.15 var(--t-display);
+  letter-spacing: var(--t-display-track);
+  overflow-wrap: anywhere;
+}
+.level-index__kind {
+  display: block;
+  margin-top: .65em;
+  color: var(--t-ink-2);
+  font: 400 min(3.7cqi, .85rem)/1.4 var(--t-label);
+}
+.level-index__arrow { display: grid; color: var(--t-accent); }
+.level-index__info {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  margin-right: -10px;
+  margin-left: 4px;
+}
+.level-index__info svg { width: 20px; color: var(--t-ink-2); }
+.level-rules ul { padding-left: 1.25em; }
+.level-rules li { margin: .45em 0; }
+
+.levels {
+  height: max(636px, 185cqi, min(230cqi, 100dvh - var(--safe-t) - var(--safe-b)));
+  overflow: clip;
+  --lv-inset: 5.5%;
+}
+.levels::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.levels__title, .levels__controls, .levels__grid, .levels__pager {
+  position: absolute;
+  inset-inline: var(--lv-inset);
+}
+.levels__title {
+  top: 18%;
+  transform: translateY(-50%);
+  text-align: center;
+  font: var(--t-display-weight) 11cqi/1.1 var(--t-display);
+  letter-spacing: -.035em;
+}
+.levels__controls {
+  bottom: 69.6%;
+  font: 400 4.08cqi/1.2 var(--t-label);
+  color: var(--t-ink-2);
+}
+.levels__choice {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: max(44px, 12.3cqi);
+}
+.levels__choice button {
+  white-space: pre;
+  min-width: 0;
+  position: relative;
+}
+.levels__choice button[aria-pressed='true'] { color: var(--t-ink); }
+.levels__choice button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--t-accent);
+}
+.levels__grid {
+  display: grid;
+  top: 34.2%;
+  height: 49.6%;
+}
+.levels .level {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  color: var(--t-ink);
+  line-height: 1;
+}
+.levels .level.is-solved { color: var(--t-ink-2); }
+.level .level__number { font-family: var(--t-num); }
+.level__number[data-digits='3'] { font-size: .82em; }
+.level__number[data-digits='3'] .num { font-size: .85em; }
+.level__mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 5cqi;
+  height: 5cqi;
+  pointer-events: none;
+}
+.level__mark svg { width: 100%; height: 100%; }
+.levels__pager {
+  top: 91.3%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 400 3.25cqi/1.2 var(--t-label);
+  font-variant-numeric: lining-nums;
+}
+.levels__pager button {
+  display: grid;
+  place-items: center;
+  width: max(44px, 14cqi);
+  height: max(44px, 14cqi);
+  margin-inline: -3cqi;
+}
+.levels__pager svg { width: 5cqi; height: 5cqi; }
+.levels__pager button:disabled { opacity: .65; }
+.levels__next svg { transform: rotate(180deg); }
+.levels__range { white-space: pre; }
+.levels--two .levels__title { top: 16%; }
+.levels--two .levels__controls { top: 21%; bottom: 66.7%; display: grid; }
+.levels--two .levels__choice { min-height: 0; }
+
+/* Smaller chapter markers leave room for the name of the selected bank. */
+html[data-route='rituals'] .levels .ed-head h1 { font-size: 4.65cqi !important; }
+html[data-theme='archive'][data-route='rituals'] .levels .ed-head h1 {
+  color: var(--t-accent);
+  text-transform: uppercase;
+  font: 400 3.55cqi/1 var(--t-label) !important;
+  letter-spacing: .56em !important;
+}
+html[data-theme='ink'][data-route='rituals'] .levels .ed-head h1 { font-style: italic !important; }
+html[data-theme='swiss'][data-route='rituals'] .levels .ed-head h1 { margin-left: 10px; font-weight: 500 !important; }
+
+/* Swiss. A single hairline grid, with the arrow and check in the same corner. */
+html[data-theme='swiss'] .levels {
+  --rule: 1px solid rgb(21 23 22 / .21);
+  & .levels__title {
+    left: 5%;
+    text-align: left;
+    font-family: 'Helvetica Neue', 'Inter', sans-serif;
+    font-size: 12.9cqi;
+    letter-spacing: -.05em;
+    top: 18.6%;
+  }
+  &:not([data-ritual='order']) .levels__title { font-size: 10.1cqi; }
+  &[data-ritual='order'] .levels__title::after {
+    content: '';
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    right: 0;
+    width: 18.4%;
+    aspect-ratio: 1;
+    background: url('../assets/themes/swiss-orrin.webp') center / contain no-repeat;
+  }
+  & .levels__choice { border-bottom: var(--rule); }
+  & .levels__choice button { letter-spacing: -.025em; font-family: 'Helvetica Neue', 'Inter', sans-serif; }
+  & .levels__choice button:first-child { padding-right: .75em; }
+  & .levels__choice button[aria-pressed='true'] { font-weight: 500; }
+  & .levels__choice button[aria-pressed='true']::after { bottom: -2px; height: 3px; }
+  & .levels__grid {
+    grid-template: repeat(6, 1fr) / repeat(5, minmax(0, 1fr));
+    border-top: var(--rule);
+    border-bottom: var(--rule);
+    font: 500 6.6cqi/1 'Helvetica Neue', 'Inter', sans-serif;
+    letter-spacing: -.04em;
+  }
+  & .level__number { font-family: 'Helvetica Neue', 'Inter', sans-serif; }
+  & .level { place-items: end start; padding: 0 0 16% 11%; letter-spacing: -.04em; }
+  & .level:not(:nth-child(5n)) { border-right: var(--rule); }
+  & .level:nth-child(-n+25) { border-bottom: var(--rule); }
+  & .level[aria-current] { background: var(--t-accent-soft); box-shadow: inset 0 0 0 2px var(--t-accent); }
+  & .level__mark { top: 7%; right: 8%; }
+  & .levels__pager { font-weight: 500; letter-spacing: -.02em; }
+}
+
+/* Archive. The page is a plate of six miniature boards. */
+html[data-theme='archive'] .levels {
+  --lv-inset: 6.6%;
+  background: radial-gradient(ellipse 70% 20% at 43% 20%, #39291c 0%, transparent 60%), linear-gradient(#050505, #0c0c0c 30%);
+  &::before {
+    top: 12.6%;
+    inset-inline: -7%;
+    height: 55cqi;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(180deg, #09080866, #0c0c0c 66%), url('../assets/themes/archive-orrin.webp') center -6cqi / 103% auto no-repeat;
+    box-shadow: 0 -1px 1px #ba986d77, 0 -10px 40px #9e764b26;
+    mask-image: linear-gradient(180deg, black 2%, transparent 64%);
+  }
+  & .levels__title { top: 18.95%; font-size: 10.7cqi; letter-spacing: -.012em; }
+  &[data-ritual='precedence'] .levels__title { font-size: 9.5cqi; }
+  & .levels__choice { border-bottom: 1px solid #473b2d; text-align: center; }
+  & .levels__choice button {
+    flex: 1;
+    font-size: 3.45cqi;
+    text-transform: uppercase;
+    letter-spacing: .055em;
+  }
+  & .levels__choice button[aria-pressed='true'] { color: var(--t-accent); }
+  & .levels__choice button[aria-pressed='true']::after { height: 1.5px; }
+  & .levels__grid { top: 30.8%; height: 54%; grid-template-rows: repeat(6, 1fr); }
+  & .level {
+    grid-template-columns: 19% 19% 23% 28% 11%;
+    border-bottom: 1px solid var(--t-line);
+    font: 400 7.2cqi/1 var(--t-num);
+  }
+  & .level__glyph { width: 100%; font-size: 5cqi; display: grid; place-items: center; }
+  & .level__glyph .glyph { --glyph-stroke: 1.65; }
+  & .level__map {
+    display: grid;
+    width: 82%;
+    padding-inline: 28% 0;
+    justify-self: start;
+    aspect-ratio: 1.55;
+    gap: .65cqi;
+    border-left: 1px solid var(--t-line);
+  }
+  & .level__map i { background: currentColor; opacity: .17; }
+  & .level__map .on { opacity: .9; }
+  & .level__action { font-size: 4.6cqi; }
+  & .level__mark { position: static; transform: translateX(-56%); grid-column: 5; }
+  & .level:not(.is-open, .is-solved, [aria-current]) .level__mark svg { transform: rotate(180deg); width: 65%; }
+  & .level[aria-current] {
+    color: #edbb73;
+    background: #211c16;
+    border-bottom-color: transparent;
+    --point: linear-gradient(currentColor 0 0);
+    --len: 2.4cqi;
+    background-image: var(--point),var(--point),var(--point),var(--point),var(--point),var(--point),var(--point),var(--point);
+    background-size: var(--len) 1px,1px var(--len),var(--len) 1px,1px var(--len),var(--len) 1px,1px var(--len),var(--len) 1px,1px var(--len);
+    background-position: left top,left top,right top,right top,left bottom,left bottom,right bottom,right bottom;
+    background-repeat: no-repeat;
+  }
+  & .level[aria-current] .level__mark { transform: none; }
+  & .levels__pager { color: var(--t-ink-2); }
+  &.levels--two .levels__grid { top: 33.5%; height: 51%; }
+}
+
+/* Ink. The mountains and brush ring echo the selected cell on the board. */
+html[data-theme='ink'] .levels {
+  --lv-inset: 6%;
+  &::before {
+    bottom: 0;
+    height: 21.2%;
+    background: url('../assets/themes/ink-hills.webp') center 2.7cqi / 100% auto no-repeat;
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(transparent, black 28% 79%, transparent);
+  }
+  & .levels__title { font-size: 10.5cqi; top: 17.8%; letter-spacing: -.045em; }
+  &[data-ritual='precedence'] .levels__title { font-size: 9.4cqi; }
+  & .levels__controls { bottom: 71.55%; }
+  & .level__number { font-family: 'Bodoni Moda', var(--t-display); font-variant-numeric: lining-nums; }
+  & .levels__choice {
+    position: relative;
+    padding-inline: 13%;
+    font: 400 4cqi/1.25 var(--t-display);
+  }
+  & .levels__choice:has(button:nth-child(3)) { padding-inline: 3%; }
+  & .levels__choice:not(:has(button:nth-child(3)))::before {
+    content: '';
+    height: 38%;
+    border-right: 1px solid var(--t-line);
+    position: absolute;
+    top: 31%;
+    left: 50%;
+  }
+  & .levels__choice button { white-space: normal; }
+  & .levels__choice button[aria-pressed='true'] { font-style: italic; }
+  & .levels__choice button[aria-pressed='true']::after { height: 1.5px; }
+  & .levels__grid {
+    top: 32.2%;
+    height: 40.7%;
+    grid-template: repeat(5, 1fr) / repeat(4, minmax(0, 1fr));
+    font-size: 6.5cqi;
+  }
+  & .level__mark { top: 8%; right: 13%; width: 4cqi; height: 4cqi; }
+  & .level:not(:nth-child(4n)):nth-child(-n+16)::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    position: absolute;
+    bottom: -2.5px;
+    right: -2.5px;
+    opacity: .6;
+    background: linear-gradient(currentColor 0 0) center / 100% .65px no-repeat,
+      linear-gradient(currentColor 0 0) center / .65px 100% no-repeat;
+  }
+  & .level[aria-current] { color: var(--t-accent); }
+  & .level[aria-current] .level__mark {
+    height: 94%;
+    width: auto;
+    aspect-ratio: 1;
+    inset: auto;
+    color: #b53922;
+    border-radius: 51% 47% 52% 49%;
+    border: .75cqi solid;
+    border-width: 1.45cqi 1cqi .55cqi 1.55cqi;
+    transform: rotate(-26deg);
+    mask-image: conic-gradient(black 0 9%,transparent 10%,black 12% 100%);
+  }
+  & .level[aria-current] svg:not(.glyph) { display: none; }
+  & .levels__pager { top: 75.8%; font: 400 3.6cqi var(--t-display); }
+  &.levels--two .levels__controls { bottom: 67.8%; }
+}
+
+/* Glass. A translucent segmented control, four rows of floating lenses. */
+html[data-theme='glass'] .levels {
+  --lv-inset: 6%;
+  &::before {
+    bottom: 0;
+    height: 20.8%;
+    background: url('../assets/themes/glass-orrin.webp') center 2cqi / 132% auto no-repeat;
+    opacity: .51;
+    mask-image: linear-gradient(transparent, black 24%, black);
+  }
+  & .levels__title { top: 17%; font-size: 10.9cqi; font-weight: 300; letter-spacing: -.022em; }
+  &[data-ritual='precedence'] .levels__title { font-size: 9.6cqi; }
+  & .levels__controls { bottom: 71.1%; margin-inline: 2%; }
+  & .levels__choice {
+    padding: 2px;
+    border: 1px solid var(--t-line-2);
+    border-radius: 99px;
+    font-size: 3.8cqi;
+    letter-spacing: .025em;
+  }
+  & .levels__choice button { flex: 1; border-radius: 99px; letter-spacing: inherit; white-space: normal; }
+  & .levels__choice button[aria-pressed='true'] { background: #b9deda; color: #05242a; font-weight: 600; }
+  & .levels__choice button[aria-pressed='true']::after { display: none; }
+  & .levels__grid {
+    top: 31.95%;
+    bottom: 24.4%;
+    height: auto;
+    grid-template: repeat(4, 1fr) / repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+  }
+  & .level {
+    width: 81.5%;
+    max-width: 15.4dvh;
+    aspect-ratio: 1;
+    border: 1px solid rgb(194 236 225 / .45);
+    border-radius: 50%;
+    background: linear-gradient(rgb(203 245 235 / .12), rgb(15 57 64 / .22));
+    font: 300 6cqi/1 var(--t-num);
+    color: var(--t-ink);
+  }
+  & .level.is-solved { background: rgb(13 52 59 / .25); }
+  & .level.is-solved, & .level.is-open { padding-bottom: 8%; }
+  & .level__mark {
+    bottom: 10%;
+    width: 4cqi;
+    height: 4cqi;
+  }
+  & .level[aria-current] {
+    background: #baeee4;
+    color: #05242a;
+    font-weight: 600;
+    border-color: transparent;
+    outline: 1.5px solid #9be6d6;
+    outline-offset: 3px;
+    box-shadow: 0 0 18px rgb(113 239 218 / .23);
+    padding-bottom: 7%;
+  }
+  & .levels__pager { top: 80.6%; font-size: 3.7cqi; letter-spacing: 0; }
+  & .levels__range { white-space: normal; word-spacing: .12em; }
+  &.levels--two .levels__controls { bottom: 68.8%; top: 20.6%; gap: 3px; }
+}
+
+html .levels.levels--two .levels__title { top: 15.7%; }
+html[data-theme='swiss'] .levels.levels--two .levels__title::after { width: 14%; top: 50%; }
+html[data-theme='ink'] .levels.levels--two .levels__grid { top: 33.25%; height: 39.6%; }
+html.large-text .levels .level__number { font-size: 1.1em; }
+html.large-text .levels .level__number[data-digits='3'] { font-size: .87em; }

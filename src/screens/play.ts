@@ -25,6 +25,8 @@ import { buzz } from '../core/haptics.ts';
 import { UI_HAPTICS } from '../audio/kit.ts';
 import { returnFrame, type ReturnFrame } from '../puzzles/return-frame.ts';
 import { mountReturn } from '../return/play.ts';
+import { finishPage, openTutorial } from '../edition/results.ts';
+import { boardHeading, pauseBoard } from '../edition/board.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
 const RECENT_LINES: string[] = [];
@@ -76,6 +78,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   if (session.mode !== app.settings.numerals) session.mixed = true;
   // Wrong moves (CompletionRecord.errors): refused Conduit steps; Sudoku and Kakuro digits that differ from the solution.
   session.errors ??= 0;
+  session.moves ??= state.order?.length ?? state.path?.length ?? state.history?.length ?? 0;
   const solString = (puzzle as { solution?: unknown }).solution;
   const sol = typeof solString === 'string' ? [...solString].map(Number) : null;
   const valuesOf = (s: unknown) => ((s as { values?: unknown })?.values instanceof Array ? [...(s as { values: number[] }).values] : []);
@@ -88,19 +91,34 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   let finished = false;
 
   const screen = h('div', { class: `screen play${depth > 1 ? ` play--deep play--depth-${Math.min(3, depth)}` : ''}${route.depth && !prior ? ' play--descended' : ''}` });
+  const edition = app.theme !== 'terminal';
+  if (edition) {
+    screen.classList.add('ed-play');
+    screen.dataset.ritual = ritual.id;
+  }
   const timerEl = h('span', { class: 'timer', 'aria-label': 'Elapsed time' });
-  const header = h(
+  const actions = h('div', { class: 'play__actions' });
+  const layer = depth > 1 ? `Layer ${depth} of ${layersIn(ritual.id)}` : '';
+  const flag = isLab(ritual.id) ? 'lab' : alreadyPaid ? 'practice' : isDaily ? "today's tribute" : '';
+  const kind = kindLabel(ritual, puzzle);
+  const detail = [layer, kind, puzzleLabel(puzzle), flag].filter(Boolean).join(' · ');
+  const header = edition ? boardHeading({
+    name: ritual.name, kind, detail,
+    number: String(Number(puzzle.id.slice(-3))).padStart(2, '0'),
+    timer: app.settings.timer ? timerEl : undefined,
+    flag: [layer, flag].filter(Boolean).join(' · '),
+    actions, leave, pause,
+  }) : h(
     'header',
     { class: 'play__head' },
-    h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Leave (progress is saved)', html: ICONS.back, onclick: () => leave() }),
-    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, `${depth > 1 ? `Layer ${depth} of ${layersIn(ritual.id)} · ` : ''}${kindLabel(ritual, puzzle)} · ${puzzleLabel(puzzle)}${isLab(ritual.id) ? ' · lab' : alreadyPaid ? ' · practice' : isDaily ? " · today's tribute" : ''}`)),
+    h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Leave (progress is saved)', html: ICONS.back, onclick: leave }),
+    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, detail)),
     app.settings.timer ? timerEl : h('span'),
   );
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const legend = h('div', { class: 'legend legend--strip', hidden: true, 'aria-label': 'Glyph legend' });
   for (const g of GLYPHS) legend.append(h('span', { class: 'legend__item' }, numeral(g.value, app.settings.numerals === 'dialect' ? 'dialect' : 'native', { variant: 'key' }), h('span', { class: 'legend__num' }, String(g.value))));
   const boardWrap = h('div', { class: 'board-wrap' });
-  const actions = h('div', { class: 'play__actions' });
   const hintBtn = h('button', { class: 'tool', type: 'button', 'aria-label': 'Listen: a hint reveals one correct step', onclick: () => doHint() }, h('span', { class: 'tool__icon', html: ICONS.hint }), h('span', {}, 'Listen'));
   const legendBtn = h(
     'button',
@@ -116,7 +134,8 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   const backdrop = backdropLayer(ritual.id, puzzle.id);
   if (backdrop) screen.classList.add('play--backdrop');
   screen.append(...(backdrop ? [backdrop] : []), header, legend, boardWrap, actions, status);
-  if (alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: already offered.'), boardWrap);
+  if (edition) header.after(actions);
+  if (!edition && alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: already offered.'), boardWrap);
   el.append(screen);
 
   let wiped = false;
@@ -162,6 +181,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     state,
     numerals: app.settings.numerals,
     showConflicts: app.settings.conflicts,
+    notesMode: app.settings.notesMode,
     reducedMotion: app.reducedMotion,
     onChange: (s, move) => {
       state = s;
@@ -172,6 +192,8 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
         lastValues = v;
       }
       placing = false;
+      if (move?.kind === 'restart') session.moves = 0;
+      else if (move?.kind !== 'resume' && move?.kind !== 'note') session.moves = (session.moves ?? 0) + 1;
       persist();
       if (scene && !finished) {
         frame = returnFrame(key, ritual.id, puzzle, s, move);
@@ -201,9 +223,10 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 
   // Timer: counts only while the page is visible, and not while a reel plays.
   let watching = false;
+  let paused = false;
   const tick = () => {
     const nowT = performance.now();
-    if (!document.hidden && !finished && !watching) elapsed += nowT - tickFrom;
+    if (!document.hidden && !finished && !watching && !paused) elapsed += nowT - tickFrom;
     tickFrom = nowT;
     timerEl.textContent = fmtDuration(elapsed);
   };
@@ -217,6 +240,19 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     if (document.hidden) persist();
   };
   document.addEventListener('visibilitychange', onVis);
+
+  function pause() {
+    if (paused || finished) return;
+    tick();
+    paused = true;
+    persist();
+    pauseBoard({
+      resume: () => { tick(); paused = false; },
+      restart,
+      tutorial: () => watch(openTutorial(app, ritual.id, help)),
+      quit: leave,
+    });
+  }
 
   function toggleLegend() {
     legend.hidden = !legend.hidden;
@@ -250,6 +286,9 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 
   function help() {
     const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
+    if (edition) body.prepend(h('div', { class: 'row' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); doHint(); } }, 'Listen'),
+      !legendBtn.hidden && h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); toggleLegend(); } }, 'Legend')));
     body.append(h('p', { class: 'small' }, 'Listen gives one correct step. It never costs you anything.'));
     const sheet = openSheet({ title: `${ritual.name} · ${ritual.standard}`, body });
     if (hasReel(ritual.id))
@@ -279,6 +318,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
               elapsed = 0;
               tickFrom = performance.now();
               session.errors = 0;
+              session.moves = 0;
               tick();
               persist();
               sheet.close();
@@ -324,7 +364,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     });
   };
   const riteTimer = alreadyPaid ? 0 : window.setTimeout(() => {
-    if (!finished) watch(firstRite(app, ritual, help));
+    if (!finished && !paused) watch(firstRite(app, ritual, help));
   }, 350);
 
   let resultsTimer = 0;
@@ -336,7 +376,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     const firstToday = !app.save.completions.some((c) => c.eligible && c.at < app.now && dateKey(c.at, app.tz) === todayKey && c.sessionId !== session.sessionId);
     const result = app.complete(ritual, puzzle, { sessionId: session.sessionId, elapsedMs: elapsed, hints: session.hints, daily: isDaily ? todayKey : undefined, errors: session.errors, pureMode, depth });
     screen.classList.add('play--solved');
-    const showResults = () => completionSheet(app, result, ritual.id, found!.puzzle, { depth, exit: exitPoint() });
+    const showResults = () => completionSheet(app, result, ritual.id, found!.puzzle, { depth, exit: exitPoint(), grid, moves: session.moves ?? 0 });
     const pref = app.settings.acceptance;
     // Full on the day's first tribute and on every deeper layer; short otherwise (Settings can fix it either way).
     const eligible = result.allocation !== 'practice';
@@ -407,11 +447,11 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   };
 }
 
-function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }, run: { depth: number; exit?: [number, number] } = { depth: 1 }) {
+function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }, run: { depth: number; exit?: [number, number]; grid: HTMLElement | null; moves: number }) {
   const r = res.record;
   const body = h('div', { class: 'complete' });
   // The ritual's own card art (the old monolith painting was retired: off-style).
-  const banner = artImage(`card-${ritualId}-hero`, 'complete__art', 'min(100vw, 560px)');
+  const banner = app.theme === 'terminal' || !run.grid ? artImage(`card-${ritualId}-hero`, 'complete__art', 'min(100vw, 560px)') : null;
   if (banner) {
     banner.loading = 'eager';
     banner.alt = '';
@@ -498,9 +538,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
       ),
     );
   } else if (run.depth > 1) body.append(h('p', { class: 'complete__stage' }, 'The lowest layer.'));
-  if (next)
-    row.append(
-      h(
+  const forward = next ? h(
         'button',
         {
           class: down ? 'btn' : 'btn btn--primary',
@@ -511,8 +549,8 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
           },
         },
         `Next: ${next.ritual.name} · ${next.ritual.variantOf ? `${kindLabel(next.ritual, next.puzzle)} · ` : ''}${puzzleLabel(next.puzzle)}`,
-      ),
-    );
+      ) : undefined;
+  if (forward) row.append(forward);
   row.append(
     h(
       'button',
@@ -529,6 +567,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   );
   // The way on (deeper, next, home) sits above any recovered records, so it is never below the fold.
   body.insertBefore(row, body.querySelector('.unlocks'));
+  if (app.theme !== 'terminal' && run.grid) finishPage(app, r, run.grid, run.moves, body, sheet.el, forward);
 }
 
 /**

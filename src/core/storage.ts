@@ -37,6 +37,8 @@ export interface Settings {
   atmosphere: Atmosphere;
   theme: Theme;
   conflicts: boolean;
+  /** Start digit-entry boards with pencil marks enabled. */
+  notesMode: boolean;
   haptics: boolean;
   timer: boolean;
   largeText: boolean;
@@ -85,6 +87,7 @@ export interface SessionSave {
   startedAt: number;
   elapsedMs: number;
   hints: number;
+  moves?: number;
   state: unknown;
   updatedAt: number;
   /** Wrong moves so far (see CompletionRecord.errors). */
@@ -121,8 +124,9 @@ export const DEFAULT_SETTINGS: Settings = {
   atmosphere: 'full',
   theme: 'auto',
   conflicts: true,
+  notesMode: false,
   haptics: true,
-  timer: true,
+  timer: false,
   largeText: false,
   acceptance: 'auto',
 };
@@ -173,6 +177,7 @@ function cleanSettings(v: unknown): Settings {
     atmosphere: oneOf(s.atmosphere, ['full', 'subdued', 'minimal'] as const, D.atmosphere),
     theme: oneOf(s.theme, THEMES, D.theme),
     conflicts: bool(s.conflicts, D.conflicts),
+    notesMode: bool(s.notesMode, D.notesMode),
     haptics: bool(s.haptics, D.haptics),
     timer: bool(s.timer, D.timer),
     largeText: bool(s.largeText, D.largeText),
@@ -236,6 +241,7 @@ export function migrate(raw: unknown, now: number): Save {
         startedAt: num(s.startedAt, now),
         elapsedMs: Math.max(0, num(s.elapsedMs, 0)),
         hints: Math.max(0, num(s.hints, 0)),
+        moves: typeof s.moves === 'number' && Number.isSafeInteger(s.moves) && s.moves >= 0 ? s.moves : undefined,
         state: s.state,
         updatedAt: num(s.updatedAt, now),
         errors: typeof s.errors === 'number' && Number.isFinite(s.errors) && s.errors >= 0 ? Math.round(s.errors) : undefined,

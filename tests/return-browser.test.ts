@@ -8,7 +8,7 @@ import { once } from 'node:events';
 import { createServer } from 'vite';
 import { expect, it } from 'vitest';
 
-const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+const chrome = [process.env.CHROME_BIN ?? '', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
 
 // Injected by the test server only. A real iframe avoids desktop Chrome's minimum
@@ -47,14 +47,23 @@ async function exercise(app) {
     app.updateSettings({theme, reducedMotion:'off', acceptance:'full', haptics:false});
     app.go({ name:'terminal' }, true);
     await waitFor(() => painted('.return-orb'), 'terminal art');
+    const rect = sel => q(sel).getBoundingClientRect();
+    check(rect('.ed-title-action').bottom <= h && rect('.ed-links').bottom <= h, 'title action outside first view');
+    check(rect('.seals').top >= h && rect('.containment').top >= h, 'instruments covered the title');
+    check(!q('.tabs').getClientRects().length, 'terminal tabs on an illustrated title');
+    check([...document.querySelectorAll('.seal__name')].every(n => n.scrollWidth <= n.clientWidth + 1), 'clipped tribute');
     check(document.documentElement.scrollWidth <= w + 1, 'terminal overflow');
+    app.go({ name:'rituals', ritual:'order' },true);
+    check(document.querySelectorAll('.levels__grid .level').length === {swiss:30,archive:6,ink:20,glass:16}[theme], 'wrong picker');
     app.go(route, true);
     await waitFor(() => painted('.return-sky'), 'board weather');
     const box = q('.board').getBoundingClientRect();
     check(box.width > 0 && box.left >= -1 && box.right <= w + 1 && document.documentElement.scrollWidth <= w + 1, 'board overflow');
     check(getComputedStyle(q('.return-sky')).pointerEvents === 'none', 'blocked input');
   }
+  q('.ed-spec').click();
   const hint = q('[aria-label^="Listen:"]');
+  check(hint.getClientRects().length > 0, 'inaccessible hints');
   hint.click();
   app.flush();
   const read = () => reloadForTest(Date.now());
@@ -64,6 +73,7 @@ async function exercise(app) {
   check(read().returns?.history?.length === 1, 'missing saved finale');
   q('.return-skip').click();
   await waitFor(() => q('.sheet--complete'), 'results');
+  check(q('.ed-ending .ed-primary') && q('.ed-measures'), 'missing result details');
   check(read().completions.length === 1 && !q('.return-finale'), 'skip changed the award');
   app.go({ name:'log' }, true);
   await waitFor(() => q('.return-history-link'), 'replay entry');

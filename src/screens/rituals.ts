@@ -1,6 +1,7 @@
 // The rituals, each with its rules and its bank of verified puzzles.
 
 import type { App } from '../app.ts';
+import { levelsScreen } from '../edition/levels.ts';
 import { shownRituals } from '../puzzles/registry.ts';
 import { DIFFICULTIES, kindLabel, puzzleKey, variantOf, type Difficulty } from '../puzzles/types.ts';
 import { ICONS, RITUAL_ART } from '../ui/art.ts';
@@ -23,6 +24,7 @@ const SIZE_NOTE: Record<string, Partial<Record<Difficulty, string>>> = {
 };
 
 export function ritualsScreen(app: App, el: HTMLElement, focus?: string): () => void {
+  if (app.theme !== 'terminal') return levelsScreen(app, el, focus);
   const screen = h('div', { class: 'screen rituals' });
   screen.append(h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'Rituals'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })));
   screen.append(h('p', { class: 'lede' }, 'One answer each. The first counts as tribute.'));

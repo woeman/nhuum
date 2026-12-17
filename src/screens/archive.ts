@@ -15,6 +15,7 @@ import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
 import { aboutSheet } from '../ui/about-sheet.ts';
 import { h } from '../ui/dom.ts';
 import { openSheet, typeLines } from '../ui/sheet.ts';
+import { editionHeader } from '../edition/common.ts';
 
 /** Sealed main-story rows shown ahead of the player. */
 const SEALED_SEQUENCE_ROWS = 3;
@@ -306,14 +307,25 @@ function sealedRow(rec: ArchiveRecord, hint: string): HTMLElement {
 
 export function archiveScreen(app: App, el: HTMLElement, open?: string): () => void {
   const screen = h('div', { class: 'screen archive' });
-  const title = madText(h('h1', { class: 'page-title' }), 'What the Dark Kept');
-  screen.append(h('header', { class: 'topbar topbar--plain' }, title, h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })));
   const recovered = RECORDS.filter((r) => app.save.unlocked[r.id]);
   const found = recovered.length;
-  screen.append(
-    h('p', { class: 'lede' }, found ? `${found} recovered. They are yours to keep.` : 'Nothing recovered yet.'),
-    h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'Explanation'),
-  );
+  const about = h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'Explanation');
+  const terminal = app.theme === 'terminal';
+  const catalogue = terminal ? screen : h('section', { class: 'catalogue' });
+  if (terminal) {
+    const title = madText(h('h1', { class: 'page-title' }), 'What the Dark Kept');
+    screen.append(
+      h('header', { class: 'topbar topbar--plain' }, title, h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })),
+      h('p', { class: 'lede' }, found ? `${found} recovered. They are yours to keep.` : 'Nothing recovered yet.'),
+      about,
+    );
+  } else {
+    screen.append(editionHeader('Archive', '#/terminal', 'settings'), catalogue);
+    catalogue.append(
+      madText(h('h2', { class: 'catalogue__title' }), 'What the Dark Kept'),
+      h('div', { class: 'catalogue__meta' }, h('span', {}, found ? `${found} recovered` : 'Nothing recovered yet'), about),
+    );
+  }
 
   let kind = 'all';
   let query = '';
@@ -361,12 +373,26 @@ export function archiveScreen(app: App, el: HTMLElement, open?: string): () => v
     }
     if (!list.children.length) list.append(h('li', { class: 'empty' }, 'Nothing recovered yet.'));
   };
-  for (const k of kinds) chips.append(h('button', { class: 'filter', type: 'button', 'data-k': k, onclick: () => ((kind = k), draw()) }, k === 'all' ? 'All' : (KINDS[k] ?? k)));
   search.addEventListener('input', () => {
     query = search.value;
     draw();
   });
-  screen.append(search, chips, list);
+  if (terminal) {
+    for (const k of kinds) chips.append(h('button', { class: 'filter', type: 'button', 'data-k': k, onclick: () => ((kind = k), draw()) }, k === 'all' ? 'All' : (KINDS[k] ?? k)));
+    catalogue.append(search, chips);
+  } else if (found) {
+    // At high clearance there can be twenty kinds. Use the mobile picker
+    // instead of scrolling past the entire index to find the first entry.
+    search.placeholder = 'Search';
+    const filter = h('select', { 'aria-label': 'Filter by kind' },
+      ...kinds.map(k => h('option', { value: k }, k === 'all' ? 'All kinds' : (KINDS[k] ?? k))));
+    filter.addEventListener('change', () => {
+      kind = filter.value;
+      draw();
+    });
+    catalogue.append(h('div', { class: 'catalogue__inputs' }, search, filter));
+  }
+  catalogue.append(list);
   draw();
   el.append(screen);
   if (open) setTimeout(() => recordSheet(app, open), 50);

@@ -1,6 +1,7 @@
 // Settings: numerals, sound, motion and atmosphere, board aids, covenant,
 // callsign, and local data (export, import, reset).
 
+import { editionHeader } from '../edition/common.ts';
 import { hasReel } from '../fx/rite-reel.ts';
 import { RITUALS } from '../puzzles/registry.ts';
 import { showRite } from '../ui/first-rite.ts';
@@ -61,7 +62,8 @@ function lookChooser(app: App) {
             'aria-checked': on ? 'true' : 'false',
             onclick: () => {
               app.updateSettings({ theme: id });
-              draw();
+              if (id === 'terminal') draw();
+              else app.render();
             },
           },
           h('span', { class: 'look__swatch', 'aria-hidden': 'true' }, h('span'), h('span'), h('span')),
@@ -75,12 +77,92 @@ function lookChooser(app: App) {
   return grid;
 }
 
+function editionPicker(app: App) {
+  const grid = h('div', { class: 'theme-pictures', role: 'group', 'aria-label': 'Theme' });
+  for (const id of ['swiss', 'archive', 'ink', 'glass'] as const) {
+    const name = id[0].toUpperCase() + id.slice(1);
+    const preview = h('button', {
+      class: 'theme-preview look--' + id, type: 'button', 'aria-pressed': String(app.theme === id),
+      onclick: () => {
+        app.updateSettings({ theme: id });
+        for (const item of grid.children) item.setAttribute('aria-pressed', String(item === preview));
+        const automatic = document.querySelector<HTMLInputElement>('.auto-appearance input');
+        if (automatic) automatic.checked = false;
+      },
+    },
+      h('span', { class: 'theme-art', 'aria-hidden': 'true' }),
+      h('span', { class: 'theme-name' }, h('span', { html: ICONS.check }), name));
+    grid.append(preview);
+  }
+  return grid;
+}
+
 export function settingsScreen(app: App, el: HTMLElement): () => void {
   const s = app.settings;
-  const screen = h('div', { class: 'screen settings' });
-  screen.append(h('header', { class: 'topbar topbar--plain' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Back', html: ICONS.back, onclick: () => (history.length > 1 ? history.back() : app.go({ name: 'terminal' })) }), h('h1', { class: 'page-title' }, 'Settings'), h('span')));
+  const edition = app.theme !== 'terminal';
+  const root = h('div', { class: 'screen settings' });
+  const screen = edition ? h('div', { class: 'record-more' }) : root;
+  const snd = () => app.settings.sound;
+  const sliders = h('div', {});
 
-  screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Look'), lookChooser(app)));
+  const drawSliders = () => {
+    const off = !snd().enabled;
+    sliders.replaceChildren(
+      !edition ? slider('Master', snd().master, (v) => app.updateSettings({ sound: { ...snd(), master: v } }), off) : '',
+      slider('Ambience', snd().ambience, (v) => app.updateSettings({ sound: { ...snd(), ambience: v } }), off),
+      slider('Music', snd().music, (v) => app.updateSettings({ sound: { ...snd(), music: v } }), off),
+      slider('Effects', snd().sfx, (v) => app.updateSettings({ sound: { ...snd(), sfx: v } }), off),
+      slider('Interface', snd().ui, (v) => {
+        app.updateSettings({ sound: { ...snd(), ui: v } });
+        app.sound.ui('place');
+      }, off),
+    );
+  };
+  const soundSwitch = toggle('Sound', s.sound.enabled, (v) => {
+    app.updateSettings({ sound: { ...snd(), enabled: v } });
+    drawSliders();
+  }, edition ? undefined : 'Headphones recommended.');
+  drawSliders();
+
+  if (edition) {
+    const volume = h('input', { class: 'main-volume', 'aria-label': 'Master volume', type: 'range', min: 0, max: 100, step: 5, value: Math.round(snd().master * 100) });
+    const fill = () => volume.style.setProperty('--volume', volume.value + '%');
+    volume.addEventListener('input', () => {
+      fill();
+      app.updateSettings({ sound: { ...snd(), master: Number(volume.value) / 100 } });
+    });
+    fill();
+    const picker = editionPicker(app);
+    root.append(
+      h('div', { class: 'settings-intro' },
+        editionHeader('Settings'),
+        h('div', { class: 'settings-quick' },
+          soundSwitch,
+          volume,
+          toggle('Haptics', s.haptics, (v) => app.updateSettings({ haptics: v })),
+          toggle('Notes mode', s.notesMode, (v) => app.updateSettings({ notesMode: v })),
+        ),
+        h('div', { class: 'theme-head' }, 'Theme'), picker),
+      screen,
+    );
+    const auto = toggle('Automatic', s.theme === 'auto', (v) => {
+      app.updateSettings({ theme: v ? 'auto' : app.theme });
+      for (const item of picker.children) item.setAttribute('aria-pressed', String(item.classList.contains('look--' + app.theme)));
+    }, 'Ink in light mode, Archive in dark mode.');
+    auto.classList.add('auto-appearance');
+    screen.append(
+      h('div', { class: 'settings-links' },
+        h('a', { href: '#/log' }, 'Stats'),
+        h('button', { type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, 'Covenant'),
+        h('a', { href: '#/rituals' }, 'Rituals')),
+      h('details', { class: 'panel' }, h('summary', {}, 'More options'), auto,
+        h('button', { class: 'btn look--terminal', type: 'button', onclick: () => { app.updateSettings({ theme: 'terminal' }); app.render(); } }, 'Original Terminal theme'),
+        h('h2', {}, 'Sound mix'), sliders),
+    );
+  } else {
+    screen.append(h('header', { class: 'topbar topbar--plain' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Back', html: ICONS.back, onclick: () => (history.length > 1 ? history.back() : app.go({ name: 'terminal' })) }), h('h1', { class: 'page-title' }, 'Settings'), h('span')));
+    screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Look'), lookChooser(app)));
+  }
   screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Numerals'), numeralChooser(app, undefined, { dialect: true })));
 
   const reels = RITUALS.filter((r) => hasReel(r.id)).map((r) => r.id);
@@ -94,31 +176,7 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
     ),
   );
 
-  const sound = h('section', { class: 'panel' }, h('h2', {}, 'Sound'));
-  const snd = () => app.settings.sound;
-  const sliders = h('div', {});
-  const drawSliders = () => {
-    const off = !snd().enabled;
-    sliders.replaceChildren(
-      slider('Master', snd().master, (v) => app.updateSettings({ sound: { ...snd(), master: v } }), off),
-      slider('Ambience', snd().ambience, (v) => app.updateSettings({ sound: { ...snd(), ambience: v } }), off),
-      slider('Music', snd().music, (v) => app.updateSettings({ sound: { ...snd(), music: v } }), off),
-      slider('Effects', snd().sfx, (v) => app.updateSettings({ sound: { ...snd(), sfx: v } }), off),
-      slider('Interface', snd().ui, (v) => {
-        app.updateSettings({ sound: { ...snd(), ui: v } });
-        app.sound.ui('place');
-      }, off),
-    );
-  };
-  sound.append(
-    toggle('Sound', s.sound.enabled, (v) => {
-      app.updateSettings({ sound: { ...snd(), enabled: v } });
-      drawSliders();
-    }, 'Headphones recommended.'),
-    sliders,
-  );
-  drawSliders();
-  screen.append(sound);
+  if (!edition) screen.append(h('section', { class: 'panel' }, h('h2', {}, 'Sound'), soundSwitch, sliders));
 
   screen.append(
     h(
@@ -145,7 +203,8 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
       toggle('Mark conflicts', s.conflicts, (v) => app.updateSettings({ conflicts: v }), 'Marked with a line as well as colour.'),
       toggle('Show timer', s.timer, (v) => app.updateSettings({ timer: v })),
       toggle('Larger text', s.largeText, (v) => app.updateSettings({ largeText: v })),
-      toggle('Vibration', s.haptics, (v) => app.updateSettings({ haptics: v }), 'On phones that support it.'),
+      !edition && toggle('Notes mode', s.notesMode, (v) => app.updateSettings({ notesMode: v })),
+      !edition && toggle('Vibration', s.haptics, (v) => app.updateSettings({ haptics: v }), 'On phones that support it.'),
     ),
   );
 
@@ -231,6 +290,6 @@ export function settingsScreen(app: App, el: HTMLElement): () => void {
   );
   screen.append(data);
   screen.append(h('p', { class: 'small credits' }, 'Nhuum · The Dismal Studio · 0.1'));
-  el.append(screen);
+  el.append(root);
   return () => {};
 }

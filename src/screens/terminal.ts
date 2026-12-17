@@ -5,6 +5,7 @@
 
 import type { App } from '../app.ts';
 import { mountOrb } from '../return/orb.ts';
+import { titlePage } from '../edition/title.ts';
 import { describePlan } from '../core/covenant.ts';
 import { isHeld, LORE, LORE_PER_DAY, nextSequenceIn, personalise, releaseAwaitsTribute, releasedToday, wholeTributes } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
@@ -117,23 +118,31 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const prog = app.progress;
   const screen = h('div', { class: 'screen terminal' });
 
-  // Header.
-  const title = madText(h('h1', { class: 'wordmark' }), 'NHUUM');
-  const head = h(
-    'header',
-    { class: 'topbar' },
-    h('div', { class: 'topbar__brand' }, emblem(), title),
-    crewCounter(app),
-    soundToggle(app),
-    h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
-  );
-  const viewport = h('div', { class: 'terminal__window', 'aria-hidden': 'true' });
-  screen.append(head, viewport);
-  // The tagline, set into the bottom of the window.
-  screen.append(h('div', { class: 'tagline' }, 'Owed in numbers.'));
+  const legacy = app.theme === 'terminal';
+  const viewport = h('div', { class: legacy ? 'terminal__window' : 'ed-orb', 'aria-hidden': 'true' });
+  const daily = app.daily();
+  const sessions = liveSessions(app).sort((a,b) => b.updatedAt - a.updatedAt);
+  if (legacy) {
+    const title = madText(h('h1', { class: 'wordmark' }), 'NHUUM');
+    screen.append(h('header', { class: 'topbar' },
+      h('div', { class: 'topbar__brand' }, emblem(), title),
+      crewCounter(app), soundToggle(app),
+      h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings }),
+    ), viewport, h('div', { class: 'tagline' }, 'Owed in numbers.'));
+  } else {
+    const last = sessions[0]?.key.split(':')[0];
+    const target = last ?? (!daily.solved ? daily.ritual.id :
+      app.seals().find(s => !s.sealed)?.ritual ?? daily.ritual.id);
+    const { route } = ritualTarget(app, target, daily);
+    const name = RITUALS.find(r => r.id === target)?.name ?? 'Rituals';
+    const index = route.name === 'play' ? String(Number(route.puzzle.slice(-3))).padStart(2, '0') : 'All';
+    screen.append(titlePage(app, viewport, route, name, index),
+      h('div', { class: 'ed-instruments', tabindex: -1 },
+        h('a', { href: '#/log' }, 'Stats'), crewCounter(app), soundToggle(app),
+        h('button', { type: 'button', onclick: () => covenantSheet(app, () => app.render()) }, 'Covenant')));
+  }
 
   // The day's three seals: lit while open, pressed dark once paid.
-  const daily = app.daily();
   const seals = app.seals();
   const appeased = allSealed(seals);
   if (appeased) screen.classList.add('terminal--appeased');
@@ -172,7 +181,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
             app.go(route);
           },
         },
-        cardArt(r.id),
+        legacy ? cardArt(r.id) : h('span', { class: 'ed-seal-icon', 'aria-hidden': 'true', html: RITUAL_ART[r.id] ?? '' }),
         h('span', { class: 'seal__name' }, r.name),
         h('span', { class: 'seal__sub' }, sub),
         seal.sealed ? h('span', { class: 'seal__wax', 'aria-hidden': 'true', html: glyphSvg(seal.slot + 1, 26) }) : '',
@@ -183,7 +192,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   screen.append(sealNav);
 
   // An unfinished puzzle from before.
-  const others = liveSessions(app)
+  const others = sessions
     .filter((s) => !continued.has(s.key))
     .sort((a, b) => b.updatedAt - a.updatedAt);
   if (others.length) {
@@ -276,7 +285,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const now = app.now;
   const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed';
   const panel = h('section', { class: `panel containment containment--${cov.condition}`, 'aria-labelledby': 'cont-h' });
-  if (urgent) {
+  if (urgent && legacy) {
     const bg = artImage('terminal-bg-alt', 'containment__bg', 'min(100vw, 640px)');
     if (bg) {
       bg.alt = '';
