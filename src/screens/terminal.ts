@@ -8,8 +8,8 @@ import { formatDateTime } from '../core/time.ts';
 import { murmuredFor } from '../content/murmured.ts';
 import { noticeAt } from '../content/notices.ts';
 import { arrowSvg } from '../edition/common.ts';
-import { RITUALS } from '../puzzles/registry.ts';
-import { kindLabel, puzzleKey, puzzleLabel } from '../puzzles/types.ts';
+import { liveSessions, RITUALS } from '../puzzles/registry.ts';
+import { kindLabel, puzzleLabel } from '../puzzles/types.ts';
 import { ICONS, RITUAL_ART } from '../ui/art.ts';
 import { covenantSheet } from '../ui/covenant-sheet.ts';
 import { aboutSheet } from '../ui/about-sheet.ts';
@@ -71,22 +71,6 @@ function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']
   return next ? { route: { name: 'play', ritual: ritualId, puzzle: next.puzzle.id }, resume: false } : { route: { name: 'rituals', ritual: ritualId }, resume: false };
 }
 
-/**
- * Unfinished sessions on puzzles as they are now. A session saved on an
- * earlier version of a retuned puzzle stays in the save (nothing is deleted)
- * but cannot be resumed onto the new board, so it is not offered.
- */
-function liveSessions(app: App) {
-  const live = new Map(RITUALS.flatMap((r) => r.puzzles.map((p) => [puzzleKey(r.id, p), { r, p }] as const)));
-  return Object.values(app.save.sessions).filter((s) => {
-    const hit = live.get(s.key);
-    if (!hit) return false;
-    // A puzzle that was only opened (older saves kept these) is not a game in progress.
-    const state = hit.r.restoreState(hit.p, s.state);
-    return !!s.hints || (!!state && hit.r.progress(hit.p, state) > 0);
-  });
-}
-
 function untilText(ms: number): string {
   const m = Math.max(0, Math.round(ms / 60000));
   const d = Math.floor(m / 1440);
@@ -103,7 +87,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const screen = h('div', { class: 'screen terminal' });
   const viewport = h('div', { class: 'ed-orb', 'aria-hidden': 'true' });
   const daily = app.daily();
-  const sessions = liveSessions(app).sort((a, b) => b.updatedAt - a.updatedAt);
+  const sessions = liveSessions(app.save.sessions).sort((a, b) => b.updatedAt - a.updatedAt);
   const seals = app.seals();
   const last = sessions[0]?.key.split(':')[0];
   // A first visit starts with the small Order board. The featured daily

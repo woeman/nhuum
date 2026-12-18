@@ -88,8 +88,7 @@ export class App {
     this.darkQuery?.addEventListener?.('change', () => {
       if (this.settings.theme !== 'auto') return;
       this.applySettings();
-      // Pickers paginate differently across themes. Leave open dialogs and play sessions alone.
-      if (this.route.name !== 'play' && !document.querySelector('dialog[open], .reel')) this.render();
+      this.refreshScreen();
     });
     window.addEventListener('hashchange', () => this.fromHash());
     document.addEventListener('visibilitychange', () => {
@@ -100,10 +99,16 @@ export class App {
       } else {
         if (this.originalTitle) document.title = this.originalTitle;
         this.refresh();
-        this.render();
+        this.refreshScreen();
       }
     });
     window.addEventListener('pagehide', () => this.flush());
+  }
+
+  // Boards own their clocks and input. A dialog or tutorial may still refer to
+  // the current screen after a trip to the background or a system theme change.
+  private refreshScreen(): void {
+    if (this.route.name !== 'play' && !document.querySelector('dialog[open], .reel')) this.render();
   }
 
   private originalTitle = '';

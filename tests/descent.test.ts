@@ -3,8 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import conduitBank from '../src/content/banks/conduit.json';
 import { CHAINS, deeper, layerOf, layersIn } from '../src/core/descent.ts';
-import { RITUALS, ritualById } from '../src/puzzles/registry.ts';
+import { liveSessions, RITUALS, ritualById } from '../src/puzzles/registry.ts';
 import * as C from '../src/puzzles/conduit/solver.ts';
+import { puzzleKey } from '../src/puzzles/types.ts';
 import { alignEntrance, mapCell, relative, SYMS, transformConduit } from '../src/puzzles/conduit/transform.ts';
 import { acceptLine, acceptTimeline, ACCEPT_LINES } from '../src/fx/acceptance.ts';
 import { cleanForTest } from './helpers/storage-clean.ts';
@@ -118,6 +119,33 @@ describe('the acceptance', () => {
 });
 
 describe('saves for layers', () => {
+  it('offers Continue on every Conduit turn before and after solutions load', () => {
+    const p = conduit.puzzles[0];
+    const { solution, ...clues } = p;
+    const key = puzzleKey(conduit.id, p);
+    for (const t of SYMS) {
+      const path = transformConduit(p, t).solution.slice(0, 3);
+      const { session } = cleanForTest({ key, depth: 2, t, state: { path } }, {});
+      for (const puzzle of [clues, p]) {
+        expect(liveSessions({ [key]: session }, [{ ...conduit, puzzles: [puzzle] }])).toEqual([session]);
+      }
+    }
+    expect(p.solution).toBe(solution);
+  });
+
+  it('skips empty, invalid, misplaced and obsolete Conduit saves', () => {
+    const p = conduit.puzzles[0];
+    const key = puzzleKey(conduit.id, p);
+    const oldKey = puzzleKey(conduit.id, { ...p, v: p.v + 1 });
+    const { session } = cleanForTest({ key, depth: 2, t: 1, state: { path: [14, 8, 7] } }, {});
+    expect(liveSessions({ [key]: session })).toEqual([session]);
+    for (const state of [null, { path: [] }, { path: [-1] }, { path: p.solution.slice(0, 3) }]) {
+      expect(liveSessions({ [key]: { ...session, state } })).toEqual([]);
+    }
+    expect(liveSessions({ [oldKey]: session })).toEqual([]);
+    expect(liveSessions({ [oldKey]: { ...session, key: oldKey } })).toEqual([]);
+  });
+
   it('keeps depth and turn on sessions and depth on completions, and drops nonsense', () => {
     const { session, completion } = cleanForTest({ depth: 2, t: 3 }, { depth: 3 });
     expect(session.depth).toBe(2);

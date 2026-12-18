@@ -78,6 +78,31 @@ async function exercise(app) {
     check(box.width > 0 && box.left >= -1 && box.right <= w + 1 && document.documentElement.scrollWidth <= w + 1, 'board overflow');
     check(getComputedStyle(q('.return-sky')).pointerEvents === 'none', 'blocked input');
   }
+  // Native Back must resume the active board. Returning from the background
+  // while paused must keep the very same clock, board and dialog callbacks.
+  const { handleAndroidBack } = await import('./native/index.ts');
+  const board = q('.board');
+  const pause = q('[aria-label="Pause"]');
+  pause.click();
+  const paused = q('dialog.sheet--pause[open]');
+  check(paused, 'pause did not open');
+  for (const hidden of [true, false]) {
+    Object.defineProperty(document, 'hidden', { configurable:true, value:hidden });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }
+  delete document.hidden;
+  check(q('.board') === board && q('dialog[open]') === paused, 'foreground replaced the paused puzzle');
+  handleAndroidBack(app);
+  await waitFor(() => !q('dialog[open]'), 'Back to close Pause');
+  await waitFor(() => {
+    if (!q('dialog[open]')) pause.click();
+    return q('dialog.sheet--pause[open]');
+  }, 'pause again after Back');
+  // Exercise the WebView fallback too.
+  Object.defineProperty(q('dialog[open]'), 'requestClose', {value:undefined});
+  handleAndroidBack(app);
+  await waitFor(() => !q('dialog[open]'), 'legacy Back to close Pause');
+  check(q('.board') === board, 'Back left the puzzle');
   q('.ed-spec').click();
   const hint = q('[aria-label^="Listen:"]');
   check(hint.getClientRects().length > 0, 'inaccessible hints');

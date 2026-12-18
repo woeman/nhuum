@@ -18,7 +18,7 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import type { App } from '../app.ts';
 import { restoreSave, SAVE_KEY, setSaveMirror } from '../core/storage.ts';
 import { schedule, setHapticDriver, weight } from '../core/haptics.ts';
-import { closeSheets } from '../ui/sheet.ts';
+import { closeReel } from '../fx/rite-reel.ts';
 
 export const isNative = () => Capacitor.isNativePlatform();
 
@@ -94,23 +94,32 @@ export function afterBoot(app: App): void {
     }),
   );
 
-  listen(NativeApp.addListener('backButton', () => {
-    if (document.querySelector('dialog[open]')) {
-      closeSheets();
-      return;
-    }
-    if (app.route.name !== 'terminal') {
-      if (history.length > 1) history.back();
-      else app.go({ name: 'terminal' }, true);
-      return;
-    }
-    // The room does not close. It waits in the background.
-    NativeApp.minimizeApp().catch(() => {});
-  }));
+  listen(NativeApp.addListener('backButton', () => handleAndroidBack(app)));
 
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       SplashScreen.hide({ fadeOutDuration: 600 }).catch(() => {});
     }),
   );
+}
+
+/** Back dismisses one overlay, just like Escape. Route changes alone discard sheets silently. */
+export function handleAndroidBack(app: App): void {
+  const dialog = Array.from(document.querySelectorAll<HTMLDialogElement>('dialog[open]')).at(-1);
+  if (dialog) {
+    // Older Android WebViews lack requestClose(). Honour the same cancel handlers there.
+    if (typeof dialog.requestClose === 'function') dialog.requestClose();
+    else if (dialog.dispatchEvent(new Event('cancel', { cancelable: true })) && dialog.open) dialog.close();
+    return;
+  }
+  if (document.querySelector('.reel')) {
+    closeReel();
+    return;
+  }
+  if (app.route.name !== 'terminal') {
+    if (history.length > 1) history.back();
+    else app.go({ name: 'terminal' }, true);
+    return;
+  }
+  void NativeApp.minimizeApp().catch(() => {});
 }

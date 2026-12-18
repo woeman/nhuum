@@ -36,7 +36,7 @@ export function openSheet(opts: SheetOptions): { el: HTMLDialogElement; close: (
   openSheets.add(entry);
   const head = h('header', { class: 'sheet__head' }, h('h2', { class: 'sheet__title' }, opts.title));
   const close = () => {
-    if (!dialog.open) return;
+    if (!dialog.open || dialog.classList.contains('sheet--closing')) return;
     dialog.classList.add('sheet--closing');
     const done = () => {
       dialog.close();
