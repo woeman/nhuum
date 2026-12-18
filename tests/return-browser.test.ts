@@ -43,6 +43,17 @@ async function exercise(app) {
   // Desktop artwork can cross the menu column without stretching the
   // sphere, intercepting a control or overflowing a narrow window.
   const rect = sel => q(sel).getBoundingClientRect();
+  function checkInkCentre() {
+    const plate = getComputedStyle(q('.ed-orb'), '::before');
+    const host = rect('.ed-orb'), disc = rect('.ed-grip');
+    // The moon is above the foothills in ink-orrin.webp. Its position
+    // within that image, not the image centre, must meet the live disc.
+    const scale = parseFloat(plate.width) / 720;
+    const x = host.left + parseFloat(plate.left) + 353 * scale;
+    const y = host.top + parseFloat(plate.top) + 306 * scale;
+    check(Math.hypot(x - disc.left - disc.width/2, y - disc.top - disc.height/2) < 1 &&
+      Math.abs(285 * scale - disc.width / 2) < 2, 'Ink moon jumps on contact');
+  }
   for (const [theme,w,h] of [['ink',1440,900],['archive',1920,1200],['glass',1024,480],['swiss',740,1080]]) {
     frame.width = w;
     frame.height = h;
@@ -50,6 +61,7 @@ async function exercise(app) {
     app.updateSettings({theme, reducedMotion:'off', acceptance:'full', haptics:false});
     app.go({name:'terminal'}, true);
     await waitFor(() => painted('.return-orb') && painted('.ed-orbit'), 'desktop art');
+    if (theme === 'ink') checkInkCentre();
     const art = rect('.return-orb'), grip = rect('.ed-grip'), column = rect('.ed-front');
     const cx = art.left + art.width / 2, cy = art.top + art.height / 2;
     check(getComputedStyle(q('.ed-front')).overflowX === 'visible' &&
@@ -81,6 +93,7 @@ async function exercise(app) {
     // The whole portrait drawing surface must fit, including the wisps.
     const title = rect('.ed-front');
     const disc = rect('.ed-grip');
+    if (theme === 'ink') checkInkCentre();
     check(sphere.height > sphere.width && sphere.left >= title.left - 1 && sphere.right <= title.right + 1 &&
       sphere.top >= title.top - 1 && sphere.bottom <= title.bottom + 1, 'phone orbit cropped');
     check(Math.abs(disc.width - sphere.height * 678 / 1404) < 1 &&

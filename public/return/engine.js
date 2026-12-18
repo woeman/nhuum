@@ -2612,7 +2612,10 @@ const eco2=(()=>{
    const g=E.g,j=E.dominant;
    if(g<.001){base();return}
    const r=i=>Measures.rand(E.seed,i),tr=i=>E.trace[i%12],
-    a=sm(g/.47),b=sm((g-.19)/.51),d=sm((g-.48)/.52),full=sm(g),
+    a=sm(g/.47),b=sm((g-.19)/.51),d=sm((g-.48)/.52),
+    // The title moon shares its centre and scale with the print and grip.
+    // Only the landscape evolves around it. Keep the cinematic framing elsewhere.
+    full=E.titleMoon?0:sm(g),
     t=E.t*(.77+.38*E.pace)+.31*E.turn,alpha=r(1)*T,turn=sin(E.turn+alpha),pitch=sin(E.pitch),f=E.force,
     breeze=(.78+.51*f+.42*E.flow),w=sin(t*1.26+alpha)*breeze;
    const pt=(x,y)=>{c.beginPath();c.moveTo(x,y)},L=(x,y)=>c.lineTo(x,y),B=(...x)=>c.bezierCurveTo(...x),Q=(...x)=>c.quadraticCurveTo(...x);
@@ -6662,6 +6665,7 @@ function paintOrb(c,s,o,w,h){
  const E=Habitat.motion(world(o),finite(o.t),finite(o.turn),finite(o.pitch),clamp(finite(o.force,.12)));
  E.pageTint=o.pageTint;
  const W=sky(o);
+ E.titleMoon=s===2;
  E.wide=o.frame>0&&o.frame<1;
  const size=E.wide?w*o.frame:Math.min(w,h);
  c.fillStyle=palettes[s][0];c.fillRect(0,0,w,h);
