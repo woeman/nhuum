@@ -69,7 +69,7 @@ html[data-theme][data-route=terminal] .ed-front {
   & .ed-links button:before { content: ""; background: var(--t-accent); width: 1cqw; height: 1cqw; border-radius: 50%; }
   & .ed-links button .ed-mark, & .ed-notation { display: none; }
   & .ed-figure { position: absolute; left: 50%; top: 48.5%; transform: translate(-50%,-50%); width: min(100cqw, 49cqh); aspect-ratio: 1; }
-  & .ed-orb { position: absolute; inset: 0; display: grid; place-items: center; }
+  & .ed-orb { --orb-size: calc(100% * var(--orb-scale)); position: absolute; inset: 0; display: grid; place-items: center; }
   & .ed-orb:before {
     content: ''; position: absolute; width: 100%; height: 100%;
     background: var(--ed-print) center / contain no-repeat;
@@ -101,7 +101,7 @@ html[data-theme=swiss] .ed-front.ed-front {
   & .ed-signature { top: 18.65%; letter-spacing: -.075em !important; font-size: 28cqw; font-weight: 700; text-align: left; left: 3.4%; }
   &::before { content: ''; position: absolute; inset: 11.16% 6% auto; border-top: 1.5px solid; }
   & .ed-figure { width: min(86cqw,41cqh); top: 48%; }
-  --orb-size: 147%;
+  --orb-scale: 1.47;
   & .ed-title-action { inset-inline: 5.7%; height: 13.55%; bottom: 11.3%; gap: 1.5cqh; align-items: flex-start; border-block: 1px solid var(--t-line); border-top: 1.5px solid; padding-top: .85cqh; }
   & .ed-continue { width: 100%; justify-content: space-between; font-size: 8cqw; font-weight: 500; letter-spacing: -.065em; }
   & .ed-continue svg { width: 10cqw; stroke-width: 1.6; }
@@ -122,8 +122,13 @@ html[data-theme=archive] .ed-front.ed-front {
   & .ed-notation svg { width: 4cqw; height: auto; }
   & .ed-notation::before, & .ed-notation::after { content: ''; width: 10cqw; margin-inline: 1.9cqw; border-top: 1px solid #745127; }
   & .ed-figure { top: 49.55%; width: min(100cqw,48cqh); }
-  & .ed-orb:before { height: 103.704%; }
-  --orb-size: 127%; --orb-y: 47%;
+  & .ed-orb:before {
+    height: 103.704%;
+    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent),
+                linear-gradient(transparent, black 6% 92%, transparent);
+    mask-composite: intersect;
+  }
+  --orb-scale: 1.27; --orb-y: 47%;
   & .ed-title-action { inset-inline: 11.6%; bottom: 12.3%; height: 13.4%; border-bottom: 1px solid #473521; flex-direction: column-reverse; gap: 2.3cqh; }
   & .ed-subject { text-transform: uppercase; color: var(--t-accent); font-size: 3.04cqw; letter-spacing: .12em; }
   & .ed-continue { font-size: 7.2cqw; }
@@ -138,7 +143,7 @@ html[data-theme=ink] .ed-front.ed-front {
   & .ed-signature { left: -4.7%; top: 12.7%; letter-spacing: -.058em !important; font-size: 15.3cqw; }
   & .ed-figure { width: min(100cqw,48cqh); top: 42.9%; }
   & .ed-orb:before { height: 131.55%; top: -3%; mask-image: linear-gradient(transparent,black 4%,black 88%,transparent); }
-  --orb-size: 130%;
+  --orb-scale: 1.3;
   & .ed-orb .return-orb { mix-blend-mode: multiply; }
   & .ed-title-action { bottom: 10.35%; height: 10.5%; gap: 1.68cqh; }
   & .ed-continue { font-size: 7.1cqw; font-style: italic; }
@@ -154,8 +159,12 @@ html[data-theme=glass] .ed-front.ed-front {
   --ed-print: url('../assets/themes/glass-orrin.webp');
   & .ed-signature { font-size: 16.5cqw; font-weight: 300; letter-spacing: .06em !important; top: 16%; }
   & .ed-figure { width: min(100cqw,51cqh); top: 43.75%; }
-  & .ed-orb:before { mask-image: linear-gradient(transparent,black 11%,black 91%,transparent); }
-  --orb-size: 131%;
+  & .ed-orb:before {
+    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent),
+                linear-gradient(transparent, black 8% 91%, transparent);
+    mask-composite: intersect;
+  }
+  --orb-scale: 1.31;
   & .ed-title-action { inset-inline: 19%; bottom: 14.4%; height: 12.7%; gap: 2.6cqh; }
   & .ed-continue { gap: 6cqw; justify-content: center; font-size: 5.6cqw; font-weight: 500; width: 100%; min-height: max(46px,7.7cqh); border-radius: 99px; background: linear-gradient(132deg,#b6fff932,transparent 70%), #0d383a80; border: 1px solid #b6d5d580; }
   & .ed-continue span { margin-right: -5cqw; }
@@ -191,12 +200,8 @@ html[data-theme=archive] .ed-front.ed-front {
 html[data-theme=ink] .ed-front.ed-front {
   & .ed-orb:before {
     --wash: linear-gradient(transparent, rgb(0 0 0 / var(--print,1)) 4% 56%, black 74% 88%, transparent);
-    mask-image: var(--wash);
-    /* On shorter phones the painted landscape ends just inside the viewport. */
-    @container (aspect-ratio > 12 / 25) {
-      mask-image: var(--wash), linear-gradient(to right, transparent, black 5% 95%, transparent);
-      mask-composite: intersect;
-    }
+    mask-image: var(--wash), linear-gradient(to right, transparent, black 14% 86%, transparent);
+    mask-composite: intersect;
   }
   & .ed-title-action { bottom: 11.9%; }
   & .ed-continue { position: relative; }
@@ -217,10 +222,26 @@ html[data-theme=glass] .ed-front.ed-front {
   }
 }
 
-/* Desktop keeps the title column, but gives the illustration its own margins.
-   The larger canvases are transparent to input. The disc remains the grip. */
+/* Scale the printed plate, live sphere and circular grip together. Fit
+   the full orbit inside the phone column, with extra room for the wider
+   Swiss ribbons and Glass shoals. Only the disc should intercept gestures. */
+html[data-theme][data-route=terminal] .ed-front {
+  --orbit-width: 1.1;
+  & .ed-figure { max-width: calc(100cqw / var(--orb-scale) / var(--orbit-width)); }
+  & .ed-orb .return-orb.ed-room {
+    width: calc(var(--orb-size) * var(--orbit-width));
+    aspect-ratio: var(--orbit-width) / 1.3;
+    mask-image: radial-gradient(ellipse closest-side, black var(--orbit-solid,86%), transparent 100%);
+    pointer-events: none;
+  }
+}
+html:is([data-theme=swiss],[data-theme=glass])[data-route=terminal] .ed-front { --orbit-width: 1.2; }
+
+/* On desktop the illustration can extend beyond the menu. */
 @media (min-width: 700px) {
   html[data-theme][data-route=terminal] .ed-front {
+    --orbit-width: 1.5;
+    --orbit-solid: 76%;
     --page-h: max(420px, 100dvh - var(--safe-t) - var(--safe-b));
     overflow: visible;
     & .ed-signature, & .ed-notation { z-index: 1; }
@@ -228,33 +249,9 @@ html[data-theme=glass] .ed-front.ed-front {
       width: min(170%, 96vw);
       left: 50%; right: auto; transform: translateX(-50%);
     }
-    /* Keep the entire art surface in view in tall or tiled windows. */
     & .ed-figure { max-width: 48vw; }
-    & .ed-orb .return-orb.ed-room {
-      /* 1620 × 1404 art units around the original 1080 square. */
-      width: calc(var(--orb-size) * 1.5);
-      aspect-ratio: 15 / 13;
-      mask-image: radial-gradient(ellipse closest-side, black 76%, transparent 100%);
-      pointer-events: none;
-    }
   }
   html[data-theme=swiss] .ed-front.ed-front .ed-figure { max-width: 43vw; }
-  /* The printed plates carry their own paper or sky all the way to the
-     rectangular boundary. Blend those margins independently of the motion. */
-  html[data-theme=archive] .ed-front.ed-front .ed-orb:before {
-    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent),
-                linear-gradient(transparent, black 6% 92%, transparent);
-    mask-composite: intersect;
-  }
-  html[data-theme=glass] .ed-front.ed-front .ed-orb:before {
-    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent),
-                linear-gradient(transparent, black 8% 91%, transparent);
-    mask-composite: intersect;
-  }
-  html[data-theme=ink] .ed-front.ed-front .ed-orb:before {
-    mask-image: var(--wash), linear-gradient(to right, transparent, black 14% 86%, transparent);
-    mask-composite: intersect;
-  }
 }
 
 /* Today picks up the rules, type and selection marks of each level picker. */
