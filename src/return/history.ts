@@ -7,7 +7,7 @@ import { loadArt, size, type Art } from './surface.ts';
 // Only accepted boards from this save. Switching looks never writes to the game.
 export function historyButton(app: App): HTMLButtonElement | null {
   const records = app.save.returns?.history;
-  if (!records?.length || app.theme === 'terminal') return null;
+  if (!records?.length) return null;
   const history = records.slice();
   const open = () => {
     let index = 0;

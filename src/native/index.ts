@@ -65,7 +65,6 @@ export async function beforeBoot(): Promise<void> {
     }
   });
 
-  SystemBars.setStyle({ style: SystemBarsStyle.Dark }).catch(() => {});
   document.documentElement.classList.add('native', `native-${Capacitor.getPlatform()}`);
 }
 
@@ -74,6 +73,14 @@ let mirrorFlush: () => void = () => {};
 /** Runs once the App has rendered its first screen. */
 export function afterBoot(app: App): void {
   const listen = (p: Promise<unknown>) => p.catch(() => {});
+  // Capacitor uses light status icons on a Dark surface and vice versa.
+  const syncBars = () => listen(SystemBars.setStyle({
+    style: app.theme === 'ink' || app.theme === 'swiss' ? SystemBarsStyle.Light : SystemBarsStyle.Dark,
+  }));
+  syncBars();
+  new MutationObserver(syncBars).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme'],
+  });
   listen(
     NativeApp.addListener('pause', () => {
       app.flush();

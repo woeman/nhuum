@@ -52,7 +52,7 @@ export class Sound {
   private settings: Settings['sound'];
   private noise: AudioBuffer | null = null;
   private step = 0;
-  private theme: Exclude<Theme, 'auto'> = 'terminal';
+  private theme: Exclude<Theme, 'auto'> = 'archive';
   private stopFinale?: () => void;
   private hidden = false;
 

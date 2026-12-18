@@ -1,6 +1,6 @@
 /* The bank and its catalogue own the whole viewport, including the pager.
    Use a bounded portrait column on tablets and let short screens scroll. */
-html[data-route='rituals']:not([data-theme='terminal']) .main {
+html[data-route='rituals'][data-theme] .main {
   container-type: inline-size;
   max-width: 520px;
   padding: var(--safe-t) 0 var(--safe-b);
@@ -28,39 +28,37 @@ html[data-route='rituals']:not([data-theme='terminal']) .main {
   min-height: calc(100dvh - var(--safe-t) - var(--safe-b));
   padding-bottom: 3rem;
 }
-.level-index__list { padding: 7% 6% 0; }
-.level-index .ritual-card {
+.level-index__list { padding: 6% 5.6% 0; }
+.level-index__row {
   display: flex;
   align-items: center;
-  margin: 0;
   border-top: 1px solid var(--t-line);
 }
-.level-index .ritual-card:last-child { border-bottom: 1px solid var(--t-line); }
-.level-index .level-index__link {
+.level-index__row:last-child { border-bottom: 1px solid var(--t-line); }
+.level-index__link {
   display: flex;
   align-items: center;
   gap: 4%;
   flex: 1;
   min-width: 0;
-  padding: clamp(16px, 4.6dvh, 32px) 0;
+  padding: clamp(20px, 4.4dvh, 35px) 0;
   color: var(--t-ink);
   text-decoration: none;
 }
-html .level-index .ritual-card .ritual-card__banner {
-  display: block;
-  width: 22%;
-  flex: 0 0 22%;
+.level-index__symbol {
+  display: grid;
+  place-items: center;
+  color: var(--t-accent);
+  width: 13cqi;
+  flex: 0 0 13cqi;
   aspect-ratio: 1;
-  margin: 0;
-  background-image: var(--card-art);
-  background-position: center;
-  border-radius: var(--t-radius);
 }
+.level-index__symbol svg { width: 82%; height: auto; }
 .level-index__copy { flex: 1; min-width: 0; }
 .level-index__name {
   color: var(--t-ink);
   display: block;
-  font: var(--t-display-weight) min(6.4cqi, 1.65rem)/1.15 var(--t-display);
+  font: var(--t-display-weight) min(5.8cqi, 1.8rem)/1.15 var(--t-display);
   letter-spacing: var(--t-display-track);
   overflow-wrap: anywhere;
 }
@@ -80,8 +78,64 @@ html .level-index .ritual-card .ritual-card__banner {
   margin-left: 4px;
 }
 .level-index__info svg { width: 20px; color: var(--t-ink-2); }
-.level-rules ul { padding-left: 1.25em; }
-.level-rules li { margin: .45em 0; }
+@container (max-width: 370px) {
+  .level-index__arrow { display: none; }
+}
+.level-rules ul {
+  border-top: 1px solid var(--t-line);
+  margin: 1.2em 0;
+  padding: .55em 0 0 1.2em;
+}
+.level-rules li { margin: .5em 0; }
+.level-rules li::marker { color: var(--t-accent); }
+.level-rules p { margin-top: 0; }
+.level-rules .btn + .btn { margin-top: 10px; }
+
+/* Repeat the visual language of the corresponding level picker on the index. */
+html[data-theme='swiss'] .level-index {
+  & .level-index__row:first-child { border-color: var(--t-ink); }
+  & .level-index__symbol { color: var(--t-ink); }
+  & .level-index__name { letter-spacing: -.05em; }
+}
+html[data-theme='archive'] .level-index {
+  & .level-index__kind { font-size: min(3.15cqi, .82rem); letter-spacing: .04em; }
+  & .level-index__symbol {
+    background: linear-gradient(var(--t-line-2),var(--t-line-2)) top left,
+                linear-gradient(var(--t-line-2),var(--t-line-2)) top left,
+                linear-gradient(var(--t-line-2),var(--t-line-2)) bottom right,
+                linear-gradient(var(--t-line-2),var(--t-line-2)) bottom right;
+    background-repeat: no-repeat;
+    background-size: 8px 1px,1px 8px;
+  }
+}
+html[data-theme='ink'] .level-index {
+  & .level-index__symbol { color: var(--t-ink); }
+  & .level-index__name { font-size: min(5.4cqi,1.6rem); }
+}
+html[data-theme='glass'] .level-index__symbol {
+  border: 1px solid var(--t-line-2);
+  border-radius: 50%;
+  background: linear-gradient(135deg,#b7f8e82b,transparent 76%);
+  & svg { width: 62%; }
+}
+:is([data-theme='glass'],[data-theme='ink'],[data-theme='archive']) .level-index::after {
+  content: '';
+  display: block;
+  height: min(35cqi, 18dvh);
+  margin-top: clamp(12px, 3.5dvh, 32px);
+  background: url('../assets/themes/archive-orrin.webp') center 7% / 115% auto no-repeat;
+  mask-image: linear-gradient(transparent,black 25%,transparent);
+  opacity: .5;
+}
+html[data-theme='ink'] .level-index::after {
+  background-image: url('../assets/themes/ink-hills.webp');
+  background-size: cover;
+  mix-blend-mode: multiply;
+}
+html[data-theme='glass'] .level-index::after {
+  background-image: url('../assets/themes/glass-orrin.webp');
+  background-size: 99%;
+}
 
 .levels {
   height: max(636px, 185cqi, min(230cqi, 100dvh - var(--safe-t) - var(--safe-b)));
@@ -310,7 +364,7 @@ html[data-theme='ink'] .levels {
   & .levels__title { font-size: 10.5cqi; top: 17.8%; letter-spacing: -.045em; }
   &[data-ritual='precedence'] .levels__title { font-size: 9.4cqi; }
   & .levels__controls { bottom: 71.55%; }
-  & .level__number { font-family: 'Bodoni Moda', var(--t-display); font-variant-numeric: lining-nums; }
+  & .level__number { font-family: var(--t-num); font-variant-numeric: lining-nums; }
   & .levels__choice {
     position: relative;
     padding-inline: 13%;

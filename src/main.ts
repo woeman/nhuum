@@ -1,7 +1,5 @@
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/vt323/latin-400.css';
-import '@fontsource/tinos/latin-400.css';
 // Free stand-ins for the looks' Apple faces (Helvetica Neue, Didot, Baskerville, Gill Sans, Avenir Next).
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -17,14 +15,9 @@ import '@fontsource/nunito-sans/latin-600.css';
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/boards.css';
-import './styles/home.css';
 import './styles/acceptance.css';
 import './styles/reel.css';
 import './styles/archive.css';
-import './styles/surfaces.css';
-import './styles/seals.css';
-import './styles/type.css';
-import './styles/crt.css';
 import './styles/themes.css';
 import './return/themes.css';
 import './return/ambient.css';
@@ -39,7 +32,6 @@ import './edition/results.css';
 import { App } from './app.ts';
 import { setEphemeral } from './core/storage.ts';
 import { installGlyphs } from './glyphs/numerals.ts';
-import { installInk } from './fx/ink.ts';
 import { loadBanks, loadSolutions } from './puzzles/banks.ts';
 
 // Start fetching the puzzle banks at once; the app waits for them before it starts.
@@ -50,7 +42,6 @@ const params = new URLSearchParams(location.search);
 if (params.has('fresh')) setEphemeral(true);
 
 installGlyphs();
-installInk(matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // Inside the iOS / Android app, Capacitor injects its bridge before any script runs.
 // The native module is a separate chunk, so the website never loads it.
@@ -95,7 +86,10 @@ async function banksOrNotice(el: HTMLElement): Promise<boolean> {
     await banks;
     return true;
   } catch {
-    el.innerHTML = '<p style="padding:2rem;font-family:monospace;color:#c8c0b0">The room is not answering. Check the connection and open Nhuum again.</p>';
+    const message = document.createElement('p');
+    message.className = 'ed-offline';
+    message.textContent = 'Check your connection and open Nhuum again.';
+    el.replaceChildren(message);
     return false;
   }
 }

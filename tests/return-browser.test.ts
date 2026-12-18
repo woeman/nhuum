@@ -66,7 +66,7 @@ async function exercise(app) {
     }
     check(rect('.ed-title-action').bottom <= h && rect('.ed-links').bottom <= h, 'title action outside first view');
     check(rect('.seals').top >= h && rect('.containment').top >= h, 'instruments covered the title');
-    check(!q('.tabs').getClientRects().length, 'terminal tabs on an illustrated title');
+    check(!q('.tabs, .terminal__window, .window-scene, .glyph-rain, .window-still'), 'legacy UI mounted');
     check([...document.querySelectorAll('.seal__name')].every(n => n.scrollWidth <= n.clientWidth + 1), 'clipped tribute');
     check(document.documentElement.scrollWidth <= w + 1, 'terminal overflow');
     app.go({ name:'rituals', ritual:'order' },true);

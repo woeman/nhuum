@@ -3,7 +3,7 @@
 // mastery by ritual and difficulty, and every completed puzzle. No rankings
 // between cadences.
 
-import { statistics } from '../edition/records.ts';
+import { recordSection, statistics } from '../edition/records.ts';
 import type { App } from '../app.ts';
 import { reachDial, revealMeasures } from '../return/ambient.ts';
 import { historyButton } from '../return/history.ts';
@@ -14,7 +14,6 @@ import { formatDateTime } from '../core/time.ts';
 import { RITUALS, SEAL_POOL, ritualById } from '../puzzles/registry.ts';
 import { appeasedDays } from '../core/seals.ts';
 import { DIFFICULTIES } from '../puzzles/types.ts';
-import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
 
 const EVENT_TEXT: Record<string, string> = {
@@ -33,12 +32,8 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const p = app.progress;
   const c = app.covenant;
   const tz = app.tz;
-  const edition = app.theme !== 'terminal';
-  if (edition) el.append(statistics(app));
-  const screen = h('div', { class: 'screen log' + (edition ? ' record-more' : '') });
-  screen.append(
-    h('header', { class: 'topbar topbar--plain' }, h('h1', { class: 'page-title' }, 'The Measure of You'), h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })),
-  );
+  el.append(statistics(app));
+  const screen = h('div', { class: 'screen log record-more' });
 
   // Reach: how far it reaches into you. Stages reached keep their line; the next stays unnamed.
   const st = REACH_STAGES[p.stage];
@@ -46,9 +41,9 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const frac = next ? (p.reach - st.at) / (next.at - st.at) : 1;
   const reach = h(
     'section',
-    { class: 'panel reach' },
+    { class: 'reach' },
     reachDial(app, frac),
-    h('p', { class: 'eyebrow' }, 'Reach'),
+    h('p', { class: 'record-label' }, 'Reach'),
     h('h2', { class: 'reach__stage' }, st.name),
     h('p', { class: 'reach__line' }, st.line),
     h(
@@ -64,21 +59,22 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const button = historyButton(app);
   if (button) screen.append(button);
 
-  // The terminal's own log of the one using it: entries unseal as you play and stay.
+  // Journal entries remain available once unlocked.
   const asRec = (l: (typeof LOGS)[number]) => l as unknown as LoreRecord;
   // Logs unseal with the archive's daily release (App.refresh), never here.
   const open = LOGS.filter((l) => app.save.unlocked[l.id]).sort((a, b) => app.save.unlocked[b.id] - app.save.unlocked[a.id] || b.id.localeCompare(a.id));
   // A held entry on a day with no tribute yet waits for one, not just for tomorrow.
   const owed = (hint: string) => (hint === 'Another day' && releaseAwaitsTribute(app.save, app.now, app.tz) ? 'After a tribute' : hint);
   const sealed = LOGS.filter((l) => !app.save.unlocked[l.id]);
-  const tlog = h('section', { class: 'panel tlog' }, h('p', { class: 'eyebrow' }, 'Terminal log'), h('h2', {}, open.length ? `${open.length} ${open.length === 1 ? 'entry' : 'entries'}` : 'Nothing logged yet'));
+  const tlog = recordSection('Journal');
+  if (open.length) tlog.append(h('p', { class: 'small' }, open.length === 1 ? '1 entry' : open.length + ' entries'));
   const list = h('ul', { class: 'tlog__list' });
   for (const l of open) {
     const unread = !app.save.read[l.id];
     const item = h(
       'details',
       { class: `tlog__item${unread ? ' tlog__item--new' : ''}` },
-      h('summary', {}, h('span', { class: 'tlog__no' }, l.id.replace('lg-', 'LOG ')), h('span', { class: 'tlog__title' }, l.title), unread ? h('span', { class: 'dot', 'aria-label': 'unread' }) : ''),
+      h('summary', {}, h('span', { class: 'tlog__no' }, l.id.replace('lg-', '')), h('span', { class: 'tlog__title' }, l.title), unread ? h('span', { class: 'dot', 'aria-label': 'unread' }) : ''),
       ...l.body.map((b) => h('p', { class: 'tlog__body' }, b)),
     );
     item.addEventListener('toggle', () => {
@@ -94,39 +90,42 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // The next two sealed entries the player can see coming; the rest stay unmentioned.
   const visible = sealed.filter((l) => !['condition', 'behaviour', 'mastery'].includes(l.unlock.type)).slice(0, 2);
   for (const l of visible)
-    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'LOG ▒▒▒'), h('span', { class: 'tlog__title redacted', 'aria-hidden': 'true' }, '██████████'), h('span', { class: 'small' }, owed(sealedHint(asRec(l), p, app.save)))));
+    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'Sealed'), h('span', { class: 'small' }, owed(sealedHint(asRec(l), p, app.save)))));
   tlog.append(list);
   if (sealed.length > visible.length) tlog.append(h('p', { class: 'small' }, 'Some entries are sealed by circumstance.'));
   screen.append(tlog);
+  // Keep a newly available entry visible without opening every record.
+  tlog.open = open.some(l => !app.save.read[l.id]);
 
   // Clearance rank.
-  const rank = h('section', { class: 'panel' }, h('h2', {}, 'Clearance'));
+  const rank = recordSection('Clearance');
   const rdl = h('dl', { class: 'stats stats--grid' });
   const rstat = (k: string, v: string) => rdl.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
   rstat('Rank', p.rank.name);
   rstat('Tributes offered', formatClearance(p.clearance));
   rstat('Movement', MOVEMENTS[p.movement - 1]?.name ?? '');
   rstat('Next rank', p.rank.nextAt === null ? 'None on record' : `${wholeTributes(p.rank.nextAt - p.clearance)} more`);
-  rank.append(rdl, h('p', { class: 'small' }, p.rank.nextName ? `Next: ${p.rank.nextName}, at ${p.rank.nextAt} tributes.` : 'The ranks end here.'));
+  rank.append(rdl, h('p', { class: 'small' }, p.rank.nextName ? `${p.rank.nextName} at ${p.rank.nextAt} tributes.` : 'The ranks end here.'));
   screen.append(rank);
+  rank.open = true;
 
-  const totals = h('section', { class: 'panel' }, h('h2', {}, 'Lifetime'));
+  const totals = recordSection('Lifetime');
   const dl = h('dl', { class: 'stats stats--grid' });
   const stat = (k: string, v: string) => dl.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
   stat('Days appeased', String(appeasedDays(SEAL_POOL, app.save.completions, tz).length));
   stat('Practice solves', String(p.replays));
   stat('Without hints', String(p.behaviour['no-hints']));
-  stat(edition ? 'Covenant streak' : 'Current streak', String(c.streak));
+  stat('Covenant streak', String(c.streak));
   stat('Best streak', String(c.best));
   stat('Windows kept', String(c.kept));
   // The descent: the deepest layer ever answered (1 until you go deeper).
   stat('Deepest descent', `Layer ${Math.max(1, ...app.save.completions.filter((x) => !x.lab).map((x) => x.depth ?? 1))}`);
   stat('Recoveries', String(c.recoveries));
-  totals.append(dl, h('p', { class: 'small' }, `Covenant: ${describePlan(c.plan)}.`));
+  totals.append(dl, h('p', { class: 'small' }, describePlan(c.plan)));
   screen.append(totals);
 
   // Fluency: pure-mode tributes. Higher tiers count toward lower ones.
-  const flu = h('section', { class: 'panel' }, h('h2', {}, 'Fluency'));
+  const flu = recordSection('Fluency');
   const fdl = h('dl', { class: 'stats stats--grid stats--three' });
   for (const [k, v] of [
     ['Dual', p.fluency.dual],
@@ -140,7 +139,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // The upper ranks: hidden until any of their metrics has been met once.
   if (app.save.flags['seen:mastery']) {
     const m = p.masteryMetrics;
-    const up = h('section', { class: 'panel' }, h('h2', {}, 'Upper ranks'));
+    const up = recordSection('Upper ranks');
     const udl = h('dl', { class: 'stats stats--grid' });
     const ustat = (k: string, v: number) => udl.append(h('div', {}, h('dt', {}, k), h('dd', {}, String(v))));
     ustat('Clean Conduits', m['conduit-clean']);
@@ -149,12 +148,12 @@ export function logScreen(app: App, el: HTMLElement): () => void {
     ustat('Clean hard tributes', m['hard-clean']);
     up.append(
       udl,
-      h('p', { class: 'small' }, 'Medium or hard, no hints, no wrong moves. Swift: under six minutes.'),
+      h('p', { class: 'small' }, 'Medium or hard, no hints, no wrong moves. Swift tributes take under six minutes.'),
     );
     screen.append(up);
   }
 
-  const mastery = h('section', { class: 'panel' }, h('h2', {}, 'By ritual'));
+  const mastery = recordSection('By ritual');
   const table = h('table', { class: 'mastery' });
   table.append(h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Ritual'), ...DIFFICULTIES.map((d) => h('th', { scope: 'col' }, d[0].toUpperCase() + d.slice(1))))));
   const tb = h('tbody');
@@ -179,7 +178,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   mastery.append(h('div', { class: 'table-scroll' }, table));
   screen.append(mastery);
 
-  const hist = h('section', { class: 'panel' }, h('h2', {}, 'Covenant history'));
+  const hist = recordSection('Covenant history');
   const events = c.history
     .filter((e) => e.kind !== 'kept')
     .slice(-20)
@@ -196,7 +195,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
             h(
               'span',
               { class: 'event__what' },
-              `${EVENT_TEXT[e.kind] ?? e.kind}${e.plan ? `: ${describePlan(e.plan)}` : ''}${e.window ? ` (${e.window})` : ''}${e.arrears ? ` · owed ${e.arrears}` : ''}`,
+              `${EVENT_TEXT[e.kind] ?? e.kind}${e.plan ? ` · ${describePlan(e.plan)}` : ''}${e.window ? ` (${e.window})` : ''}${e.arrears ? ` · owed ${e.arrears}` : ''}`,
             ),
             h('span', { class: 'event__when' }, formatDateTime(e.at, tz)),
           ),
@@ -206,7 +205,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   } else hist.append(h('p', { class: 'small' }, 'Nothing yet.'));
   screen.append(hist);
 
-  const done = h('section', { class: 'panel' }, h('h2', {}, 'Completed'));
+  const done = recordSection('Completed');
   const recs = [...app.save.completions].reverse().slice(0, 100);
   if (recs.length) {
     done.append(
@@ -232,6 +231,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
     );
   } else done.append(h('p', { class: 'small' }, 'No tributes yet.'));
   screen.append(done);
+  screen.append(h('a', { class: 'record-home', href: '#/terminal' }, 'Nhuum'));
   el.append(screen);
   return revealMeasures(screen, app);
 }

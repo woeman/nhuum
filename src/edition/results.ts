@@ -68,7 +68,7 @@ const lessons = [
 ];
 
 // A tiny valid Order grid. Each tap reveals the marks required for the
-// following example. The original animated reels stay in first play and Rules.
+// following example. The animated demonstration remains available on request.
 function example(app: App, step: number) {
   const grid = h('div', { class: 'ed-mini', role: 'img' });
   const values = [1, 0, 3, 0, 3, 4, 1, 2, 0, 1, 0, 3, 4, 0, 2, 0];
@@ -82,8 +82,8 @@ function example(app: App, step: number) {
 }
 
 export function openTutorial(app: App, id: string, rules: () => void): Promise<unknown> {
-  if (app.theme === 'terminal' || id !== 'order') {
-    return showRite(app, [id], { doneLabel: 'Back to it', extra: { label: 'Rules', onClick: rules } });
+  if (id !== 'order') {
+    return showRite(app, [id], { doneLabel: 'Back to puzzle', extra: { label: 'Rules', onClick: rules } });
   }
   return new Promise<void>((resolve) => {
     let step = 0;
@@ -92,8 +92,14 @@ export function openTutorial(app: App, id: string, rules: () => void): Promise<u
     back.setAttribute('aria-label', 'Back');
     const page = h('div', { class: 'ed-lesson', tabindex: -1 });
     const sheet = openSheet({ title: 'How to play', body: page, className: 'ed-full', noClose: true });
-    // A route change also closes the sheet, and must release the paused timer.
-    sheet.el.addEventListener('close', () => resolve(), { once: true });
+    // Keep the timer paused through an optional animated demonstration.
+    let replay = false;
+    const route = app.route;
+    sheet.el.addEventListener('close', () => {
+      if (!replay || app.route !== route) return resolve();
+      void showRite(app, [id], { doneLabel: 'Back to puzzle', extra: { label: 'Rules', onClick: rules } })
+        .then(() => resolve(), () => resolve());
+    }, { once: true });
     const dots = h('div', { class: 'ed-steps', 'aria-label': 'Lesson steps' });
     const update = (n: number) => {
       step = n;
@@ -108,8 +114,9 @@ export function openTutorial(app: App, id: string, rules: () => void): Promise<u
         onclick: () => update(i),
       })));
       page.replaceChildren(header, title, example(app, n), h('div', { class: 'ed-rule' }, item.rule), dots, button);
-      if (last) page.append(h('button', { type: 'button', class: 'ed-rules-link',
-        onclick: () => { sheet.close(); rules(); } }, 'Rules'));
+      if (last) page.append(h('nav', { class: 'ed-lesson-links', 'aria-label': 'More help' },
+        h('button', { type: 'button', onclick: () => { replay = true; sheet.close(); } }, 'Watch it done'),
+        h('button', { type: 'button', onclick: () => { sheet.close(); rules(); } }, 'Rules')));
       if (n) button.focus({ preventScroll: true });
     };
     back.addEventListener('click', (e) => {

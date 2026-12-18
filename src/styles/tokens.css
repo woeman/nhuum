@@ -22,14 +22,10 @@
   --ok: #8fbf8f;
 
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  /* Terminal type throughout. Headings, labels and short lines: VT323 (a DEC
-     VT320 face). Reading text: IBM Plex Mono. Puzzle boards and controls stay
-     in Plex so numbers read plainly. Earlier: Special Elite with a stencil
-     display face (too ornate), Courier Prime, Share Tech Mono. */
-  --font-term: var(--font-mono);
-  --font-head: 'VT323', var(--font-mono);
-  --font-type: var(--font-mono);
-  --font-crt: 'VT323', var(--font-mono);
+  --font-term: var(--t-body);
+  --font-head: var(--t-display);
+  --font-type: var(--t-body);
+  --font-crt: var(--t-label);
 
   --r: 2px;
   --gap: 12px;
@@ -41,6 +37,6 @@
   --dur-reveal: 700ms;
   --breath: 7s;
   --nav-h: 64px;
-  --safe-b: env(safe-area-inset-bottom, 0px);
-  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --safe-t: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
 }

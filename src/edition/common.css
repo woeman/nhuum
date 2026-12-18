@@ -38,7 +38,6 @@ html[data-theme]:not([data-theme=terminal]) {
   --tab-h: 0px;
   & body { background: var(--ed-bg); background-attachment: fixed; }
   & .main { padding: var(--safe-t) 0 var(--safe-b); }
-  & .tabs { display: none; }
   & .ed-head {
     position: relative;
     display: grid;
@@ -114,4 +113,31 @@ html[data-theme=glass]:not([data-theme=terminal]) {
   & .ed-mark { color: #c5e3dd; }
   & .ed-primary { font-weight: 500; font-size: 1.28rem; }
   & .ed-primary > svg { right: 12%; }
+}
+
+/* Keep auxiliary dialogs in the current world. Puzzle, tutorial and result
+   sheets have their own full-viewport geometry. */
+html[data-theme] {
+  & .ed-offline {
+    color: var(--t-ink); font: 1.12rem/1.6 var(--t-body);
+    max-width: 28ch; margin: 0 auto; padding: 35dvh 20px 0; text-align: center;
+  }
+  & dialog.sheet:where(:not(.sheet--pause,.sheet--complete,.sheet--tutorial,.sheet--lesson)) {
+    background: var(--ed-bg); color: var(--t-ink);
+    border: 1px solid var(--t-line-2); border-radius: var(--t-radius);
+    margin: auto;
+    max-height: min(90dvh, calc(100dvh - var(--safe-t) - var(--safe-b) - 32px));
+    width: min(560px,calc(100% - 24px));
+    & .sheet__head {
+      background: var(--ed-bg); color: inherit; border-color: var(--t-line);
+      padding: 10px 12px 10px 20px;
+    }
+    & .sheet__title {
+      color: inherit; font: var(--t-display-weight) 1.4rem/1.2 var(--t-display);
+      text-transform: none; letter-spacing: var(--t-display-track);
+    }
+    & .icon-btn { min-height: 44px; min-width: 44px; color: inherit; }
+    & .btn { white-space: normal; overflow-wrap: anywhere; }
+    & .sheet__body { overflow-wrap: anywhere; }
+  }
 }

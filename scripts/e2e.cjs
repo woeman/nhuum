@@ -13,28 +13,24 @@ const base = process.argv[2] || 'http://localhost:4173/';
 const shots = process.argv[3];
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ executablePath: process.env.CHROME_BIN });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false, colorScheme: 'light', reducedMotion: 'no-preference' });
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
-  // The first visit to each ritual plays its reel. The first one is watched to
-  // the end (and must not count toward the solve time); the rest are skipped.
-  let watched = false;
-  const rite = async (expect) => {
-    const found = await p.waitForSelector('.reel', { timeout: 2500 }).catch(() => null);
-    if (expect) assert.ok(found, 'first-run reel shown');
-    if (!found) return;
-    if (!watched) {
-      watched = true;
-      await p.waitForSelector('.reel .reel__line.is-on', { timeout: 3000 });
-      await snap('reel-mid');
-      await p.waitForSelector('.reel__go', { state: 'visible', timeout: 16000 });
-      await snap('reel-end');
-      await p.click('.reel__go');
-      const t = await p.textContent('.timer').catch(() => '');
-      if (t) assert.match(t, /^0:0[0-3]$/, `timer held during the reel (${t})`);
-    } else await p.click('.reel__skip');
+  // First play goes straight to the board. Lessons are available in Pause.
+  const pause = async () => {
+    assert.equal(await p.locator('.reel, .ed-lesson').count(), 0, 'no forced lesson');
+    await p.click('.ed-playing__icon[aria-label="Pause"]');
+    await p.waitForSelector('.sheet--pause');
+  };
+  const tutorial = async () => {
+    await pause();
+    await p.click('.ed-pause__item:has-text("How to play")');
+  };
+  const skipTutorial = async () => {
+    await tutorial();
+    await p.click('.reel__skip');
     await p.waitForSelector('.reel', { state: 'detached' });
   };
   const snap = async (name) => shots && p.screenshot({ path: `${shots}/e2e-${name}.png` });
@@ -59,7 +55,6 @@ const shots = process.argv[3];
   await p.click('.seal[data-ritual="tribute"]');
   await p.waitForSelector('.board--kakuro');
   assert.match(await p.evaluate(() => location.hash), /daily/, 'the Kakuro seal opens the featured daily');
-  await rite(true);
   await returnArt('.return-sky');
   assert.equal(await p.locator('.return-sky').first().evaluate((el) => getComputedStyle(el).pointerEvents), 'none', 'weather leaves gestures to the board');
   const hash = await p.evaluate(() => location.hash);
@@ -70,6 +65,25 @@ const shots = process.argv[3];
     if (kp.layout[i] !== '.') continue;
     await p.click(`.board [data-i="${i}"]`);
     await p.click(`.keypad [data-d="${kp.solution[i]}"]`);
+    if (i === kp.layout.indexOf('.')) {
+      // Pausing persists the session. Compare its elapsed time across the
+      // whole reel, including when the display timer is hidden by default.
+      const elapsed = () => p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('nhuum.save.v1')).sessions)[0].elapsedMs);
+      await tutorial();
+      await p.waitForSelector('.reel .reel__line.is-on', { timeout: 4000 });
+      const before = await elapsed();
+      await snap('reel-mid');
+      await p.waitForSelector('.reel__go', { state: 'visible', timeout: 16000 });
+      await snap('reel-end');
+      await p.click('.reel__go');
+      await p.waitForSelector('.reel', { state: 'detached' });
+      await pause();
+      await p.waitForTimeout(400); // save debounce
+      const after = await elapsed();
+      assert.ok(after >= before && after - before < 3000, 'watching the reel did not count as solve time');
+      await p.click('.ed-pause__item:has-text("Resume")');
+      await p.waitForSelector('.sheet--pause', { state: 'detached' });
+    }
   }
   // The award must already be durable when the player skips the finale.
   await returnArt('.return-finale');
@@ -79,11 +93,12 @@ const shots = process.argv[3];
   await p.waitForSelector('.return-finale', { state: 'detached', timeout: 3000 });
   await p.waitForSelector('.sheet--complete', { timeout: 3000 });
   const done = await p.textContent('.sheet--complete');
-  assert.match(done, /Transmission accepted/);
+  assert.match(done, /Puzzle solved/);
+  await p.waitForSelector('.ed-ending .ed-measures');
   assert.match(done, /Record recovered/);
   assert.match(done, /0 → 1/);
   await snap('kakuro-complete');
-  await p.click('.sheet--complete .btn:has-text("Return to terminal")');
+  await p.click('.sheet--complete .btn:has-text("Home")');
   await p.waitForSelector('.terminal');
   assert.equal(await p.locator('.seal--sealed[data-ritual="tribute"]').count(), 1, 'Kakuro seal pressed');
   assert.equal(await p.locator('.seal--open').count(), 2, 'two seals still open');
@@ -100,7 +115,8 @@ const shots = process.argv[3];
 
   // 2. Replaying the same puzzle is practice and does not count twice.
   await p.goto(base + `#/play/tribute/${pid}`);
-  await p.waitForSelector('.notice');
+  await p.waitForSelector('.board--kakuro');
+  assert.match(await p.textContent('.ed-playing__tail'), /practice/i);
   for (let i = 0; i < kp.layout.length; i++) {
     if (kp.layout[i] !== '.') continue;
     await p.click(`.board [data-i="${i}"]`);
@@ -116,7 +132,7 @@ const shots = process.argv[3];
   const cp = conduit.puzzles.find((x) => x.id === 'conduit-e001');
   await p.goto(base + '#/play/conduit/conduit-e001');
   await p.waitForSelector('.board--conduit');
-  await rite(true);
+  await skipTutorial();
   await p.waitForTimeout(400);
   const box = await p.locator('.board--conduit').boundingBox();
   const at = (i) => ({ x: box.x + ((i % cp.cols) + 0.5) * (box.width / cp.cols), y: box.y + (Math.floor(i / cp.cols) + 0.5) * (box.height / cp.rows) });
@@ -137,7 +153,10 @@ const shots = process.argv[3];
   const sp = order.puzzles.find((x) => x.id === 'order-e001');
   await p.goto(base + '#/play/order/order-e001');
   await p.waitForSelector('.board--entry');
-  await rite(true);
+  await tutorial();
+  await p.waitForSelector('.ed-lesson .ed-mini-hint');
+  for (let step = 0; step < 3; step++) await p.click('.ed-lesson .ed-primary');
+  await p.waitForSelector('.ed-lesson', { state: 'detached' });
   const empties = [...sp.givens].map((c, i) => (c === '0' ? i : -1)).filter((i) => i >= 0);
   await p.click(`.board [data-i="${empties[0]}"]`);
   await p.keyboard.press(sp.solution[empties[0]]);
@@ -194,13 +213,14 @@ const shots = process.argv[3];
   assert.ok(await p.locator('.terminal--appeased').count(), 'terminal appeased');
   await snap('terminal-appeased');
 
-  // 4d. The Precedence, the fourth ritual: listed in Rituals, its own reel the first time, card art, a backdrop, the acceptance and the descent 5×5 → 6×6.
+  // 4d. The Precedence, the fourth ritual: listed in Rituals, its optional reel, symbol, animated board and finale and the descent 5×5 → 6×6.
   await p.goto(base + '#/rituals');
-  await p.waitForSelector('#ritual-precedence .ritual-card__banner.has-card-art');
-  assert.equal(await p.locator('.ritual-card').count(), 4, 'four rituals listed');
+  await p.waitForSelector('#ritual-precedence .level-index__symbol');
+  assert.equal(await p.locator('.level-index__link').count(), 4, 'four rituals listed');
   const fp = precedenceBank.puzzles.find((x) => x.id === 'precedence-e001');
   await p.goto(base + '#/play/precedence/precedence-e001');
   {
+    await tutorial();
     await p.waitForSelector('.reel .reel__board--precedence', { timeout: 2500 });
     assert.match(await p.textContent('.reel__title'), /Precedence/);
     await p.waitForSelector('.reel .reel__sign.is-clash', { timeout: 8000 });
@@ -211,7 +231,7 @@ const shots = process.argv[3];
     await p.waitForSelector('.reel', { state: 'detached', timeout: 3000 });
   }
   await p.waitForSelector('.board--futoshiki');
-  assert.ok(await p.locator('.play__backdrop').count(), 'Precedence has a backdrop');
+  await returnArt('.return-sky');
   assert.equal(await p.locator('.keypad .key').count(), 5, 'five keys on a 5×5');
   assert.ok((await p.locator('.board__overlay .sign').count()) > 0, 'signs drawn');
   for (const [i, c] of [...fp.givens].entries()) {
@@ -228,14 +248,14 @@ const shots = process.argv[3];
   assert.match(await p.textContent('.play__title'), /Layer 2 of 3/);
   await snap('precedence-layer2');
 
-  // 4c. The Redaction (Hitori) is a lab ritual: shown with ?lab, solved by striking, never counted.
+  // 4e. The Redaction (Hitori) is a lab ritual: shown with ?lab, solved by striking, never counted.
   await p.goto(base + '?lab#/rituals');
   await p.waitForSelector('#ritual-redaction');
   const sealsBefore = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1') || '{}').completions?.filter((c) => c.eligible).length ?? -1);
   const rp = redactionBank.puzzles[0];
   await p.goto(base + `?lab#/play/redaction/${rp.id}`);
   await p.waitForSelector('.board--redaction');
-  await rite(true);
+  await skipTutorial();
   assert.match(await p.textContent('.play__title'), /· lab/);
   // A wrong strike first (a lone figure), then undo, then the answer.
   const lone = [...rp.solution].findIndex((x) => x === '0');
@@ -249,7 +269,7 @@ const shots = process.argv[3];
   await snap('redaction-mid');
   await p.click(`.board [data-i="${strikes[strikes.length - 1]}"]`);
   await p.waitForSelector('.sheet--complete', { timeout: 12000 });
-  assert.match(await p.textContent('.sheet--complete'), /never counted as tribute/);
+  assert.match(await p.textContent('.sheet--complete'), /Lab puzzles do not count as tributes/);
   assert.match(await p.textContent('.sheet--complete .btn--deeper'), /layer 2 of 3/i);
   await snap('redaction-complete');
   const sealsAfter = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1') || '{}').completions?.filter((c) => c.eligible).length ?? -1);
@@ -259,7 +279,7 @@ const shots = process.argv[3];
   await snap('redaction-layer2');
 
   await p.goto(base + '?lab=off#/rituals');
-  await p.waitForSelector('.ritual-card');
+  await p.waitForSelector('.level-index__link');
   assert.equal(await p.locator('#ritual-precedence').count(), 1, 'no longer a lab ritual');
   assert.equal(await p.locator('#ritual-redaction').count(), 0, 'the Redaction hides without ?lab');
 
@@ -276,7 +296,8 @@ const shots = process.argv[3];
 
   // 6. Settings replays all four reels; Escape closes; the board reels never replay by themselves.
   await p.goto(base + '#/settings');
-  await p.click('button:has-text("Watch them again")');
+  await p.click('summary:has-text("How to play")');
+  await p.click('button:has-text("Watch the rituals")');
   await p.waitForSelector('.reel');
   assert.equal(await p.locator('.reel__tick').count(), 4, 'four reels queued');
   await p.keyboard.press('Escape');
@@ -289,9 +310,14 @@ const shots = process.argv[3];
   for (const [look, width, height] of [['swiss', 360, 780], ['archive', 390, 844], ['glass', 430, 932], ['ink', 390, 844]]) {
     await p.setViewportSize({ width, height });
     await p.goto(base + '#/settings');
-    await p.click('.look--' + look);
+    await p.waitForSelector('.theme-preview');
+    assert.equal(await p.locator('.theme-preview').count(), 4, 'exactly four looks');
+    assert.equal(await p.locator('.look--terminal').count(), 0);
+    await p.click('.theme-preview.look--' + look);
     await p.goto(base + '#/terminal');
     await returnArt('.return-orb');
+    await returnArt('.ed-orbit');
+    assert.equal(await p.locator('.tabs, .terminal__window').count(), 0, 'legacy dashboard removed');
     assert.equal(await p.getAttribute('html', 'data-theme'), look);
     await p.goto(base + '#/play/conduit/conduit-e002');
     await returnArt('.return-sky');

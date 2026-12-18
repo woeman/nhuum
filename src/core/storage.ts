@@ -26,9 +26,9 @@ export type NumeralMode = 'translated' | 'dual' | 'native' | 'dialect';
 export const NUMERAL_MODES: readonly NumeralMode[] = ['translated', 'dual', 'native', 'dialect'];
 export type MotionPref = 'auto' | 'on' | 'off';
 export type Atmosphere = 'full' | 'subdued' | 'minimal';
-/** The look. Auto is Ink on a light device and Archive on a dark one; Terminal is the original CRT look. */
-export type Theme = 'auto' | 'ink' | 'archive' | 'swiss' | 'glass' | 'terminal';
-export const THEMES: readonly Theme[] = ['auto', 'ink', 'archive', 'swiss', 'glass', 'terminal'];
+/** The look. Auto resolves to Ink on light devices and Archive on dark ones. */
+export type Theme = 'auto' | 'ink' | 'archive' | 'swiss' | 'glass';
+export const THEMES: readonly Theme[] = ['auto', 'ink', 'archive', 'swiss', 'glass'];
 
 export interface Settings {
   numerals: NumeralMode;
@@ -175,7 +175,8 @@ function cleanSettings(v: unknown): Settings {
     },
     reducedMotion: oneOf(s.reducedMotion, ['auto', 'on', 'off'] as const, D.reducedMotion),
     atmosphere: oneOf(s.atmosphere, ['full', 'subdued', 'minimal'] as const, D.atmosphere),
-    theme: oneOf(s.theme, THEMES, D.theme),
+    // Preserve a dark appearance when upgrading an older Terminal save.
+    theme: s.theme === 'terminal' ? 'archive' : oneOf(s.theme, THEMES, D.theme),
     conflicts: bool(s.conflicts, D.conflicts),
     notesMode: bool(s.notesMode, D.notesMode),
     haptics: bool(s.haptics, D.haptics),
@@ -332,7 +333,8 @@ export function loadSave(now: number): Save {
     return freshSave(now);
   }
   const save = migrate(parsed, now);
-  if (num(obj(parsed).epoch, 0) < WIPE_EPOCH) {
+  const old = obj(parsed);
+  if (num(old.epoch, 0) < WIPE_EPOCH) {
     // Write the wiped save straight away (and over the native mirror), so the wipe happens once and sticks.
     writeSave(save);
     for (const k of WIPE_KEYS) {
@@ -342,6 +344,9 @@ export function loadSave(now: number): Save {
         /* nothing to clear */
       }
     }
+  } else if (obj(old.settings).theme === 'terminal') {
+    // Update the local copy and the native mirror together, without changing the save epoch.
+    writeSave(save);
   }
   return save;
 }

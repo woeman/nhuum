@@ -1,7 +1,6 @@
 // A puzzle session: header, board, autosave, timer, hints, help, legend and the
 // completion sheet. The board itself belongs to the ritual module.
 
-import { artImage } from '../assets/manifest.ts';
 import { solveLine } from '../content/solve-lines.ts';
 import type { App, CompletionResult, Route } from '../app.ts';
 import { formatClearance, LORE, personalise } from '../core/progression.ts';
@@ -13,13 +12,12 @@ import { kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzz
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
 import { openSheet, toast } from '../ui/sheet.ts';
-import { firstRite, showRite } from '../ui/first-rite.ts';
+import { showRite } from '../ui/first-rite.ts';
 import { hasReel } from '../fx/rite-reel.ts';
 import { recordSheet } from './archive.ts';
 import { deeper, layersIn } from '../core/descent.ts';
 import { acceptance, acceptLine } from '../fx/acceptance.ts';
 import { alignEntrance, relative, transformConduit, type Sym } from '../puzzles/conduit/transform.ts';
-import { backdropLayer } from '../ui/surfaces.ts';
 import { hash } from '../core/rng.ts';
 import { buzz } from '../core/haptics.ts';
 import { UI_HAPTICS } from '../audio/kit.ts';
@@ -90,31 +88,21 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   let tickFrom = performance.now();
   let finished = false;
 
-  const screen = h('div', { class: `screen play${depth > 1 ? ` play--deep play--depth-${Math.min(3, depth)}` : ''}${route.depth && !prior ? ' play--descended' : ''}` });
-  const edition = app.theme !== 'terminal';
-  if (edition) {
-    screen.classList.add('ed-play');
-    screen.dataset.ritual = ritual.id;
-  }
+  const screen = h('div', { class: `screen play ed-play${depth > 1 ? ` play--deep play--depth-${Math.min(3, depth)}` : ''}${route.depth && !prior ? ' play--descended' : ''}` });
+  screen.dataset.ritual = ritual.id;
   const timerEl = h('span', { class: 'timer', 'aria-label': 'Elapsed time' });
   const actions = h('div', { class: 'play__actions' });
   const layer = depth > 1 ? `Layer ${depth} of ${layersIn(ritual.id)}` : '';
   const flag = isLab(ritual.id) ? 'lab' : alreadyPaid ? 'practice' : isDaily ? "today's tribute" : '';
   const kind = kindLabel(ritual, puzzle);
   const detail = [layer, kind, puzzleLabel(puzzle), flag].filter(Boolean).join(' · ');
-  const header = edition ? boardHeading({
+  const header = boardHeading({
     name: ritual.name, kind, detail,
     number: String(Number(puzzle.id.slice(-3))).padStart(2, '0'),
     timer: app.settings.timer ? timerEl : undefined,
     flag: [layer, flag].filter(Boolean).join(' · '),
     actions, leave, pause,
-  }) : h(
-    'header',
-    { class: 'play__head' },
-    h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Leave (progress is saved)', html: ICONS.back, onclick: leave }),
-    h('div', { class: 'play__title' }, h('h1', {}, ritual.name), h('p', {}, detail)),
-    app.settings.timer ? timerEl : h('span'),
-  );
+  });
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const legend = h('div', { class: 'legend legend--strip', hidden: true, 'aria-label': 'Glyph legend' });
   for (const g of GLYPHS) legend.append(h('span', { class: 'legend__item' }, numeral(g.value, app.settings.numerals === 'dialect' ? 'dialect' : 'native', { variant: 'key' }), h('span', { class: 'legend__num' }, String(g.value))));
@@ -131,11 +119,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   restartBtn.setAttribute('aria-label', 'Restart or wipe this game');
   actions.append(hintBtn, legendBtn, helpBtn, restartBtn);
   if (app.settings.numerals === 'translated') legendBtn.hidden = true;
-  const backdrop = backdropLayer(ritual.id, puzzle.id);
-  if (backdrop) screen.classList.add('play--backdrop');
-  screen.append(...(backdrop ? [backdrop] : []), header, legend, boardWrap, actions, status);
-  if (edition) header.after(actions);
-  if (!edition && alreadyPaid) screen.insertBefore(h('p', { class: 'notice' }, 'Practice: already offered.'), boardWrap);
+  screen.append(header, actions, legend, boardWrap, status);
   el.append(screen);
 
   let wiped = false;
@@ -242,7 +226,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   document.addEventListener('visibilitychange', onVis);
 
   function pause() {
-    if (paused || finished) return;
+    if (paused || watching || finished) return;
     tick();
     paused = true;
     persist();
@@ -273,7 +257,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
         'Something in the wall tapped it out. You wrote it down.',
         'A knock, then the number. It was right.',
         'The grille whispered a digit. Logged as a hint.',
-        'The terminal filled one in. It says it did not.',
+        'A mark appeared where you were looking.',
         'Someone on the other side counted it for you.',
         'The answer was already written there, faintly. You traced it.',
       ];
@@ -286,13 +270,13 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 
   function help() {
     const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
-    if (edition) body.prepend(h('div', { class: 'row' },
+    body.prepend(h('div', { class: 'row' },
       h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); doHint(); } }, 'Listen'),
       !legendBtn.hidden && h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); toggleLegend(); } }, 'Legend')));
-    body.append(h('p', { class: 'small' }, 'Listen gives one correct step. It never costs you anything.'));
-    const sheet = openSheet({ title: `${ritual.name} · ${ritual.standard}`, body });
+    body.append(h('p', { class: 'small' }, 'Listen reveals one correct step.'));
+    const sheet = openSheet({ title: ritual.name, className: 'sheet--rules', body });
     if (hasReel(ritual.id))
-      body.append(h('button', { class: 'btn', type: 'button', onclick: () => (sheet.close(), watch(showRite(app, [ritual.id], { doneLabel: 'Back to it' }))) }, 'Watch it done'));
+      body.append(h('button', { class: 'btn', type: 'button', onclick: () => (sheet.close(), watch(showRite(app, [ritual.id], { doneLabel: 'Back to puzzle' }))) }, 'Watch it done'));
   }
 
   function restart() {
@@ -300,9 +284,9 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     const body = h(
       'div',
       {},
-      h('p', {}, 'Restart clears the board. Wipe forgets this game. Tributes already offered are kept.'),
+      h('p', {}, 'Restart clears this board. Wipe removes the saved game. Your past solves are safe.'),
     );
-    const sheet = openSheet({ title: 'Restart or wipe?', body });
+    const sheet = openSheet({ title: 'Restart or wipe?', className: 'sheet--reset', body });
     body.append(
       h(
         'div',
@@ -337,7 +321,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
               app.persist();
               app.flush();
               sheet.close();
-              toast('Wiped. The terminal has forgotten it. Mostly.', 3500);
+              toast('Saved game removed.', 3500);
               app.go({ name: 'terminal' }, true);
             },
           },
@@ -354,7 +338,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     else app.go({ name: 'terminal' }, true);
   }
 
-  // The first time a ritual is opened, the terminal teaches it.
+  // Only a requested lesson or replay can cover the puzzle.
   const watch = (p: Promise<unknown>) => {
     tick();
     watching = true;
@@ -363,10 +347,6 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       watching = false;
     });
   };
-  const riteTimer = alreadyPaid ? 0 : window.setTimeout(() => {
-    if (!finished && !paused) watch(firstRite(app, ritual, help));
-  }, 350);
-
   let resultsTimer = 0;
   function solved() {
     if (finished) return;
@@ -381,7 +361,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     // Full on the day's first tribute and on every deeper layer; short otherwise (Settings can fix it either way).
     const eligible = result.allocation !== 'practice';
     const length = pref === 'full' ? 'full' : pref === 'short' ? 'short' : (eligible && firstToday) || depth > 1 ? 'full' : 'short';
-    const onBeat = () => vibrate(app.theme === 'terminal' ? (depth > 1 ? [50, 110, 80] : [35, 110, 55]) : (depth > 1 ? [18, 70, 12] : 18));
+    const onBeat = () => vibrate(depth > 1 ? [18, 70, 12] : 18);
     const done = () => {
       if (!accepted) return;
       app.sound.play('complete');
@@ -437,7 +417,6 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     // Leaving before the results panel appears must not leave it to open over the next screen.
     clearTimeout(resultsTimer);
     clearTimeout(resumeSolved);
-    clearTimeout(riteTimer);
     accepted = false;
     scene?.destroy();
     persist();
@@ -450,30 +429,21 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
 function completionSheet(app: App, res: CompletionResult, ritualId: string, puzzle: { id: string; difficulty: string; v: number }, run: { depth: number; exit?: [number, number]; grid: HTMLElement | null; moves: number }) {
   const r = res.record;
   const body = h('div', { class: 'complete' });
-  // The ritual's own card art (the old monolith painting was retired: off-style).
-  const banner = app.theme === 'terminal' || !run.grid ? artImage(`card-${ritualId}-hero`, 'complete__art', 'min(100vw, 560px)') : null;
-  if (banner) {
-    banner.loading = 'eager';
-    banner.alt = '';
-  }
   body.append(
-    banner ?? '',
-    h('p', { class: 'complete__head' }, res.allocation === 'practice' ? 'Sequence verified.' : 'Transmission accepted.'),
     // The line varies with Movement and covenant state, fixed per puzzle key (src/content/solve-lines.json).
-    h('p', { class: 'complete__sub' }, isLab(ritualId) ? 'Not yet a ritual. Nothing was offered.' : res.allocation === 'practice' ? 'The Constant has seen this one before.' : nextLine(r.key, app.progress.movement, app.covenant.condition)),
+    h('p', { class: 'complete__sub' }, isLab(ritualId) ? 'Practice complete.' : res.allocation === 'practice' ? 'The Constant has seen this one before.' : nextLine(r.key, app.progress.movement, app.covenant.condition)),
   );
   const stats = h('dl', { class: 'stats' });
   const stat = (k: string, v: string) => stats.append(h('div', {}, h('dt', {}, k), h('dd', {}, v)));
-  stat('Time', fmtDuration(r.elapsedMs));
+  if (!run.grid) stat('Time', fmtDuration(r.elapsedMs));
   stat('Hints', String(r.hints));
   if (run.depth > 1) stat('Depth', `Layer ${run.depth} of ${layersIn(ritualId)}`);
   stat('Clearance', res.allocation === 'practice' ? formatClearance(app.progress.clearance) : `${formatClearance(res.before.clearance)} → ${formatClearance(app.progress.clearance)}`);
   if (app.covenant.plan && (app.covenant.plan.kind === 'daily' || app.covenant.plan.kind === 'weekly')) stat('Streak', String(app.covenant.streak));
   const sworn = (p: { kind: string } | null | undefined) => p?.kind === 'daily' || p?.kind === 'weekly';
   const bound = sworn(app.covenant.plan) || sworn(app.covenant.pending?.plan);
-  // The covenant explainer only for the first few tributes; after that, a nod.
-  const allocText = res.allocation === 'extra' && !bound ? (res.before.clearance < 3 ? 'Tribute received.' : 'Tribute received.') : ALLOCATION_TEXT[res.allocation];
-  body.append(stats, h('p', { class: 'complete__alloc' }, isLab(ritualId) ? 'Lab preview: never counted as tribute.' : allocText));
+  const allocText = res.allocation === 'extra' && !bound ? 'Tribute received.' : ALLOCATION_TEXT[res.allocation];
+  body.append(stats, h('p', { class: 'complete__alloc' }, isLab(ritualId) ? 'Lab puzzles do not count as tributes.' : allocText));
   // The day's seals: which one this pressed, and the quiet when all three are.
   const seals = app.seals();
   const pressed = seals.find((x) => x.at === res.record.at && x.by === ritualId);
@@ -491,8 +461,8 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
       feel(UI_HAPTICS.seal);
     }, sealAt);
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
-  if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach: ${app.progress.stageName}.`));
-  if (app.progress.rank.index > res.before.rank) body.append(h('p', { class: 'complete__stage' }, `Clearance rank: ${app.progress.rank.name}.`));
+  if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach · ${app.progress.stageName}`));
+  if (app.progress.rank.index > res.before.rank) body.append(h('p', { class: 'complete__stage' }, `Clearance · ${app.progress.rank.name}`));
   if (res.unlocked.length) {
     window.setTimeout(() => {
       app.sound.ui('teleprinter');
@@ -515,7 +485,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   }
   const next = app.nextPuzzle(ritualId, puzzle as never);
   const row = h('div', { class: 'row row--stack' });
-  const sheet = openSheet({ title: isLab(ritualId) ? `${ritualById(ritualId)?.name ?? 'Lab'} · lab` : res.allocation === 'practice' ? `${ritualById(ritualId)?.name ?? 'Practice'} · practice` : `${ritualById(ritualId)?.name ?? 'Tribute'} · answered`, body, className: 'sheet--complete' });
+  const sheet = openSheet({ title: 'Puzzle solved', body, className: 'sheet--complete' });
   // The descent: a harder layer of the same ritual, linked to this one.
   const ritual = ritualById(ritualId);
   const down = ritual ? deeper(ritual, puzzle as never, (q) => app.answered(ritual, q)) : null;
@@ -562,12 +532,12 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
           app.go({ name: 'terminal' }, true);
         },
       },
-      'Return to terminal',
+      'Home',
     ),
   );
-  // The way on (deeper, next, home) sits above any recovered records, so it is never below the fold.
+  // The main action moves onto the solved board. Keep the other routes before any records.
   body.insertBefore(row, body.querySelector('.unlocks'));
-  if (app.theme !== 'terminal' && run.grid) finishPage(app, r, run.grid, run.moves, body, sheet.el, forward);
+  if (run.grid) finishPage(app, r, run.grid, run.moves, body, sheet.el, forward);
 }
 
 /**

@@ -1,9 +1,16 @@
 import type { App } from '../app.ts';
 import type { CompletionRecord } from '../core/storage.ts';
 import { addDays, dateKey, weekday } from '../core/time.ts';
-import { ICONS } from '../ui/art.ts';
 import { h } from '../ui/dom.ts';
-import { editionHeader } from './common.ts';
+import { backSvg, editionHeader } from './common.ts';
+
+// Native disclosure keeps the whole heading tappable and the content in place
+// when the user returns from a picker or a sheet.
+export function recordSection(title: string, ...children: HTMLElement[]) {
+  return h('details', { class: 'record-section' },
+    h('summary', {}, title, h('span', { 'aria-hidden': 'true', html: backSvg })),
+    ...children);
+}
 
 // Count one completion per puzzle. Practice and lab puzzles don't change the
 // calendar. The streak here is consecutive local play days, distinct from the
@@ -48,7 +55,7 @@ function calendar(today: string, days: Set<string>) {
     draw();
   };
   const arrow = (direction: number) => h('button', {
-    type: 'button', html: ICONS.back, 'aria-label': direction < 0 ? 'Previous month' : 'Next month',
+    type: 'button', html: backSvg, 'aria-label': direction < 0 ? 'Previous month' : 'Next month',
     onclick: () => shift(direction),
   });
   draw();

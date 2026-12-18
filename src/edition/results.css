@@ -1,6 +1,6 @@
 /* The regular dialog owns dismissal and focus, the first viewport is the
    solved puzzle. Descent, lore and the covenant remain below it. */
-html[data-theme]:not([data-theme=terminal]) dialog.sheet.ed-full {
+html[data-theme] dialog.sheet.ed-full {
   --frame: max(616px, min(100dvh - var(--safe-t) - var(--safe-b), 1150px));
   inset: 0;
   margin: 0;
@@ -20,6 +20,37 @@ html[data-theme]:not([data-theme=terminal]) dialog.sheet.ed-full {
     padding: 28px 7% 40px;
     border-top: 1px solid var(--t-line);
     text-align: center;
+    font-family: var(--t-body);
+    line-height: 1.45;
+    & .stats {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 12px;
+      margin-block: 20px;
+      text-align: left;
+    }
+    & .stats > div { padding: 8px 0; border-block: 1px solid var(--t-line); }
+    & .stats dt, & .btn__eyebrow, & .eyebrow {
+      font: 400 .8rem/1.25 var(--t-label);
+      letter-spacing: var(--t-label-track) !important; text-transform: var(--t-label-case);
+      color: var(--t-ink-2);
+    }
+    & .stats dd { margin-top: 5px; font: 400 1.1rem/1.2 var(--t-num); overflow-wrap: anywhere; }
+    & .complete__sub { color: var(--t-ink); font: 400 1.1rem/1.45 var(--t-body); }
+    & .complete__alloc, & .complete__stage, & .complete__seal {
+      color: var(--t-ink-2); font: 400 .95rem/1.45 var(--t-body); text-transform: none;
+      letter-spacing: normal !important; margin-block: 6px;
+    }
+    & .complete__seal { color: var(--t-accent-2); }
+    & .row--stack { margin-block: 18px 24px; }
+    & .btn--deeper { display: flex; flex-direction: column; gap: 6px; padding: 15px; }
+    & .btn--deeper .btn__eyebrow { color: inherit; }
+    & .unlocks { text-align: left; }
+    & .unlock {
+      background: none; text-align: left; border: 0; border-top: 1px solid var(--t-line);
+      border-radius: 0; padding: 14px 0; gap: 5px; margin: 0;
+    }
+    & .unlock__title { color: var(--t-ink); font: var(--t-display-weight) 1.2rem/1.2 var(--t-display); text-transform: none; }
+    & .unlock__line { font: 400 .94rem/1.4 var(--t-body); color: var(--t-ink-2); }
   }
   & :is(.ed-ending, .ed-lesson) {
     position: relative;
@@ -134,10 +165,18 @@ html[data-theme]:not([data-theme=terminal]) dialog.sheet.ed-full {
     & button::before { content: ''; width: 5px; height: 5px; background: currentColor; opacity: .35; border-radius: 50%; }
     & button[aria-current]::before { color: var(--t-accent); opacity: 1; }
   }
-  & .ed-rules-link { grid-row: 8; background: transparent; border: 0; color: var(--t-ink); font: inherit; cursor: pointer; padding: 10px 20px; }
+  & .ed-lesson-links {
+    grid-row: 8;
+    display: flex;
+    gap: 8px;
+    & button {
+      background: none; border: 0; min-height: 44px;
+      color: var(--t-ink-2); font: 400 .95rem/1.2 var(--t-body); cursor: pointer; padding: 8px 12px;
+    }
+  }
 }
 
-html[data-theme=swiss]:not([data-theme=terminal]) dialog.sheet.ed-full {
+html[data-theme=swiss] dialog.sheet.ed-full {
   & .ed-lesson-heading { align-items: flex-start; }
   & .ed-ending .ed-lesson-heading { flex-direction: row-reverse; justify-content: space-between; align-items: center; padding-bottom: 3dvh; }
   & .ed-lesson .ed-lesson-meta { width: 100%; display: flex; justify-content: space-between; }
@@ -152,7 +191,7 @@ html[data-theme=swiss]:not([data-theme=terminal]) dialog.sheet.ed-full {
   & .ed-primary { width: 86%; }
 }
 
-html[data-theme=archive]:not([data-theme=terminal]) dialog.sheet.ed-full {
+html[data-theme=archive] dialog.sheet.ed-full {
   & .ed-ending::before {
     position: absolute;
     z-index: -1;
@@ -189,7 +228,7 @@ html[data-theme=archive]:not([data-theme=terminal]) dialog.sheet.ed-full {
   & .ed-primary { font-size: clamp(21px, 6.6vw, 30px); }
 }
 
-html[data-theme=ink]:not([data-theme=terminal]) dialog.sheet.ed-full {
+html[data-theme=ink] dialog.sheet.ed-full {
   & .ed-ending .ed-lesson-title { font-style: italic; }
   & .ed-primary { width: 66%; background: none; }
   & .ed-measures { border-color: var(--t-line-2); }
@@ -212,7 +251,7 @@ html[data-theme=ink]:not([data-theme=terminal]) dialog.sheet.ed-full {
   }
 }
 
-html[data-theme=glass]:not([data-theme=terminal]) dialog.sheet.ed-full {
+html[data-theme=glass] dialog.sheet.ed-full {
   & .ed-lesson-title { font-size: clamp(25px,8.8vw,42px); letter-spacing: -.035em; font-weight: 300; }
   & .ed-lesson-meta { font-weight: 400; }
   & .ed-mini {
@@ -230,3 +269,17 @@ html[data-theme=glass]:not([data-theme=terminal]) dialog.sheet.ed-full {
     & .ed-mini-hint { background: #407372; border-radius: 7px !important; }
   }
 }
+
+/* Keep the original descent and fallback acceptance animation, with the
+   active edition's paper, ink and light instead of the old display grain. */
+html[data-theme] {
+  & .descend, & .accept .accept__veil { background: var(--ed-bg); }
+  & .descend .descend__mark, & .accept .accept__line {
+    text-shadow: none; color: var(--t-ink); font: 400 1.2rem/1.4 var(--t-body); letter-spacing: .04em !important;
+  }
+  & .descend .descend__mark { animation: ed-layer 1.4s ease-in-out; }
+  & .accept :is(.accept__grain,.accept__vignette) { display: none; }
+  & .accept .accept__layer--bone { color: var(--t-ink); filter: none; }
+  & .accept :is(.accept__layer--red,.accept__layer--cyan,.accept__ghost,.accept__echo) { color: var(--t-accent); filter: none; }
+}
+@keyframes ed-layer { 0%,100% { opacity: .36; } 50% { opacity: 1; } }

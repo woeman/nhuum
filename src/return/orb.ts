@@ -5,7 +5,6 @@ import { unit, weather, world } from './memory.ts';
 import { surface } from './surface.ts';
 
 export function mountOrb(app: App, host: HTMLElement): () => void {
-  if (app.theme === 'terminal') return () => {};
   const state = world(app.save);
   const canvas = document.createElement('canvas');
   canvas.className = 'return-orb';
@@ -22,7 +21,6 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
   };
   const layer = surface(canvas, 960, (ctx, art, t, dt) => {
     const theme = app.theme;
-    if (theme === 'terminal') return 0;
     const calm = quiet();
     const muted = app.settings.atmosphere === 'subdued';
     const now = performance.now();

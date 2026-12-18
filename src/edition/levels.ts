@@ -1,5 +1,4 @@
-// The index and the four presentations of a bank share the game's routes,
-// puzzle IDs, session state and rule text with the original Terminal.
+// All four editions use the same puzzle IDs, session state and rule text.
 import type { App } from '../app.ts';
 import { numeral } from '../glyphs/numerals.ts';
 import { shownRituals } from '../puzzles/registry.ts';
@@ -7,7 +6,6 @@ import { DIFFICULTIES, kindLabel, puzzleKey, variantOf, type Difficulty, type Pu
 import { h } from '../ui/dom.ts';
 import { ICONS, RITUAL_ART } from '../ui/art.ts';
 import { openSheet } from '../ui/sheet.ts';
-import { withCardArt } from '../ui/surfaces.ts';
 import { arrowSvg, editionHeader } from './common.ts';
 
 type Bank = Ritual<any, any>;
@@ -27,10 +25,8 @@ function index(app: App, banks: Bank[]) {
   const list = h('div', { class: 'level-index__list' });
   for (const r of banks) {
     const count = r.puzzles.filter((p: PuzzleBase) => app.answered(r, p)).length;
-    const banner = h('span', { class: 'ritual-card__banner', 'data-ritual': r.id, 'aria-hidden': 'true' });
-    if (!withCardArt(banner, r.id, 'square')) banner.innerHTML = RITUAL_ART[r.id] ?? '';
     const open = h('a', { class: 'level-index__link', href: '#/rituals/' + r.id },
-      banner,
+      h('span', { class: 'level-index__symbol', 'aria-hidden': 'true', html: RITUAL_ART[r.id] ?? '' }),
       h('span', { class: 'level-index__copy' }, h('span', { class: 'level-index__name' }, r.name),
         h('span', { class: 'level-index__kind' }, r.standard, '  ·  ', count, ' / ', r.puzzles.length)),
       h('span', { class: 'level-index__arrow', html: arrowSvg, 'aria-hidden': 'true' }),
@@ -50,9 +46,9 @@ function index(app: App, banks: Bank[]) {
           onclick: () => next && app.go({ name: 'play', ritual: r.id, puzzle: next.id }) },
         (next ? 'Next unanswered' : 'All answered') + kind));
       }
-      openSheet({ title: r.name, body });
+      openSheet({ title: r.name, className: 'sheet--rules', body });
     };
-    list.append(h('section', { class: 'ritual-card', id: 'ritual-' + r.id }, open,
+    list.append(h('section', { class: 'level-index__row', id: 'ritual-' + r.id }, open,
       h('button', { class: 'level-index__info', type: 'button', 'aria-label': 'How to play ' + r.name, onclick: how, html: ICONS.help })));
   }
   screen.append(list);
@@ -79,7 +75,7 @@ function miniature(p: PuzzleBase & {
 
 function picker(app: App, bank: Bank) {
   const look = app.theme;
-  const limit = look === 'terminal' ? 30 : pages[look];
+  const limit = pages[look];
   const puzzles: PuzzleBase[] = bank.puzzles;
   const variants = [...new Set(puzzles.map(p => variantOf(bank, p)))];
   const sizeKey = 'nhuum.size.' + bank.id;

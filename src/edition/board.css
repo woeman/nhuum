@@ -1,6 +1,6 @@
 /* The plate occupies 8/9 of a portrait phone. The document can still scroll on
    short screens for rectangular boards, the legend and large accessibility text. */
-html[data-route='play'][data-theme]:not([data-theme='terminal']) #main {
+html[data-route='play'][data-theme] #main {
   padding: var(--safe-t) 0 var(--safe-b);
   width: 100%;
   max-width: 720px;
@@ -106,7 +106,40 @@ html[data-theme] .play.ed-play {
   }
   & .ed-playing__tail .ed-mark { display: none; }
   & .ed-playing__tail .timer { font-size: inherit; line-height: inherit; }
-  & .play__actions { margin-block: -6px 16px; }
+  & .play__actions {
+    margin-block: 2px 16px;
+    border-block: 1px solid var(--t-line);
+    padding-block: 4px;
+    gap: 2px;
+  }
+  & .play__actions .tool {
+    font: 400 clamp(12px, 3.45vw, 16px)/1.2 var(--t-label);
+    min-width: 0;
+    padding-inline: 2px;
+    color: var(--t-ink);
+  }
+  & .play__actions .tool:is(:first-child,[aria-pressed=true]) { color: var(--t-accent-2); }
+  & .legend--strip {
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--t-line);
+    margin-bottom: 18px;
+    gap: 0;
+  }
+  & .legend--strip .legend__item {
+    border: none; background: none; border-radius: 0;
+    color: var(--t-ink); font-size: clamp(16px, 4.7vw, 22px); gap: 6px;
+  }
+  & .legend--strip .legend__item + .legend__item { border-left: 1px solid var(--t-line); }
+  & .legend--strip .legend__num { color: var(--t-ink-2); font: 400 .75rem/1 var(--t-num); }
+  & .board-info { color: var(--t-ink-2); font-family: var(--t-label); }
+  & .board-info .run__dir { color: var(--t-accent-2); }
+  & .board-info .run__combos { color: var(--t-ink); }
+  & .board--conduit, & .board--redaction, & .board--kakuro { box-shadow: none; }
+  & .board--redaction .redact__bar {
+    background: repeating-linear-gradient(0deg, var(--t-ink), var(--t-ink) 2px, var(--t-ink-2) 3px);
+    box-shadow: none;
+  }
+  & .board--redaction .cell--conflict.cell--struck .redact__bar { background: var(--t-danger); }
   & .board-info:empty { display: none; }
   & .board-info:not(:empty) { margin-block: 0 14px; }
   &:has(.board-info:not(:empty)) {
@@ -420,5 +453,78 @@ html[data-theme='glass'] dialog.sheet.sheet--pause {
     background: linear-gradient(124deg, #79beb958 1%, #79beb916 42%);
     font-weight: 600;
     font-size: clamp(18px, 5.6vw, 25px);
+  }
+}
+
+
+/* The same dial, rule weight and type carry through the optional demonstration.
+   Keep the board metrics used to animate the touch over the correct cells. */
+html[data-theme] .reel {
+  background: var(--ed-bg);
+  color: var(--t-ink);
+  & :is(.reel__veil,.reel__grain) { display: none; }
+  & .reel__frame { min-height: 0; overflow-y: auto; gap: clamp(8px,2dvh,18px); }
+  & .reel__head { width: 100%; padding: clamp(4px,2dvh,20px) 0 14px; }
+  & .reel__title {
+    font: var(--t-display-weight) clamp(24px,7.8vw,34px)/1.15 var(--t-display);
+    color: inherit; text-align: center; text-transform: none;
+    letter-spacing: var(--t-display-track) !important;
+  }
+  & .reel__stage { flex: 1 0 auto; }
+  & .reel__line {
+    font: 400 clamp(16px,4.8vw,21px)/1.4 var(--t-body);
+    text-shadow: none; letter-spacing: normal; color: inherit;
+  }
+  & .reel__board { border-color: var(--t-line-2); }
+  & .reel__cell, & .reel__key, & .reel__clue-n, & .reel__mark { font-family: var(--t-num); font-variant-numeric: lining-nums; }
+  & .reel__cell.is-edge-r { border-right-color: var(--t-ink); }
+  & .reel__cell.is-edge-b { border-bottom-color: var(--t-ink); }
+  & .reel__board--conduit.is-bad .reel__wire polyline { stroke: var(--t-danger); }
+  & .reel__mark .num--dual .num__label { color: inherit; right: 0; bottom: 0; }
+  & .reel__touch.is-press::before { background: var(--t-accent-soft); border-color: var(--t-accent); }
+  & .reel__skip {
+    color: var(--t-ink); font: 400 1rem/1.2 var(--t-label); text-transform: none;
+    letter-spacing: normal !important; opacity: 1;
+  }
+  & .reel__foot { flex-shrink: 0; }
+  & .reel__end { width: 100%; gap: 6px; }
+  & .reel__end .btn { padding-inline: 12px; }
+}
+html[data-theme=swiss] .reel {
+  & .reel__head { border-bottom: 1.5px solid; align-items: flex-start; }
+  & .reel__keys { padding-inline: 6px; background: var(--t-ink); gap: 0; }
+  & .reel__key:not(.is-hit) { color: var(--t-bg); background: var(--t-ink); border: none; }
+  & .reel__key:not(.is-hit) .num__label { color: inherit; }
+}
+html[data-theme=archive] .reel {
+  & .reel__head::after { content: ''; width: 36px; height: 1px; background: var(--t-accent); }
+  & .reel__board { outline: 1px solid var(--t-line); outline-offset: 5px; }
+}
+html[data-theme=ink] .reel {
+  & .reel__line { font-style: italic; }
+  & .reel__board .reel__cell.is-sel { box-shadow: none; }
+  & .reel__cell.is-sel::before {
+    position: absolute; content: ''; inset: 3%; border: solid var(--t-accent);
+    border-width: 2px 1px 1px 3px; border-radius: 47% 53%; transform: rotate(-13deg);
+  }
+}
+html[data-theme=glass] .reel {
+  & .reel__board { border-radius: 10px; background: rgb(13 55 63 / 40%); }
+  & .reel__board .reel__cell:not(.is-sel,.is-lit,.is-on,.is-clash) { background-color: rgb(37 97 99 / 18%); }
+  & .reel__board .reel__cell { border-radius: 7px; }
+  & .reel__key { border-radius: 24px; }
+}
+
+/* Commands stay on one consistent surface even with large text. */
+html[data-theme] dialog.sheet {
+  &.sheet--reset .row { flex-direction: column; }
+  &.sheet--rules .help {
+    & .row { margin: 0 0 20px; }
+    & .row button { flex: 1; }
+    & h3 { color: var(--t-ink); text-transform: none; margin: 20px 0 4px; }
+    & ul { padding-left: 18px; margin: 0; line-height: 1.55; }
+    & li::marker { color: var(--t-accent-2); }
+    & .small { margin-top: 18px; color: var(--t-ink-2); }
+    & > button { width: 100%; margin-top: 6px; }
   }
 }

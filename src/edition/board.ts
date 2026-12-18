@@ -1,4 +1,3 @@
-// The four illustrated boards share their play session with the Terminal.
 // Views here deliberately receive callbacks, never a copy of the puzzle state.
 import { h } from '../ui/dom.ts';
 import { openSheet } from '../ui/sheet.ts';
@@ -59,13 +58,16 @@ interface PauseActions {
 
 export function pauseBoard(opts: PauseActions) {
   const body = h('div', { class: 'ed-pause' });
-  const sheet = openSheet({ title: 'Paused', body, className: 'sheet--pause', noClose: true, onClose: opts.resume });
+  // Dismiss the native modal before entering another dialog or demonstration.
+  let afterClose: (() => void) | undefined;
+  const sheet = openSheet({ title: 'Paused', body, className: 'sheet--pause', noClose: true,
+    onClose: () => { opts.resume(); afterClose?.(); } });
   sheet.el.querySelector('.sheet__head')?.append(editionMark());
   const item = (label: string, action?: () => void) =>
     h('button', { type: 'button', class: 'ed-pause__item', onclick: () => {
       if (sheet.el.classList.contains('sheet--closing')) return;
+      afterClose = action;
       sheet.close();
-      action?.();
     } }, label, !action && h('span', { class: 'ed-pause__arrow', html: arrowSvg }));
   body.append(item('Resume'), item('Restart', opts.restart), item('How to play', opts.tutorial), item('Quit', opts.quit));
   body.querySelector('button')?.focus({ preventScroll: true });

@@ -153,7 +153,7 @@ const CONTACT = {
 
 export function voice(c: Ctx, dest: AudioNode, kind: UiSound, t: number, opts: VoiceOpts = {}): number {
   const rand = opts.rand ?? Math.random;
-  const material = opts.theme && opts.theme !== 'terminal' ? CONTACT[opts.theme] : undefined;
+  const material = opts.theme ? CONTACT[opts.theme] : undefined;
   const out = c.createGain();
   out.gain.value = TRIM[kind];
   out.connect(dest);

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en-GB" data-route="terminal">
+<html lang="en-GB" data-theme="archive" data-route="terminal">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Nhuum</title>
-    <meta name="description" content="A premium logic-puzzle terminal. Pay the Constant its tributes: Kakuro, Sudoku and the Conduit, in an alien numeral script." />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="description" content="A collection of logic puzzles in four illustrated worlds from The Dismal Studio." />
+    <meta name="theme-color" content="#0c0c0c" />
     <meta name="color-scheme" content="dark" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon-64.png" sizes="64x64" type="image/png" />
@@ -18,12 +18,18 @@
     <meta property="og:title" content="Nhuum" />
     <meta property="og:description" content="Every solution brings you closer to becoming one." />
     <script>
-      // The chosen look before the first paint (app.ts writes nhuum.theme): Ink, or Archive on a dark device.
-      try {
-        var t = localStorage.getItem('nhuum.theme');
-        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'archive' : 'ink';
-        document.documentElement.dataset.theme = t;
-      } catch (e) {}
+      // Only an illustrated theme may paint, even before the native save is restored.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('nhuum.theme'); } catch (e) {}
+        if (theme === 'terminal') theme = 'archive';
+        if (!['swiss', 'archive', 'ink', 'glass'].includes(theme))
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'archive' : 'ink';
+        var colours = { swiss: '#f6f6f1', archive: '#0c0c0c', ink: '#f4e5ca', glass: '#04232b' };
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = colours[theme];
+        document.querySelector('meta[name="color-scheme"]').content = theme === 'ink' || theme === 'swiss' ? 'light' : 'dark';
+      })();
     </script>
     <style>
       html, body { background: #050506; margin: 0; min-height: 100dvh; }
@@ -35,7 +41,7 @@
   </head>
   <body>
     <div id="app"></div>
-    <noscript><p style="font: 16px monospace; color: #e8e2d4; padding: 24px">Nhuum needs JavaScript to open the terminal.</p></noscript>
+    <noscript><p style="font: 16px system-ui; padding: 24px">Nhuum needs JavaScript to play.</p></noscript>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

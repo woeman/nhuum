@@ -136,13 +136,11 @@ export function mountEntryBoard(el: HTMLElement, spec: EntrySpec, ctx: EntryCtx)
     keys.push(b);
     keypad.append(b);
   }
-  const original = document.documentElement.dataset.theme === 'terminal';
   const tools = h('div', { class: 'tools', role: 'group', 'aria-label': 'Tools' });
-  const notesBtn = h('button', { class: 'tool', type: 'button', 'aria-pressed': 'false', onclick: () => toggleNotes() }, h('span', { class: 'tool__icon', html: original ? ICON_NOTES : PENCIL }), h('span', {}, 'Notes'));
-  const eraseBtn = h('button', { class: 'tool', type: 'button', onclick: () => erase() }, h('span', { class: 'tool__icon', html: original ? ICON_ERASE : ERASER }), h('span', {}, 'Erase'));
-  const undoBtn = h('button', { class: 'tool', type: 'button', onclick: () => undo() }, h('span', { class: 'tool__icon', html: original ? ICON_UNDO : UNDO }), h('span', {}, 'Undo'));
-  if (original) tools.append(notesBtn, eraseBtn, undoBtn);
-  else tools.append(undoBtn, notesBtn, eraseBtn);
+  const notesBtn = h('button', { class: 'tool', type: 'button', 'aria-pressed': 'false', onclick: () => toggleNotes() }, h('span', { class: 'tool__icon', html: PENCIL }), h('span', {}, 'Notes'));
+  const eraseBtn = h('button', { class: 'tool', type: 'button', onclick: () => erase() }, h('span', { class: 'tool__icon', html: ERASER }), h('span', {}, 'Erase'));
+  const undoBtn = h('button', { class: 'tool', type: 'button', onclick: () => undo() }, h('span', { class: 'tool__icon', html: UNDO }), h('span', {}, 'Undo'));
+  tools.append(undoBtn, notesBtn, eraseBtn);
   root.append(info, board, tools, keypad);
   clear(el);
   el.append(root);

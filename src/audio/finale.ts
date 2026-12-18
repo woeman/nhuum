@@ -2,7 +2,7 @@
 // The seed is the same one used to draw the solve. Replays keep that voicing.
 import type { Theme } from '../core/storage.ts';
 
-export type FinaleTheme = Exclude<Theme, 'auto' | 'terminal'>;
+export type FinaleTheme = Exclude<Theme, 'auto'>;
 
 // Fundamental in Hz, overtone ratio, attack, ringing time and a small pitch bend.
 const VOICES = {
