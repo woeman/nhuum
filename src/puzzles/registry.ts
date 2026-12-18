@@ -1,15 +1,36 @@
 // Every ritual the app knows, in the order they are shown. Add new puzzle types here.
+import type { SessionSave } from '../core/storage.ts';
+import { transformConduit, type Sym } from './conduit/transform.ts';
 import { conduit } from './conduit/ritual.ts';
 import { tribute } from './kakuro/ritual.ts';
 import { order } from './sudoku/ritual.ts';
 import { precedence } from './futoshiki/ritual.ts';
 import { redaction } from './hitori/ritual.ts';
-import type { PuzzleBase, Ritual } from './types.ts';
+import { puzzleKey, type PuzzleBase, type Ritual } from './types.ts';
 
 // Kakuro first: it is the gentlest way in. These drive the daily pick, the
 // seals and every count; experimental rituals never do. The Precedence
 // (Futoshiki) left the lab on Nov 29 2026 as the fourth.
 export const RITUALS: Ritual<any, any>[] = [tribute, order, conduit, precedence];
+
+/**
+ * Offer Continue only for progress on the current puzzle version. A retuned
+ * puzzle's older session stays in the save but cannot reopen this board.
+ */
+export function liveSessions(sessions: Record<string, SessionSave>, rituals = RITUALS): SessionSave[] {
+  const saved = Object.values(sessions);
+  if (!saved.length) return [];
+  const live = new Map(rituals.flatMap((r) => r.puzzles.map((p) => [puzzleKey(r.id, p), { r, p }] as const)));
+  return saved.filter((s) => {
+    const hit = live.get(s.key);
+    if (!hit || sessions[s.key] !== s) return false;
+    const { r, p } = hit;
+    // A descent stores its path in the played orientation, just like playScreen.
+    const board = r.id === 'conduit' && s.t ? transformConduit(p, s.t as Sym) : p;
+    const state = r.restoreState(board, s.state);
+    return !!state && (s.hints > 0 || r.progress(board, state) > 0);
+  });
+}
 
 /**
  * Experimental rituals, shown only in the lab: open the game once with ?lab

@@ -18,7 +18,7 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import type { App } from '../app.ts';
 import { restoreSave, SAVE_KEY, setSaveMirror } from '../core/storage.ts';
 import { schedule, setHapticDriver, weight } from '../core/haptics.ts';
-import { closeSheets } from '../ui/sheet.ts';
+import { closeReel } from '../fx/rite-reel.ts';
 
 export const isNative = () => Capacitor.isNativePlatform();
 
@@ -65,7 +65,6 @@ export async function beforeBoot(): Promise<void> {
     }
   });
 
-  SystemBars.setStyle({ style: SystemBarsStyle.Dark }).catch(() => {});
   document.documentElement.classList.add('native', `native-${Capacitor.getPlatform()}`);
 }
 
@@ -74,6 +73,14 @@ let mirrorFlush: () => void = () => {};
 /** Runs once the App has rendered its first screen. */
 export function afterBoot(app: App): void {
   const listen = (p: Promise<unknown>) => p.catch(() => {});
+  // Capacitor uses light status icons on a Dark surface and vice versa.
+  const syncBars = () => listen(SystemBars.setStyle({
+    style: app.theme === 'ink' || app.theme === 'swiss' ? SystemBarsStyle.Light : SystemBarsStyle.Dark,
+  }));
+  syncBars();
+  new MutationObserver(syncBars).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme'],
+  });
   listen(
     NativeApp.addListener('pause', () => {
       app.flush();
@@ -87,23 +94,32 @@ export function afterBoot(app: App): void {
     }),
   );
 
-  listen(NativeApp.addListener('backButton', () => {
-    if (document.querySelector('dialog[open]')) {
-      closeSheets();
-      return;
-    }
-    if (app.route.name !== 'terminal') {
-      if (history.length > 1) history.back();
-      else app.go({ name: 'terminal' }, true);
-      return;
-    }
-    // The room does not close. It waits in the background.
-    NativeApp.minimizeApp().catch(() => {});
-  }));
+  listen(NativeApp.addListener('backButton', () => handleAndroidBack(app)));
 
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       SplashScreen.hide({ fadeOutDuration: 600 }).catch(() => {});
     }),
   );
+}
+
+/** Back dismisses one overlay, just like Escape. Route changes alone discard sheets silently. */
+export function handleAndroidBack(app: App): void {
+  const dialog = Array.from(document.querySelectorAll<HTMLDialogElement>('dialog[open]')).at(-1);
+  if (dialog) {
+    // Older Android WebViews lack requestClose(). Honour the same cancel handlers there.
+    if (typeof dialog.requestClose === 'function') dialog.requestClose();
+    else if (dialog.dispatchEvent(new Event('cancel', { cancelable: true })) && dialog.open) dialog.close();
+    return;
+  }
+  if (document.querySelector('.reel')) {
+    closeReel();
+    return;
+  }
+  if (app.route.name !== 'terminal') {
+    if (history.length > 1) history.back();
+    else app.go({ name: 'terminal' }, true);
+    return;
+  }
+  void NativeApp.minimizeApp().catch(() => {});
 }

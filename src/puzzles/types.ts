@@ -20,6 +20,7 @@ export interface BoardContext<P extends PuzzleBase, S> {
   state: S;
   numerals: NumeralMode;
   showConflicts: boolean;
+  notesMode?: boolean;
   reducedMotion: boolean;
   /** Called after every change the player makes (autosave). */
   onChange(state: S, move?: ReturnMove): void;

@@ -127,7 +127,7 @@ export function surface(canvas: HTMLCanvasElement, cap: number,
     renderer = art;
     change();
     const theme = document.documentElement.dataset.theme;
-    if (theme && theme !== 'terminal') void art.preload(theme as Look).then(wake, wake);
+    if (theme) void art.preload(theme as Look).then(wake, wake);
   });
   return { wake, destroy };
 }

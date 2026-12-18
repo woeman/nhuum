@@ -213,9 +213,6 @@ html[data-theme]:not([data-theme='terminal']) {
   }
   &.large-text body { font-size: 18px; }
 
-  /* The observation window, the rain, the film and the painted backdrops belong to the Terminal. */
-  & .window-scene, & .window-still, & .window-reel, & .glyph-rain, & body::before, & .play__backdrop, & .presence { display: none !important; }
-
   /* Type */
   & :is(h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .complete__head, .unlock__title, .sheet__title,
     .record-row__title, .seal__name, .containment__title, .reel__title, .descend__mark, .complete__seal, .tlog__title) {
@@ -240,7 +237,6 @@ html[data-theme]:not([data-theme='terminal']) {
     font-family: var(--t-body) !important; font-variation-settings: normal; letter-spacing: 0;
   }
   &:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-size: 1rem; line-height: 1.55; }
-  & .wordmark { font-size: 2rem; letter-spacing: var(--t-display-track) !important; color: var(--t-ink); white-space: nowrap; }
   & .page-title { font-size: 1.9rem; }
   & h2 { font-size: 1.35rem; }
   & h3, & .sheet__title { font-size: 1.25rem; }
@@ -304,19 +300,10 @@ html[data-theme]:not([data-theme='terminal']) {
   & .redacted { color: var(--t-line-2); }
   & :is(.welcome__art, .setup__hero, .complete__art) { border-color: var(--t-line); }
 
-  /* The home screen: Orrin hangs where the window was. */
-  & .terminal__window {
-    height: clamp(180px, 36vh, 340px); margin: 0 auto 8px;
-    background: center / contain no-repeat;
-  }
-  & .tagline { margin: 0 0 16px; color: var(--t-ink-2); }
   & .topbar__crew { opacity: 1; color: var(--t-ink-2); }
   & .topbar__crew .k { color: var(--t-ink-3); }
   & .topbar__crew .v { color: var(--t-ink); font-family: var(--t-display); font-size: 1.3rem; }
   & .topbar__crew-mark { color: var(--t-accent); }
-  & .topbar__sigil .sigil { color: var(--t-accent); filter: none; }
-  & .topbar__sigil--art { filter: none; border-radius: 50%; overflow: hidden; width: 32px; height: 32px; }
-  & .wordmark .mad__ch + .mad__ch { text-transform: lowercase; }
   & .readout { background: transparent; border-color: var(--t-line); color: var(--t-ink-2); }
   & .readout--contact .readout__scope { color: var(--t-ok); }
   & .premise-hook { color: var(--t-ink-2); }
@@ -368,13 +355,6 @@ html[data-theme]:not([data-theme='terminal']) {
   & .meter { background: var(--t-raised); border-color: var(--t-line); }
   & .meter > span { background: var(--t-accent); }
   & .meter--grace > span { background: var(--t-danger); }
-
-  /* Bottom navigation */
-  & .tabs { background: var(--t-bg); border-top: 1px solid var(--t-line); }
-  & .tab { color: var(--t-ink-3); }
-  & .tab--on { color: var(--t-ink); }
-  & .tab--on .tab__label { color: var(--t-ink); }
-  & .tab--on::before { background: var(--t-accent); box-shadow: none; }
 
   /* Sheets, toasts and forms */
   & .sheet { background: var(--t-surface-solid); color: var(--t-ink); border-color: var(--t-line-2); border-radius: max(6px, var(--t-radius)) max(6px, var(--t-radius)) 0 0; }
@@ -542,37 +522,10 @@ html[data-theme]:not([data-theme='terminal']) {
   & .reel__touch::before { background: radial-gradient(circle, color-mix(in srgb, var(--t-accent) 45%, transparent) 0, color-mix(in srgb, var(--t-accent) 15%, transparent) 55%, transparent 72%); border-color: color-mix(in srgb, var(--t-accent) 50%, transparent); }
   & .reel__touch::after { border-color: var(--t-accent); }
 
-  /* The look picker's own swatches always show each look's colours. */
 }
-
-/* ── The look picker (Settings) ────────────────────────────────────────── */
-.looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.look { position: relative; }
-.look__swatch { display: flex; gap: 0; width: 100%; height: 22px; margin-bottom: 6px; border: 1px solid rgba(128, 128, 128, 0.35); overflow: hidden; }
-.look__swatch > span { flex: 1; }
-.look--auto .look__swatch > span:nth-child(1) { background: #f4e5ca; }
-.look--auto .look__swatch > span:nth-child(2) { background: linear-gradient(135deg, #f4e5ca 50%, #0c0c0c 50%); }
-.look--auto .look__swatch > span:nth-child(3) { background: #0c0c0c; }
-.look--ink .look__swatch > span:nth-child(1) { background: #f4e5ca; }
-.look--ink .look__swatch > span:nth-child(2) { background: #272320; }
-.look--ink .look__swatch > span:nth-child(3) { background: #ac321d; }
-.look--archive .look__swatch > span:nth-child(1) { background: #0c0c0c; }
-.look--archive .look__swatch > span:nth-child(2) { background: #f2e9d6; }
-.look--archive .look__swatch > span:nth-child(3) { background: #e8b570; }
-.look--swiss .look__swatch > span:nth-child(1) { background: #f6f6f1; }
-.look--swiss .look__swatch > span:nth-child(2) { background: #151716; }
-.look--swiss .look__swatch > span:nth-child(3) { background: #f34217; }
-.look--glass .look__swatch > span:nth-child(1) { background: #04232b; }
-.look--glass .look__swatch > span:nth-child(2) { background: #b6d5d5; }
-.look--glass .look__swatch > span:nth-child(3) { background: #a3f1dd; }
-.look--terminal .look__swatch > span:nth-child(1) { background: #0b0c0e; }
-.look--terminal .look__swatch > span:nth-child(2) { background: #d79a52; }
-.look--terminal .look__swatch > span:nth-child(3) { background: #b3161e; }
 
 /* ── Ink: paper, brush and blue ink ────────────────────────────────────── */
 html[data-theme='ink']:not([data-theme='terminal']) {
-  /* Orrin, from ChatGPT's Ink title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
-  & .terminal__window { background-image: url('../assets/themes/ink-orrin.webp'); }
   --t-art-filter: sepia(0.55) saturate(0.7) contrast(0.95);
   --t-wax: 2px;
   --t-key-radius: 0;
@@ -583,16 +536,13 @@ html[data-theme='ink']:not([data-theme='terminal']) {
       radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.6), transparent 60%);
     background-attachment: fixed;
   }
-  & .terminal__window { height: clamp(220px, 44vh, 420px); -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
   & .page-title { font-style: italic; font-size: 1.5rem; }
-  & .wordmark { font-size: 2.3rem; }
   & .hero h2, & .ritual-card h2 { font-size: 1.85rem; }
   & .panel, & .tile, & .seal, & .hero, & .record-row, & .containment { background: rgba(250, 242, 225, 0.55); border-color: var(--t-line); }
   & .btn--hero, & .btn--primary { background: transparent; color: var(--t-accent); border: 0; border-top: 1px solid var(--t-line-2); border-bottom: 1px solid var(--t-line-2); font-family: var(--t-display); font-style: italic; font-size: 1.35rem; font-weight: 400; }
   & .btn--hero:hover, & .btn--primary:hover { background: var(--t-accent-soft); }
   & .btn--primary:disabled { color: var(--t-ink-3); }
   & .tab__label, & .seg__btn { font-family: var(--t-display); text-transform: none; letter-spacing: 0.01em !important; font-size: 1rem !important; }
-  & .tab--on::before { left: calc(50% - 3px); right: auto; width: 6px; height: 6px; top: 8px; border-radius: 50%; }
   & .seg { border: 0; border-bottom: 1px solid var(--t-line); }
   & .seg__btn + .seg__btn { border-left: 0; }
   & .seg--on { background: transparent; font-style: italic; color: var(--t-ink); box-shadow: inset 0 -2px 0 var(--t-accent); }
@@ -627,14 +577,9 @@ html[data-theme='ink']:not([data-theme='terminal']) {
 
 /* ── Archive: black, brass, plates in corner brackets ──────────────────── */
 html[data-theme='archive']:not([data-theme='terminal']) {
-  /* Orrin, from ChatGPT's Archive title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
-  & .terminal__window { background-image: url('../assets/themes/archive-orrin.webp'); }
   --t-art-filter: sepia(0.35) saturate(0.75) brightness(0.9);
   --t-key-radius: 0;
   & body { background: radial-gradient(ellipse at 50% 20%, #17150f 0%, #0c0c0c 60%) fixed, #0c0c0c; }
-  & .terminal__window { -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 58%, transparent 72%); mask-image: radial-gradient(circle at 50% 50%, #000 58%, transparent 72%); }
-  & .wordmark { font-size: 1.9rem; letter-spacing: 0.18em !important; }
-  & .wordmark .mad__ch + .mad__ch { text-transform: none; }
   & .page-title { font-size: 1.15rem; letter-spacing: 0.4em !important; font-family: var(--t-label) !important; }
   & .panel::before, & .panel::after { display: block; border-color: var(--t-accent); width: 12px; height: 12px; }
   & .btn--hero, & .btn--primary { background: transparent; color: var(--t-accent); border: 1px solid var(--t-line-2); font-family: var(--t-display); font-size: 1.3rem; font-weight: 400; letter-spacing: 0.04em; }
@@ -657,14 +602,10 @@ html[data-theme='archive']:not([data-theme='terminal']) {
 /* ── Swiss: white, black, one orange square ────────────────────────────── */
 html[data-theme='swiss']:not([data-theme='terminal']) {
   & .topbar__sigil--art { filter: grayscale(1) contrast(1.6) brightness(0.55); }
-  /* Orrin, from ChatGPT's Swiss title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
-  & .terminal__window { background-image: url('../assets/themes/swiss-orrin.webp'); }
   --t-art-filter: grayscale(1) contrast(1.1);
   --t-wax: 0;
   --t-key-radius: 0;
   & .topbar { border-bottom: 1.5px solid var(--t-ink); padding-bottom: 6px; }
-  & .wordmark { font-size: 1.15rem; font-weight: 500; letter-spacing: 0 !important; }
-  & .terminal__window { height: clamp(200px, 38vh, 360px); margin-top: 6px; }
   & .tagline { text-align: left; font-size: 0.95rem !important; color: var(--t-ink); }
   & .page-title { font-size: 2.4rem; font-weight: 700; }
   & .panel, & .tile, & .seal, & .record-row, & .containment, & .hero { background: transparent; border: 0; border-top: 1.5px solid var(--t-ink); padding-left: 0; padding-right: 0; }
@@ -695,15 +636,12 @@ html[data-theme='swiss']:not([data-theme='terminal']) {
   & .key + .key { border-left: 1px solid rgba(255, 255, 255, 0.22); }
   & .key:active { background: var(--t-accent); }
   & .key .num__label { color: rgba(255, 255, 255, 0.75) !important; }
-  & .tab--on::before { left: 0; right: 0; height: 3px; }
   & .toast { border-radius: 0; }
   & .seal__wax { background: var(--t-accent); }
 }
 
 /* ── Glass: deep water, frosted panes, pills ───────────────────────────── */
 html[data-theme='glass']:not([data-theme='terminal']) {
-  /* Orrin, from ChatGPT's Glass title screen. (A url() kept out of custom properties: relative paths there resolve against the page.) */
-  & .terminal__window { background-image: url('../assets/themes/glass-orrin.webp'); }
   --t-art-filter: saturate(0.6) hue-rotate(140deg) brightness(0.9);
   --t-key-radius: 999px;
   --t-board-radius: 18px;
@@ -719,8 +657,6 @@ html[data-theme='glass']:not([data-theme='terminal']) {
   }
   & .sheet { background: #0b3239; }
   & .sheet__head { background: #0b3239; }
-  & .terminal__window { height: clamp(220px, 42vh, 400px); -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 60%, transparent 74%); mask-image: radial-gradient(circle at 50% 50%, #000 60%, transparent 74%); }
-  & .wordmark { font-size: 2rem; font-weight: 300; letter-spacing: 0.04em !important; }
   & .page-title { font-size: 1.6rem; font-weight: 400; }
   & .btn { border-radius: 999px; }
   & .btn--hero, & .btn--primary { background: rgba(163, 241, 221, 0.1); color: var(--t-ink); border: 1px solid rgba(163, 241, 221, 0.45); font-weight: 500; }
@@ -747,7 +683,6 @@ html[data-theme='glass']:not([data-theme='terminal']) {
   & .keypad { gap: 6px; }
   & .key:active { background: rgba(163, 241, 221, 0.25); }
   & .tool { flex-direction: column; gap: 2px; }
-  & .tab--on::before { left: calc(50% - 3px); right: auto; width: 6px; height: 6px; top: 8px; border-radius: 50%; box-shadow: 0 0 8px var(--t-accent); }
   & .filter[aria-pressed='true'] { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); }
   & .seal__wax { background: var(--t-accent); color: var(--t-on-accent); }
   & .topbar__sigil--art { filter: saturate(0.4) hue-rotate(140deg); }

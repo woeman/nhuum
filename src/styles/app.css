@@ -1,4 +1,4 @@
-/* Shell, panels, navigation, sheets and screens. Boards live in boards.css. */
+/* Shared layout and control primitives. Each edition supplies its own finish. */
 
 * { box-sizing: border-box; }
 html { background: var(--bg-deep); -webkit-text-size-adjust: 100%; }
@@ -13,27 +13,6 @@ body {
 }
 html.large-text { font-size: 112.5%; }
 html.large-text body { font-size: 17px; }
-
-/* The world behind the glass. */
-.window-scene, .window-still { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; display: block; pointer-events: none; }
-.window-still { object-fit: cover; object-position: 10% 50%; filter: brightness(0.8) saturate(0.85); }
-.window-scene { opacity: 0; transition: opacity 1.6s ease; }
-.glyph-rain { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.5s ease; }
-.glyph-rain--on { opacity: 1; }
-html:not([data-route='terminal']) .glyph-rain--on { opacity: 0.6; }
-.window-scene--on { opacity: 1; }
-@media (min-aspect-ratio: 3/2) { .window-still { object-position: 50% 45%; } }
-html:not([data-route='terminal']) .window-still { filter: brightness(0.35) saturate(0.7); }
-/* The filmed window (src/fx/window-reel.ts): a rare plate over the live one, on the Terminal only. Phones look at the limb, where the tendril is. */
-.window-reel { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; display: block; pointer-events: none; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 2s ease; filter: brightness(0.92) saturate(0.9); }
-.window-reel--on { opacity: 1; }
-.window-reel--quick { transition-duration: 0.6s; }
-/* Tall phones: lift the strip light out past the top edge so it does not cross the title. */
-@media (max-aspect-ratio: 3/4) { .window-reel { transform: scale(1.12); transform-origin: 50% 70%; } }
-html:not([data-route='terminal']) .window-reel { opacity: 0; }
-/* The window draws its own film grain and vignette; only the still fallback needs a vignette here. */
-body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.6) 100%); opacity: 0; }
-html.no-webgl body::before { opacity: 1; }
 
 #app { position: relative; z-index: 2; min-height: 100dvh; }
 .main { outline: none; max-width: 640px; margin: 0 auto; padding: calc(var(--safe-t) + 8px) var(--gutter) calc(var(--nav-h) + var(--safe-b) + 24px); }
@@ -90,22 +69,9 @@ button.panel { cursor: pointer; }
 button.panel:hover { border-color: var(--line-strong); }
 .panel h2 { margin-bottom: 8px; }
 
-/* Top bar */
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; margin-bottom: 8px; }
-.topbar__brand { display: flex; align-items: center; gap: 10px; }
-.topbar__sigil .sigil { width: 34px; height: 34px; color: var(--crimson-glow); filter: drop-shadow(0 0 6px rgba(212, 42, 50, 0.5)); }
-.wordmark { font-size: 1.5rem; letter-spacing: 0.42em; font-weight: 600; }
 .topbar__crew { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; font-size: 0.7rem; line-height: 1.2; }
 .topbar__crew .k { color: var(--steel); letter-spacing: 0.14em; text-transform: uppercase; }
 .topbar__crew .v { color: var(--bone); font-size: 0.95rem; }
-.page-title { font-size: 1.3rem; letter-spacing: 0.3em; }
-.topbar--plain { margin-bottom: 4px; }
-
-/* Corrupted headings */
-.mad__ch { display: inline-block; white-space: pre; }
-.mad__ch--wrong { color: var(--crimson-glow); text-shadow: 0 0 8px rgba(212, 42, 50, 0.6); }
-.mad__glyph { width: 0.8em; height: 0.8em; vertical-align: -0.05em; }
-
 /* Containment */
 .containment {
   min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end;
@@ -130,64 +96,19 @@ button.panel:hover { border-color: var(--line-strong); }
 @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
 html[data-motion='reduced'] * { animation: none !important; transition: none !important; }
 
-/* Featured tribute */
-.featured { display: grid; grid-template-columns: 56px 1fr; gap: 6px 14px; align-items: center; }
-.featured > .btn, .featured > .small { grid-column: 1 / -1; }
-.featured__art .ritual-art { width: 56px; height: 56px; color: var(--crimson-glow); }
-.featured h2 { font-size: 1.25rem; }
-.sub { color: var(--bone-dim); margin: 0; font-size: 0.88rem; }
-
-.resume { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; }
-.resume .eyebrow { grid-column: 1; }
-.resume__name { grid-column: 1; }
-.resume__go { grid-column: 2; grid-row: 1 / span 2; color: var(--cyan); }
-.resume__go svg { width: 22px; height: 22px; }
-
-.transmission { display: flex; flex-direction: column; gap: 4px; }
-.transmission__title { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.08em; }
-.transmission__body { color: var(--bone-dim); font-size: 0.9rem; }
-.transmission--new { border-color: var(--crimson); }
-.transmission--new .eyebrow { color: var(--crimson-glow); }
-
-.clearance__row { display: flex; justify-content: space-between; align-items: baseline; }
-.clearance__row .k { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--steel); }
-.clearance__row .v { font-size: 1.1rem; }
-
-.welcome { border-color: var(--cyan); }
-
-/* Intercom */
-.intercom { display: flex; gap: 10px; align-items: baseline; font-size: 0.8rem; color: var(--bone-dim); padding: 8px 2px; border-top: 1px solid var(--line); min-height: 3.2em; }
-.intercom__tag { color: var(--crimson-glow); letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.68rem; flex: none; }
-.intercom__line { opacity: 0; transition: opacity 1.6s ease; }
-.intercom__line--on { opacity: 1; }
-.presence { position: fixed; left: 0; right: 0; top: 38%; text-align: center; color: var(--bone); font-size: 0.95rem; letter-spacing: 0.1em; opacity: 0; transition: opacity 3s ease; pointer-events: none; z-index: 3; text-shadow: 0 0 12px #000; }
-.presence--on { opacity: 0.7; }
-
-/* Bottom navigation */
-.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: center;
-  background: #08080a; border-top: 1px solid var(--line); padding-bottom: var(--safe-b);
-}
-.tabs[hidden] { display: none; }
 /* The hidden attribute always wins over a component's display rule (the covenant stepper showed through it). */
 [hidden] { display: none !important; }
-.tab { flex: 1; max-width: 160px; height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--steel); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; position: relative; }
-.tab__icon svg { width: 24px; height: 24px; }
-.tab--on { color: var(--bone); }
-.tab--on::before { content: ''; position: absolute; top: 0; left: 30%; right: 30%; height: 2px; background: var(--crimson-glow); box-shadow: 0 0 10px var(--crimson-glow); }
-.tab__badge { position: absolute; top: 8px; left: calc(50% + 8px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--crimson); color: #fff; font-size: 0.68rem; display: grid; place-items: center; padding: 0 4px; letter-spacing: 0; }
-
 /* Sheets */
 .sheet {
   margin: auto auto 0; width: 100%; max-width: 640px; max-height: 88dvh; padding: 0; border: 1px solid var(--line-strong); border-bottom: 0;
-  background: #101114; color: var(--bone); border-radius: 6px 6px 0 0; overflow: auto; overscroll-behavior: contain;
+  background: var(--t-surface-solid); color: var(--bone); border-radius: 6px 6px 0 0; overflow: auto; overscroll-behavior: contain;
   animation: rise var(--dur-reveal) var(--ease-surface);
 }
 .sheet::backdrop { background: rgba(0, 0, 0, 0.72); }
 .sheet--closing { animation: sink 220ms var(--ease-sink) forwards; }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sink { to { transform: translateY(40px); opacity: 0; } }
-.sheet__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 10px 18px; background: #101114; border-bottom: 1px solid var(--line); z-index: 1; }
+.sheet__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 10px 18px; background: var(--t-surface-solid); border-bottom: 1px solid var(--line); z-index: 1; }
 .sheet__title { font-size: 1.35rem; letter-spacing: 0.06em; }
 .sheet__body { padding: 14px 18px calc(22px + var(--safe-b)); }
 @media (min-width: 700px) { .sheet { margin: auto; border-radius: 6px; border-bottom: 1px solid var(--line-strong); } }
@@ -198,7 +119,7 @@ html[data-motion='reduced'] * { animation: none !important; transition: none !im
 /* Choices */
 .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0; }
 .choices--3 { grid-template-columns: repeat(3, 1fr); }
-.choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; min-height: 64px; background: #16171b; border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; text-align: left; }
+.choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; min-height: 64px; background: var(--t-raised); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; text-align: left; }
 .choice--on { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; background: #15201f; }
 .choice__label { font-weight: 500; }
 .choice__sub { font-size: 0.75rem; color: var(--bone-dim); }
@@ -329,288 +250,13 @@ input[type='checkbox'] { accent-color: var(--cyan); width: 22px; height: 22px; }
   .choices--3 { grid-template-columns: 1fr; }
 }
 
-/* Insidious type. Headings are old press letters with uneven ink that seems to
-   crawl; records and the intercom come off a worn typewriter. Fell SC has one
-   weight, so headings drop faux bold. Puzzle boards and controls keep Plex. */
-h1, h2, h3, .containment__word, .transmission__title, .record-row__title, .complete__head, .unlock__title {
-  font-weight: 400; text-transform: none; font-feature-settings: 'liga' 1, 'dlig' 1;
-  text-shadow: 0 0 1px rgba(232, 226, 212, 0.45), 0 0 14px rgba(179, 22, 30, 0.28);
-}
-h2 { font-size: 1.2rem; letter-spacing: 0.04em; }
-h1, h2, .transmission__title, .record-row__title, .unlock__title { filter: url(#nh-bleed); }
-.wordmark, .page-title, .containment__word, .complete__head { filter: url(#nh-crawl); }
-.wordmark { font-size: 1.85rem; letter-spacing: 0.34em; }
-.page-title { font-size: 1.55rem; letter-spacing: 0.22em; }
-.containment__word { font-size: 2.6rem; letter-spacing: 0.1em; }
-.complete__head { font-size: 1.8rem; }
-.transmission__body, .record__text, .intercom__text, .intercom, .presence { font-family: var(--font-type); }
-.record__text p { line-height: 1.7; }
-.presence { font-size: 1.1rem; letter-spacing: 0.06em; text-shadow: 0 0 12px #000, 0 0 2px rgba(212, 42, 50, 0.6); }
-/* Puzzle screen: keep the play heading plain enough to read at a glance. */
-.play__title h1 { filter: none; font-size: 1.25rem; letter-spacing: 0.08em; }
-/* Let the world show through the glass a little more. */
-:root { --panel: rgba(12, 12, 18, 0.66); }
-html[data-atmosphere='minimal'] h1, html[data-atmosphere='minimal'] h2, html[data-atmosphere='minimal'] .wordmark,
-html[data-atmosphere='minimal'] .page-title, html[data-atmosphere='minimal'] .containment__word { filter: none; }
-@media (max-width: 380px) { .containment__word { font-size: 2.2rem; } }
-/* Narrative copy comes off the typewriter too; labels, numbers and controls stay in Plex. */
-.wordmark { font-size: 1.7rem; letter-spacing: 0.22em; white-space: nowrap; }
-
-
-/* ───────────────────────────────────────────────────────────────────────────
-   Visual identity from artwork pack 1. The paintings are weathered stone and
-   fog, lit by small amber lamps, with crimson kept for the Constant's warnings.
-   So: graphite stone panels, bronze hairlines, amber light for anything that
-   invites a touch, crimson only for danger, cold cyan only for the puzzle
-   cursor (a human instrument, as in the communications officer painting).
-   ─────────────────────────────────────────────────────────────────────────── */
-:root {
-  --amber: #d79a52;
-  --amber-hi: #f2c07a;
-  --amber-dim: #9c6f3d;
-  --bronze-line: rgba(196, 146, 88, 0.26);
-  --bronze-line-strong: rgba(214, 160, 96, 0.55);
-  --stone: rgba(16, 15, 14, 0.7);
-  --stone-hi: rgba(34, 31, 28, 0.7);
-  --panel: linear-gradient(180deg, var(--stone-hi), var(--stone) 40%);
-}
-
-
-/* Panels: stone, bronze hairlines, lamp-lit corners. */
-.panel { background: var(--panel); border-color: var(--bronze-line); box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.05), 0 10px 30px rgba(0, 0, 0, 0.35); }
-.panel::before, .panel::after { border-color: var(--amber-dim); width: 10px; height: 10px; }
-button.panel:hover { border-color: var(--bronze-line-strong); }
-.record-row { background: var(--panel); border-color: var(--bronze-line); }
-.sheet { background: #0d0c0b; border-color: var(--bronze-line-strong); }
-.sheet__head { background: #12100e; border-bottom-color: var(--bronze-line); }
-
-/* Type and light. */
-h1, h2, h3, .containment__word, .transmission__title, .record-row__title, .complete__head, .unlock__title {
-  text-shadow: 0 0 1px rgba(242, 222, 190, 0.45), 0 0 16px rgba(215, 154, 82, 0.22);
-}
-.wordmark { color: #efe4cf; }
-.eyebrow { color: var(--amber-dim); }
-.link { color: var(--amber-hi); text-decoration-color: rgba(242, 192, 122, 0.45); text-underline-offset: 3px; }
-.btn--primary { background: linear-gradient(180deg, #9a6530, #6a4119); border-color: var(--amber); color: #fff4e2; box-shadow: 0 0 22px rgba(215, 154, 82, 0.22), inset 0 1px 0 rgba(255, 220, 170, 0.25); }
-.btn--primary:hover { background: linear-gradient(180deg, #a96f36, #774a1d); }
-.tab--on::before { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
-.tab--on { color: var(--amber-hi); }
-.pips span.on { background: var(--amber); border-color: var(--amber); }
-.meter > span { background: linear-gradient(90deg, var(--amber-dim), var(--amber)); }
-.meter--grace > span { background: var(--crimson-glow); }
-.chip--open { border-color: var(--amber); }
-.chip--open::after { background: var(--amber); }
-.welcome { border-color: var(--bronze-line-strong); }
-.featured__art .ritual-art { color: var(--amber); }
-.transmission--new { border-color: var(--amber); }
-.transmission--new .eyebrow { color: var(--amber-hi); }
-
-/* The Constant's sigil, from the app icon, with an ember breathing in it. */
-.topbar__sigil--art { width: 38px; height: 38px; flex: none; filter: drop-shadow(0 0 5px rgba(240, 150, 60, 0.35)); animation: ember 7s ease-in-out infinite; }
-.topbar__emblem { width: 100%; height: 100%; display: block; object-fit: cover; }
-@keyframes ember { 50% { filter: drop-shadow(0 0 9px rgba(240, 150, 60, 0.55)); } }
-
-/* Incoming records carry the communications officer at the signal wall. */
-.transmission { flex-direction: row; align-items: stretch; gap: 12px; }
-.transmission__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.transmission__thumb { flex: none; width: 64px; align-self: stretch; min-height: 76px; border: 1px solid var(--bronze-line); overflow: hidden; background: #070606; }
-.transmission__art { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30% !important; filter: saturate(0.6); }
-
-/* Landing: the Unmeasured, first thing a new officer sees. */
-.welcome__art, .setup__hero, .complete__art { display: block; width: calc(100% + 32px); margin: -14px -16px 12px; height: 120px; object-fit: cover; border-bottom: 1px solid var(--bronze-line); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
-.setup__hero { width: 100%; margin: 0 0 10px; height: 190px; border: 1px solid var(--bronze-line); }
-.complete__art { width: 100%; margin: 0 0 10px; height: 170px; object-position: 50% 30% !important; border: 1px solid var(--bronze-line); animation: scene-drift 30s ease-in-out infinite alternate; }
-
 /* Archive plates: paintings are portrait, so frame a band of each. */
 .plate--art { aspect-ratio: 4 / 3; border-color: var(--bronze-line); }
 .plate--art img { filter: saturate(0.85) contrast(1.04); }
 .plate--constant-sigil { aspect-ratio: 1; max-width: 320px; margin-inline: auto; border-radius: 50%; }
-
-/* Human instruments outside the puzzle take the lamp colour; the board keeps
-   its cold cyan cursor, where contrast matters most. */
-:root { --cyan: #e7b26e; --cyan-soft: rgba(231, 178, 110, 0.16); }
-.board, .board-info, .keypad, .tools, .play__actions, .legend { --cyan: #6fc2c8; --cyan-soft: rgba(111, 194, 200, 0.16); }
-.choice--on { background: #1d1710; }
-.seg--on { box-shadow: inset 0 -2px 0 var(--amber); }
-.steps li.on { border-color: var(--amber); }
-.featured__art .ritual-art, .ritual-card__art .ritual-art { color: var(--amber); filter: drop-shadow(0 0 6px rgba(215, 154, 82, 0.35)); }
-.record-row--new { border-color: var(--amber); }
-.dot { background: var(--amber-hi); box-shadow: 0 0 8px var(--amber); }
-.complete__sub, .complete__stage { color: var(--amber-hi); }
-.unlock { background: #15110c; border-color: var(--amber-dim); }
-.record--transmission .record__text p:not(:last-child) { color: var(--amber-hi); text-shadow: 0 0 10px rgba(215, 154, 82, 0.35); }
-.intercom__tag { color: var(--amber); }
-
-/* The terminal opens on a window: the eclipse over the city, unobstructed. */
-.terminal__window { height: clamp(90px, 17vh, 170px); pointer-events: none; }
-@keyframes scene-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1.2%, 1%, 0); } }
-
-/* ───────────────────────────────────────────────────────────────────────────
-   1980s survey station. Wide extended capitals for headings (the stencil on a
-   bulkhead), phosphor type for anything the instruments say, plain teletype
-   for reading. Panels are console bezels: dark, chamfered, with a hairline and
-   a tiny stencilled code. Light comes from behind the controls, amber when
-   things are well, colder as they are not. Puzzles keep their own clean type.
-   ─────────────────────────────────────────────────────────────────────────── */
-h1, h2, h3, .page-title { font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
-.wordmark { font-size: 1.3rem; letter-spacing: 0.34em; }
-.page-title { font-size: 1.05rem; letter-spacing: 0.24em; }
-.containment__word { font-size: 1.75rem; letter-spacing: 0.1em; font-weight: 400; }
-@media (max-width: 380px) { .containment__word { font-size: 1.5rem; } .wordmark { letter-spacing: 0.26em; } }
-.transmission__title, .record-row__title, .unlock__title, .complete__head { letter-spacing: 0.1em; font-weight: 400; }
-.record-row__title { font-size: 0.78rem; }
-h2 { font-size: 0.98rem; }
-.complete__head { font-size: 1.2rem; }
-/* Headings bleed a little, like phosphor or a worn print; no crawl. */
-.wordmark, .page-title, .containment__word, .complete__head { filter: url(#nh-bleed); }
-
-/* Phosphor: the instruments, the intercom, the eyebrows and the transmissions. */
-.crt, .eyebrow, .containment__label, .intercom, .intercom__text, .topbar__crew, .record__meta, .record-row__day, .plate__id, .readout, .tab__label {
-  font-family: var(--font-crt);
-  letter-spacing: 0.08em;
-}
-.eyebrow, .containment__label { font-size: 0.98rem; letter-spacing: 0.16em; color: var(--amber); text-shadow: 0 0 6px rgba(215, 154, 82, 0.45); }
-.topbar__crew { font-size: 0.95rem; }
-.topbar__crew .v { font-size: 1.35rem; color: var(--amber-hi); text-shadow: 0 0 8px rgba(242, 192, 122, 0.5); }
-.tab__label { font-size: 0.92rem; letter-spacing: 0.14em; }
-.intercom { font-size: 1.05rem; color: #c9b9a2; }
-.intercom__tag { text-shadow: 0 0 6px rgba(215, 154, 82, 0.5); }
-.record__meta, .record-row__day, .plate__id { font-size: 0.95rem; }
-.record--transmission .record__text p:not(:last-child), .record--radar .record__text p:first-child {
-  font-family: var(--font-crt); font-size: 1.3rem; letter-spacing: 0.1em; line-height: 1.25;
-}
-.record--radar .record__text p:first-child { color: #8fe0a0; text-shadow: 0 0 8px rgba(90, 220, 120, 0.4); }
-.transmission__body p:first-child { font-family: var(--font-crt); font-size: 1.2rem; letter-spacing: 0.08em; }
-
-/* Reading copy is teletype: plain mono, easy on the eye. */
-html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-family: var(--font-mono); letter-spacing: 0; font-size: 0.93rem; }
-
-/* The window gets more of the Terminal: the planet and the moon sit above the cards. */
-.terminal__window { height: clamp(150px, 30vh, 300px); }
-.readout {
-  margin: -6px 0 10px; padding: 3px 8px; font-size: 0.98rem; color: #d7b07a; text-align: center;
-  background: rgba(8, 7, 6, 0.55); border: 1px solid var(--bronze-line); border-radius: 2px;
-  text-shadow: 0 0 6px rgba(215, 154, 82, 0.45); white-space: nowrap; overflow: hidden;
-  display: flex; justify-content: space-between; gap: 10px;
-}
-.readout--contact .readout__scope { color: #9fe8ad; text-shadow: 0 0 8px rgba(90, 220, 120, 0.55); }
-@media (max-width: 440px) { .readout__orbit { display: none; } }
-@media (max-width: 370px) { .readout { font-size: 0.9rem; letter-spacing: 0.04em; } }
-
-/* Console bezels. */
-.panel { position: relative; border-radius: 3px; background: linear-gradient(180deg, rgba(30, 26, 24, 0.82), rgba(14, 12, 11, 0.86) 45%); box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.6), 0 12px 30px rgba(0, 0, 0, 0.4); }
-.panel > :first-child { position: relative; }
-/* Faint scan lines inside panels, as on a backlit console glass. */
-.panel { background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px), linear-gradient(180deg, rgba(30, 26, 24, 0.82), rgba(14, 12, 11, 0.86) 45%); }
-.btn { border-radius: 2px; letter-spacing: 0.06em; box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.4); }
-.btn--primary { text-shadow: 0 0 6px rgba(255, 220, 170, 0.35); }
-/* Old photographs pulled from the archive: faded, warm, a little soft. */
-.plate img, .card-art img, .complete__art, .transmission__thumb img, .welcome__art img { filter: sepia(0.22) saturate(0.82) contrast(0.94) brightness(0.96); }
-
-/* ───────────────────────────────────────────────────────────────────────────
-   The Terminal as a first screen: the window, the tagline, one big action,
-   then everything else quieter. The atmosphere (crew, readout, intercom,
-   containment) sits below the action and never competes with it.
-   ─────────────────────────────────────────────────────────────────────────── */
-.terminal__window { height: clamp(150px, 27vh, 280px); }
-.tagline {
-  margin: -34px 0 14px; text-align: center; font-family: var(--font-head); text-transform: uppercase;
-  font-size: 0.6rem; letter-spacing: 0.16em; line-height: 1.6; color: #e9d6b8; text-wrap: balance;
-  text-shadow: 0 0 12px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9), 0 0 14px rgba(215, 154, 82, 0.35);
-  filter: url(#nh-bleed);
-}
-.topbar__crew { opacity: 0.72; }
-@media (min-width: 420px) { .tagline { font-size: 0.68rem; letter-spacing: 0.2em; } }
-
-.hero { padding: 18px 18px 16px; border-color: var(--bronze-line-strong); background-image: linear-gradient(180deg, rgba(38, 31, 26, 0.92), rgba(15, 13, 12, 0.94) 60%); }
-.hero__head { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; }
-.hero__art .ritual-art { width: 52px; height: 52px; color: var(--amber); filter: drop-shadow(0 0 8px rgba(215, 154, 82, 0.4)); }
-.hero h2 { font-size: 1.6rem; margin: 2px 0 3px; color: var(--bone); }
-.hero__kind { margin: 0; font-family: var(--font-mono); font-size: 0.95rem !important; color: var(--amber-hi); letter-spacing: 0.02em; }
-.btn--hero {
-  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 16px;
-  font-size: 1.05rem; letter-spacing: 0.04em; font-weight: 500;
-  background: linear-gradient(180deg, #e4a75c, #b97a3a); border-color: #f2c07a; color: #1a120a;
-  text-shadow: none; box-shadow: 0 0 28px rgba(215, 154, 82, 0.28), inset 0 1px 0 rgba(255, 240, 210, 0.5), inset 0 -2px 0 rgba(80, 40, 10, 0.4);
-}
-.btn--hero:hover { background: linear-gradient(180deg, #edb36a, #c48543); }
-.btn--hero .btn__icon svg { width: 20px; height: 20px; }
-.hero__note { margin: 12px 0 0; color: var(--bone-dim); }
-.hero__sub { margin: 8px 0 0; text-align: center; font-size: 0.82rem !important; color: var(--bone-dim); }
-
-.premise { padding: 0; overflow: hidden; }
-.premise__art { display: block; width: 100%; height: clamp(130px, 22vh, 190px); object-fit: cover; object-position: 38% 50%; filter: sepia(0.12) saturate(0.9) contrast(0.95); }
-.premise__text { padding: 12px 16px 14px; }
-.premise__text p { margin: 0 0 8px; line-height: 1.5; }
-.premise__text .link { font-size: 0.85rem; }
-
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; }
-.tile {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 88px; padding: 12px 10px 10px;
-  border: 1px solid var(--bronze-line); border-radius: 3px; color: var(--bone); text-decoration: none;
-  background: linear-gradient(180deg, rgba(30, 26, 24, 0.82), rgba(14, 12, 11, 0.86));
-}
-.tile:hover, .tile:focus-visible { border-color: var(--bronze-line-strong); }
-.tile__icon { color: var(--amber); }
-.tile__icon svg { width: 22px; height: 22px; }
-.tile__label { font-family: var(--font-head); text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.08em; line-height: 1.3; }
-.tile__sub { font-size: 0.72rem; color: var(--bone-dim); line-height: 1.3; }
-.tile__badge { position: absolute; top: 8px; right: 8px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--amber); color: #1a120a; font-size: 0.7rem; display: grid; place-items: center; }
-
-/* The daily rhythm: optional, calm when absent, only urgent when it truly is. */
-.containment { position: relative; overflow: hidden; }
-.containment > :not(.containment__bg) { position: relative; }
-.containment > .containment__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.3; filter: saturate(0.8); pointer-events: none; }
-.containment--unstable .containment__bg { filter: sepia(0.4) hue-rotate(-25deg) saturate(1.3); }
-.containment__label { color: var(--steel) !important; text-shadow: none !important; font-size: 0.9rem !important; }
-.containment__title { margin: 4px 0 4px; font-family: var(--font-head) !important; text-transform: uppercase; font-size: 0.85rem !important; letter-spacing: 0.1em !important; color: var(--bone); }
-.containment--none .containment__lines p:not(.containment__title), .containment--dormant .containment__lines p:not(.containment__title) { color: var(--bone-dim); }
-.containment:not(.containment--unstable):not(.containment--lapsed) .containment__word { font-size: 1.15rem; color: var(--bone-dim); margin: 0 0 4px; }
 .btn--quiet { min-height: 40px; padding: 6px 14px; background: transparent; border: 1px solid var(--bronze-line-strong); color: var(--amber-hi); }
 
-.readout { margin: 4px 0 6px; opacity: 0.85; }
-@media (max-width: 360px) { .tile__label { font-size: 0.56rem; } .tiles { gap: 6px; } }
-
-/* ───────────────────────────────────────────────────────────────────────────
-   Hostile type. Headings and labels in a condensed military stencil (Big
-   Shoulders Stencil Display); reading text in Special Elite, a worn,
-   ink-bitten typewriter; VT323 phosphor
-   only for the instruments (readout, crew counter, record stamps); Plex stays
-   on the puzzle board, keypad and controls, where legibility matters most.
-   ─────────────────────────────────────────────────────────────────────────── */
-h1, h2, h3, .page-title, .wordmark, .containment__word, .transmission__title, .complete__head, .unlock__title, .sheet__title {
-  font-family: var(--font-head); font-weight: 800; text-transform: uppercase;
-}
-.record-row__title, .tile__label, .tagline { font-family: var(--font-term); font-weight: 400; }
-.eyebrow, .containment__label, .tab__label, .stats dt, .clearance__row .k, .legend__name, .run__dir, .filter, .choice__label, .intercom__tag {
-  font-family: var(--font-head); font-weight: 700; text-transform: uppercase;
-}
-.steps li { font-family: var(--font-term); }
-.eyebrow, .containment__label { font-size: 0.98rem; letter-spacing: 0.16em; }
-.tab__label { font-size: 0.9rem; letter-spacing: 0.14em; }
-.filter, .choice__label { font-size: 0.95rem; letter-spacing: 0.08em; }
-h2 { font-size: 1.4rem; letter-spacing: 0.08em; line-height: 1.1; }
-.wordmark { font-size: 1.9rem; letter-spacing: 0.3em; }
-.page-title { font-size: 1.6rem; letter-spacing: 0.16em; line-height: 1.05; }
-.containment__word { font-size: 2.4rem; letter-spacing: 0.06em; }
-.record-row__title { font-size: 0.9rem; letter-spacing: 0.06em; }
-.transmission__title, .unlock__title { letter-spacing: 0.08em; }
-.complete__head { font-size: 1.9rem; letter-spacing: 0.06em; line-height: 1.05; }
-.tile__label { font-size: 0.74rem; letter-spacing: 0.06em; }
-.tagline { font-size: 0.72rem; letter-spacing: 0.14em; }
-.containment__title { font-size: 1.25rem !important; letter-spacing: 0.08em !important; }
-@media (min-width: 420px) { .tagline { font-size: 0.8rem; letter-spacing: 0.18em; } }
-@media (max-width: 380px) { .containment__word { font-size: 2rem; } .wordmark { letter-spacing: 0.22em; } .tile__label { font-size: 0.66rem; } }
-/* Archive and reading copy: terminal type, a touch larger than Plex for the
-   same legibility. The play screen keeps Plex. */
-html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout),
-.record__text, .transmission__body, .intercom, .intercom__text, .presence, .record-row__from {
-  font-family: var(--font-term); letter-spacing: 0.01em;
-}
-html:not([data-route='play']) .main p:not(.eyebrow):not(.small):not(.record__meta):not(.containment__label):not(.readout) { font-size: 0.97rem; }
 .record__text p { line-height: 1.65; }
-.intercom { font-size: 0.92rem; }
-/* Long words in a mono can still be wider than a phone: let headings break. */
 h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete__head { overflow-wrap: anywhere; }
 
 /* Log: reach */
@@ -646,10 +292,6 @@ h1, h2, h3, .record-row__title, .transmission__title, .unlock__title, .complete_
 @media (max-width: 420px) { .page-title { font-size: 1.05rem; letter-spacing: 0.12em; } }
 .setting input[type='checkbox'], .setting select { flex: none; }
 .setting__text { min-width: 0; flex: 1; }
-.mad__word { display: inline-block; white-space: nowrap; }
-.puzzle-grid__more { grid-column: 1 / -1; min-height: 44px; justify-self: center; }
-.puzzle-grid__group { grid-column: 1 / -1; margin: 6px 0 0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bone-dim); }
-.premise-hook { margin: -6px 4px 14px; text-align: center; font-family: var(--font-term); font-size: 0.9rem; line-height: 1.5; color: var(--bone); text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 2px #000; text-wrap: balance; }
 /* The Order's size switch sits above its difficulty tabs, a step bolder. */
 .seg--size { grid-template-columns: repeat(2, 1fr); margin: 10px 0 8px; }
 .seg--size .seg__btn { min-height: 46px; font-weight: 600; }

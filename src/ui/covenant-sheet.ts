@@ -1,7 +1,7 @@
 // Choosing, changing and pausing the Tribute Covenant, plus first-run setup
 // (callsign, numeral mode, covenant). Every step can be skipped.
 
-import { artImage } from '../assets/manifest.ts';
+import { editionMark } from '../edition/common.ts';
 import type { App } from '../app.ts';
 import { covenantChoice, describePlan, effectiveTime, type CovenantChoice, type Plan } from '../core/covenant.ts';
 import type { NumeralMode } from '../core/storage.ts';
@@ -62,12 +62,10 @@ export function covenantSheet(app: App, onDone?: () => void) {
   let tz = app.tz;
 
   const body = h('div', { class: 'covenant' });
-  const intro = h(
-    'div',
-    {},
-    h('p', { class: 'lede' }, 'The Constant asks for tribute. You decide how often. It does not care which rhythm you choose. It cares when you break it.'),
-    h('p', { class: 'small' }, 'Keep it and containment holds. Break it and the lights go red. Nothing recovered is ever taken back.'),
-  );
+  const lead = 'The Constant asks for tribute. You decide how often.';
+  const detail = 'It does not care which rhythm you choose. It cares when you break it.';
+  const note = h('p', { class: 'small' }, 'Keep it and containment holds. Break it and the lights go red. Nothing recovered is ever taken back.');
+  const intro = h('details', {}, h('summary', { class: 'lede' }, lead), h('p', {}, detail), note);
   const options = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': 'Covenant' });
   const opts: Array<[Choice, string, string]> = [
     ['daily', 'Daily', 'One tribute every day'],
@@ -96,7 +94,7 @@ export function covenantSheet(app: App, onDone?: () => void) {
     customInput.value = String(custom);
     customOut.textContent = String(custom);
     const plan = planFor(choice, custom);
-    if (app.theme !== 'terminal') drawCadence(cadence, app.theme, plan);
+    drawCadence(cadence, app.theme, plan);
     explanation.replaceChildren(...explain(plan, app, tz).map((t) => h('p', {}, t)));
     tzRow.replaceChildren(
       `Time zone: ${tz.replace(/_/g, ' ')}. `,
@@ -104,6 +102,9 @@ export function covenantSheet(app: App, onDone?: () => void) {
         ? h('button', { class: 'link', type: 'button', onclick: () => ((tz = deviceTimeZone()), draw()) }, `Use this device (${deviceTimeZone().replace(/_/g, ' ')})`)
         : '',
     );
+    // The daily and weekly notices already name the active zone. Keep the
+    // second line only when it offers an action.
+    tzRow.hidden = (plan.kind === 'daily' || plan.kind === 'weekly') && !tzRow.querySelector('button');
     confirm.textContent = plan.kind === 'casual' ? 'Play casually' : 'Make this covenant';
   };
   for (const [c, label, sub] of opts) {
@@ -127,17 +128,16 @@ export function covenantSheet(app: App, onDone?: () => void) {
           onclick: () => {
             app.setPlan({ kind: 'paused' }, tz);
             sheet.close();
-            onDone?.();
           },
         },
-        'Pause the covenant (holiday, illness, anything)',
+        'Pause covenant',
       ),
     );
   }
   if (app.covenant.plan?.kind === 'paused') extra.append(h('p', { class: 'small' }, 'The covenant is paused. Choose a plan above to resume it from the next local midnight.'));
 
   body.append(intro, options, customRow, cadence, explanation, tzRow, confirm, extra);
-  const sheet = openSheet({ title: 'Tribute Covenant', body, onClose: onDone });
+  const sheet = openSheet({ title: 'Tribute Covenant', body, className: 'sheet--covenant', onClose: onDone });
   confirm.addEventListener('click', () => {
     app.setPlan(planFor(choice, custom), tz);
     sheet.close();
@@ -243,7 +243,8 @@ export function setupSheet(app: App, onDone: () => void) {
   const foot = h('div', { class: 'setup__foot' });
   body.append(steps, panel, foot);
   const sheet = openSheet({
-    title: 'Terminal setup',
+    title: 'Set up Nhuum',
+    className: 'sheet--setup',
     body,
     onClose: () => {
       app.save.profile.onboarded = true;
@@ -251,7 +252,7 @@ export function setupSheet(app: App, onDone: () => void) {
       onDone();
     },
   });
-  const names = ['Sign in', 'The Lexicon', 'Covenant'];
+  const names = ['Callsign', 'Numerals', 'Covenant'];
   const draw = () => {
     steps.replaceChildren(...names.map((n, k) => h('li', { class: k === step ? 'on' : k < step ? 'done' : '', 'aria-current': k === step ? 'step' : undefined }, n)));
     panel.replaceChildren();
@@ -264,21 +265,19 @@ export function setupSheet(app: App, onDone: () => void) {
         app.save.profile.callsign = input.value.slice(0, 24);
         app.persist();
       });
-      const hero = artImage('exterior-bg', 'setup__hero', 'min(100vw, 560px)');
-      if (hero) hero.loading = 'eager';
       panel.append(
-        hero ?? '',
-        h('p', { class: 'lede' }, 'You are the communications and cryptography officer of the Unmeasured. Since the Severance, something has been sending numbers. Solving them quiets the hull.'),
-        h('label', { class: 'field' }, h('span', {}, 'Sign the terminal log (optional)'), input),
+        h('div', { class: 'setup__signature', 'aria-hidden': 'true' }, editionMark()),
+        h('p', { class: 'lede' }, 'Since the Severance, something has been sending numbers. Solving them quiets the hull.'),
+        h('label', { class: 'field' }, h('span', {}, 'Callsign (optional)'), input),
         h('p', { class: 'small' }, 'Your callsign stays on this device. The archive may use it.'),
       );
     } else if (step === 1) {
-      panel.append(h('p', { class: 'lede' }, 'The Constant counts in its own script. Learn it as you play, or keep the translation on.'), numeralChooser(app));
+      panel.append(h('p', { class: 'lede' }, 'The Constant counts in its own script. Choose how to read it.'), numeralChooser(app));
     } else {
       const plan = app.covenant.pending?.plan ?? app.covenant.plan;
       panel.append(
-        h('p', { class: 'lede' }, 'Choose how often you will offer tribute. Daily is not required; a weekly or unbound rhythm recovers just as much, just as permanently.'),
-        h('p', {}, `Current: ${describePlan(plan)}.`),
+        h('p', { class: 'lede' }, 'Choose how often to offer tribute. Every first solve counts, even without a covenant.'),
+        h('p', {}, `Current plan · ${describePlan(plan)}`),
         h('button', { class: 'btn', type: 'button', onclick: () => covenantSheet(app, () => draw()) }, plan ? 'Change covenant' : 'Choose a covenant'),
       );
     }

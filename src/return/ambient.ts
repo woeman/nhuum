@@ -26,7 +26,6 @@ function engraving(theme: Theme, stage: number): string {
 }
 
 export function reachDial(app: App, fraction: number): HTMLElement | null {
-  if (app.theme === 'terminal') return null;
   const marks = app.save.completions.filter((entry) => !entry.lab).slice(-24);
   const ticks = marks.map((entry, i) => {
     const end = entry.eligible ? 34 : 31;
@@ -54,14 +53,12 @@ export function drawCadence(el: HTMLElement, theme: Theme, plan: Plan) {
     swiss: 'M3 20H297M25 16V24M275 16V24',
     ink: 'M3 23C70 28 72 6 141 19S222 32 297 16M5 21C69 24 91 5 151 20S222 30 292 14',
     glass: 'M3 20C73 -14 114 52 167 20S254 6 297 20M3 20C73 54 114 -12 167 20S254 34 297 20',
-    terminal: '',
   }[theme];
   const point = {
     archive: '<path d="M0-9 2-2 7 0 2 2 0 9-2 2-7 0-2-2Z" fill="currentColor"/>',
     swiss: '<rect x="-5" y="-5" width="10" height="10"/><path d="M0-2V2" stroke-width="2"/>',
     ink: '<path d="M-5-2Q1-9 5-3T-1 5Q-7 5-5-2Z" fill="currentColor"/><path d="M-8 2Q-5 10 3 6"/>',
     glass: '<circle r="7"/><circle r="4" fill="currentColor" fill-opacity=".35"/><path d="M-4-2Q-3-5 1-5"/>',
-    terminal: '',
   }[theme];
   const marks = repeat(count, (i) => {
     const x = 150 + (i - (count - 1) / 2) * 36;
@@ -75,7 +72,7 @@ export function drawCadence(el: HTMLElement, theme: Theme, plan: Plan) {
 
 // Introduce each group once, only when a player scrolls to it.
 export function revealMeasures(screen: HTMLElement, app: App): () => void {
-  if (app.reducedMotion || app.settings.atmosphere === 'minimal' || app.theme === 'terminal' || typeof IntersectionObserver === 'undefined') return () => {};
+  if (app.reducedMotion || app.settings.atmosphere === 'minimal' || typeof IntersectionObserver === 'undefined') return () => {};
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

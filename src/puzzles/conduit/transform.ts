@@ -26,8 +26,9 @@ export function mapCell(rows: number, cols: number, t: Sym, r: number, c: number
   return { r, c, rows: R, cols: C };
 }
 
-/** The same puzzle under symmetry t. Ids, versions and ratings are kept. */
-export function transformConduit<P extends Board>(p: P, t: Sym): P {
+/** Keep IDs, versions and ratings. Home validates saved paths from the
+ * public clues before the separate solutions bank has necessarily loaded. */
+export function transformConduit<P extends ConduitGrid & { solution?: number[] }>(p: P, t: Sym): P {
   if (!t) return p;
   const { rows, cols } = mapCell(p.rows, p.cols, t, 0, 0);
   const at = (i: number) => {
@@ -41,7 +42,7 @@ export function transformConduit<P extends Board>(p: P, t: Sym): P {
     const y = at(b);
     return (x < y ? [x, y] : [y, x]) as [number, number];
   });
-  return { ...p, rows, cols, checkpoints, walls, solution: p.solution.map(at) };
+  return { ...p, rows, cols, checkpoints, walls, solution: p.solution?.map(at) };
 }
 
 /** Where a cell sits on its board, from 0 to 1 each way (a 1-wide board sits in the middle). */

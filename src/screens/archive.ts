@@ -15,6 +15,7 @@ import { ICONS, RITUAL_ART, SIGIL } from '../ui/art.ts';
 import { aboutSheet } from '../ui/about-sheet.ts';
 import { h } from '../ui/dom.ts';
 import { openSheet, typeLines } from '../ui/sheet.ts';
+import { editionHeader } from '../edition/common.ts';
 
 /** Sealed main-story rows shown ahead of the player. */
 const SEALED_SEQUENCE_ROWS = 3;
@@ -284,7 +285,7 @@ function sealedView(app: App): { rows: Array<{ rec: ArchiveRecord; hint: string 
   return { rows, circumstance: RECORDS.some((r) => !open(r) && isCircumstance(r)) };
 }
 
-function sealedRow(rec: ArchiveRecord, hint: string): HTMLElement {
+function sealedRow(hint: string): HTMLElement {
   // Fixed-width bars: the title's length would leak something too.
   return h(
     'li',
@@ -292,11 +293,11 @@ function sealedRow(rec: ArchiveRecord, hint: string): HTMLElement {
     h(
       'div',
       { class: 'record-row record-row--sealed', 'aria-label': `Sealed record. ${hint}` },
-      h('span', { class: 'record-row__day' }, 'S+???'),
+      h('span', { class: 'record-row__day', 'aria-hidden': 'true' }, '—'),
       h(
         'span',
         { class: 'record-row__main' },
-        h('span', { class: 'record-row__title redacted', 'aria-hidden': 'true' }, '█'.repeat(10 + (rec.id.length % 5))),
+        h('span', { class: 'record-row__title redacted', 'aria-hidden': 'true' }),
         h('span', { class: 'record-row__from' }, hint),
       ),
       h('span', { class: 'record-row__lock', html: ICONS.lock }),
@@ -306,25 +307,24 @@ function sealedRow(rec: ArchiveRecord, hint: string): HTMLElement {
 
 export function archiveScreen(app: App, el: HTMLElement, open?: string): () => void {
   const screen = h('div', { class: 'screen archive' });
-  const title = madText(h('h1', { class: 'page-title' }), 'What the Dark Kept');
-  screen.append(h('header', { class: 'topbar topbar--plain' }, title, h('a', { class: 'icon-btn', href: '#/settings', 'aria-label': 'Settings', html: ICONS.settings })));
   const recovered = RECORDS.filter((r) => app.save.unlocked[r.id]);
   const found = recovered.length;
-  screen.append(
-    h('p', { class: 'lede' }, found ? `${found} recovered. They are yours to keep.` : 'Nothing recovered yet.'),
-    h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'Explanation'),
+  const about = h('button', { class: 'link about-link about-link--archive', type: 'button', onclick: () => aboutSheet(app) }, 'Explanation');
+  const catalogue = h('section', { class: 'catalogue' });
+  screen.append(editionHeader('Archive', '#/terminal', 'settings'), catalogue);
+  catalogue.append(
+    madText(h('h2', { class: 'catalogue__title' }), 'What the Dark Kept'),
+    h('div', { class: 'catalogue__meta' }, h('span', {}, found ? `${found} recovered` : 'Nothing recovered yet'), about),
   );
 
   let kind = 'all';
   let query = '';
   const search = h('input', { type: 'search', class: 'search', placeholder: 'Search recovered records', 'aria-label': 'Search recovered records' }) as HTMLInputElement;
-  const chips = h('div', { class: 'filters', role: 'group', 'aria-label': 'Filter by kind' });
   const list = h('ul', { class: 'records' });
-  // A kind's chip appears only once one of its records is recovered.
+  // A kind appears only once one of its records is recovered.
   const known = new Set(recovered.map((r) => r.kind));
   const kinds = ['all', ...Object.keys(KINDS).filter((k) => known.has(k)), ...[...known].filter((k) => !(k in KINDS))];
   const draw = () => {
-    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
     list.replaceChildren();
     const q = query.trim().toLowerCase();
     const recs = RECORDS.filter((r) => app.save.unlocked[r.id] && (kind === 'all' || r.kind === kind)).sort((a, b) => a.chrono - b.chrono || a.id.localeCompare(b.id));
@@ -356,19 +356,30 @@ export function archiveScreen(app: App, el: HTMLElement, open?: string): () => v
     // Sealed rows only under All and with no search: a sealed row never reveals its kind.
     if (kind === 'all' && !q) {
       const { rows, circumstance } = sealedView(app);
-      for (const { rec, hint } of rows) list.append(sealedRow(rec, hint));
+      for (const { hint } of rows) list.append(sealedRow(hint));
       if (circumstance) list.append(h('li', { class: 'archive__quiet' }, 'Some records are sealed by circumstance.'));
     }
     if (!list.children.length) list.append(h('li', { class: 'empty' }, 'Nothing recovered yet.'));
   };
-  for (const k of kinds) chips.append(h('button', { class: 'filter', type: 'button', 'data-k': k, onclick: () => ((kind = k), draw()) }, k === 'all' ? 'All' : (KINDS[k] ?? k)));
   search.addEventListener('input', () => {
     query = search.value;
     draw();
   });
-  screen.append(search, chips, list);
+  if (found) {
+    // At high clearance there can be twenty kinds. Use the mobile picker
+    // instead of scrolling past the entire index to find the first entry.
+    search.placeholder = 'Search';
+    const filter = h('select', { 'aria-label': 'Filter by kind' },
+      ...kinds.map(k => h('option', { value: k }, k === 'all' ? 'All kinds' : (KINDS[k] ?? k))));
+    filter.addEventListener('change', () => {
+      kind = filter.value;
+      draw();
+    });
+    catalogue.append(h('div', { class: 'catalogue__inputs' }, search, filter));
+  }
+  catalogue.append(list);
   draw();
   el.append(screen);
-  if (open) setTimeout(() => recordSheet(app, open), 50);
-  return () => {};
+  const initial = open ? setTimeout(() => recordSheet(app, open, draw), 50) : undefined;
+  return () => clearTimeout(initial);
 }

@@ -8,7 +8,7 @@ import { once } from 'node:events';
 import { createServer } from 'vite';
 import { expect, it } from 'vitest';
 
-const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+const chrome = [process.env.CHROME_BIN ?? '', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
 
 // Injected by the test server only. A real iframe avoids desktop Chrome's minimum
@@ -47,14 +47,65 @@ async function exercise(app) {
     app.updateSettings({theme, reducedMotion:'off', acceptance:'full', haptics:false});
     app.go({ name:'terminal' }, true);
     await waitFor(() => painted('.return-orb'), 'terminal art');
+    const rect = sel => q(sel).getBoundingClientRect();
+    await waitFor(() => painted('.ed-orbit'), 'orbit reaches the controls');
+    check(getComputedStyle(q('.ed-orbit')).pointerEvents === 'none', 'orbit intercepted input');
+    const play = q('.ed-title-action');
+    const orb = q('.return-orb');
+    const press = el => el.dispatchEvent(new PointerEvent('pointerdown', {
+      pointerId: 23, button: 0, isPrimary: true, bubbles: true, pointerType: 'touch'
+    }));
+    const cancel = () => window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 23 }));
+    for (const el of [play, q('.ed-links a'), q('.ed-settings')]) {
+      press(el);
+      check(el.hasAttribute('data-lit'), 'control did not receive contact');
+      await waitFor(() => Number(orb.style.getPropertyValue('--energy')) > .55 &&
+        Number(play.style.getPropertyValue('--shine')) > .23, 'button did not reach the sphere');
+      cancel();
+      check(!el.hasAttribute('data-lit'), 'cancelled press stuck');
+    }
+    check(rect('.ed-title-action').bottom <= h && rect('.ed-links').bottom <= h, 'title action outside first view');
+    check(rect('.seals').top >= h && rect('.containment').top >= h, 'instruments covered the title');
+    check(!q('.tabs, .terminal__window, .window-scene, .glyph-rain, .window-still'), 'legacy UI mounted');
+    check([...document.querySelectorAll('.seal__name')].every(n => n.scrollWidth <= n.clientWidth + 1), 'clipped tribute');
     check(document.documentElement.scrollWidth <= w + 1, 'terminal overflow');
+    app.go({ name:'rituals', ritual:'order' },true);
+    check(!q('.ed-orbit') && !play.style.getPropertyValue('--drift'), 'orbit leaked on navigation');
+    check(document.querySelectorAll('.levels__grid .level').length === {swiss:30,archive:6,ink:20,glass:16}[theme], 'wrong picker');
     app.go(route, true);
     await waitFor(() => painted('.return-sky'), 'board weather');
     const box = q('.board').getBoundingClientRect();
     check(box.width > 0 && box.left >= -1 && box.right <= w + 1 && document.documentElement.scrollWidth <= w + 1, 'board overflow');
     check(getComputedStyle(q('.return-sky')).pointerEvents === 'none', 'blocked input');
   }
+  // Native Back must resume the active board. Returning from the background
+  // while paused must keep the very same clock, board and dialog callbacks.
+  const { handleAndroidBack } = await import('./native/index.ts');
+  const board = q('.board');
+  const pause = q('[aria-label="Pause"]');
+  pause.click();
+  const paused = q('dialog.sheet--pause[open]');
+  check(paused, 'pause did not open');
+  for (const hidden of [true, false]) {
+    Object.defineProperty(document, 'hidden', { configurable:true, value:hidden });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }
+  delete document.hidden;
+  check(q('.board') === board && q('dialog[open]') === paused, 'foreground replaced the paused puzzle');
+  handleAndroidBack(app);
+  await waitFor(() => !q('dialog[open]'), 'Back to close Pause');
+  await waitFor(() => {
+    if (!q('dialog[open]')) pause.click();
+    return q('dialog.sheet--pause[open]');
+  }, 'pause again after Back');
+  // Exercise the WebView fallback too.
+  Object.defineProperty(q('dialog[open]'), 'requestClose', {value:undefined});
+  handleAndroidBack(app);
+  await waitFor(() => !q('dialog[open]'), 'legacy Back to close Pause');
+  check(q('.board') === board, 'Back left the puzzle');
+  q('.ed-spec').click();
   const hint = q('[aria-label^="Listen:"]');
+  check(hint.getClientRects().length > 0, 'inaccessible hints');
   hint.click();
   app.flush();
   const read = () => reloadForTest(Date.now());
@@ -64,6 +115,7 @@ async function exercise(app) {
   check(read().returns?.history?.length === 1, 'missing saved finale');
   q('.return-skip').click();
   await waitFor(() => q('.sheet--complete'), 'results');
+  check(q('.ed-ending .ed-primary') && q('.ed-measures'), 'missing result details');
   check(read().completions.length === 1 && !q('.return-finale'), 'skip changed the award');
   app.go({ name:'log' }, true);
   await waitFor(() => q('.return-history-link'), 'replay entry');
@@ -72,6 +124,12 @@ async function exercise(app) {
   q('.return-history .return-row:last-child button').click();
   check(read().completions.length === 1 && read().returns.history[0].theme === 'ink', 'replay changed original');
   app.updateSettings({ reducedMotion:'on' });
+  app.go({name:'terminal'}, true);
+  await waitFor(() => q('.return-orb-ready'), 'reduced motion title');
+  const home = q('.ed-title-action');
+  home.dispatchEvent(new PointerEvent('pointerdown', { button:0, isPrimary:true, pointerId:21 }));
+  check(!home.hasAttribute('data-lit') && !home.style.getPropertyValue('--drift') &&
+    !painted('.ed-orbit'), 'decorative motion in reduced mode');
   app.go(route, true);
   await waitFor(() => q('.board'), 'reopened puzzle');
   check(!q('.return-sky, .return-finale, .return-replay'), 'motion persisted in quiet mode');

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buzz, schedule, setHapticDriver, weight } from '../src/core/haptics.ts';
-import { clearSave, freshSave, loadSave, restoreSave, SAVE_KEY, setSaveMirror, writeSave } from '../src/core/storage.ts';
+import { clearSave, freshSave, loadSave, restoreSave, SAVE_KEY, THEMES, setSaveMirror, writeSave } from '../src/core/storage.ts';
 
 describe('haptic patterns', () => {
   it('turns a vibrate pattern into timed pulses, skipping the pauses', () => {
@@ -59,6 +59,34 @@ describe('native save mirror', () => {
     expect(JSON.parse(writes[0]!)).toEqual(JSON.parse(ls.map.get(SAVE_KEY)!));
     clearSave();
     expect(cleared).toBe(1);
+  });
+
+  it('upgrades the former Terminal preference exactly once in both copies, keeping progress', () => {
+    const ls = fakeStorage();
+    vi.stubGlobal('localStorage', ls);
+    const write = vi.fn();
+    setSaveMirror({ write, clear: vi.fn() });
+    const save = freshSave(1000);
+    save.profile.callsign = 'Kept';
+    save.flags['rite:order'] = 875;
+    save.settings.notesMode = true;
+    save.settings.timer = true;
+    save.sessions.sample = {
+      sessionId: 'test', key: 'sample', state: { values: [0, 4, 0] },
+      startedAt: 100, updatedAt: 900, elapsedMs: 800, hints: 0, moves: 1,
+    };
+    const old = { ...save, settings: { ...save.settings, theme: 'terminal' } };
+    expect(restoreSave(JSON.stringify(old))).toBe(true);
+    const restored = loadSave(1100);
+    expect(restored.settings).toEqual({ ...save.settings, theme: 'archive' });
+    expect(restored.profile).toEqual(save.profile);
+    expect(restored.flags).toEqual(save.flags);
+    expect(restored.sessions.sample).toMatchObject(save.sessions.sample);
+    expect(JSON.parse(ls.getItem(SAVE_KEY)!).settings.theme).toBe('archive');
+    expect(write).toHaveBeenCalledWith(ls.getItem(SAVE_KEY));
+    expect(loadSave(1200).settings.theme).toBe('archive');
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(THEMES.filter(t => t !== 'auto').sort()).toEqual(['archive', 'glass', 'ink', 'swiss']);
   });
 
   it('restores a mirrored save only when the WebView lost its own copy', () => {

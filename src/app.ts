@@ -8,16 +8,13 @@ import { dailyPick } from './core/daily.ts';
 import { computeProgress, LORE, LORE_PER_DAY, updateUnlocks, type LoreRecord, type Progress } from './core/progression.ts';
 import { LOGS } from './content/archive/index.ts';
 
-const LORE_IDS = new Set(LORE.map((r) => r.id));
 import { loadSave, writeSave, type CompletionRecord, type Save, type Settings, type Theme } from './core/storage.ts';
 
 /** The browser bar colour for each look. */
-const THEME_COLOR: Record<Exclude<Theme, 'auto'>, string> = { ink: '#f4e5ca', archive: '#0c0c0c', swiss: '#f6f6f1', glass: '#04232b', terminal: '#0b0c0e' };
+const THEME_COLOR: Record<Exclude<Theme, 'auto'>, string> = { ink: '#f4e5ca', archive: '#0c0c0c', swiss: '#f6f6f1', glass: '#04232b' };
 import { dateKey, deviceTimeZone, startOfDay, systemClock, zoned, type Clock } from './core/time.ts';
-import { Atmosphere } from './fx/atmosphere.ts';
-import { setMadness } from './fx/mad.ts';
 import { RITUALS, SEAL_POOL, isLab, ritualById } from './puzzles/registry.ts';
-import { allSealed, sealLineup, sealsFor, type Seal } from './core/seals.ts';
+import { sealLineup, sealsFor, type Seal } from './core/seals.ts';
 import type { PuzzleBase, Ritual } from './puzzles/types.ts';
 import { puzzleKey, variantOf } from './puzzles/types.ts';
 import { archiveScreen } from './screens/archive.ts';
@@ -26,7 +23,6 @@ import { playScreen } from './screens/play.ts';
 import { ritualsScreen } from './screens/rituals.ts';
 import { settingsScreen } from './screens/settings.ts';
 import { terminalScreen } from './screens/terminal.ts';
-import { ICONS } from './ui/art.ts';
 import { clear, h } from './ui/dom.ts';
 import { closeReel } from './fx/rite-reel.ts';
 import { closeSheets, toast } from './ui/sheet.ts';
@@ -73,9 +69,7 @@ export class App {
   covenant!: CovenantState;
   progress!: Progress;
   sound: Sound;
-  atmosphere: Atmosphere;
   private main: HTMLElement;
-  private nav: HTMLElement;
   private cleanup: (() => void) | null = null;
   private lastScreen: Route['name'] | null = null;
   route: Route = { name: 'terminal' };
@@ -89,18 +83,13 @@ export class App {
     this.save = loadSave(clock.now());
     this.sound = new Sound(this.save.settings.sound);
     this.main = h('main', { id: 'main', class: 'main', tabindex: -1 });
-    this.nav = h('nav', { class: 'tabs', 'aria-label': 'Sections' });
-    root.append(this.main, this.nav);
-    this.atmosphere = new Atmosphere(document.body, {
-      severity: 0,
-      stage: 0,
-      intensity: 1,
-      reducedMotion: this.reducedMotion,
-      focus: false,
-      lapsed: false,
-    });
+    root.append(this.main);
     this.motionQuery?.addEventListener?.('change', () => this.applySettings());
-    this.darkQuery?.addEventListener?.('change', () => this.applySettings());
+    this.darkQuery?.addEventListener?.('change', () => {
+      if (this.settings.theme !== 'auto') return;
+      this.applySettings();
+      this.refreshScreen();
+    });
     window.addEventListener('hashchange', () => this.fromHash());
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
@@ -110,10 +99,16 @@ export class App {
       } else {
         if (this.originalTitle) document.title = this.originalTitle;
         this.refresh();
-        this.render();
+        this.refreshScreen();
       }
     });
     window.addEventListener('pagehide', () => this.flush());
+  }
+
+  // Boards own their clocks and input. A dialog or tutorial may still refer to
+  // the current screen after a trip to the background or a system theme change.
+  private refreshScreen(): void {
+    if (this.route.name !== 'play' && !document.querySelector('dialog[open], .reel')) this.render();
   }
 
   private originalTitle = '';
@@ -144,7 +139,6 @@ export class App {
   start() {
     this.refresh();
     this.applySettings();
-    this.renderNav();
     this.fromHash();
     // Re-evaluate at least once a minute so windows close on time while the app is open.
     setInterval(() => {
@@ -168,9 +162,6 @@ export class App {
   }
 
   applyAtmosphere() {
-    // The four new looks are calm: the observation window, the glyph rain and the
-    // corrupted headings belong to the original Terminal look only.
-    const intensity = this.theme === 'terminal' ? { full: 1, subdued: 0.5, minimal: 0 }[this.settings.atmosphere] : 0;
     let severity = this.covenant.condition === 'unstable' ? 0.15 + this.covenant.severity * 0.85 : 0;
     let stage = this.progress.stage;
     // ?haunt=STAGE[,SEVERITY] previews the later atmosphere without touching the save.
@@ -178,19 +169,7 @@ export class App {
       stage = HAUNT.stage;
       severity = HAUNT.severity;
     }
-    this.atmosphere.set({
-      severity,
-      stage,
-      intensity,
-      reducedMotion: this.reducedMotion,
-      lapsed: this.covenant.condition === 'lapsed',
-      condition: HAUNT ? (severity >= 1 ? 'lapsed' : severity > 0 ? 'unstable' : 'stable') : this.covenant.condition,
-      focus: this.route.name === 'play',
-      // All three seals pressed today: the window calms and the tentacle keeps away.
-      calm: allSealed(this.seals()) ? 1 : 0,
-    });
     this.sound.setAtmosphere(severity, stage);
-    setMadness(intensity * Math.min(1, 0.15 + stage * 0.15 + severity * 0.5), this.reducedMotion);
     const html = document.documentElement;
     html.dataset.condition = this.covenant.condition;
     html.dataset.stage = String(stage);
@@ -382,8 +361,6 @@ export class App {
     clear(this.main);
     const r = this.route;
     document.documentElement.dataset.route = r.name;
-    this.nav.hidden = r.name === 'play';
-    this.renderNav();
     this.applyAtmosphere();
     let scene: 'terminal' | 'ritual' | 'archive' = 'terminal';
     switch (r.name) {
@@ -418,42 +395,12 @@ export class App {
         break;
     }
     this.sound.setScene(scene);
-    // A different screen warms up like an old monitor (not on a re-render of the same one).
+    // Play the transition only when changing screens.
     if (this.lastScreen && this.lastScreen !== r.name) this.sound.ui('hum');
     if (this.lastScreen && this.lastScreen !== r.name) this.main.firstElementChild?.classList.add('return-arrive');
     this.lastScreen = r.name;
-    // The observation window is behind every screen (see docs/ASSETS.md).
-    this.atmosphere.setRoute(r.name);
     this.main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }
-
-  private renderNav() {
-    clear(this.nav);
-    // Only archive records count; terminal logs latch into `unlocked` too but live in the Log.
-    const unread = Object.keys(this.save.unlocked).filter((id) => !this.save.read[id] && LORE_IDS.has(id)).length;
-    const tabs: Array<[Route['name'], string, string]> = [
-      ['terminal', 'Terminal', ICONS.terminal],
-      ['rituals', 'Rituals', ICONS.rituals],
-      ['archive', 'Archive', ICONS.archive],
-      ['log', 'Log', ICONS.log],
-    ];
-    for (const [name, label, icon] of tabs) {
-      const current = this.route.name === name || (name === 'terminal' && this.route.name === 'settings' && false);
-      const b = h(
-        'a',
-        { class: `tab ${current ? 'tab--on' : ''}`, href: routeToHash({ name } as Route), 'aria-current': current ? 'page' : undefined },
-        h('span', { class: 'tab__icon', html: icon }),
-        h('span', { class: 'tab__label' }, label),
-      );
-      if (name === 'archive' && unread) b.append(h('span', { class: 'tab__badge', 'aria-label': `${unread} unread` }, String(unread)));
-      b.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.sound.play('click');
-        this.go({ name } as Route);
-      });
-      this.nav.append(b);
-    }
   }
 }
 

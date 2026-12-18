@@ -1,16 +1,4 @@
-/* Preserve the static plate until the first frame has actually painted. */
-html[data-theme]:not([data-theme='terminal']) .terminal__window {
-  display: grid;
-  place-items: center;
-  position: relative;
-  isolation: isolate;
-  pointer-events: auto;
-}
-html[data-theme]:not([data-theme='terminal']) .terminal__window.return-orb-ready {
-  background-image: none;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
+/* The illustrated sphere stays visible until its first frame has painted. */
 .return-orb {
   visibility: hidden;
   position: absolute;

@@ -96,36 +96,34 @@ export function mountReturn(app: App, screen: HTMLElement, board: HTMLElement, i
   let moved = -Infinity;
   let animation: ReturnType<typeof animate> = null;
   let sky: ReturnType<typeof surface> | undefined;
-  if (app.theme !== 'terminal') {
-    if (app.settings.atmosphere !== 'minimal' && !app.reducedMotion) {
-      const canvas = document.createElement('canvas');
-      canvas.className = 'return-sky';
-      canvas.setAttribute('aria-hidden', 'true');
-      screen.prepend(canvas);
-      sky = surface(canvas, 635, (ctx, art, t, _dt, box, scale) => {
-        const theme = app.theme;
-        if (app.reducedMotion || theme === 'terminal' || app.settings.atmosphere === 'minimal') {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          return 0;
-        }
-        const front = weather(portrait, theme, started);
-        const age = (performance.now() - moved) / 1000;
-        const subdued = app.settings.atmosphere === 'subdued';
-        art.board(ctx, { ...portrait, ...front, ...bounds(board, box, scale), theme, t,
-          intensity: front.intensity * (subdued ? .45 : 1),
-          ritual: frame.ritual, rows: frame.rows, cols: frame.cols, order: frame.cells,
-          values: frame.values, givens: frame.givens, across: frame.across, down: frame.down,
-          last: frame.i, note: frame.kind === 'note', age,
-          reverse: frame.kind === 'undo' || frame.kind === 'erase' || frame.kind === 'retract' });
-        if (age < 1.55) return subdued ? 18 : 30;
-        return subdued ? 4 : age < 8 ? 12 : 6;
-      }, () => {});
-    } else if (!app.reducedMotion && app.settings.acceptance !== 'off') {
-      void loadArt().then(art => {
-        const look = app.theme;
-        if (art && look !== 'terminal') void art.preload(look).catch(() => {});
-      });
-    }
+  if (app.settings.atmosphere !== 'minimal' && !app.reducedMotion) {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'return-sky';
+    canvas.setAttribute('aria-hidden', 'true');
+    screen.prepend(canvas);
+    sky = surface(canvas, 635, (ctx, art, t, _dt, box, scale) => {
+      const theme = app.theme;
+      if (app.reducedMotion || app.settings.atmosphere === 'minimal') {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return 0;
+      }
+      const front = weather(portrait, theme, started);
+      const age = (performance.now() - moved) / 1000;
+      const subdued = app.settings.atmosphere === 'subdued';
+      art.board(ctx, { ...portrait, ...front, ...bounds(board, box, scale), theme, t,
+        intensity: front.intensity * (subdued ? .45 : 1),
+        ritual: frame.ritual, rows: frame.rows, cols: frame.cols, order: frame.cells,
+        values: frame.values, givens: frame.givens, across: frame.across, down: frame.down,
+        last: frame.i, note: frame.kind === 'note', age,
+        reverse: frame.kind === 'undo' || frame.kind === 'erase' || frame.kind === 'retract' });
+      if (age < 1.55) return subdued ? 18 : 30;
+      return subdued ? 4 : age < 8 ? 12 : 6;
+    }, () => {});
+  } else if (!app.reducedMotion && app.settings.acceptance !== 'off') {
+    void loadArt().then(art => {
+      const look = app.theme;
+      if (art) void art.preload(look).catch(() => {});
+    });
   }
 
   return {
@@ -145,7 +143,6 @@ export function mountReturn(app: App, screen: HTMLElement, board: HTMLElement, i
       if (played) return animation?.done ?? null;
       played = true;
       const theme = app.theme;
-      if (theme === 'terminal') return null;
       const scene = capture(app.save, final, theme, options.practice, weather(portrait, theme, started), changes);
       app.persist(true);
       if (options.length === 'off' || app.reducedMotion || !window.NhuumArt || !scene.order.length) return null;
