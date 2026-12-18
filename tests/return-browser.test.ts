@@ -66,8 +66,10 @@ async function exercise(app) {
       check(wash.parentElement === document.body && getComputedStyle(wash).pointerEvents === 'none' &&
         Number(wash.style.opacity) > 0 && wash.style.getPropertyValue('--dye') &&
         getComputedStyle(wash).backgroundImage !== 'none', 'missing touch colour');
-      check(edges.left === 0 && edges.top === 0 && edges.right === innerWidth &&
-        edges.bottom === innerHeight, 'touch colour clipped');
+      // Classic scrollbars are included in innerWidth but outside the painted viewport.
+      const { clientWidth, clientHeight } = document.documentElement;
+      check(edges.left === 0 && edges.top === 0 && edges.right === clientWidth &&
+        edges.bottom === clientHeight, 'touch colour clipped');
       cancel();
       check(!el.hasAttribute('data-lit'), 'cancelled press stuck');
     }
