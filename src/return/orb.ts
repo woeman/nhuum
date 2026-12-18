@@ -1,25 +1,80 @@
 import type { App } from '../app.ts';
 import { linkTitle } from '../edition/orbit.ts';
 import { buzz } from '../core/haptics.ts';
-import { unit, weather, world } from './memory.ts';
+import { unit, weather, world, type Look } from './memory.ts';
 import { surface } from './surface.ts';
+
+// An installed web app can load the previous offline renderer during an
+// update. Keep the full-screen layer alive even when it lacks pigments().
+function cachedTint(dx: number, dy: number) {
+  const wheel = [[255,154,189], [255,179,148], [255,219,144], [218,242,155],
+    [133,239,197], [112,216,252], [166,179,255], [224,161,255]];
+  const angle = (Math.atan2(dy, dx) * 4 / Math.PI + 8) % 8;
+  const i = Math.floor(angle);
+  return wheel[i].map((v, j) => v + (wheel[(i + 1) % 8][j] - v) * (angle - i));
+}
+
+// Match the outer stop in overscroll and in browsers that honour theme-color.
+const edges: Record<Look, { alpha: number; base: number[] }> = {
+  swiss: { alpha: .76, base: [246,246,241] }, ink: { alpha: .55, base: [248,228,198] },
+  archive: { alpha: .17, base: [0,0,0] }, glass: { alpha: .17, base: [12,46,51] },
+};
+function edgeColour(theme: Look, dye: number[], strength: number) {
+  const { alpha, base } = edges[theme];
+  const light = theme === 'swiss' || theme === 'ink';
+  return '#' + base.map((value, i) => {
+    const change = light ? value * (dye[i] / 255 - 1) : (255 - value) * dye[i] / 255;
+    return Math.round(value + change * alpha * strength).toString(16).padStart(2, '0');
+  }).join('');
+}
 
 export function mountOrb(app: App, host: HTMLElement): () => void {
   const state = world(app.save);
   const canvas = document.createElement('canvas');
   canvas.className = 'return-orb';
-  host.append(canvas);
+  const grip = document.createElement('span');
+  grip.className = 'ed-grip';
+  host.append(canvas, grip);
   let turn = state.trace[0] * 6.28, pitch = .12, force = 0, velocity = 0;
   let active = -1, x = 0, y = 0, dx = 0, dy = 0, stamp = 0;
   let rare = -1, start = 0, pressed = 0, lastTouch = -30000;
   const quiet = () => app.reducedMotion || app.settings.atmosphere === 'minimal';
   const title = linkTitle(host, canvas, () => layer.wake(), quiet);
+  // Keep the touch target and ink/particle masks on the sphere. Light alone
+  // escapes the title's width, overflow clip, transforms and safe-area padding.
+  const wash = document.createElement('div');
+  // Fractional device scales can leave the last row or column partly
+  // uncovered. Overscan the paint only, keeping the origin under the touch.
+  const bleed = 2;
+  wash.className = 'ed-wash';
+  wash.style.setProperty('--bleed', bleed + 'px');
+  wash.setAttribute('aria-hidden', 'true');
+  document.body.append(wash);
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const root = document.documentElement;
+  const baseColour = root.style.backgroundColor;
+  let resting = meta?.content, lastColour = '', lastUpdate = -Infinity;
+  const unpaint = () => {
+    if (!lastColour) return;
+    wash.style.opacity = '0';
+    root.style.backgroundColor = baseColour;
+    if (meta && resting && meta.content === lastColour) meta.content = resting;
+    lastColour = '';
+  };
+  const clearWash = () => {
+    unpaint();
+    active = rare = -1;
+    velocity = force = pressed = 0;
+  };
   const reset = () => {
+    unpaint();
+    grip.remove();
+    wash.remove();
     title?.destroy();
     host.classList.remove('return-orb-ready');
     host.removeAttribute('style');
   };
-  const layer = surface(canvas, 960, (ctx, art, t, dt) => {
+  const layer = surface(canvas, 960, (ctx, art, t, dt, box) => {
     const theme = app.theme;
     const calm = quiet();
     const muted = app.settings.atmosphere === 'subdued';
@@ -63,7 +118,36 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     if (theme === 'swiss' || theme === 'ink') {
       host.style.setProperty('--print', (calm ? 1 : 1 - unit(energy * 1.5)).toFixed(2));
     }
-    art.orb(ctx, { ...state, ...sky, theme, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
+    // Reuse the renderer's colour wheel, including the Glass refraction.
+    // Inertia carries the last touch colour, then the clock settles to idle.
+    const strength = calm ? 0 : Math.max(force, unit(Math.abs(velocity) * .29));
+    const pageTint = strength > .01 ? (art.pigments?.(dx, dy) ?? cachedTint(dx, dy)) : undefined;
+    if (pageTint) {
+      const cx = bleed + box.left + box.width / 2, cy = bleed + box.top + box.height / 2;
+      const radius = box.width * 339 / 1080;
+      const opacity = strength * (muted ? .45 : 1);
+      // Keep the far corners colourful in the dark themes without lifting
+      // the blacks throughout the sphere. Keep the renderer's original dye.
+      const dark = theme === 'archive' || theme === 'glass';
+      const dye = dark ? pageTint.map(v => Math.min(255, Math.max(0, 1.5 * v - 115))) : pageTint;
+      wash.style.setProperty('--edge', String(edges[theme].alpha));
+      wash.style.setProperty('--dye', dye.map(Math.round).join(' '));
+      wash.style.setProperty('--light', (cx + dx * radius).toFixed(1) + 'px ' + (cy + dy * radius).toFixed(1) + 'px');
+      wash.style.setProperty('--centre', cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px');
+      wash.style.setProperty('--radius', radius.toFixed(1) + 'px');
+      wash.style.opacity = opacity.toFixed(3);
+      if (!lastColour || now - lastUpdate > 64) {
+        const colour = edgeColour(theme, dye, opacity);
+        if (meta && meta.content !== lastColour) resting = meta.content;
+        if (colour !== lastColour) {
+          root.style.backgroundColor = colour;
+          if (meta) meta.content = colour;
+          lastColour = colour;
+        }
+        lastUpdate = now;
+      }
+    } else unpaint();
+    art.orb(ctx, { ...state, ...sky, pageTint, theme, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
       speed: unit(Math.abs(velocity) / 4), rare, rareProgress: unit((t - start) / 8),
       intensity: calm ? .14 : sky.intensity * (muted ? .45 : 1) });
     title?.paint({ theme, t, turn, velocity, force, dx, gain: muted ? .45 : 1, calm });
@@ -72,7 +156,7 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     if (active !== -1 || Math.abs(velocity) > .23 || force > .05) return 36;
     if (rare >= 0) return 24;
     return muted || (t > 16 && now - lastTouch > 10000) ? 7 : 16;
-  }, reset);
+  }, reset, clearWash);
 
   const touch = (e: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
@@ -83,7 +167,7 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     lastTouch = stamp = performance.now();
     layer.wake();
   };
-  canvas.onpointerdown = e => {
+  grip.onpointerdown = canvas.onpointerdown = e => {
     if (e.button !== 0 || active !== -1 || app.reducedMotion || app.settings.atmosphere === 'minimal') return;
     title?.stop();
     active = e.pointerId;

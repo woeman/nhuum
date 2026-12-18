@@ -4,6 +4,7 @@ type Paint = (ctx: CanvasRenderingContext2D, options: object) => void;
 export interface Art {
   preload(theme: Look): Promise<unknown>;
   board: Paint;
+  pigments?(dx: number, dy: number): number[];
   orb: Paint;
   finale: Paint;
   names: string[][];
@@ -52,7 +53,7 @@ export function bounds(board: HTMLElement, area: DOMRect, scale: number) {
 // A hidden tab, covered board or offscreen home sphere requires no frames.
 export function surface(canvas: HTMLCanvasElement, cap: number,
   draw: (ctx: CanvasRenderingContext2D, art: Art, t: number, dt: number, box: DOMRect, scale: number) => number,
-  failure: () => void) {
+  failure: () => void, onPause?: () => void) {
   const ctx = canvas.getContext('2d');
   let disposed = false, visible = true, covered = false, timer = 0, raf = 0, last = 0, t = 0;
   let renderer: Art | undefined;
@@ -62,6 +63,7 @@ export function surface(canvas: HTMLCanvasElement, cap: number,
     clearTimeout(timer);
     cancelAnimationFrame(raf);
     timer = raf = last = 0;
+    onPause?.();
   };
   function wake() {
     if (!running() || !renderer) return;

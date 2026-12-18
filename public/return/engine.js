@@ -61,15 +61,15 @@ function localSurface(c,s,t,turn){
   c.save();c.globalAlpha=1;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=g;c.fill();c.restore();
 }
 
-const OrbFace=(()=>{const clamp=x=>Math.max(0,Math.min(1,x));
-const orbitCentres=[[534,1133],[532,1130],[530,883],[536,1022]];
-
 const dyes=[[255,154,189],[255,179,148],[255,219,144],[218,242,155],[133,239,197],[112,216,252],[166,179,255],[224,161,255]];
 function pigments(dx,dy){
  const K=(Math.atan2(dy,dx)*4/Math.PI+8)%8, u=K|0, x=K-u,
  a=dyes[u],b=dyes[(u+1)%8],r=Math.min(1,Math.hypot(dx,dy)*1.44);
  return a.map((col,i)=>([246,231,232][i])*(1-r)+(col+(b[i]-col)*x)*r);
 }
+const OrbFace=(()=>{const clamp=x=>Math.max(0,Math.min(1,x));
+const orbitCentres=[[534,1133],[532,1130],[530,883],[536,1022]];
+
 // Accumulate each user's rotations in screen space. Positive z points towards the eye.
 function newOrbit(i){
  const [x,y]=orbitCentres[i];
@@ -93,7 +93,8 @@ function rotateOrb(p,x,y,z,idle=false){
  if(!idle){p.spin+=y;p.tilt-=x;p.roll+=z}
 }
 function pastel(c,i,p){
- if(!(p.flush>.002))return;
+ // The interactive title composites its pigment once, across the whole viewport.
+ if(p.pageTint||!(p.flush>.002))return;
  const [x,y]=orbitCentres[i],t=p.tones.map(q=>Math.round(q)),col=a=>'rgba('+t.join(',')+','+a+')';
  c.save();c.globalAlpha=p.flush*(1-.72*p.depth);
  if(i===0||i===2){
@@ -1899,7 +1900,7 @@ const worlds=[swissLife,archiveLife,inkLife,glassLife];
 
 return function(c,s,t,u,v,f,e){
  const p=newOrbit(s);p.phase=p.time=t;p.events=[];p.force=f;p.flush=0;p.mini=true;p.solved=4;
- p.dx=e.dx??(.66*Math.sin(u));p.dy=e.dy??v;p.tones=pigments(p.dx,p.dy);
+ p.dx=e.dx??(.66*Math.sin(u));p.dy=e.dy??v;p.pageTint=e.pageTint;p.tones=p.pageTint||pigments(p.dx,p.dy);
  p.fast=e.speed||0;p.flush=Math.max(0,(e.contact-.18)/.82);
  p.x+=p.dx*412;p.y+=p.dy*412;
  rotateOrb(p,-v+.17*Math.sin(t*.63),u+t*.222,.15*Math.sin(t*.78));
@@ -6657,6 +6658,7 @@ function withSurface(c,o,fn){
 function paintOrb(c,s,o,w,h){
  preload(s);
  const E=Habitat.motion(world(o),finite(o.t),finite(o.turn),finite(o.pitch),clamp(finite(o.force,.12)));
+ E.pageTint=o.pageTint;
  const W=sky(o);
  const size=Math.min(w,h);
  c.fillStyle=palettes[s][0];c.fillRect(0,0,w,h);
@@ -6694,7 +6696,7 @@ function paintFinale(c,s,o,w,h){
  ReturnFX.stage(c,s,o,G,info,kind,p);
 }
 globalThis.NhuumArt=Object.freeze({
- preload,
+ preload,pigments,
  orb:(c,o={})=>withSurface(c,o,paintOrb),
  board:(c,o={})=>withSurface(c,o,paintBoard),
  finale:(c,o={})=>withSurface(c,o,paintFinale),
