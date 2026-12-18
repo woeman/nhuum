@@ -40,6 +40,26 @@ async function exercise(app) {
   }
   const route = {name:'play', ritual:'order', puzzle:'order-6e001'};
   app.save.flags['rite:order'] = Date.now();
+  // Desktop artwork can cross the menu column without stretching the
+  // sphere, intercepting a control or overflowing a narrow window.
+  const rect = sel => q(sel).getBoundingClientRect();
+  for (const [theme,w,h] of [['ink',1440,900],['archive',1920,1200],['glass',1024,480],['swiss',740,1080]]) {
+    frame.width = w;
+    frame.height = h;
+    await waitFor(() => innerWidth === w && innerHeight === h, 'desktop viewport ' + w);
+    app.updateSettings({theme, reducedMotion:'off', acceptance:'full', haptics:false});
+    app.go({name:'terminal'}, true);
+    await waitFor(() => painted('.return-orb') && painted('.ed-orbit'), 'desktop art');
+    const art = rect('.return-orb'), grip = rect('.ed-grip'), column = rect('.ed-front');
+    const cx = art.left + art.width / 2, cy = art.top + art.height / 2;
+    check(getComputedStyle(q('.ed-front')).overflowX === 'visible' &&
+      art.width > column.width && rect('.ed-orbit').width > column.width, 'art clipped to menu');
+    check(art.left >= -1 && art.top >= -1 && art.right <= w + 1 && art.bottom <= h + 1, 'orb outside viewport');
+    check(Math.abs(grip.width - art.width * 678 / 1620) < 1 &&
+      Math.abs(grip.left + grip.width / 2 - cx) < 1 && Math.abs(grip.top + grip.height / 2 - cy) < 1 &&
+      document.elementFromPoint(cx,cy) === q('.ed-grip'), 'desktop grip misaligned');
+    check(rect('.ed-links').bottom <= h && document.documentElement.scrollWidth <= w + 1, 'desktop title overflow');
+  }
   for (const [theme,w,h] of [['swiss',360,780],['archive',390,844],['glass',430,932],['ink',390,844]]) {
     frame.width = w;
     frame.height = h;
@@ -47,7 +67,6 @@ async function exercise(app) {
     app.updateSettings({theme, reducedMotion:'off', acceptance:'full', haptics:false});
     app.go({ name:'terminal' }, true);
     await waitFor(() => painted('.return-orb'), 'terminal art');
-    const rect = sel => q(sel).getBoundingClientRect();
     await waitFor(() => painted('.ed-orbit'), 'orbit reaches the controls');
     check(getComputedStyle(q('.ed-orbit')).pointerEvents === 'none', 'orbit intercepted input');
     const play = q('.ed-title-action');

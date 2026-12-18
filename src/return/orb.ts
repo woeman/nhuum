@@ -1,5 +1,5 @@
 import type { App } from '../app.ts';
-import { linkTitle } from '../edition/orbit.ts';
+import { linkTitle, orbWidth } from '../edition/orbit.ts';
 import { buzz } from '../core/haptics.ts';
 import { unit, weather, world, type Look } from './memory.ts';
 import { surface } from './surface.ts';
@@ -76,6 +76,12 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
   };
   const layer = surface(canvas, 960, (ctx, art, t, dt, box) => {
     const theme = app.theme;
+    // Size the canvas before its first visible frame. A cached square-only
+    // renderer keeps the original geometry until it updates.
+    if (art.wideOrb && !canvas.classList.contains('ed-room')) {
+      canvas.classList.add('ed-room');
+      if (canvas.offsetWidth !== Math.round(box.width)) return 36;
+    }
     const calm = quiet();
     const muted = app.settings.atmosphere === 'subdued';
     const now = performance.now();
@@ -124,7 +130,7 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     const pageTint = strength > .01 ? (art.pigments?.(dx, dy) ?? cachedTint(dx, dy)) : undefined;
     if (pageTint) {
       const cx = bleed + box.left + box.width / 2, cy = bleed + box.top + box.height / 2;
-      const radius = box.width * 339 / 1080;
+      const radius = orbWidth(box) * 339 / 1080;
       const opacity = strength * (muted ? .45 : 1);
       // Keep the far corners colourful in the dark themes without lifting
       // the blacks throughout the sphere. Keep the renderer's original dye.
@@ -147,7 +153,7 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
         lastUpdate = now;
       }
     } else unpaint();
-    art.orb(ctx, { ...state, ...sky, pageTint, theme, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
+    art.orb(ctx, { ...state, ...sky, pageTint, theme, frame: orbWidth(box) / box.width, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
       speed: unit(Math.abs(velocity) / 4), rare, rareProgress: unit((t - start) / 8),
       intensity: calm ? .14 : sky.intensity * (muted ? .45 : 1) });
     title?.paint({ theme, t, turn, velocity, force, dx, gain: muted ? .45 : 1, calm });
@@ -160,8 +166,8 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
 
   const touch = (e: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
-    dx = Math.max(-1, Math.min(1, 2.5 * ((e.clientX - box.left) / box.width - .5)));
-    dy = Math.max(-1, Math.min(1, 2.5 * ((e.clientY - box.top) / box.height - .5)));
+    dx = Math.max(-1, Math.min(1, 2.5 * (e.clientX - box.left - box.width / 2) / orbWidth(box)));
+    dy = Math.max(-1, Math.min(1, 2.5 * (e.clientY - box.top - box.height / 2) / orbWidth(box)));
     x = e.clientX;
     y = e.clientY;
     lastTouch = stamp = performance.now();
