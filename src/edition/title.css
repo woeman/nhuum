@@ -22,6 +22,17 @@ html[data-theme][data-route=terminal] .ed-front {
     transform: translateY(-50%); white-space: nowrap; text-align: center;
     font-size: 16cqw; font-weight: 400; line-height: 1; text-transform: none; pointer-events: none;
   }
+  /* The four Nhuum wordmarks were typeset at 4x. Keep the h1 and native
+     high-contrast text, independent of which system fonts are installed. */
+  @media (forced-colors: none) {
+    @supports (mask-image: linear-gradient(black,black)) and (-webkit-text-fill-color: transparent) {
+      & .ed-signature {
+        background: currentColor;
+        mask: var(--ed-wordmark) center / 100% 100% no-repeat;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  }
   & .ed-title-action { position: absolute; display: flex; inset-inline: 7%; bottom: 12.8%; height: 13%; align-items: center; justify-content: center; flex-direction: column; gap: 2.2cqh; }
   & .ed-continue { display: flex; align-items: center; font-size: 7.7cqw; line-height: 1.15; gap: 4.7cqw; }
   & .ed-continue span { display: grid; color: var(--t-accent); align-self: center; }
@@ -48,6 +59,7 @@ html[data-theme][data-route=terminal] .ed-front {
   & .ed-orb .return-orb:active { cursor: grabbing; }
 }
 html[data-theme=swiss] .ed-front.ed-front {
+  --ed-wordmark: url('../assets/themes/swiss-wordmark.webp');
   --ed-print: url('../assets/themes/swiss-orrin.webp');
   & .ed-brand { left: 5.6%; transform: translateY(-50%); gap: 3.1cqw; }
   & .ed-brand > span + span { display: block; font-size: 3.6cqw; font-weight: 500; letter-spacing: -.05em; }
@@ -66,6 +78,7 @@ html[data-theme=swiss] .ed-front.ed-front {
 }
 html[data-theme=archive][data-route=terminal] body { background: #000; }
 html[data-theme=archive] .ed-front.ed-front {
+  --ed-wordmark: url('../assets/themes/archive-wordmark.webp');
   --ed-print: url('../assets/themes/archive-orbit.webp');
   & .ed-brand .ed-mark { width: 8.5cqw; color: var(--t-accent); }
   & .ed-settings { color: var(--t-ink-2); }
@@ -83,6 +96,7 @@ html[data-theme=archive] .ed-front.ed-front {
   & .ed-links a { font: 400 3.32cqw var(--t-label); letter-spacing: .12em; text-transform: uppercase; }
 }
 html[data-theme=ink] .ed-front.ed-front {
+  --ed-wordmark: url('../assets/themes/ink-wordmark.webp');
   --ed-print: url('../assets/themes/ink-orrin.webp');
   & .ed-brand { top: 14%; left: 80%; }
   & .ed-brand .ed-mark { width: 6.2cqw; }
@@ -100,6 +114,7 @@ html[data-theme=glass][data-route=terminal] body {
     radial-gradient(ellipse at 50% 2%,#214d50 0,#042329 27%,#00161c 90%) fixed;
 }
 html[data-theme=glass] .ed-front.ed-front {
+  --ed-wordmark: url('../assets/themes/glass-wordmark.webp');
   --ed-print: url('../assets/themes/glass-orrin.webp');
   & .ed-signature { font-size: 16.5cqw; font-weight: 300; letter-spacing: .06em !important; top: 16%; }
   & .ed-figure { width: min(100cqw,51cqh); top: 43.75%; }
@@ -139,7 +154,13 @@ html[data-theme=archive] .ed-front.ed-front {
 }
 html[data-theme=ink] .ed-front.ed-front {
   & .ed-orb:before {
-    mask-image: linear-gradient(transparent, rgb(0 0 0 / var(--print,1)) 4% 56%, black 74% 88%, transparent);
+    --wash: linear-gradient(transparent, rgb(0 0 0 / var(--print,1)) 4% 56%, black 74% 88%, transparent);
+    mask-image: var(--wash);
+    /* On shorter phones the painted landscape ends just inside the viewport. */
+    @container (aspect-ratio > 12 / 25) {
+      mask-image: var(--wash), linear-gradient(to right, transparent, black 5% 95%, transparent);
+      mask-composite: intersect;
+    }
   }
   & .ed-title-action { bottom: 11.9%; }
   & .ed-continue { position: relative; }
