@@ -8,9 +8,10 @@ type Point = { x: number; y: number };
 const tau = 2 * Math.PI;
 const { sin, cos } = Math;
 
-// The desktop art surface gives particles 25% extra room on each side.
-// Input, the light source and all connecting lines use the original width.
+// The art extends above and below the original square on both screens.
+// Keep the disc, input and lighting in the original 1080-unit coordinates.
 export function orbWidth(box: { width: number; height: number }) {
+  if (box.height > box.width + 1) return box.height / 1.3;
   return box.width > box.height + 1 ? box.width / 1.5 : box.width;
 }
 

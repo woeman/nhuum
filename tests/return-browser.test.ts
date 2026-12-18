@@ -78,7 +78,16 @@ async function exercise(app) {
     check(document.elementFromPoint(sphere.x + sphere.width / 2, sphere.y + sphere.height / 2) === grip &&
       getComputedStyle(grip).touchAction === 'pinch-zoom' && getComputedStyle(orb).touchAction === 'pan-y',
       'vertical drag must stay on the sphere, with scrolling outside');
-    check(Math.abs(rect('.ed-grip').width - sphere.width * 678 / 1080) < 1, 'wrong spin area');
+    // The whole portrait drawing surface must fit, including the wisps.
+    const title = rect('.ed-front');
+    const disc = rect('.ed-grip');
+    check(sphere.height > sphere.width && sphere.left >= title.left - 1 && sphere.right <= title.right + 1 &&
+      sphere.top >= title.top - 1 && sphere.bottom <= title.bottom + 1, 'phone orbit cropped');
+    check(Math.abs(disc.width - sphere.height * 678 / 1404) < 1 &&
+      Math.abs(disc.left + disc.width / 2 - sphere.left - sphere.width / 2) < 1 &&
+      Math.abs(disc.top + disc.height / 2 - sphere.top - sphere.height / 2) < 1, 'wrong spin area');
+    check(getComputedStyle(orb).pointerEvents === 'none' && disc.width >= title.width * .5,
+      'phone effects blocked input or shrank the sphere too far');
     const press = el => el.dispatchEvent(new PointerEvent('pointerdown', {
       pointerId: 23, button: 0, isPrimary: true, bubbles: true, pointerType: 'touch'
     }));
