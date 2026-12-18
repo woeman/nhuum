@@ -122,7 +122,9 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     canvas.style.setProperty('--energy', (calm ? 0 : unit(rest + energy)).toFixed(2));
     // Fade the printed sun with its animated counterpart instead of doubling it.
     if (theme === 'swiss' || theme === 'ink') {
-      host.style.setProperty('--print', (calm ? 1 : 1 - unit(energy * 1.5)).toFixed(2));
+      // The Ink plate and canvas share one fade, including on quick taps.
+      const mix = theme === 'ink' ? energy / (1 - rest) : energy * 1.5;
+      host.style.setProperty('--print', (calm ? 1 : 1 - unit(mix)).toFixed(2));
     }
     // Reuse the renderer's colour wheel, including the Glass refraction.
     // Inertia carries the last touch colour, then the clock settles to idle.
