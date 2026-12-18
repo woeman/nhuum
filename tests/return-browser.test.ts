@@ -48,12 +48,29 @@ async function exercise(app) {
     app.go({ name:'terminal' }, true);
     await waitFor(() => painted('.return-orb'), 'terminal art');
     const rect = sel => q(sel).getBoundingClientRect();
+    await waitFor(() => painted('.ed-orbit'), 'orbit reaches the controls');
+    check(getComputedStyle(q('.ed-orbit')).pointerEvents === 'none', 'orbit intercepted input');
+    const play = q('.ed-title-action');
+    const orb = q('.return-orb');
+    const press = el => el.dispatchEvent(new PointerEvent('pointerdown', {
+      pointerId: 23, button: 0, isPrimary: true, bubbles: true, pointerType: 'touch'
+    }));
+    const cancel = () => window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 23 }));
+    for (const el of [play, q('.ed-links a'), q('.ed-settings')]) {
+      press(el);
+      check(el.hasAttribute('data-lit'), 'control did not receive contact');
+      await waitFor(() => Number(orb.style.getPropertyValue('--energy')) > .55 &&
+        Number(play.style.getPropertyValue('--shine')) > .23, 'button did not reach the sphere');
+      cancel();
+      check(!el.hasAttribute('data-lit'), 'cancelled press stuck');
+    }
     check(rect('.ed-title-action').bottom <= h && rect('.ed-links').bottom <= h, 'title action outside first view');
     check(rect('.seals').top >= h && rect('.containment').top >= h, 'instruments covered the title');
     check(!q('.tabs').getClientRects().length, 'terminal tabs on an illustrated title');
     check([...document.querySelectorAll('.seal__name')].every(n => n.scrollWidth <= n.clientWidth + 1), 'clipped tribute');
     check(document.documentElement.scrollWidth <= w + 1, 'terminal overflow');
     app.go({ name:'rituals', ritual:'order' },true);
+    check(!q('.ed-orbit') && !play.style.getPropertyValue('--drift'), 'orbit leaked on navigation');
     check(document.querySelectorAll('.levels__grid .level').length === {swiss:30,archive:6,ink:20,glass:16}[theme], 'wrong picker');
     app.go(route, true);
     await waitFor(() => painted('.return-sky'), 'board weather');
@@ -82,6 +99,12 @@ async function exercise(app) {
   q('.return-history .return-row:last-child button').click();
   check(read().completions.length === 1 && read().returns.history[0].theme === 'ink', 'replay changed original');
   app.updateSettings({ reducedMotion:'on' });
+  app.go({name:'terminal'}, true);
+  await waitFor(() => q('.return-orb-ready'), 'reduced motion title');
+  const home = q('.ed-title-action');
+  home.dispatchEvent(new PointerEvent('pointerdown', { button:0, isPrimary:true, pointerId:21 }));
+  check(!home.hasAttribute('data-lit') && !home.style.getPropertyValue('--drift') &&
+    !painted('.ed-orbit'), 'decorative motion in reduced mode');
   app.go(route, true);
   await waitFor(() => q('.board'), 'reopened puzzle');
   check(!q('.return-sky, .return-finale, .return-replay'), 'motion persisted in quiet mode');
