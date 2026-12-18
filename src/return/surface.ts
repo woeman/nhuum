@@ -5,6 +5,7 @@ export interface Art {
   preload(theme: Look): Promise<unknown>;
   board: Paint;
   pigments?(dx: number, dy: number): number[];
+  wideOrb?: boolean;
   orb: Paint;
   finale: Paint;
   names: string[][];

@@ -1117,7 +1117,7 @@ const archiveLife = (() => {
     deepRock(c,t,p);pastel(c,1,p);
     const f=sat(p.force),base=3.98+.58*sin(t*.57-.66)+.065*sin(t*1.32);
     const angle=base+f*(3.965+.83*p.dx-.35*p.dy-base);
-    c.save();c.beginPath();c.rect(0,586,1080,1165);c.clip();c.globalCompositeOperation='lighter';
+    c.save();if(!p.wide){c.beginPath();c.rect(0,586,1080,1165);c.clip()}c.globalCompositeOperation='lighter';
     sparks(c,t,p,f,angle);sunrise(c,t,p,f,angle);
     awaking(c,t,p,f,angle);firefilm(c,t,p);
     c.restore();
@@ -1446,7 +1446,7 @@ const inkLife = (() => {
       }
       let u2=fract(time*1.72-.6*xx+.41*h+.088*sin(13*xx));
       let y0=max(412+37*d+11*j+9*cos(t*2.4+7*xx),top-(44+129*h)*smooth(u2*2.6));
-      if(xx<.46||xx>.77)filament(c,x,y0,top+35+76*d,spread*.45,side*.6,smooth(u2*6)*smooth((1-u2)*3)*(.19+.54*j),ink,i,t,lean*.1);
+      if(p.wide||xx<.46||xx>.77)filament(c,x,y0,top+35+76*d,spread*.45,side*.6,smooth(u2*6)*smooth((1-u2)*3)*(.19+.54*j),ink,i,t,lean*.1);
     }
     c.restore();
   }
@@ -1470,7 +1470,7 @@ const inkLife = (() => {
         let w=k/38, th=angle-len*(1-w);
         let radius=r+(4+15*d)*sin(2*th+1.56*t)+.97*sin(k*5+j)+3*f*sin(t*5+th*6);
         let x=532+cos(th)*radius,y=882+sin(th)*radius*.975;
-        if(k===0||rnd(j*77+k)>.926||hypot(x-790,y-522)<81||y<416)c.moveTo(x,y);
+        if(k===0||rnd(j*77+k)>.926||(!p.wide&&(hypot(x-790,y-522)<81||y<416)))c.moveTo(x,y);
         else c.lineTo(x,y);
       }
       c.stroke()
@@ -1507,7 +1507,7 @@ const inkLife = (() => {
   }
 
   return function inkLife(c,t,p){
-    c.save();c.beginPath();c.rect(0,407,1080,1456);c.clip();
+    c.save();if(!p.wide){c.beginPath();c.rect(0,407,1080,1456);c.clip()}
     const f=sat(p.force);
     deepRock(c,t,p);valley(c);haze(c,t*1.48,p.dx*f);edge(c,t,p);meridians(c,t,p);peaks(c,t,p);threads(c,t,p);
     fray(c,t,p,f);flock(c,t,p.dy*f);
@@ -1900,7 +1900,7 @@ const worlds=[swissLife,archiveLife,inkLife,glassLife];
 
 return function(c,s,t,u,v,f,e){
  const p=newOrbit(s);p.phase=p.time=t;p.events=[];p.force=f;p.flush=0;p.mini=true;p.solved=4;
- p.dx=e.dx??(.66*Math.sin(u));p.dy=e.dy??v;p.pageTint=e.pageTint;p.tones=p.pageTint||pigments(p.dx,p.dy);
+ p.dx=e.dx??(.66*Math.sin(u));p.dy=e.dy??v;p.wide=e.wide;p.pageTint=e.pageTint;p.tones=p.pageTint||pigments(p.dx,p.dy);
  p.fast=e.speed||0;p.flush=Math.max(0,(e.contact-.18)/.82);
  p.x+=p.dx*412;p.y+=p.dy*412;
  rotateOrb(p,-v+.17*Math.sin(t*.63),u+t*.222,.15*Math.sin(t*.78));
@@ -2649,7 +2649,7 @@ const eco2=(()=>{
        }
      }c.restore()
    }
-   c.save();c.beginPath();c.rect(-540,-540,1080,1080);c.clip();c.lineCap='round';c.lineJoin='round';
+   c.save();if(!E.wide){c.beginPath();c.rect(-540,-540,1080,1080);c.clip()}c.lineCap='round';c.lineJoin='round';
    const dx=full*([89,80,-36,-22][j]+turn*49),dy=full*([18,-115,-106,-17][j]+pitch*36),size=1-[.25,.28,.24,.22][j]*full;
    const mx=dx+turn*6,my=dy+w*4;
    // Behind the moon, the twelve traces stretch into a real topography.
@@ -3377,7 +3377,7 @@ function paint(c,s,E,x=540,y=800,w=1080){
     p.trace=p.trace.map((v,i)=>clamp(v+.08*(sin(phase+i)-sin(i))))
  }
  const col=palettes[s][0],ky=[752,752,703,773][s],rr=[361,386,327,432][s];
- c.save();c.translate(x,y);c.scale(w/1080,w/1080);c.beginPath();c.rect(-540,-540,1080,1080);c.clip();c.globalAlpha=1;
+ c.save();c.translate(x,y);c.scale(w/1080,w/1080);if(!E.wide){c.beginPath();c.rect(-540,-540,1080,1080);c.clip()}c.globalAlpha=1;
  const base=(scale=1,dx=0,dy=0)=>{c.save();c.translate(dx,dy);c.scale(339*scale/rr,339*scale/rr);c.translate(-540,-ky);inner(c,s,E,w,ky);c.restore();
  if(s===3){
   c.save();c.translate(dx,dy);c.scale(scale,scale);
@@ -3392,7 +3392,7 @@ function paint(c,s,E,x=540,y=800,w=1080){
  c.save();[eco0,eco1,eco2,eco3][s](c,E,base);c.restore();
  if(E.etch)ReturnFX.inscribe(c,s,E);
  // Dissolve the water, mist and ink into the page.
- if(s!==0)for(let j=0;j<4;j++){
+ if(s!==0&&!E.wide)for(let j=0;j<4;j++){
    let r=j<2?j===0?-1:1:0,d=j<2?0:j===2?-1:1;
    let span=j<2?34:s===3?92:44;
    let gr=c.createLinearGradient((540-span)*r,(540-span)*d,540*r,540*d);
@@ -4769,7 +4769,7 @@ const sky3=(()=>{
   c.save();c.lineCap='round';c.lineJoin='round';
   const bg=c.createRadialGradient(0,-30,440,0,-30,610);
   bg.addColorStop(0,'#062d36');bg.addColorStop(1,'#062d3600');
-  c.fillStyle=bg;c.globalAlpha=.97;c.fillRect(-541,-644,1082,1288);
+  c.fillStyle=bg;c.globalAlpha=.97;const span=E.wide?611:541;c.fillRect(-span,-644,span*2,1288);
   base(1-(rare===0?.36:.28)*b,0,(rare===0?-34:-21)*b,0);
   c.save();c.globalCompositeOperation='screen';
   [tide,drift,thunder,arcs][weather]();
@@ -4795,7 +4795,7 @@ const Climate=(()=>{
  }
  function draw(c,s,E,W,x=540,y=875,w=1080){
    c.save();c.translate(x,y);c.scale(w/1080,w/1080);
-   c.beginPath();c.rect(-540,-642,1080,1284);c.clip();c.globalAlpha=1;c.globalCompositeOperation='source-over';
+   if(!E.wide){c.beginPath();c.rect(-540,-642,1080,1284);c.clip()}c.globalAlpha=1;c.globalCompositeOperation='source-over';
    const base=(scale=1,dx=0,dy=0,rotation=0)=>{
      if(scale<.002)return;
      c.save();c.translate(dx,dy);c.rotate(rotation);
@@ -4803,6 +4803,8 @@ const Climate=(()=>{
      H.paint(c,s,E,0,0,1080*scale);c.restore()
    };
    c.save();art[s](c,E,W,base);c.restore();
+   // On wide screens the canvas mask tapers the weather beyond the orbit.
+   if(E.wide){c.restore();return}
    const col=palettes[s][0];
    if(w<1070)for(let k of [-1,1]){
      const gr=c.createLinearGradient(468*k,0,540*k,0);
@@ -6660,7 +6662,8 @@ function paintOrb(c,s,o,w,h){
  const E=Habitat.motion(world(o),finite(o.t),finite(o.turn),finite(o.pitch),clamp(finite(o.force,.12)));
  E.pageTint=o.pageTint;
  const W=sky(o);
- const size=Math.min(w,h);
+ E.wide=o.frame>0&&o.frame<1;
+ const size=E.wide?w*o.frame:Math.min(w,h);
  c.fillStyle=palettes[s][0];c.fillRect(0,0,w,h);
  Climate.draw(c,s,E,W,w/2,h/2,size);
 }
@@ -6696,7 +6699,7 @@ function paintFinale(c,s,o,w,h){
  ReturnFX.stage(c,s,o,G,info,kind,p);
 }
 globalThis.NhuumArt=Object.freeze({
- preload,pigments,
+ preload,pigments,wideOrb:true,
  orb:(c,o={})=>withSurface(c,o,paintOrb),
  board:(c,o={})=>withSurface(c,o,paintBoard),
  finale:(c,o={})=>withSurface(c,o,paintFinale),

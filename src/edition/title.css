@@ -217,6 +217,46 @@ html[data-theme=glass] .ed-front.ed-front {
   }
 }
 
+/* Desktop keeps the title column, but gives the illustration its own margins.
+   The larger canvases are transparent to input. The disc remains the grip. */
+@media (min-width: 700px) {
+  html[data-theme][data-route=terminal] .ed-front {
+    --page-h: max(420px, 100dvh - var(--safe-t) - var(--safe-b));
+    overflow: visible;
+    & .ed-signature, & .ed-notation { z-index: 1; }
+    & .ed-orbit {
+      width: min(170%, 96vw);
+      left: 50%; right: auto; transform: translateX(-50%);
+    }
+    /* Keep the entire art surface in view in tall or tiled windows. */
+    & .ed-figure { max-width: 48vw; }
+    & .ed-orb .return-orb.ed-room {
+      /* 1620 × 1404 art units around the original 1080 square. */
+      width: calc(var(--orb-size) * 1.5);
+      aspect-ratio: 15 / 13;
+      mask-image: radial-gradient(ellipse closest-side, black 76%, transparent 100%);
+      pointer-events: none;
+    }
+  }
+  html[data-theme=swiss] .ed-front.ed-front .ed-figure { max-width: 43vw; }
+  /* The printed plates carry their own paper or sky all the way to the
+     rectangular boundary. Blend those margins independently of the motion. */
+  html[data-theme=archive] .ed-front.ed-front .ed-orb:before {
+    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent),
+                linear-gradient(transparent, black 6% 92%, transparent);
+    mask-composite: intersect;
+  }
+  html[data-theme=glass] .ed-front.ed-front .ed-orb:before {
+    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent),
+                linear-gradient(transparent, black 8% 91%, transparent);
+    mask-composite: intersect;
+  }
+  html[data-theme=ink] .ed-front.ed-front .ed-orb:before {
+    mask-image: var(--wash), linear-gradient(to right, transparent, black 14% 86%, transparent);
+    mask-composite: intersect;
+  }
+}
+
 /* Today picks up the rules, type and selection marks of each level picker. */
 html[data-theme][data-route=terminal] .ed-today {
   width: min(88.6%, 520px); margin-inline: auto;

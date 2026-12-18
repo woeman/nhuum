@@ -8,6 +8,12 @@ type Point = { x: number; y: number };
 const tau = 2 * Math.PI;
 const { sin, cos } = Math;
 
+// The desktop art surface gives particles 25% extra room on each side.
+// Input, the light source and all connecting lines use the original width.
+export function orbWidth(box: { width: number; height: number }) {
+  return box.width > box.height + 1 ? box.width / 1.5 : box.width;
+}
+
 /** A transparent extension of the live renderer. No second clock, animation
  * loop, hit targets or navigation. All measurements are local to the title. */
 export function linkTitle(host: HTMLElement, sphere: HTMLCanvasElement, wake: () => void, quiet: () => boolean) {
@@ -36,7 +42,7 @@ export function linkTitle(host: HTMLElement, sphere: HTMLCanvasElement, wake: ()
     sheet.width = Math.round(w * scale);
     sheet.height = Math.round(h * scale);
     pen.setTransform(scale, 0, 0, scale, 0, 0);
-    return { w, h, globe: offset(sphere), action: offset(play), label: offset(word),
+    return { w, h, column: page.getBoundingClientRect().width, globe: offset(sphere), action: offset(play), label: offset(word),
       caption: offset(subject), anchors: controls.map(offset) };
   };
 
@@ -76,7 +82,7 @@ export function linkTitle(host: HTMLElement, sphere: HTMLCanvasElement, wake: ()
   window.addEventListener('blur', stop, options);
   document.addEventListener('visibilitychange', stop, options);
   const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => { box = undefined; wake(); });
-  for (const el of [sheet, sphere, word, subject, ...controls]) resize?.observe(el);
+  for (const el of [page, sheet, sphere, word, subject, ...controls]) resize?.observe(el);
 
   function pull() {
     if (!selected) return;
@@ -89,8 +95,8 @@ export function linkTitle(host: HTMLElement, sphere: HTMLCanvasElement, wake: ()
 
   const paint = (f: Frame) => {
     const p = pen;
-    const { w, h, globe, action, label, caption, anchors } = box ??= measure();
-    p.clearRect(0, 0, w, h);
+    const { w: sheetWidth, column: w, h, globe, action, label, caption, anchors } = box ??= measure();
+    p.clearRect(0, 0, sheetWidth, h);
     if (f.calm) { stop(); clearMotion(); return; }
     const { theme, t, turn, velocity, force, dx, gain } = f;
     const touch = pull();
@@ -98,7 +104,7 @@ export function linkTitle(host: HTMLElement, sphere: HTMLCanvasElement, wake: ()
     const phase = turn * 1.5 + t * .64;
     const swing = .23 * sin(phase) + .51 * energy * dx + .26 * Math.tanh(velocity);
     const {x,y} = globe;
-    const r = globe.w * 339 / 1080;
+    const r = orbWidth({ width: globe.w, height: globe.h }) * 339 / 1080;
     const rim = y + r;
     const contact = theme === 'swiss' ? action.top : theme === 'archive'
       ? caption.top - 8 : label.top - (theme === 'ink' ? 5 : 0);
