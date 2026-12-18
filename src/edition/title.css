@@ -1,14 +1,14 @@
 /* A single non-interactive light field, above the opaque plates and below
    modal dialogs. The last colour stop stays visible even in the far corner. */
 .ed-wash {
-  position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  position: fixed; inset: calc(-1 * var(--bleed)); z-index: 3; pointer-events: none; opacity: 0;
   mix-blend-mode: multiply;
   background: radial-gradient(ellipse farthest-corner at var(--light),
-    rgb(var(--dye) / .9), rgb(var(--dye) / .73) 45%, rgb(var(--dye) / .54));
+    rgb(var(--dye) / .94), rgb(var(--dye) / .84) 45%, rgb(var(--dye) / var(--edge)));
 }
 html[data-theme=ink] .ed-wash {
   background: radial-gradient(ellipse farthest-corner at var(--light),
-    rgb(var(--dye) / .7), rgb(var(--dye) / .55) 45%, rgb(var(--dye) / .36));
+    rgb(var(--dye) / .74), rgb(var(--dye) / .65) 45%, rgb(var(--dye) / var(--edge)));
 }
 html:is([data-theme=archive],[data-theme=glass]) .ed-wash {
   mix-blend-mode: screen;
@@ -19,7 +19,7 @@ html:is([data-theme=archive],[data-theme=glass]) .ed-wash {
     radial-gradient(circle var(--radius) at var(--centre),
       transparent 78%, rgb(var(--dye) / .12) 109%, transparent 160%),
     radial-gradient(ellipse farthest-corner at var(--light),
-      rgb(var(--dye) / .21), rgb(var(--dye) / .15) 54%, rgb(var(--dye) / .105));
+      rgb(var(--dye) / .23), rgb(var(--dye) / .20) 54%, rgb(var(--dye) / var(--edge)));
 }
 html:is([data-atmosphere=minimal],[data-motion=reduced]) .ed-wash { visibility: hidden; }
 
@@ -75,14 +75,24 @@ html[data-theme][data-route=terminal] .ed-front {
     background: var(--ed-print) center / contain no-repeat;
     pointer-events: none;
   }
+  & .ed-orb .return-orb, & .ed-orb .ed-grip {
+    position: absolute; left: 50%; top: var(--orb-y, 50%); transform: translate(-50%,-50%);
+  }
+  /* Only a gesture started on the disc owns both axes. The surrounding
+     canvas and margins still scroll to Today. Keep two-finger zoom. */
+  & .ed-orb .ed-grip {
+    display: none; width: calc(var(--orb-size) * 678 / 1080); aspect-ratio: 1;
+    border-radius: 50%; touch-action: pinch-zoom; cursor: grab;
+  }
+  & .ed-orb .ed-grip:active { cursor: grabbing; }
   & .ed-orb .return-orb {
-    left: 50%; top: 50%; transform: translate(-50%,-50%);
-    width: 128%; height: auto; aspect-ratio: 1; max-width: none;
+    width: var(--orb-size); height: auto; aspect-ratio: 1; max-width: none;
     mask-image: radial-gradient(ellipse closest-side, #000 65%, transparent 93%);
     opacity: var(--energy, .36); transition: opacity .18s ease-out;
   }
   & .ed-orb .return-orb:active { cursor: grabbing; }
 }
+html[data-theme][data-route=terminal]:not([data-motion=reduced],[data-atmosphere=minimal]) .ed-orb.return-orb-ready .ed-grip { display: block; }
 html[data-theme=swiss] .ed-front.ed-front {
   --ed-wordmark: url('../assets/themes/swiss-wordmark.webp');
   --ed-print: url('../assets/themes/swiss-orrin.webp');
@@ -91,7 +101,7 @@ html[data-theme=swiss] .ed-front.ed-front {
   & .ed-signature { top: 18.65%; letter-spacing: -.075em !important; font-size: 28cqw; font-weight: 700; text-align: left; left: 3.4%; }
   &::before { content: ''; position: absolute; inset: 11.16% 6% auto; border-top: 1.5px solid; }
   & .ed-figure { width: min(86cqw,41cqh); top: 48%; }
-  & .ed-orb .return-orb { width: 147%; }
+  --orb-size: 147%;
   & .ed-title-action { inset-inline: 5.7%; height: 13.55%; bottom: 11.3%; gap: 1.5cqh; align-items: flex-start; border-block: 1px solid var(--t-line); border-top: 1.5px solid; padding-top: .85cqh; }
   & .ed-continue { width: 100%; justify-content: space-between; font-size: 8cqw; font-weight: 500; letter-spacing: -.065em; }
   & .ed-continue svg { width: 10cqw; stroke-width: 1.6; }
@@ -113,7 +123,7 @@ html[data-theme=archive] .ed-front.ed-front {
   & .ed-notation::before, & .ed-notation::after { content: ''; width: 10cqw; margin-inline: 1.9cqw; border-top: 1px solid #745127; }
   & .ed-figure { top: 49.55%; width: min(100cqw,48cqh); }
   & .ed-orb:before { height: 103.704%; }
-  & .ed-orb .return-orb { width: 127%; top: 47%; }
+  --orb-size: 127%; --orb-y: 47%;
   & .ed-title-action { inset-inline: 11.6%; bottom: 12.3%; height: 13.4%; border-bottom: 1px solid #473521; flex-direction: column-reverse; gap: 2.3cqh; }
   & .ed-subject { text-transform: uppercase; color: var(--t-accent); font-size: 3.04cqw; letter-spacing: .12em; }
   & .ed-continue { font-size: 7.2cqw; }
@@ -128,7 +138,8 @@ html[data-theme=ink] .ed-front.ed-front {
   & .ed-signature { left: -4.7%; top: 12.7%; letter-spacing: -.058em !important; font-size: 15.3cqw; }
   & .ed-figure { width: min(100cqw,48cqh); top: 42.9%; }
   & .ed-orb:before { height: 131.55%; top: -3%; mask-image: linear-gradient(transparent,black 4%,black 88%,transparent); }
-  & .ed-orb .return-orb { width: 130%; mix-blend-mode: multiply; }
+  --orb-size: 130%;
+  & .ed-orb .return-orb { mix-blend-mode: multiply; }
   & .ed-title-action { bottom: 10.35%; height: 10.5%; gap: 1.68cqh; }
   & .ed-continue { font-size: 7.1cqw; font-style: italic; }
   & .ed-subject { font-size: 3.18cqw; text-transform: uppercase; letter-spacing: .14em; }
@@ -144,7 +155,7 @@ html[data-theme=glass] .ed-front.ed-front {
   & .ed-signature { font-size: 16.5cqw; font-weight: 300; letter-spacing: .06em !important; top: 16%; }
   & .ed-figure { width: min(100cqw,51cqh); top: 43.75%; }
   & .ed-orb:before { mask-image: linear-gradient(transparent,black 11%,black 91%,transparent); }
-  & .ed-orb .return-orb { width: 131%; }
+  --orb-size: 131%;
   & .ed-title-action { inset-inline: 19%; bottom: 14.4%; height: 12.7%; gap: 2.6cqh; }
   & .ed-continue { gap: 6cqw; justify-content: center; font-size: 5.6cqw; font-weight: 500; width: 100%; min-height: max(46px,7.7cqh); border-radius: 99px; background: linear-gradient(132deg,#b6fff932,transparent 70%), #0d383a80; border: 1px solid #b6d5d580; }
   & .ed-continue span { margin-right: -5cqw; }

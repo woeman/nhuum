@@ -52,6 +52,14 @@ async function exercise(app) {
     check(getComputedStyle(q('.ed-orbit')).pointerEvents === 'none', 'orbit intercepted input');
     const play = q('.ed-title-action');
     const orb = q('.return-orb');
+    const bar = q('meta[name="theme-color"]');
+    const idle = bar.content;
+    const grip = q('.ed-grip');
+    const sphere = rect('.return-orb');
+    check(document.elementFromPoint(sphere.x + sphere.width / 2, sphere.y + sphere.height / 2) === grip &&
+      getComputedStyle(grip).touchAction === 'pinch-zoom' && getComputedStyle(orb).touchAction === 'pan-y',
+      'vertical drag must stay on the sphere, with scrolling outside');
+    check(Math.abs(rect('.ed-grip').width - sphere.width * 678 / 1080) < 1, 'wrong spin area');
     const press = el => el.dispatchEvent(new PointerEvent('pointerdown', {
       pointerId: 23, button: 0, isPrimary: true, bubbles: true, pointerType: 'touch'
     }));
@@ -65,11 +73,12 @@ async function exercise(app) {
       const edges = rect('.ed-wash');
       check(wash.parentElement === document.body && getComputedStyle(wash).pointerEvents === 'none' &&
         Number(wash.style.opacity) > 0 && wash.style.getPropertyValue('--dye') &&
-        getComputedStyle(wash).backgroundImage !== 'none', 'missing touch colour');
+        getComputedStyle(wash).backgroundImage !== 'none' &&
+        Number(wash.style.getPropertyValue('--edge')) > 0 && bar.content !== idle, 'missing touch colour');
       // Classic scrollbars are included in innerWidth but outside the painted viewport.
       const { clientWidth, clientHeight } = document.documentElement;
-      check(edges.left === 0 && edges.top === 0 && edges.right === clientWidth &&
-        edges.bottom === clientHeight, 'touch colour clipped');
+      check(edges.left < 0 && edges.top < 0 && edges.right > clientWidth &&
+        edges.bottom > clientHeight, 'touch colour clipped');
       cancel();
       check(!el.hasAttribute('data-lit'), 'cancelled press stuck');
     }
@@ -79,7 +88,8 @@ async function exercise(app) {
     check([...document.querySelectorAll('.seal__name')].every(n => n.scrollWidth <= n.clientWidth + 1), 'clipped tribute');
     check(document.documentElement.scrollWidth <= w + 1, 'terminal overflow');
     app.go({ name:'rituals', ritual:'order' },true);
-    check(!q('.ed-orbit, .ed-wash') && !play.style.getPropertyValue('--drift'), 'orbit leaked on navigation');
+    check(bar.content === idle, 'browser bar kept the spin colour');
+    check(!q('.ed-orbit, .ed-wash, .ed-grip') && !play.style.getPropertyValue('--drift'), 'orbit leaked on navigation');
     check(document.querySelectorAll('.levels__grid .level').length === {swiss:30,archive:6,ink:20,glass:16}[theme], 'wrong picker');
     app.go(route, true);
     await waitFor(() => painted('.return-sky'), 'board weather');
@@ -138,7 +148,8 @@ async function exercise(app) {
   const home = q('.ed-title-action');
   home.dispatchEvent(new PointerEvent('pointerdown', { button:0, isPrimary:true, pointerId:21 }));
   check(!home.hasAttribute('data-lit') && !home.style.getPropertyValue('--drift') &&
-    !painted('.ed-orbit') && getComputedStyle(q('.ed-wash')).visibility === 'hidden', 'decorative motion in reduced mode');
+    !painted('.ed-orbit') && getComputedStyle(q('.ed-grip')).display === 'none' &&
+    getComputedStyle(q('.ed-wash')).visibility === 'hidden', 'decorative motion in reduced mode');
   app.go(route, true);
   await waitFor(() => q('.board'), 'reopened puzzle');
   check(!q('.return-sky, .return-finale, .return-replay'), 'motion persisted in quiet mode');
