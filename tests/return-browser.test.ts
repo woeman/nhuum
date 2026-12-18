@@ -61,6 +61,13 @@ async function exercise(app) {
       check(el.hasAttribute('data-lit'), 'control did not receive contact');
       await waitFor(() => Number(orb.style.getPropertyValue('--energy')) > .55 &&
         Number(play.style.getPropertyValue('--shine')) > .23, 'button did not reach the sphere');
+      const wash = q('.ed-wash');
+      const edges = rect('.ed-wash');
+      check(wash.parentElement === document.body && getComputedStyle(wash).pointerEvents === 'none' &&
+        Number(wash.style.opacity) > 0 && wash.style.getPropertyValue('--dye') &&
+        getComputedStyle(wash).backgroundImage !== 'none', 'missing touch colour');
+      check(edges.left === 0 && edges.top === 0 && edges.right === innerWidth &&
+        edges.bottom === innerHeight, 'touch colour clipped');
       cancel();
       check(!el.hasAttribute('data-lit'), 'cancelled press stuck');
     }
@@ -70,7 +77,7 @@ async function exercise(app) {
     check([...document.querySelectorAll('.seal__name')].every(n => n.scrollWidth <= n.clientWidth + 1), 'clipped tribute');
     check(document.documentElement.scrollWidth <= w + 1, 'terminal overflow');
     app.go({ name:'rituals', ritual:'order' },true);
-    check(!q('.ed-orbit') && !play.style.getPropertyValue('--drift'), 'orbit leaked on navigation');
+    check(!q('.ed-orbit, .ed-wash') && !play.style.getPropertyValue('--drift'), 'orbit leaked on navigation');
     check(document.querySelectorAll('.levels__grid .level').length === {swiss:30,archive:6,ink:20,glass:16}[theme], 'wrong picker');
     app.go(route, true);
     await waitFor(() => painted('.return-sky'), 'board weather');
@@ -129,7 +136,7 @@ async function exercise(app) {
   const home = q('.ed-title-action');
   home.dispatchEvent(new PointerEvent('pointerdown', { button:0, isPrimary:true, pointerId:21 }));
   check(!home.hasAttribute('data-lit') && !home.style.getPropertyValue('--drift') &&
-    !painted('.ed-orbit'), 'decorative motion in reduced mode');
+    !painted('.ed-orbit') && getComputedStyle(q('.ed-wash')).visibility === 'hidden', 'decorative motion in reduced mode');
   app.go(route, true);
   await waitFor(() => q('.board'), 'reopened puzzle');
   check(!q('.return-sky, .return-finale, .return-replay'), 'motion persisted in quiet mode');

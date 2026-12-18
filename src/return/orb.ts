@@ -14,12 +14,24 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
   let rare = -1, start = 0, pressed = 0, lastTouch = -30000;
   const quiet = () => app.reducedMotion || app.settings.atmosphere === 'minimal';
   const title = linkTitle(host, canvas, () => layer.wake(), quiet);
+  // Keep the touch target and ink/particle masks on the sphere. Light alone
+  // escapes the title's width, overflow clip, transforms and safe-area padding.
+  const wash = document.createElement('div');
+  wash.className = 'ed-wash';
+  wash.setAttribute('aria-hidden', 'true');
+  document.body.append(wash);
+  const clearWash = () => {
+    wash.style.opacity = '0';
+    active = rare = -1;
+    velocity = force = pressed = 0;
+  };
   const reset = () => {
+    wash.remove();
     title?.destroy();
     host.classList.remove('return-orb-ready');
     host.removeAttribute('style');
   };
-  const layer = surface(canvas, 960, (ctx, art, t, dt) => {
+  const layer = surface(canvas, 960, (ctx, art, t, dt, box) => {
     const theme = app.theme;
     const calm = quiet();
     const muted = app.settings.atmosphere === 'subdued';
@@ -63,7 +75,22 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     if (theme === 'swiss' || theme === 'ink') {
       host.style.setProperty('--print', (calm ? 1 : 1 - unit(energy * 1.5)).toFixed(2));
     }
-    art.orb(ctx, { ...state, ...sky, theme, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
+    // Reuse the renderer's colour wheel, including the Glass refraction.
+    // Inertia carries the last touch colour, then the clock settles to idle.
+    const strength = calm ? 0 : Math.max(force, unit(Math.abs(velocity) * .29));
+    const pageTint = strength > .01 ? art.pigments?.(dx, dy) : undefined;
+    if (pageTint) {
+      const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+      const radius = box.width * 339 / 1080;
+      wash.style.setProperty('--dye', pageTint.map(Math.round).join(' '));
+      wash.style.setProperty('--light', (cx + dx * radius).toFixed(1) + 'px ' + (cy + dy * radius).toFixed(1) + 'px');
+      wash.style.setProperty('--centre', cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px');
+      wash.style.setProperty('--radius', radius.toFixed(1) + 'px');
+      wash.style.opacity = (strength * (muted ? .45 : 1)).toFixed(3);
+    } else if (wash.style.opacity !== '0') {
+      wash.style.opacity = '0';
+    }
+    art.orb(ctx, { ...state, ...sky, pageTint, theme, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
       speed: unit(Math.abs(velocity) / 4), rare, rareProgress: unit((t - start) / 8),
       intensity: calm ? .14 : sky.intensity * (muted ? .45 : 1) });
     title?.paint({ theme, t, turn, velocity, force, dx, gain: muted ? .45 : 1, calm });
@@ -72,7 +99,7 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
     if (active !== -1 || Math.abs(velocity) > .23 || force > .05) return 36;
     if (rare >= 0) return 24;
     return muted || (t > 16 && now - lastTouch > 10000) ? 7 : 16;
-  }, reset);
+  }, reset, clearWash);
 
   const touch = (e: PointerEvent) => {
     const box = canvas.getBoundingClientRect();

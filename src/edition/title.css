@@ -1,3 +1,28 @@
+/* A single non-interactive light field, above the opaque plates and below
+   modal dialogs. The last colour stop stays visible even in the far corner. */
+.ed-wash {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  mix-blend-mode: multiply;
+  background: radial-gradient(ellipse farthest-corner at var(--light),
+    rgb(var(--dye) / .9), rgb(var(--dye) / .73) 45%, rgb(var(--dye) / .54));
+}
+html[data-theme=ink] .ed-wash {
+  background: radial-gradient(ellipse farthest-corner at var(--light),
+    rgb(var(--dye) / .7), rgb(var(--dye) / .55) 45%, rgb(var(--dye) / .36));
+}
+html:is([data-theme=archive],[data-theme=glass]) .ed-wash {
+  mix-blend-mode: screen;
+  /* Leave the dark core intact. Concentrate the spill beyond the rim. */
+  mask-image: radial-gradient(circle var(--radius) at var(--centre),
+    rgb(0 0 0 / .24) 48%, black 100%);
+  background:
+    radial-gradient(circle var(--radius) at var(--centre),
+      transparent 78%, rgb(var(--dye) / .12) 109%, transparent 160%),
+    radial-gradient(ellipse farthest-corner at var(--light),
+      rgb(var(--dye) / .21), rgb(var(--dye) / .15) 54%, rgb(var(--dye) / .105));
+}
+html:is([data-atmosphere=minimal],[data-motion=reduced]) .ed-wash { visibility: hidden; }
+
 /* A single safe viewport for the title. Today follows in normal document flow. */
 html[data-theme][data-route=terminal] .main { max-width: none; }
 .ed-front {
