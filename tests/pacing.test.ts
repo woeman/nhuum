@@ -2,12 +2,12 @@
 // rules and the real archive. The findings that led here are in
 // docs/PACING.md. The browser version is scripts/month-sim.cjs.
 import { describe, expect, it } from 'vitest';
-import { isHeld, lapseIsNews, movementFor, nextSequenceIn, sequenceQueue, storyAhead, updateUnlocks, computeProgress, type LoreRecord } from '../src/core/progression.ts';
+import { isHeld, lapseIsNews, movementFor, nextSequenceIn, opensNext, rowHint, sequenceQueue, storyAhead, updateUnlocks, computeProgress, type LoreRecord } from '../src/core/progression.ts';
 import { evaluate } from '../src/core/covenant.ts';
 import { appeasedLine, APPEASED_LINES } from '../src/core/seals.ts';
 import { freshSave, migrate, type CompletionRecord, type Save } from '../src/core/storage.ts';
 import { addDays, DAY_MS } from '../src/core/time.ts';
-import { byId, PLAYERS, simulate, TZ, type Day } from './helpers/month.ts';
+import { byId, DAY1, PLAYERS, POOL, simulate, TZ, type Day } from './helpers/month.ts';
 
 const isStory = (id: string) => byId.get(id)!.unlock.type === 'sequence';
 const isSpine = (id: string) => isStory(id) && byId.get(id)!.tier !== 'texture';
@@ -103,6 +103,39 @@ describe('the covenant speaks when it happens', () => {
     expect(updateUnlocks(save, computeProgress(save.completions), once, late, pool, { tz: 'UTC', perDay: 1 })).toEqual([]);
     expect(isHeld('cf-recovered', save)).toBe(false); // or the home would say "Another day" for good
     expect(updateUnlocks(save, computeProgress(save.completions), { ...once, recoveries: 2 }, late, pool, { tz: 'UTC', perDay: 1 })).toEqual(['cf-recovered']);
+  });
+});
+
+describe('sealed rows promise only what the day can deliver', () => {
+  const calm = evaluate([], [], 0);
+  const limit = { tz: TZ, perDay: 1 };
+  const hints = (save: Save, now: number) => {
+    const p = computeProgress(save.completions);
+    updateUnlocks(save, p, calm, now, POOL, limit);
+    const next = opensNext(save, p, calm, now, POOL, limit);
+    const rows = [...storyAhead(p.clearance, save.unlocked, 3).map((x) => x.rec), ...POOL.filter((r) => r.unlock.type !== 'sequence' && !save.unlocked[r.id])];
+    return { next, rows: rows.map((r) => ({ id: r.id, hint: rowHint(r, p, save, now, TZ, next) })) };
+  };
+  it('a new player is told one tribute opens the first record', () => {
+    expect(hints(freshSave(DAY1), DAY1).rows.slice(0, 3).map((r) => r.hint)).toEqual(['1 more tribute', 'Sealed in sequence', 'Sealed in sequence']);
+  });
+  it('once the day is spent, nothing gives a number of tributes', () => {
+    const d = simulate(PLAYERS.steady, 1).at(-1)!;
+    const { rows } = hints(d.save, d.now + 60_000);
+    expect(rows[0].hint).toBe('Another day');
+    for (const r of rows) expect(r.hint, r.id).not.toMatch(/\d+ more|After a tribute/);
+  });
+  it('the next day, the one row that says "After a tribute" is the one that opens, and looking changes nothing', () => {
+    for (const days of [2, 3, 5, 12, 20]) {
+      const d = simulate(PLAYERS.steady, days).at(-1)!;
+      const now = d.now + DAY_MS;
+      const { next, rows } = hints(d.save, now);
+      expect(rows.filter((r) => r.hint === 'After a tribute').map((r) => r.id), `day ${days}`).toEqual([next]);
+      expect(d.save.unlocked[next!]).toBeUndefined();
+      const p = computeProgress(d.save.completions);
+      d.save.completions.push({ ...d.save.completions[0], sessionId: 'n', key: 'order:n@1', at: now });
+      expect(updateUnlocks(d.save, p, calm, now, POOL, limit)).toEqual([next]);
+    }
   });
 });
 
