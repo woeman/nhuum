@@ -4,10 +4,10 @@
 // kept away from new players, spaced days apart, and never announced.
 
 /**
- * Held for Will's review (Dec 25 2026). While false, nothing here can happen
- * in normal play. `?scares` previews every event on a throwaway save.
+ * The switch for all of them. Set to false and nothing here can happen in
+ * normal play. `?scares` previews every event on a throwaway save either way.
  */
-export const SCARES_LIVE: boolean = false;
+export const SCARES_LIVE: boolean = true;
 
 export const SCARES = ['unwind', 'shadow', 'silence', 'taps', 'occupancy', 'lastinput'] as const;
 export type Scare = (typeof SCARES)[number];

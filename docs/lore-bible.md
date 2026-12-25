@@ -650,3 +650,4 @@ Ninth Residential paperwork paired with Set 06. Released Nov 29.
 - The school sends end-of-term reports and serves dinners: 38 places, 39 trays (d25-sr-01, d25-sd-01).
 - The relocation request form, relocated from Section C, was found blank in the district laundry (d25-rf-01).
 - The Tithe Office keeps district returns. It answered a tapped question about the source column with one heavy knock (d25-tr-01).
+- Rare events (docs/SCARES.md): from Movement 3 the title screen can briefly report "C-7 occupancy / 1", then 2, then 1. After days away it can report "Last input / 03:14". Taps in the room can count out the last digit placed, and the room can fall silent before one heavy knock. No cause, person or listener is ever given.

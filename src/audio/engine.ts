@@ -61,6 +61,12 @@ export class Sound {
     this.settings = { ...settings };
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => this.background(document.hidden));
+      // Sound left on from last time: the page loads before any tap, so the browser
+      // holds the audio back until one. Start it on the first, whatever it lands on.
+      const wake = () => {
+        if (this.ctx && this.ctx.state !== 'running' && this.settings.enabled && !this.hidden) this.background(false);
+      };
+      for (const type of ['pointerup', 'click', 'keydown']) document.addEventListener(type, wake, true);
     }
   }
 
