@@ -2,7 +2,7 @@
 import type { App } from '../app.ts';
 import { mountOrb } from '../return/orb.ts';
 import { titlePage } from '../edition/title.ts';
-import { describePlan } from '../core/covenant.ts';
+import { describePlan, type Plan } from '../core/covenant.ts';
 import { isHeld, LORE, LORE_PER_DAY, nextSequenceIn, personalise, releaseAwaitsTribute, releasedToday, wholeTributes } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { murmuredFor } from '../content/murmured.ts';
@@ -72,6 +72,8 @@ function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']
   return next ? { route: { name: 'play', ritual: ritualId, puzzle: next.puzzle.id }, resume: false } : { route: { name: 'rituals', ritual: ritualId }, resume: false };
 }
 
+const hasActivePlan = (p: Plan | null) => p?.kind === 'daily' || p?.kind === 'weekly';
+
 function untilText(ms: number): string {
   const m = Math.max(0, Math.round(ms / 60000));
   const d = Math.floor(m / 1440);
@@ -91,23 +93,24 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const sessions = liveSessions(app.save.sessions).sort((a, b) => b.updatedAt - a.updatedAt);
   const seals = app.seals();
   const last = sessions[0]?.key.split(':')[0];
-  // A first visit starts with the small Order board. The featured daily
-  // and its seals stay independent, and a real saved session always wins.
-  const first = !last && !app.save.completions.length
-    ? RITUALS.find(r => r.id === 'order')?.puzzles.find(p => p.id === 'order-6e001')
-    : undefined;
-  const target = first ? 'order' : last ?? (!daily.solved ? daily.ritual.id :
-    seals.find(s => !s.sealed)?.ritual ?? daily.ritual.id);
-  const route: Parameters<App['go']>[0] = first
-    ? { name: 'play', ritual: target, puzzle: first.id }
-    : ritualTarget(app, target, daily, sessions).route;
-  const name = RITUALS.find(r => r.id === target)?.name ?? 'Rituals';
-  const index = route.name === 'play' ? String(Number(route.puzzle.slice(-3))).padStart(2, '0') : 'All';
+  // A saved session wins, then the daily (on a first visit, the small Order
+  // board), then the open seals. With all three pressed it offers the ritual
+  // that rested today, never the one just answered, which looked like a solve
+  // that had not counted.
+  const rested = RITUALS.find(r => !seals.some(s => s.ritual === r.id || s.by === r.id));
+  const target = last ?? (!daily.solved && !allSealed(seals) ? daily.ritual.id :
+    seals.find(s => !s.sealed)?.ritual ?? rested?.id ?? daily.ritual.id);
+  const route: Parameters<App['go']>[0] = ritualTarget(app, target, daily, sessions).route;
+  const ritual = RITUALS.find(r => r.id === target);
+  const puzzle = route.name === 'play' ? ritual?.puzzles.find(p => p.id === route.puzzle) : undefined;
+  const name = ritual?.name ?? 'Rituals';
+  const kind = ritual && puzzle ? kindLabel(ritual, puzzle).replace(/^(Quick|Classic) /, '') : 'All puzzles';
+  const resume = !!puzzle && sessions.some(s => s.key.startsWith(`${target}:${puzzle.id}@`));
 
   // The front page fills the safe viewport. Its middle control scrolls to
   // this focusable section, which is also reachable by a normal swipe.
   const today = h('section', { class: 'ed-today', tabindex: -1, 'aria-label': 'Today' });
-  screen.append(titlePage(app, viewport, route, name, index), today);
+  screen.append(titlePage(app, viewport, route, name, kind, resume), today);
   const arrow = () => h('span', { class: 'ed-next', 'aria-hidden': 'true', html: arrowSvg });
   const label = (value: string) => h('span', { class: 'ed-aside' }, value);
   const openCovenant = () => covenantSheet(app, () => app.render());
@@ -197,13 +200,16 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   // A covenant made today starts at midnight.
   const st = cov.condition === 'none' && cov.pending && cov.pending.plan.kind !== 'casual' ? { word: 'Sworn', line: 'Made. It begins at midnight.' } : STATUS[cov.condition];
   const now = app.now;
-  const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed';
+  // A lapse on a daily covenant is over the instant it happens, so the next day the player opens the app says so.
+  const lapsed = app.lapseIsNews && hasActivePlan(cov.plan);
+  const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed' || lapsed;
   const hasPlan = !!(cov.plan || cov.pending) && cov.condition !== 'dormant';
   const plan = h('section', { class: 'containment', 'aria-label': 'Covenant', 'data-condition': cov.condition });
   plan.append(h('button', { class: 'ed-plan', type: 'button', onclick: openCovenant },
     h('span', {}, 'Covenant'), label(hasPlan ? st.word : 'Optional'), arrow()));
   if (hasPlan) {
     const lines = h('div', { class: 'ed-terms' });
+    if (lapsed) lines.append(h('p', { class: 'ed-lapse' }, 'The covenant lapsed. It has begun again.'));
     if (cov.condition === 'unstable' && (cov.deadline || cov.graceStart)) {
       const deadline = cov.deadline;
       lines.append(
@@ -220,7 +226,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       });
       meter.append(h('span', { style: `width:${Math.round(cov.severity * 100)}%` }));
       lines.append(meter);
-    } else lines.append(h('p', {}, st.line));
+    } else if (!lapsed) lines.append(h('p', {}, st.line));
     if (cov.current && cov.current.need > 0) {
       const c = cov.current;
       const period = c.kind === 'daily' ? 'Owed today' : 'Owed this week';

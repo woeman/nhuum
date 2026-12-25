@@ -94,6 +94,13 @@ export function typeLines(el: HTMLElement, lines: string[], reduced: boolean, cp
     ps.forEach((p) => (p.textContent = p.dataset.full!));
     return () => {};
   }
+  // The rest of each line is laid out but unseen, so the sheet keeps one size
+  // and its close button never moves under a finger.
+  const show = (p: HTMLElement, n: number) => {
+    const full = p.dataset.full!;
+    p.replaceChildren(h('span', {}, full.slice(0, n)), h('span', { class: 'typed__rest' }, full.slice(n)));
+  };
+  ps.forEach((p) => show(p, 0));
   let li = 0;
   let ci = 0;
   let stopped = false;
@@ -101,7 +108,7 @@ export function typeLines(el: HTMLElement, lines: string[], reduced: boolean, cp
     if (stopped || li >= ps.length) return;
     const full = ps[li].dataset.full!;
     ci = Math.min(full.length, ci + 2);
-    ps[li].textContent = full.slice(0, ci);
+    show(ps[li], ci);
     ps[li].classList.add('typed--live');
     if (ci >= full.length) {
       ps[li].classList.remove('typed--live');

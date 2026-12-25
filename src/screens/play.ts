@@ -8,7 +8,7 @@ import { dateKey } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
 import { numeral } from '../glyphs/numerals.ts';
 import { findPuzzle, isLab, ritualById } from '../puzzles/registry.ts';
-import { kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
+import { controlsHere, kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
 import { openSheet, toast } from '../ui/sheet.ts';
@@ -24,6 +24,8 @@ import { UI_HAPTICS } from '../audio/kit.ts';
 import { returnFrame, type ReturnFrame } from '../puzzles/return-frame.ts';
 import { mountReturn } from '../return/play.ts';
 import { finishPage, openTutorial } from '../edition/results.ts';
+import { LOGS } from '../content/archive/index.ts';
+import { arrowSvg } from '../edition/common.ts';
 import { boardHeading, pauseBoard } from '../edition/board.ts';
 import { haunt } from '../scares/stage.ts';
 
@@ -103,6 +105,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     timer: app.settings.timer ? timerEl : undefined,
     flag: [layer, flag].filter(Boolean).join(' · '),
     actions, leave, pause,
+    lesson: app.save.completions.some((c) => c.ritual === ritual.id) ? undefined : () => watch(openTutorial(app, ritual.id, help)),
   });
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const legend = h('div', { class: 'legend legend--strip', hidden: true, 'aria-label': 'Glyph legend' });
@@ -237,8 +240,23 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       resume: () => { tick(); paused = false; },
       restart,
       tutorial: () => watch(openTutorial(app, ritual.id, help)),
+      numerals: { label: app.settings.numerals === 'translated' ? 'Station numerals' : 'Plain numbers', swap: swapNumerals },
       quit: leave,
     });
+  }
+
+  /** Plain numbers from the pause menu, where people look for them, and back. Settings has every mode. */
+  function swapNumerals() {
+    const mode = app.settings.numerals === 'translated' ? 'dual' : 'translated';
+    app.updateSettings({ numerals: mode });
+    session.mixed = true;
+    board.setNumerals(mode);
+    legendBtn.hidden = mode === 'translated';
+    if (legendBtn.hidden) {
+      legend.hidden = true;
+      legendBtn.setAttribute('aria-pressed', 'false');
+    }
+    persist();
   }
 
   function toggleLegend() {
@@ -272,7 +290,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   }
 
   function help() {
-    const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
+    const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...controlsHere(ritual.controls).map((t) => h('li', {}, t))));
     body.prepend(h('div', { class: 'row' },
       h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); doHint(); } }, 'Listen'),
       !legendBtn.hidden && h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); toggleLegend(); } }, 'Legend')));
@@ -468,13 +486,24 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
   if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach · ${app.progress.stageName}`));
   if (app.progress.rank.index > res.before.rank) body.append(h('p', { class: 'complete__stage' }, `Clearance · ${app.progress.rank.name}`));
+  let found: HTMLElement | undefined;
   if (res.unlocked.length) {
     window.setTimeout(() => {
       app.sound.ui('teleprinter');
       feel(UI_HAPTICS.teleprinter);
     }, sealed ? sealAt + 850 : sealAt);
-    const list = h('div', { class: 'unlocks' }, h('p', { class: 'eyebrow' }, res.unlocked.length === 1 ? 'Record recovered' : 'Records recovered'));
-    for (const id of res.unlocked) {
+    // The day's release, record or log, sits on the solved page itself. Anything more stays below.
+    const firstId = run.grid ? res.unlocked[0] : undefined;
+    const others = run.grid ? res.unlocked.slice(1) : res.unlocked;
+    const log = LOGS.find((x) => x.id === firstId);
+    const first = LORE.find((x) => x.id === firstId) ?? log;
+    if (first)
+      found = h('button', { class: 'ed-found', type: 'button', onclick: () => (log ? app.go({ name: 'log' }) : recordSheet(app, first.id)) },
+        h('span', { class: 'ed-found__tag' }, log ? 'Log recovered' : 'Record recovered'),
+        h('span', { class: 'ed-found__title' }, first.title),
+        h('span', { class: 'ed-found__go', html: arrowSvg, 'aria-hidden': 'true' }));
+    const list = h('div', { class: 'unlocks' }, h('p', { class: 'eyebrow' }, others.length === 1 ? 'Record recovered' : 'Records recovered'));
+    for (const id of others) {
       const rec = LORE.find((x) => x.id === id);
       if (!rec) continue;
       list.append(
@@ -486,9 +515,16 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
         ),
       );
     }
-    body.append(list);
+    if (list.children.length > 1) body.append(list);
   }
-  const next = app.nextPuzzle(ritualId, puzzle as never);
+  // The first of a kind today leads on to the day's next open seal, so a new
+  // player meets a different puzzle rather than the same one again. After that,
+  // Next stays with the kind being played.
+  const same = app.nextPuzzle(ritualId, puzzle as never);
+  const openSeal = r.eligible && pressed && run.depth === 1 ? seals.find((x) => !x.sealed) : undefined;
+  const today = app.daily();
+  const turn = !openSeal ? null : today.ritual.id === openSeal.ritual && !today.solved ? { ...today, daily: true } : app.nextPuzzle(openSeal.ritual);
+  const next = turn ?? same;
   const row = h('div', { class: 'row row--stack' });
   const sheet = openSheet({ title: 'Puzzle solved', body, className: 'sheet--complete' });
   // The descent: a harder layer of the same ritual, linked to this one.
@@ -520,12 +556,20 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
           type: 'button',
           onclick: () => {
             sheet.close();
-            app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id }, true);
+            app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id, daily: (next as { daily?: boolean }).daily }, true);
           },
         },
         `Next: ${next.ritual.name} · ${next.ritual.variantOf ? `${kindLabel(next.ritual, next.puzzle)} · ` : ''}${puzzleLabel(next.puzzle)}`,
       ) : undefined;
-  if (forward) row.append(forward);
+  if (forward && next) {
+    forward.dataset.kind = kindLabel(next.ritual, next.puzzle).replace(/^(Quick|Classic) /, '');
+    row.append(forward);
+  }
+  if (turn && same)
+    row.append(h('button', { class: 'btn', type: 'button', onclick: () => {
+      sheet.close();
+      app.go({ name: 'play', ritual: same.ritual.id, puzzle: same.puzzle.id }, true);
+    } }, `Another ${kindLabel(same.ritual, same.puzzle).replace(/^(Quick|Classic) /, '')}`));
   row.append(
     h(
       'button',
@@ -542,7 +586,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   );
   // The main action moves onto the solved board. Keep the other routes before any records.
   body.insertBefore(row, body.querySelector('.unlocks'));
-  if (run.grid) finishPage(app, r, run.grid, run.moves, body, sheet.el, forward);
+  if (run.grid) finishPage(app, r, run.grid, run.moves, body, sheet.el, forward, found);
 }
 
 /**

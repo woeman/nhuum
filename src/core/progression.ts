@@ -1,6 +1,8 @@
 // Permanent progression, derived from the completion log. Axes:
 // - Clearance: eligible tributes (first solves of a puzzle version), which set
-//   the Movement, the Clearance rank and the main story's sequence.
+//   the Clearance rank and how much of the main story has been earned.
+// - Movement: how far the *released* story has got. Clearance only sets how far
+//   it may go, so a long sitting never shows an ending before its beginning.
 // - Reach: how far the Constant reaches into you (every contact counts).
 // - Behaviour: how the player plays ("sealed by circumstance").
 // - Mastery: per-ritual tables, plus the optional elite metrics of the upper ranks.
@@ -39,6 +41,7 @@ export interface RankInfo {
 export interface Progress {
   /** Eligible tributes paid. */
   clearance: number;
+  /** The movement the player has been shown. From computeProgress it is what clearance allows; updateUnlocks holds it to the story. */
   movement: Movement;
   rank: RankInfo;
   /** Reach points: how far the Constant reaches into you. */
@@ -49,6 +52,8 @@ export interface Progress {
   stage: number;
   stageName: string;
   nextStageAt: number | null;
+  /** Reach has passed the next stage, but the story has not caught up with it (set by updateUnlocks). */
+  stageHeld?: boolean;
   /** Tributes solved in Native (or Dialect) numerals, start to finish. Same as fluency.native. */
   native: number;
   replays: number;
@@ -118,6 +123,8 @@ export const REACH_STAGES: Array<{ at: number; name: string; line: string }> = [
 ];
 /** Old name for REACH_STAGES. */
 export const STAGES = REACH_STAGES;
+
+const stageFor = (reach: number) => REACH_STAGES.reduce((s, x, k) => (reach >= x.at ? k : s), 0);
 
 /** Reach points for one completion: +1 per solve, +1 if a tribute, +1 in Native or Dialect numerals. */
 export function contact(c: Pick<CompletionRecord, 'eligible' | 'numerals'>): number {
@@ -247,8 +254,7 @@ export function computeProgress(completions: readonly CompletionRecord[]): Progr
     metrics['order-steady'] = Math.max(metrics['order-steady'], steadyRun);
   }
 
-  let stage = 0;
-  for (let k = 0; k < REACH_STAGES.length; k++) if (reach >= REACH_STAGES[k].at) stage = k;
+  const stage = stageFor(reach);
   return {
     clearance,
     movement: movementFor(clearance),
@@ -296,25 +302,78 @@ export const wholeTributes = (n: number) => Math.max(1, Math.ceil(n - 1e-9));
 /** How many sequence records the clearance has earned: one at the first tribute, then one more every third. */
 export const sequenceAllowance = (clearance: number) => (clearance >= 1 ? 1 + Math.floor(clearance / 3) : 0);
 
-const MOVE_AT: Record<Movement, number> = { 1: 0, 2: 10, 3: 40, 4: 120 };
-
-/** Every sequence record, in queue order: movement, then seq, then id. */
+/** Every sequence record as authored: movement, then seq, then id. The order they open in is storyAhead's. */
 export function sequenceQueue(records: readonly LoreRecord[] = LORE): LoreRecord[] {
   return records.filter((r) => r.unlock.type === 'sequence').sort((a, b) => a.movement - b.movement || (a.seq ?? 1e9) - (b.seq ?? 1e9) || a.id.localeCompare(b.id));
 }
 
-/** Tributes until sealed sequence record `k` (0 = next in the queue) opens, given U sequence records already open. */
-function tributesUntil(clearance: number, opened: number, k: number, movement: Movement): number {
-  const t = Math.max(clearance + 1, 1, 3 * (opened + k), MOVE_AT[movement] ?? 0);
-  return t - clearance;
+/** The records that carry the story. The rest are texture: they give way while the story is behind. */
+const isSpine = (r: LoreRecord) => r.tier !== 'texture';
+
+type Opened = Readonly<Record<string, number>>;
+
+/** The furthest movement any opened main-story record belongs to. */
+const storyMovement = (q: readonly LoreRecord[], opened: Opened): Movement => q.reduce<Movement>((m, r) => (opened[r.id] && r.movement > m ? r.movement : m), 1);
+
+/**
+ * The next main-story record at this clearance.
+ *
+ * - Caught up: the current movement as authored, then texture left over from
+ *   earlier movements. The last movement has no end to wait for, so it takes a
+ *   leftover every other time.
+ * - Clearance has reached a later movement: the rest of this movement's spine
+ *   (backbone and chain records, in order), then the next movement's opening
+ *   record. Texture steps aside and comes back as leftovers.
+ *
+ * So no movement ever opens before the spine of the one before it.
+ */
+function nextInStory(q: readonly LoreRecord[], opened: Opened, clearance: number): LoreRecord | undefined {
+  const reached = movementFor(clearance);
+  const at = storyMovement(q, opened);
+  const sealed = q.filter((r) => !opened[r.id] && r.movement <= reached);
+  if (at < reached) {
+    const next = sealed.find((r) => r.movement <= at && isSpine(r)) ?? sealed.find((r) => r.movement > at);
+    if (next) return next;
+  }
+  // A package can add spine to a movement already passed: it goes first.
+  const missed = sealed.find((r) => r.movement < at && isSpine(r));
+  if (missed) return missed;
+  const current = sealed.find((r) => r.movement === at);
+  const leftover = sealed.find((r) => r.movement < at);
+  if (at === MOVEMENTS.length && leftover && q.filter((r) => opened[r.id]).length % 2) return leftover;
+  return current ?? leftover;
 }
+
+/**
+ * The next `count` sealed main-story records in the order they will open, each
+ * with the clearance it needs (sooner than the player's own if already earned).
+ */
+export function storyAhead(clearance: number, opened: Opened, count = Infinity, records: readonly LoreRecord[] = LORE): Array<{ rec: LoreRecord; at: number }> {
+  const q = sequenceQueue(records);
+  const open: Record<string, number> = {};
+  for (const r of q) if (opened[r.id]) open[r.id] = 1;
+  const out: Array<{ rec: LoreRecord; at: number }> = [];
+  for (let n = Object.keys(open).length; n < q.length && out.length < count; n++) {
+    let at = Math.max(1, 3 * n);
+    let rec = nextInStory(q, open, Math.max(clearance, at));
+    // Everything reached is open: the next one waits for its movement.
+    if (!rec) {
+      const m = Math.min(...q.filter((r) => !open[r.id]).map((r) => r.movement));
+      at = MOVEMENTS[m - 1].at;
+      rec = nextInStory(q, open, at)!;
+    }
+    open[rec.id] = 1;
+    out.push({ rec, at });
+  }
+  return out;
+}
+
+const tributesTo = (clearance: number, at: number) => Math.max(1, at - clearance);
 
 /** Tributes until the next main-story record opens, or null when the queue is dry (later packages refill it). */
 export function nextSequenceIn(p: Pick<Progress, 'clearance'>, save: Pick<Save, 'unlocked'>, records: readonly LoreRecord[] = LORE): number | null {
-  const q = sequenceQueue(records);
-  const opened = q.filter((r) => save.unlocked[r.id]).length;
-  const next = q.find((r) => !save.unlocked[r.id]);
-  return next ? tributesUntil(p.clearance, opened, 0, next.movement) : null;
+  const [next] = storyAhead(p.clearance, save.unlocked, 1, records);
+  return next ? tributesTo(p.clearance, next.at) : null;
 }
 
 // ------------------------------------------------------------------ rules
@@ -359,7 +418,7 @@ export function meets(rec: LoreRecord, p: Progress, flags: Record<string, number
   }
 }
 
-const RITUAL_NAMES: Record<string, string> = { tribute: 'the Tribute', order: 'the Order', conduit: 'the Conduit' };
+const RITUAL_NAMES: Record<string, string> = { tribute: 'the Tribute', order: 'the Order', conduit: 'the Conduit', precedence: 'the Precedence' };
 const plural = (x: number, one: string, many = `${one}s`) => {
   const n = wholeTributes(x);
   return `${n} more ${n === 1 ? one : many}`;
@@ -372,23 +431,22 @@ export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlo
   if (save?.flags && isHeld(rec.id, { flags: save.flags })) return 'Another day';
   const n = 'n' in u && typeof u.n === 'number' ? u.n : 1;
   const left = (have: number) => Math.max(1, n - have);
+  // Side records queue for the day's one release, so a count here would be a promise the day can break.
+  const more = (what: string) => `More ${what}`;
   switch (u.type) {
     case 'sequence': {
       const unlocked = save?.unlocked ?? p.unlocked;
       if (!unlocked) return 'Sealed in sequence';
-      const q = sequenceQueue(records);
-      const opened = q.filter((r) => unlocked[r.id]).length;
-      const k = q.filter((r) => !unlocked[r.id]).findIndex((r) => r.id === rec.id);
-      if (k < 0) return 'Sealed in sequence';
-      return plural(tributesUntil(p.clearance, opened, k, rec.movement), 'tribute');
+      const next = storyAhead(p.clearance, unlocked, Infinity, records).find((x) => x.rec.id === rec.id);
+      return next ? plural(tributesTo(p.clearance, next.at), 'tribute') : 'Sealed in sequence';
     }
     case 'tribute':
     case 'clearance':
-      return plural(left(p.clearance), 'tribute');
+      return more('tributes');
     case 'ritual':
-      return `${plural(left(p.byRitual[u.ritual] ?? 0), 'tribute')} in ${RITUAL_NAMES[u.ritual] ?? u.ritual}`;
+      return more(`of ${RITUAL_NAMES[u.ritual] ?? u.ritual}`);
     case 'difficulty':
-      return plural(left(p.byDifficulty[u.difficulty] ?? 0), `${u.difficulty} tribute`);
+      return more(`${u.difficulty} tributes`);
     case 'condition':
     case 'behaviour':
       return 'Sealed by circumstance';
@@ -429,7 +487,7 @@ export function tributeToday(save: Pick<Save, 'completions'>, now: number, tz: s
 /** Nothing released yet today, and nothing will be until a tribute is paid. */
 export const releaseAwaitsTribute = (save: Pick<Save, 'completions' | 'unlocked'>, now: number, tz: string) => releasedToday(save, now, tz) === 0 && !tributeToday(save, now, tz);
 
-/** Flag that remembers when a sealed entry first became due, so the held queue is first-due, first-out. */
+/** Flag that remembers when a sealed entry first became due, so held side records are first-due, first-out. */
 export const dueFlag = (id: string) => `due:${id}`;
 
 /** Entries already released on `now`'s local day. */
@@ -438,53 +496,175 @@ export function releasedToday(save: Pick<Save, 'unlocked'>, now: number, tz: str
   return Object.values(save.unlocked).filter((t) => dateKey(t, tz) === today).length;
 }
 
+// ------------------------------------------------------------------ what the player has been shown
+
+/** The highest reach stage each movement shows. "Counted" is Movement 4's to say. */
+const STAGE_CAP: Record<Movement, number> = { 1: 2, 2: 4, 3: 4, 4: 5 };
+
+/**
+ * Hold the movement and the reach stage to the story released so far. A save
+ * from before this rule keeps whatever it had already been shown.
+ */
+function holdToStory(save: Save, p: Progress, q: readonly LoreRecord[]): void {
+  const f = save.flags;
+  if (f['story:movement'] === undefined) {
+    const played = save.completions.some((c) => c.eligible);
+    f['story:movement'] = played ? movementFor(p.clearance) : 1;
+    if (played) f['story:stage'] = p.stage;
+  }
+  p.movement = Math.max(f['story:movement'], storyMovement(q, save.unlocked)) as Movement;
+  f['story:movement'] = p.movement;
+  const cap = Math.max(STAGE_CAP[p.movement], f['story:stage'] ?? 0);
+  const reached = stageFor(p.reach);
+  p.stageHeld = reached > cap;
+  p.stage = Math.min(reached, cap);
+  p.stageName = REACH_STAGES[p.stage].name;
+  p.nextStageAt = REACH_STAGES[p.stage + 1]?.at ?? null;
+}
+
+// ------------------------------------------------------------------ covenant news
+
+/** How long a lapse or a recovery counts as news, from when the player came back to it. */
+const NEWS_MS = 7 * DAY_MS;
+
+/**
+ * Note a lapse or a recovery the first time the app opens after it. Both are
+ * derived from the calendar, so without this a lapse on a daily covenant would
+ * pass unseen: the next window opens the moment it happens.
+ */
+function noteNews(save: Save, cov: CovenantState, now: number): void {
+  const f = save.flags;
+  for (const kind of ['lapsed', 'recovered'] as const) {
+    const count = kind === 'lapsed' ? cov.lapses : cov.recoveries;
+    // A save from before this was tracked has already lived through anything up to its last tribute.
+    const lastSeen = save.completions.reduce((t, c) => Math.max(t, c.at), 0);
+    const known = f[`count:${kind}`] ?? cov.history.filter((e) => e.kind === kind && e.at <= lastSeen).length;
+    if (count > known) f[`news:${kind}`] = now;
+    f[`count:${kind}`] = count;
+  }
+}
+
+/** The covenant has lapsed since the app was last open. True for the rest of the local day it is noticed on. */
+export const lapseIsNews = (save: Pick<Save, 'flags'>, now: number, tz: string): boolean => {
+  const at = save.flags['news:lapsed'];
+  return at !== undefined && dateKey(at, tz) === dateKey(now, tz);
+};
+
+/** How pressing a condition entry is: 0 is the most, null is old news, which waits until it happens again. */
+function newsRank(rec: LoreRecord, save: Save, cov: CovenantState, now: number): number | null {
+  if (rec.unlock.type !== 'condition') return null;
+  const recent = (kind: string) => now - (save.flags[`news:${kind}`] ?? -Infinity) < NEWS_MS;
+  switch (rec.unlock.condition) {
+    case 'lapsed':
+      return recent('lapsed') ? 0 : null;
+    case 'recovered':
+      return recent('recovered') && cov.condition !== 'unstable' ? 1 : null;
+    default:
+      return cov.condition === 'unstable' ? 2 : null;
+  }
+}
+
+// ------------------------------------------------------------------ releases
+
+/** Main-story records in a row before a waiting side record gets its day. */
+const STORY_RUN = 2;
+
+const isLog = (r: LoreRecord) => r.id.startsWith('lg-');
+
+/** Whether the last STORY_RUN releases were all main story. */
+function storyHasRun(save: Save, q: readonly LoreRecord[]): boolean {
+  const story = new Set(q.map((r) => r.id));
+  const last = Object.entries(save.unlocked)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, STORY_RUN);
+  return last.length === STORY_RUN && last.every(([id]) => story.has(id));
+}
+
 /**
  * Latch covenant conditions and mastery sightings, mark every entry whose time
- * has come as due, and release due entries in queue order. With a limit, no
- * more than `perDay` entries open on one local day; the rest wait, oldest due
- * first (main story before side records before terminal logs when they fell
- * due together). Returns the newly opened ids. Already-unlocked entries always
- * stay, whatever packages are added later.
+ * has come as due, and release due entries. Returns the newly opened ids.
+ * Already-unlocked entries always stay, whatever packages are added later.
+ *
+ * With a limit, no more than `perDay` entries open on one local day. The day's
+ * entry is, in this order:
+ * 1. a covenant entry about something that has just happened;
+ * 2. the main story, unless it has had the last two days and a side record waits;
+ * 3. the side record or terminal log that has been due longest. One from a
+ *    movement the story has not reached waits for it.
  */
 export function updateUnlocks(save: Save, p: Progress, cov: CovenantState, now: number, records: readonly LoreRecord[] = LORE, limit: ReleaseLimit | null = null): string[] {
   if (cov.condition === 'unstable') save.flags['seen:unstable'] ??= now;
   if (cov.recoveries > 0) save.flags['seen:recovered'] ??= now;
   if (cov.lapses > 0) save.flags['seen:lapsed'] ??= now;
   if (Object.values(p.masteryMetrics).some((v) => v > 0)) save.flags['seen:mastery'] ??= now;
+  noteNews(save, cov, now);
   p.unlocked = save.unlocked;
   const fresh: string[] = [];
   // With a limit, nothing opens on a day without a tribute: entries that fall due wait for one.
   let budget = limit ? (tributeToday(save, now, limit.tz) ? Math.max(0, limit.perDay - releasedToday(save, now, limit.tz)) : 0) : Infinity;
   const q = sequenceQueue(records);
   const order = new Map(records.map((r, i) => [r.id, i]));
-  const tier = (r: LoreRecord) => (r.unlock.type === 'sequence' ? 0 : r.id.startsWith('lg-') ? 2 : 1);
-  const move = movementFor(p.clearance);
+  const dueAt = (r: LoreRecord) => save.flags[dueFlag(r.id)];
+  holdToStory(save, p, q);
 
-  // Repeat so chain finales see steps opened in this pass.
+  // One entry at a time, so a chain's payoff sees the step before it and the story its own last record.
   for (let guard = 0; guard < records.length + 1; guard++) {
-    const due: LoreRecord[] = [];
-    // Main story: allowance minus what is already open, in queue order, up to the movement reached.
-    let slots = sequenceAllowance(p.clearance) - q.filter((r) => save.unlocked[r.id]).length;
-    for (const r of q) {
-      if (slots <= 0 || r.movement > move) break;
-      if (save.unlocked[r.id]) continue;
-      due.push(r);
-      slots--;
-    }
+    // Main story earned so far, in the order it will open, up to the movement reached.
+    const earned = sequenceAllowance(p.clearance) - q.filter((r) => save.unlocked[r.id]).length;
+    const story = storyAhead(p.clearance, save.unlocked, Math.max(0, earned), records)
+      .filter((x) => x.at <= p.clearance)
+      .map((x) => x.rec);
+    // The order shifts as the story moves on, so a record can stop being next.
+    for (const r of q) if (!story.includes(r)) delete save.flags[dueFlag(r.id)];
     // Everything else whose rule is met.
-    for (const rec of records) if (!save.unlocked[rec.id] && rec.unlock.type !== 'sequence' && meets(rec, p, save.flags, save.unlocked, records)) due.push(rec);
-    for (const r of due) save.flags[dueFlag(r.id)] ??= now;
-    if (!due.length || budget <= 0) break;
-    due.sort((a, b) => save.flags[dueFlag(a.id)] - save.flags[dueFlag(b.id)] || tier(a) - tier(b) || (tier(a) === 0 ? q.indexOf(a) - q.indexOf(b) : order.get(a.id)! - order.get(b.id)!));
-    const take = limit ? due.slice(0, budget) : due;
-    for (const r of take) {
-      save.unlocked[r.id] = now;
-      delete save.flags[dueFlag(r.id)];
-      fresh.push(r.id);
+    const side = records.filter((r) => !save.unlocked[r.id] && r.unlock.type !== 'sequence' && meets(r, p, save.flags, save.unlocked, records));
+    for (const r of [...story, ...side]) {
+      // Old news is not waiting for tomorrow, so nothing should say it is.
+      if (limit && r.unlock.type === 'condition' && newsRank(r, save, cov, now) === null) delete save.flags[dueFlag(r.id)];
+      else save.flags[dueFlag(r.id)] ??= now;
     }
-    budget -= take.length;
+    if (budget <= 0) break;
+
+    side.sort((a, b) => dueAt(a) - dueAt(b) || Number(isLog(a)) - Number(isLog(b)) || order.get(a.id)! - order.get(b.id)!);
+    let next: LoreRecord | undefined;
+    if (limit) {
+      const news = side
+        .map((r) => ({ r, rank: newsRank(r, save, cov, now) }))
+        .filter((x): x is { r: LoreRecord; rank: number } => x.rank !== null)
+        .sort((a, b) => a.rank - b.rank || Number(isLog(a.r)) - Number(isLog(b.r)))[0]?.r;
+      const waiting = side.find((r) => r.unlock.type !== 'condition' && (r.movement ?? 1) <= p.movement);
+      next = news ?? (waiting && (!story.length || storyHasRun(save, q)) ? waiting : (story[0] ?? waiting));
+    } else next = story[0] ?? side[0];
+    if (!next) break;
+    save.unlocked[next.id] = now;
+    delete save.flags[dueFlag(next.id)];
+    fresh.push(next.id);
+    budget--;
+    holdToStory(save, p, q);
   }
   return fresh;
+}
+
+/** The entry today's first tribute will open, if one is already waiting and nothing has opened today. Changes nothing. */
+export function opensNext(save: Save, p: Progress, cov: CovenantState, now: number, records: readonly LoreRecord[], limit: ReleaseLimit): string | undefined {
+  if (releasedToday(save, now, limit.tz) >= limit.perDay || tributeToday(save, now, limit.tz)) return undefined;
+  const paid = { eligible: true, at: now } as CompletionRecord;
+  const trial = { ...save, unlocked: { ...save.unlocked }, flags: { ...save.flags }, completions: [...save.completions, paid] };
+  return updateUnlocks(trial, { ...p }, cov, now, records, limit)[0];
+}
+
+/**
+ * The hint on a sealed row. It never promises what today cannot deliver: one
+ * entry opens a day, so only that one says "After a tribute", and only the next
+ * main-story record is ever counted down to.
+ */
+export function rowHint(rec: LoreRecord, p: Progress, save: Save, now: number, tz: string, next: string | undefined, records: readonly LoreRecord[] = LORE): string {
+  if (rec.id === next) return 'After a tribute';
+  if (rec.unlock.type !== 'sequence' || isHeld(rec.id, save)) return sealedHint(rec, p, save, records);
+  const [first] = storyAhead(p.clearance, save.unlocked, 1, records);
+  if (first?.rec.id !== rec.id) return 'Sealed in sequence';
+  const spent = releasedToday(save, now, tz) >= LORE_PER_DAY;
+  return spent || (next && tributesTo(p.clearance, first.at) > 1) ? 'Another day' : sealedHint(rec, p, save, records);
 }
 
 /** Whether a sealed entry has come due but is held back by the daily limit. */

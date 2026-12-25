@@ -9,7 +9,7 @@ import { reachDial, revealMeasures } from '../return/ambient.ts';
 import { historyButton } from '../return/history.ts';
 import { describePlan } from '../core/covenant.ts';
 import { LOGS } from '../content/archive/index.ts';
-import { formatClearance, MOVEMENTS, REACH_STAGES, releaseAwaitsTribute, sealedHint, wholeTributes, type LoreRecord } from '../core/progression.ts';
+import { formatClearance, MOVEMENTS, REACH_STAGES, wholeTributes, type LoreRecord } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { RITUALS, SEAL_POOL, ritualById } from '../puzzles/registry.ts';
 import { appeasedDays } from '../core/seals.ts';
@@ -38,7 +38,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // Reach: how far it reaches into you. Stages reached keep their line; the next stays unnamed.
   const st = REACH_STAGES[p.stage];
   const next = REACH_STAGES[p.stage + 1];
-  const frac = next ? (p.reach - st.at) / (next.at - st.at) : 1;
+  const frac = next && !p.stageHeld ? (p.reach - st.at) / (next.at - st.at) : 1;
   const reach = h(
     'section',
     { class: 'reach' },
@@ -51,7 +51,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
       { class: 'meter', role: 'meter', 'aria-label': 'Reach to the next stage', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(frac * 100)) },
       h('span', { style: `width:${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` }),
     ),
-    h('p', { class: 'small' }, next ? `Reach ${p.reach}. Next stage at ${next.at}.` : `Reach ${p.reach}.`),
+    h('p', { class: 'small' }, next && !p.stageHeld ? `Reach ${p.reach}. Next stage at ${next.at}.` : `Reach ${p.reach}.`),
   );
   if (p.stage > 0)
     reach.append(h('ol', { class: 'reach__stages' }, ...REACH_STAGES.slice(0, p.stage).map((x) => h('li', {}, h('span', { class: 'reach__name' }, x.name), h('span', { class: 'small' }, x.line)))));
@@ -63,8 +63,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const asRec = (l: (typeof LOGS)[number]) => l as unknown as LoreRecord;
   // Logs unseal with the archive's daily release (App.refresh), never here.
   const open = LOGS.filter((l) => app.save.unlocked[l.id]).sort((a, b) => app.save.unlocked[b.id] - app.save.unlocked[a.id] || b.id.localeCompare(a.id));
-  // A held entry on a day with no tribute yet waits for one, not just for tomorrow.
-  const owed = (hint: string) => (hint === 'Another day' && releaseAwaitsTribute(app.save, app.now, app.tz) ? 'After a tribute' : hint);
+  const hint = app.sealedHints();
   const sealed = LOGS.filter((l) => !app.save.unlocked[l.id]);
   const tlog = recordSection('Journal');
   if (open.length) tlog.append(h('p', { class: 'small' }, open.length === 1 ? '1 entry' : open.length + ' entries'));
@@ -90,7 +89,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // The next two sealed entries the player can see coming; the rest stay unmentioned.
   const visible = sealed.filter((l) => !['condition', 'behaviour', 'mastery'].includes(l.unlock.type)).slice(0, 2);
   for (const l of visible)
-    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'Sealed'), h('span', { class: 'small' }, owed(sealedHint(asRec(l), p, app.save)))));
+    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'Sealed'), h('span', { class: 'small' }, hint(asRec(l)))));
   tlog.append(list);
   if (sealed.length > visible.length) tlog.append(h('p', { class: 'small' }, 'Some entries are sealed by circumstance.'));
   screen.append(tlog);

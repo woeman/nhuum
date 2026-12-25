@@ -347,7 +347,7 @@ Each week the glyph shapes drift into a new variant. Every glyph keeps its numbe
 
 ## 7. The four movements
 
-Movements are reached by tributes paid: 1 The Room (0 to 9), 2 The Voices (10 to 39), 3 The Scale (40 to 119), 4 The Self (120 and on). The first tribute opens the room record, then every third tribute opens the next sequence record whose movement has been reached.
+Movements are reached by tributes paid: 1 The Room (0 to 9), 2 The Voices (10 to 39), 3 The Scale (40 to 119), 4 The Self (120 and on). The first tribute opens the room record, then every third tribute opens the next sequence record whose movement has been reached. These counts are the earliest a movement can open. It opens with its first sequence record, once the backbone and chain records of the movement before are out, and the Crew counter waits for that too (docs/PACING.md).
 
 Murmured lines are shown to everyone by date, regardless of movement. So every Murmured line must be safe in Movement 1: it may echo later records quietly, but must not state a Movement 3 or 4 fact (no population figures, no district names beyond Corridor C and channel nine, no roster name).
 

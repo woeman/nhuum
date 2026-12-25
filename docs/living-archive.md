@@ -56,18 +56,18 @@ src/content/archive/packages/
 
 | `type` | fields | opens when |
 |---|---|---|
-| `sequence` | (needs `seq`) | Main story. The first tribute opens one; then every third tribute opens the next sealed sequence record whose movement has been reached, in movement then `seq` order. By total count; then the daily limit applies (one new entry a day across the whole archive and the terminal logs). |
+| `sequence` | (needs `seq`) | Main story. The first tribute opens one, then every third tribute earns another, by total count. Records open in movement then `seq` order while the player keeps pace. When their tributes run ahead of the story, `texture` steps aside for `backbone` and `chain` records until it catches up, so tag tiers with care. The daily limit applies (one new entry a day across the whole archive and the terminal logs). See `docs/PACING.md`. |
 | `tribute` | `n` | n tributes (eligible first solves). Use sparingly; `sequence` is the norm. |
 | `ritual` | `ritual` (`tribute`, `order`, `conduit`), `n` | n tributes of one ritual. |
 | `difficulty` | `difficulty` (`easy`, `medium`, `hard`), `n` | n tributes at that difficulty. |
-| `condition` | `condition` (`unstable`, `recovered`, `lapsed`) | The covenant state has been experienced. |
+| `condition` | `condition` (`unstable`, `recovered`, `lapsed`) | The covenant state is happening or has just happened. It takes that day's release; missed, it waits for the next time. |
 | `behaviour` | `behaviour`, `n` | "Sealed by circumstance": `no-hints`, `late-hour`, `replay`, `streak-gap`, `same-ritual`. |
 | `mastery` | `metric`, `n` | Optional elite layer, never gates the main story: `conduit-clean`, `order-steady`, `tribute-swift`, `hard-clean`. |
 | `fluency` | `tier` (`dual`, `native`, `dialect`), `n` | n tributes solved entirely in that numeral mode (a higher tier counts for lower ones). |
 | `reach` | `n` | Reach points: how far the Constant reaches into you. |
 | `chain` | `chain` | Every step of that chain is recovered. Every chain needs exactly one payoff. |
 
-Movement thresholds (tributes): 1 from 0, 2 from 10, 3 from 40, 4 from 120. A `sequence` record never opens before its movement, so a package can safely add Movement 4 records early: they wait.
+Movement thresholds (tributes): 1 from 0, 2 from 10, 3 from 40, 4 from 120. A movement opens once its number is reached *and* the backbone and chain records of the one before are out. A `sequence` record never opens before its movement, and a side record waits for the movement it is tagged with, so a package can safely add Movement 4 records early: they wait.
 
 ## murmured.json
 

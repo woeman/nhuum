@@ -28,6 +28,11 @@ const shots = process.argv[3];
     await pause();
     await p.click('.ed-pause__item:has-text("How to play")');
   };
+  const swapNumerals = async (label) => {
+    await pause();
+    await p.click(`.ed-pause__item:has-text("${label}")`);
+    await p.waitForSelector('.sheet--pause', { state: 'detached' });
+  };
   const skipTutorial = async () => {
     await tutorial();
     await p.click('.reel__skip');
@@ -44,20 +49,30 @@ const shots = process.argv[3];
     return box.width > 0 && box.height > 0 && getComputedStyle(el).opacity !== '0' && getComputedStyle(c).visibility === 'visible';
   }, selector, { timeout: 8000 });
 
-  // 1. First visit: the featured tribute is an easy Kakuro.
+  // 1. First visit: the title, the first seal and the daily are all the first 6×6 Order.
   await p.goto(base + '#/terminal');
   await p.waitForSelector('.seals');
   assert.equal(await p.locator('.seal--open').count(), 3, 'three open seals on a fresh day');
-  assert.equal(await p.getAttribute('.seal >> nth=0', 'data-ritual'), 'tribute', 'Kakuro first');
+  assert.equal(await p.getAttribute('.seal >> nth=0', 'data-ritual'), 'order', 'Sudoku first');
+  assert.equal(await p.locator('.seal[data-ritual="tribute"]').count(), 0, 'Kakuro rests on day one');
   assert.equal(await p.getAttribute('html', 'data-theme'), 'ink', 'light device defaults to Ink');
+  // A stranger is told what the first tap opens, and is not told to continue something.
+  assert.match(await p.textContent('.ed-title-action'), /Begin[\s\S]*The Order[\s\S]*Sudoku 6×6/);
+  assert.equal((await p.textContent('.ed-links button')).trim(), 'Today');
   await returnArt('.return-orb');
   await snap('terminal-fresh');
-  await p.click('.seal[data-ritual="tribute"]');
+  await p.click('.ed-title-action');
+  await p.waitForSelector('.board--six');
+  assert.match(await p.evaluate(() => location.hash), /order-6e001.*daily/, 'the title opens the featured daily');
+  // A Kakuro, resting today, still counts: it stands in for the first open seal.
+  await p.goto(base + '#/play/tribute/tribute-e001');
   await p.waitForSelector('.board--kakuro');
-  assert.match(await p.evaluate(() => location.hash), /daily/, 'the Kakuro seal opens the featured daily');
   await returnArt('.return-sky');
   assert.equal(await p.locator('.return-sky').first().evaluate((el) => getComputedStyle(el).pointerEvents), 'none', 'weather leaves gestures to the board');
   const hash = await p.evaluate(() => location.hash);
+  assert.equal(await p.locator('.ed-first-lesson').count(), 1, 'help offered on a first board');
+  const keysAt = async () => (await p.locator('.keypad').boundingBox()).y;
+  const keysTop = await keysAt();
   const pid = hash.split('/')[3].split('?')[0];
   const kp = tribute.puzzles.find((x) => x.id === pid);
   // Tap each white cell, then the digit.
@@ -85,6 +100,7 @@ const shots = process.argv[3];
       await p.waitForSelector('.sheet--pause', { state: 'detached' });
     }
   }
+  assert.equal(await keysAt(), keysTop, 'the keys stay put while the sums change');
   // The award must already be durable when the player skips the finale.
   await returnArt('.return-finale');
   const credited = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')).completions);
@@ -94,14 +110,26 @@ const shots = process.argv[3];
   await p.waitForSelector('.sheet--complete', { timeout: 3000 });
   const done = await p.textContent('.sheet--complete');
   assert.match(done, /Puzzle solved/);
+  // The solved board is really there, at a readable size, on every results page.
+  const reviewed = async () => (await p.locator('.ed-review .board').boundingBox()).width;
+  assert.ok(await reviewed() > 180, 'solved board shown');
+  // The first of a kind today leads on to a different puzzle, and says which.
+  assert.match(await p.textContent('.ed-ending .ed-primary'), /Next[\s\S]*Number path/);
   await p.waitForSelector('.ed-ending .ed-measures');
   assert.match(done, /Record recovered/);
+  const foundBox = await p.locator('.ed-found').boundingBox();
+  assert.ok(foundBox && foundBox.y + foundBox.height < 844, 'the recovered record is in the first view');
+  await p.click('.ed-found');
+  await p.waitForSelector('.sheet--record');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.sheet--record', { state: 'detached' });
   assert.match(done, /0 → 1/);
   await snap('kakuro-complete');
   await p.click('.sheet--complete .btn:has-text("Home")');
   await p.waitForSelector('.terminal');
-  assert.equal(await p.locator('.seal--sealed[data-ritual="tribute"]').count(), 1, 'Kakuro seal pressed');
+  assert.equal(await p.locator('.seal--sealed[data-ritual="order"]').count(), 1, 'Kakuro pressed the first open seal');
   assert.equal(await p.locator('.seal--open').count(), 2, 'two seals still open');
+  assert.match(await p.textContent('.ed-title-action'), /Begin/, 'nothing open, nothing to continue');
   await snap('terminal-after');
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')));
   assert.equal(saved.completions.length, 1, 'one completion recorded');
@@ -146,6 +174,8 @@ const shots = process.argv[3];
   await p.mouse.up();
   await snap('conduit-drawn');
   await p.waitForSelector('.sheet--complete', { timeout: 12000 }); // after the acceptance (about 5–7 s)
+  assert.equal(await p.locator('.ed-found').count(), 0, 'one release a day');
+  assert.ok(await reviewed() > 180, 'solved board shown without a record too');
   await snap('conduit-complete');
   await p.keyboard.press('Escape');
 
@@ -186,6 +216,13 @@ const shots = process.argv[3];
   const q = order.puzzles.find((x) => x.id === 'order-6e001');
   await p.goto(base + '#/play/order/order-6e001');
   await p.waitForSelector('.board--six');
+  // Plain numbers are one tap from the pause menu, and so is the way back.
+  const glyphs = () => p.locator('.board .cell .glyph').count();
+  assert.ok(await glyphs() > 0, 'symbols by default');
+  await swapNumerals('Plain numbers');
+  assert.equal(await glyphs(), 0, 'plain numbers on the board');
+  await swapNumerals('Station numerals');
+  assert.ok(await glyphs() > 0, 'symbols again');
   assert.equal(await p.locator('.keypad .key').count(), 6, 'six keys');
   assert.match(await p.textContent('.play__title'), /Quick Sudoku 6×6/);
   const before6 = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')).completions.length);

@@ -253,10 +253,10 @@ describe('sealed hints', () => {
   const p = computeProgress(many(2));
   const hint = (unlock: unknown) => sealedHint(ruled('x', unlock), p);
   it('are short and spoiler-free for every rule', () => {
-    expect(hint({ type: 'tribute', n: 5 })).toBe('3 more tributes');
-    expect(hint({ type: 'clearance', n: 3 })).toBe('1 more tribute');
-    expect(hint({ type: 'ritual', ritual: 'order', n: 1 })).toBe('1 more tribute in the Order');
-    expect(hint({ type: 'difficulty', difficulty: 'hard', n: 2 })).toBe('2 more hard tributes');
+    expect(hint({ type: 'tribute', n: 5 })).toBe('More tributes');
+    expect(hint({ type: 'clearance', n: 3 })).toBe('More tributes');
+    expect(hint({ type: 'ritual', ritual: 'order', n: 1 })).toBe('More of the Order');
+    expect(hint({ type: 'difficulty', difficulty: 'hard', n: 2 })).toBe('More hard tributes');
     expect(hint({ type: 'condition', condition: 'lapsed' })).toBe('Sealed by circumstance');
     expect(hint({ type: 'behaviour', behaviour: 'replay', n: 1 })).toBe('Sealed by circumstance');
     expect(hint({ type: 'fluency', tier: 'native', n: 1 })).toBe('Native numerals, start to finish');
@@ -314,10 +314,9 @@ describe('daily tribute', () => {
     const b = dailyPick(RITUALS, '2026-12-03', new Set());
     expect(a.puzzle.id).toBe(b.puzzle.id);
   });
-  it('starts a new player on an easy Kakuro', () => {
+  it('starts a new player on the first quick Order', () => {
     const a = dailyPick(RITUALS, '2026-12-06', new Set(), 0);
-    expect(a.ritual.id).toBe('tribute');
-    expect(a.puzzle.difficulty).toBe('easy');
+    expect(a.puzzle.id).toBe('order-6e001');
   });
   it('caps difficulty while a player is new, and follows the week after', () => {
     expect(dailyPick(RITUALS, '2026-12-06', new Set(), 3).puzzle.difficulty).toBe('easy'); // Sunday
