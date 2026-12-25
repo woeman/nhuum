@@ -2,7 +2,7 @@
 import type { App } from '../app.ts';
 import { mountOrb } from '../return/orb.ts';
 import { titlePage } from '../edition/title.ts';
-import { describePlan } from '../core/covenant.ts';
+import { describePlan, type Plan } from '../core/covenant.ts';
 import { isHeld, LORE, LORE_PER_DAY, nextSequenceIn, personalise, releaseAwaitsTribute, releasedToday, wholeTributes } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { murmuredFor } from '../content/murmured.ts';
@@ -70,6 +70,8 @@ function ritualTarget(app: App, ritualId: string, daily: ReturnType<App['daily']
   const next = app.nextPuzzle(ritualId);
   return next ? { route: { name: 'play', ritual: ritualId, puzzle: next.puzzle.id }, resume: false } : { route: { name: 'rituals', ritual: ritualId }, resume: false };
 }
+
+const hasActivePlan = (p: Plan | null) => p?.kind === 'daily' || p?.kind === 'weekly';
 
 function untilText(ms: number): string {
   const m = Math.max(0, Math.round(ms / 60000));
@@ -196,13 +198,16 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   // A covenant made today starts at midnight.
   const st = cov.condition === 'none' && cov.pending && cov.pending.plan.kind !== 'casual' ? { word: 'Sworn', line: 'Made. It begins at midnight.' } : STATUS[cov.condition];
   const now = app.now;
-  const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed';
+  // A lapse on a daily covenant is over the instant it happens, so the next day the player opens the app says so.
+  const lapsed = app.lapseIsNews && hasActivePlan(cov.plan);
+  const urgent = cov.condition === 'unstable' || cov.condition === 'lapsed' || lapsed;
   const hasPlan = !!(cov.plan || cov.pending) && cov.condition !== 'dormant';
   const plan = h('section', { class: 'containment', 'aria-label': 'Covenant', 'data-condition': cov.condition });
   plan.append(h('button', { class: 'ed-plan', type: 'button', onclick: openCovenant },
     h('span', {}, 'Covenant'), label(hasPlan ? st.word : 'Optional'), arrow()));
   if (hasPlan) {
     const lines = h('div', { class: 'ed-terms' });
+    if (lapsed) lines.append(h('p', { class: 'ed-lapse' }, 'The covenant lapsed. It has begun again.'));
     if (cov.condition === 'unstable' && (cov.deadline || cov.graceStart)) {
       const deadline = cov.deadline;
       lines.append(
@@ -219,7 +224,7 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
       });
       meter.append(h('span', { style: `width:${Math.round(cov.severity * 100)}%` }));
       lines.append(meter);
-    } else lines.append(h('p', {}, st.line));
+    } else if (!lapsed) lines.append(h('p', {}, st.line));
     if (cov.current && cov.current.need > 0) {
       const c = cov.current;
       const period = c.kind === 'daily' ? 'Owed today' : 'Owed this week';

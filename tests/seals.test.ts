@@ -18,12 +18,12 @@ describe('seals', () => {
       const key = `2026-11-${String(d).padStart(2, '0')}`;
       const l = sealLineup(SEAL_POOL, key);
       expect(l).toHaveLength(3);
-      // The featured ritual (rotating the same way) always has a seal.
-      expect(l).toContain(dailyPick(r.rituals, key, new Set()).ritual.id);
+      // The featured ritual (rotating the same way) always has the first seal.
+      expect(l[0]).toBe(dailyPick(r.rituals, key, new Set()).ritual.id);
     }
     // A brand-new player is featured the Tribute, so the Tribute anchors the lineup.
-    for (const key of ['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']) expect(sealLineup(SEAL_POOL, key, 'tribute')).toContain('tribute');
-    expect(sealLineup(SEAL_POOL, day, 'conduit')).toEqual(['tribute', 'conduit', 'precedence']);
+    for (const key of ['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']) expect(sealLineup(SEAL_POOL, key, 'tribute')[0]).toBe('tribute');
+    expect(sealLineup(SEAL_POOL, day, 'conduit')).toEqual(['conduit', 'precedence', 'tribute']);
   });
 
   it('a resting ritual paid first never blocks a lineup ritual paid later', () => {
@@ -62,14 +62,14 @@ describe('seals', () => {
     expect(s[2].sealed).toBe(false);
   });
 
-  it('a larger pool rotates three a day and keeps pool order', () => {
+  it('a larger pool rotates three a day, starting from the featured ritual', () => {
     const pool = ['a', 'b', 'c', 'd'];
     const seen = new Set<string>();
     for (let d = 23; d <= 30; d++) {
       const l = sealLineup(pool, `2026-11-${d}`);
       expect(l).toHaveLength(3);
-      expect([...l].sort()).toEqual(l.filter(() => true).sort());
-      expect(pool.filter((x) => l.includes(x))).toEqual(l);
+      const at = pool.indexOf(l[0]);
+      expect(l).toEqual([0, 1, 2].map((k) => pool[(at + k) % 4]));
       l.forEach((x) => seen.add(x));
     }
     expect(seen.size).toBe(4);

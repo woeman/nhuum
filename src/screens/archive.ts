@@ -7,7 +7,7 @@
 import type { App } from '../app.ts';
 import { CLIPS, RECORDS, type ArchiveRecord, type StaticClip } from '../content/archive/index.ts';
 import { KINDS } from '../content/archive/kinds.ts';
-import { personalise, releaseAwaitsTribute, sealedHint, sequenceQueue } from '../core/progression.ts';
+import { personalise, releaseAwaitsTribute, sealedHint, storyAhead } from '../core/progression.ts';
 import { artById, artImage, assetSrcset, assetUrl, RETIRED_ART, type ArtAsset } from '../assets/manifest.ts';
 import { clipDuration, playStaticClip, type ClipPlayback } from '../audio/static-clip.ts';
 import { madText } from '../fx/mad.ts';
@@ -261,9 +261,7 @@ function sealedView(app: App): { rows: Array<{ rec: ArchiveRecord; hint: string 
   const owed = (hint: string) => (hint === 'Another day' && releaseAwaitsTribute(app.save, app.now, app.tz) ? 'After a tribute' : hint);
   const open = (r: ArchiveRecord) => !!app.save.unlocked[r.id];
   const rows: Array<{ rec: ArchiveRecord; hint: string }> = [];
-  for (const r of sequenceQueue(RECORDS)
-    .filter((r) => !open(r))
-    .slice(0, SEALED_SEQUENCE_ROWS))
+  for (const { rec: r } of storyAhead(app.progress.clearance, app.save.unlocked, SEALED_SEQUENCE_ROWS, RECORDS))
     rows.push({ rec: r, hint: owed(sealedHint(r, app.progress, app.save)) });
   const nearest = new Map<string, ArchiveRecord>();
   for (const r of RECORDS) {

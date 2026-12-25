@@ -5,7 +5,7 @@ import { loadSolutions, solutionsReady } from './puzzles/banks.ts';
 import { Sound } from './audio/engine.ts';
 import { evaluate, requestPlan, type CovenantState, type Plan } from './core/covenant.ts';
 import { dailyPick } from './core/daily.ts';
-import { computeProgress, LORE, LORE_PER_DAY, updateUnlocks, type LoreRecord, type Progress } from './core/progression.ts';
+import { computeProgress, LORE, LORE_PER_DAY, lapseIsNews, updateUnlocks, type LoreRecord, type Progress } from './core/progression.ts';
 import { LOGS } from './content/archive/index.ts';
 
 import { loadSave, writeSave, type CompletionRecord, type Save, type Settings, type Theme } from './core/storage.ts';
@@ -155,10 +155,16 @@ export class App {
     this.covenant = evaluate(this.save.covenant.changes, credits, this.now);
     this.progress = computeProgress(this.save.completions);
     // Archive records and terminal logs share one release: at most LORE_PER_DAY a day.
+    const flags = JSON.stringify(this.save.flags);
     const fresh = updateUnlocks(this.save, this.progress, this.covenant, this.now, RELEASE_POOL, { tz: this.tz, perDay: LORE_PER_DAY });
-    if (fresh.length) this.persist();
+    if (fresh.length || JSON.stringify(this.save.flags) !== flags) this.persist();
     this.applyAtmosphere();
     return fresh;
+  }
+
+  /** The covenant has lapsed since the app was last open, and today is the day the player finds out. */
+  get lapseIsNews(): boolean {
+    return lapseIsNews(this.save, this.now, this.tz);
   }
 
   applyAtmosphere() {

@@ -38,7 +38,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // Reach: how far it reaches into you. Stages reached keep their line; the next stays unnamed.
   const st = REACH_STAGES[p.stage];
   const next = REACH_STAGES[p.stage + 1];
-  const frac = next ? (p.reach - st.at) / (next.at - st.at) : 1;
+  const frac = next && !p.stageHeld ? (p.reach - st.at) / (next.at - st.at) : 1;
   const reach = h(
     'section',
     { class: 'reach' },
@@ -51,7 +51,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
       { class: 'meter', role: 'meter', 'aria-label': 'Reach to the next stage', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(frac * 100)) },
       h('span', { style: `width:${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` }),
     ),
-    h('p', { class: 'small' }, next ? `Reach ${p.reach}. Next stage at ${next.at}.` : `Reach ${p.reach}.`),
+    h('p', { class: 'small' }, next && !p.stageHeld ? `Reach ${p.reach}. Next stage at ${next.at}.` : `Reach ${p.reach}.`),
   );
   if (p.stage > 0)
     reach.append(h('ol', { class: 'reach__stages' }, ...REACH_STAGES.slice(0, p.stage).map((x) => h('li', {}, h('span', { class: 'reach__name' }, x.name), h('span', { class: 'small' }, x.line)))));
