@@ -9,7 +9,7 @@ import { reachDial, revealMeasures } from '../return/ambient.ts';
 import { historyButton } from '../return/history.ts';
 import { describePlan } from '../core/covenant.ts';
 import { LOGS } from '../content/archive/index.ts';
-import { formatClearance, MOVEMENTS, REACH_STAGES, releaseAwaitsTribute, sealedHint, wholeTributes, type LoreRecord } from '../core/progression.ts';
+import { formatClearance, MOVEMENTS, REACH_STAGES, wholeTributes, type LoreRecord } from '../core/progression.ts';
 import { formatDateTime } from '../core/time.ts';
 import { RITUALS, SEAL_POOL, ritualById } from '../puzzles/registry.ts';
 import { appeasedDays } from '../core/seals.ts';
@@ -63,8 +63,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   const asRec = (l: (typeof LOGS)[number]) => l as unknown as LoreRecord;
   // Logs unseal with the archive's daily release (App.refresh), never here.
   const open = LOGS.filter((l) => app.save.unlocked[l.id]).sort((a, b) => app.save.unlocked[b.id] - app.save.unlocked[a.id] || b.id.localeCompare(a.id));
-  // A held entry on a day with no tribute yet waits for one, not just for tomorrow.
-  const owed = (hint: string) => (hint === 'Another day' && releaseAwaitsTribute(app.save, app.now, app.tz) ? 'After a tribute' : hint);
+  const hint = app.sealedHints();
   const sealed = LOGS.filter((l) => !app.save.unlocked[l.id]);
   const tlog = recordSection('Journal');
   if (open.length) tlog.append(h('p', { class: 'small' }, open.length === 1 ? '1 entry' : open.length + ' entries'));
@@ -90,7 +89,7 @@ export function logScreen(app: App, el: HTMLElement): () => void {
   // The next two sealed entries the player can see coming; the rest stay unmentioned.
   const visible = sealed.filter((l) => !['condition', 'behaviour', 'mastery'].includes(l.unlock.type)).slice(0, 2);
   for (const l of visible)
-    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'Sealed'), h('span', { class: 'small' }, owed(sealedHint(asRec(l), p, app.save)))));
+    list.append(h('li', { class: 'tlog__sealed' }, h('span', { class: 'tlog__no' }, 'Sealed'), h('span', { class: 'small' }, hint(asRec(l)))));
   tlog.append(list);
   if (sealed.length > visible.length) tlog.append(h('p', { class: 'small' }, 'Some entries are sealed by circumstance.'));
   screen.append(tlog);

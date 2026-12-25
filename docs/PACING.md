@@ -25,6 +25,10 @@ Clearance (10, 40 and 120 tributes) is the earliest a movement can open. The mov
 
 A save from before Dec 2026 keeps the movement and reach stage it had already been shown (`story:movement` and `story:stage` in the save's flags).
 
+## What sealed rows say
+
+Only one entry opens a day, so a sealed row never promises what today cannot deliver. The entry today's first tribute will open says "After a tribute". Everything else that is due says "Another day". Only the next main-story record counts down, and only while today's release is still to come. Side records say what they need ("More of the Conduit") without a number. In the test for the first five minutes, two of five new players solved a puzzle for "1 more tribute in the Conduit", got nothing because the day's record had already come, and felt cheated.
+
 ## A lapse
 
 On a daily covenant the next window opens the instant the old one lapses, so the lapse itself was never visible. The first day the app is open afterwards, the covenant section moves up under the seals and says "The covenant lapsed. It has begun again." `App.lapseIsNews` is true for that local day.

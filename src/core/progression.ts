@@ -418,7 +418,7 @@ export function meets(rec: LoreRecord, p: Progress, flags: Record<string, number
   }
 }
 
-const RITUAL_NAMES: Record<string, string> = { tribute: 'the Tribute', order: 'the Order', conduit: 'the Conduit' };
+const RITUAL_NAMES: Record<string, string> = { tribute: 'the Tribute', order: 'the Order', conduit: 'the Conduit', precedence: 'the Precedence' };
 const plural = (x: number, one: string, many = `${one}s`) => {
   const n = wholeTributes(x);
   return `${n} more ${n === 1 ? one : many}`;
@@ -431,6 +431,8 @@ export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlo
   if (save?.flags && isHeld(rec.id, { flags: save.flags })) return 'Another day';
   const n = 'n' in u && typeof u.n === 'number' ? u.n : 1;
   const left = (have: number) => Math.max(1, n - have);
+  // Side records queue for the day's one release, so a count here would be a promise the day can break.
+  const more = (what: string) => `More ${what}`;
   switch (u.type) {
     case 'sequence': {
       const unlocked = save?.unlocked ?? p.unlocked;
@@ -440,11 +442,11 @@ export function sealedHint(rec: LoreRecord, p: Progress, save?: Pick<Save, 'unlo
     }
     case 'tribute':
     case 'clearance':
-      return plural(left(p.clearance), 'tribute');
+      return more('tributes');
     case 'ritual':
-      return `${plural(left(p.byRitual[u.ritual] ?? 0), 'tribute')} in ${RITUAL_NAMES[u.ritual] ?? u.ritual}`;
+      return more(`of ${RITUAL_NAMES[u.ritual] ?? u.ritual}`);
     case 'difficulty':
-      return plural(left(p.byDifficulty[u.difficulty] ?? 0), `${u.difficulty} tribute`);
+      return more(`${u.difficulty} tributes`);
     case 'condition':
     case 'behaviour':
       return 'Sealed by circumstance';
@@ -641,6 +643,28 @@ export function updateUnlocks(save: Save, p: Progress, cov: CovenantState, now: 
     holdToStory(save, p, q);
   }
   return fresh;
+}
+
+/** The entry today's first tribute will open, if one is already waiting and nothing has opened today. Changes nothing. */
+export function opensNext(save: Save, p: Progress, cov: CovenantState, now: number, records: readonly LoreRecord[], limit: ReleaseLimit): string | undefined {
+  if (releasedToday(save, now, limit.tz) >= limit.perDay || tributeToday(save, now, limit.tz)) return undefined;
+  const paid = { eligible: true, at: now } as CompletionRecord;
+  const trial = { ...save, unlocked: { ...save.unlocked }, flags: { ...save.flags }, completions: [...save.completions, paid] };
+  return updateUnlocks(trial, { ...p }, cov, now, records, limit)[0];
+}
+
+/**
+ * The hint on a sealed row. It never promises what today cannot deliver: one
+ * entry opens a day, so only that one says "After a tribute", and only the next
+ * main-story record is ever counted down to.
+ */
+export function rowHint(rec: LoreRecord, p: Progress, save: Save, now: number, tz: string, next: string | undefined, records: readonly LoreRecord[] = LORE): string {
+  if (rec.id === next) return 'After a tribute';
+  if (rec.unlock.type !== 'sequence' || isHeld(rec.id, save)) return sealedHint(rec, p, save, records);
+  const [first] = storyAhead(p.clearance, save.unlocked, 1, records);
+  if (first?.rec.id !== rec.id) return 'Sealed in sequence';
+  const spent = releasedToday(save, now, tz) >= LORE_PER_DAY;
+  return spent || (next && tributesTo(p.clearance, first.at) > 1) ? 'Another day' : sealedHint(rec, p, save, records);
 }
 
 /** Whether a sealed entry has come due but is held back by the daily limit. */

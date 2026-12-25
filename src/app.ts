@@ -5,7 +5,7 @@ import { loadSolutions, solutionsReady } from './puzzles/banks.ts';
 import { Sound } from './audio/engine.ts';
 import { evaluate, requestPlan, type CovenantState, type Plan } from './core/covenant.ts';
 import { dailyPick } from './core/daily.ts';
-import { computeProgress, LORE, LORE_PER_DAY, lapseIsNews, updateUnlocks, type LoreRecord, type Progress } from './core/progression.ts';
+import { computeProgress, LORE, LORE_PER_DAY, lapseIsNews, opensNext, rowHint, updateUnlocks, type LoreRecord, type Progress } from './core/progression.ts';
 import { LOGS } from './content/archive/index.ts';
 
 import { loadSave, writeSave, type CompletionRecord, type Save, type Settings, type Theme } from './core/storage.ts';
@@ -165,6 +165,12 @@ export class App {
   /** The covenant has lapsed since the app was last open, and today is the day the player finds out. */
   get lapseIsNews(): boolean {
     return lapseIsNews(this.save, this.now, this.tz);
+  }
+
+  /** Hints for sealed archive rows and terminal logs, all judged against the same next release. */
+  sealedHints(): (rec: LoreRecord) => string {
+    const next = opensNext(this.save, this.progress, this.covenant, this.now, RELEASE_POOL, { tz: this.tz, perDay: LORE_PER_DAY });
+    return (rec) => rowHint(rec, this.progress, this.save, this.now, this.tz, next);
   }
 
   applyAtmosphere() {
