@@ -146,6 +146,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
       const probs = pathProblems(p, st.path);
       msg.append(h('span', { class: 'warn' }, probs.includes('end') ? ' · the line must end on the highest checkpoint' : ' · the order is wrong'));
     } else if (left === 0 && solved) msg.textContent = 'The conduit holds.';
+    else if (st.path[st.path.length - 1] === endCell) msg.append(h('span', { class: 'warn' }, ` · ${left} left dark`));
     info.append(msg);
     undoBtn.disabled = !st.history.length || solved;
     backBtn.disabled = !st.path.length || solved;
@@ -186,10 +187,17 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     return true;
   }
 
-  /** Running into a wall says so and lights it. Wordless refusals read as a broken board. */
+  /** Running into a wall says so and lights it, and so does a number out of turn. Wordless refusals read as a broken board. */
   function strike(j: number) {
     const head = st.path[st.path.length - 1];
-    if (head === undefined || !walls.has(wallKey(Math.min(head, j), Math.max(head, j)))) return;
+    if (head === undefined || !walls.has(wallKey(head, j))) {
+      // A number met too early is a different mistake: do not leave the wall to blame.
+      const cp = p.checkpoints[j];
+      if (head === undefined || cp === undefined || cp === expected() || st.path.includes(j) || !adj[head].includes(j)) return;
+      draw();
+      info.append(h('span', { class: 'warn' }, ' · out of order'));
+      return;
+    }
     const cell = cells[Math.min(head, j)];
     if (cell.classList.contains('cell--barred')) return;
     draw();

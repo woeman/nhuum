@@ -57,6 +57,8 @@ interface PauseActions {
   resume: () => void;
   restart: () => void;
   tutorial: () => void;
+  /** What the numerals item does now: 'Plain numbers' or back to the symbols. */
+  numerals: { label: string; swap: () => void };
   quit: () => void;
 }
 
@@ -73,6 +75,6 @@ export function pauseBoard(opts: PauseActions) {
       afterClose = action;
       sheet.close();
     } }, label, !action && h('span', { class: 'ed-pause__arrow', html: arrowSvg }));
-  body.append(item('Resume'), item('Restart', opts.restart), item('How to play', opts.tutorial), item('Quit', opts.quit));
+  body.append(item('Resume'), item('Restart', opts.restart), item('How to play', opts.tutorial), item(opts.numerals.label, opts.numerals.swap), item('Quit', opts.quit));
   body.querySelector('button')?.focus({ preventScroll: true });
 }

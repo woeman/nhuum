@@ -237,8 +237,23 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       resume: () => { tick(); paused = false; },
       restart,
       tutorial: () => watch(openTutorial(app, ritual.id, help)),
+      numerals: { label: app.settings.numerals === 'translated' ? 'Station numerals' : 'Plain numbers', swap: swapNumerals },
       quit: leave,
     });
+  }
+
+  /** Plain numbers from the pause menu, where people look for them, and back. Settings has every mode. */
+  function swapNumerals() {
+    const mode = app.settings.numerals === 'translated' ? 'dual' : 'translated';
+    app.updateSettings({ numerals: mode });
+    session.mixed = true;
+    board.setNumerals(mode);
+    legendBtn.hidden = mode === 'translated';
+    if (legendBtn.hidden) {
+      legend.hidden = true;
+      legendBtn.setAttribute('aria-pressed', 'false');
+    }
+    persist();
   }
 
   function toggleLegend() {

@@ -28,6 +28,11 @@ const shots = process.argv[3];
     await pause();
     await p.click('.ed-pause__item:has-text("How to play")');
   };
+  const swapNumerals = async (label) => {
+    await pause();
+    await p.click(`.ed-pause__item:has-text("${label}")`);
+    await p.waitForSelector('.sheet--pause', { state: 'detached' });
+  };
   const skipTutorial = async () => {
     await tutorial();
     await p.click('.reel__skip');
@@ -211,6 +216,13 @@ const shots = process.argv[3];
   const q = order.puzzles.find((x) => x.id === 'order-6e001');
   await p.goto(base + '#/play/order/order-6e001');
   await p.waitForSelector('.board--six');
+  // Plain numbers are one tap from the pause menu, and so is the way back.
+  const glyphs = () => p.locator('.board .cell .glyph').count();
+  assert.ok(await glyphs() > 0, 'symbols by default');
+  await swapNumerals('Plain numbers');
+  assert.equal(await glyphs(), 0, 'plain numbers on the board');
+  await swapNumerals('Station numerals');
+  assert.ok(await glyphs() > 0, 'symbols again');
   assert.equal(await p.locator('.keypad .key').count(), 6, 'six keys');
   assert.match(await p.textContent('.play__title'), /Quick Sudoku 6×6/);
   const before6 = await p.evaluate(() => JSON.parse(localStorage.getItem('nhuum.save.v1')).completions.length);

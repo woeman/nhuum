@@ -1,7 +1,32 @@
-# First-run reels (onboarding)
+# Onboarding
 
-The first time a player opens each ritual, a short reel plays over the dimmed
-board before they start. It is near-wordless: a pale touch works a tiny board,
+## The first five minutes (Dec 25 2026)
+
+Tested with thirteen AI players who saw only the running game at phone size,
+in three rounds. They are good at finding where a newcomer gets stuck. They say
+nothing about whether real people come back.
+
+- The title says **Begin**, or **Continue** only when a puzzle is under way, and
+  always names the kind of puzzle in plain words ("The Order / Sudoku 6×6").
+- **Today** in the title's links goes to the three daily tributes. It replaced an unlabelled dot.
+- Day one features the first 6×6 Order (`FIRST_RITUAL` in src/core/daily.ts), so
+  the title, the daily and the first seal agree. The seals are Order, Conduit and
+  Precedence. Kakuro, which stopped three newcomers, starts from day two.
+- Nothing opens over a first board. **How to play** sits under the heading until
+  that ritual has been solved once.
+- The day's recovered record or log sits **above Next** on the solved page. The
+  first record offers the Explanation.
+- **Next** names what it opens. The first solve of a kind today leads to the
+  day's next open seal; "Another ..." below keeps to the same kind.
+- **Plain numbers** is in the pause menu.
+- The Conduit says why it stopped: a sealed wall, out of order, or squares left dark.
+- The Kakuro sums have a fixed slot, so the board and keys never move.
+- The studio mark always opens Stats, and the sliders always open Settings.
+
+# The reels
+
+Since Dec 18 2026 a reel plays only when asked for (How to play, Rules, Settings).
+A short reel plays over the dimmed board. It is near-wordless: a pale touch works a tiny board,
 and one short line of the station's voice sits underneath. It never explains
 why. About ten seconds a ritual, about forty for all four.
 
@@ -20,6 +45,8 @@ run while a reel plays.
 ## Who sees it
 
 `riteDue()` in `src/ui/first-rite.ts`:
+
+The rules below are kept for the flags they record; nothing plays uninvited now.
 
 - Plays once per ritual (flag `rite:<id>`).
 - Never plays for a ritual the player has finished, or whose older written

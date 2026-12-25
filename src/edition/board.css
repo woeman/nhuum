@@ -394,7 +394,7 @@ html[data-theme] dialog.sheet.sheet--pause {
   }
   & .sheet__body { padding: 0 var(--card-inset) calc(var(--card-height) * .067); }
   & .ed-pause__item {
-    height: calc(var(--card-height) * .176);
+    height: calc(var(--card-height) * .15);
     min-height: 44px;
     display: flex;
     position: relative;
