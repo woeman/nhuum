@@ -253,10 +253,10 @@ describe('sealed hints', () => {
   const p = computeProgress(many(2));
   const hint = (unlock: unknown) => sealedHint(ruled('x', unlock), p);
   it('are short and spoiler-free for every rule', () => {
-    expect(hint({ type: 'tribute', n: 5 })).toBe('3 more tributes');
-    expect(hint({ type: 'clearance', n: 3 })).toBe('1 more tribute');
-    expect(hint({ type: 'ritual', ritual: 'order', n: 1 })).toBe('1 more tribute in the Order');
-    expect(hint({ type: 'difficulty', difficulty: 'hard', n: 2 })).toBe('2 more hard tributes');
+    expect(hint({ type: 'tribute', n: 5 })).toBe('More tributes');
+    expect(hint({ type: 'clearance', n: 3 })).toBe('More tributes');
+    expect(hint({ type: 'ritual', ritual: 'order', n: 1 })).toBe('More of the Order');
+    expect(hint({ type: 'difficulty', difficulty: 'hard', n: 2 })).toBe('More hard tributes');
     expect(hint({ type: 'condition', condition: 'lapsed' })).toBe('Sealed by circumstance');
     expect(hint({ type: 'behaviour', behaviour: 'replay', n: 1 })).toBe('Sealed by circumstance');
     expect(hint({ type: 'fluency', tier: 'native', n: 1 })).toBe('Native numerals, start to finish');

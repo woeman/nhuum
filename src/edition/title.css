@@ -328,7 +328,7 @@ html[data-theme][data-route=terminal] .ed-today {
   & [data-condition=unstable] .ed-plan .ed-aside,
   & [data-condition=lapsed] .ed-plan .ed-aside { color: var(--t-danger); }
   & .ed-terms p { margin: .22rem 0; }
-  & .ed-terms .ed-arrears { color: var(--t-ink); }
+  & .ed-terms .ed-arrears, & .ed-terms .ed-lapse { color: var(--t-ink); }
   & .ed-grace { height: 2px; margin-block: .7rem; background: var(--t-line); }
   & .ed-grace > span { display: block; height: 100%; background: var(--t-danger); }
   & .ed-credits { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }

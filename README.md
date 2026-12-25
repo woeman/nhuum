@@ -35,6 +35,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 | `npm test` | Unit tests: verifies all 3,430 puzzles, rule engines, covenant state machine, progression, storage, daily pick |
 | `npm run build` | Type-checks and builds the site into `dist/`, including the offline service worker |
 | `npm run preview` | Serves the built site on port 4173 |
+| `npm run month -- <steady\|lapser\|binger> <outDir>` | Plays 30 days as one of three players against `npm run preview`, with a log and screenshots |
 | `npm run e2e` | Browser end-to-end checks against `npm run preview` (Playwright) |
 | `npm run perf` | Phone performance check against `npm run preview`: first-load bytes and timings on slow 4G, install size, the window's frame rate and shader work per screen (docs/PERFORMANCE.md) |
 | `npm run shots` | Screenshots of every screen at phone widths (`WIDTHS=360,390,430`) |

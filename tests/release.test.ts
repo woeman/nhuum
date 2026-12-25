@@ -40,15 +40,15 @@ describe('one release a day', () => {
     expect(releasedToday(save, T0 + DAY_MS / 4, 'UTC')).toBe(1);
   });
 
-  it('releases the held queue one a day, oldest due first', () => {
+  it('releases the held queue one a day: main story first, with a side record after every two', () => {
     const save = freshSave(T0);
     const p = computeProgress(many(12));
     const days = [0, 1, 2, 3, 4, 5].map((d) => {
       save.completions.push(rec(100 + d, T0 + d * DAY_MS)); // a tribute each day
       return updateUnlocks(save, p, cov0, T0 + d * DAY_MS, pool, UTC);
     });
-    // a, r1 and lg-x fell due together (story, side record, log); b and c were due from the start too.
-    expect(days.flat()).toEqual(['a', 'b', 'c', 'r1', 'lg-x']);
+    // All five were due from the start.
+    expect(days.flat()).toEqual(['a', 'b', 'r1', 'c', 'lg-x']);
     expect(days.every((d) => d.length <= 1)).toBe(true);
   });
 
