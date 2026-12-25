@@ -1,6 +1,6 @@
 # Rare events
 
-Six small things that go wrong, days apart, without comment. **Held for Will's review**: `SCARES_LIVE` in `src/scares/plan.ts` is `false`, so none can happen in normal play.
+Six small things that go wrong, days apart, without comment. Live since Dec 26 2026.
 
 **See them:** open the app with `?scares` (https://woeman.github.io/nhuum/?scares). It uses a throwaway save, so real progress is untouched, and lists every event with a Play button.
 
@@ -30,6 +30,6 @@ Checked against the lore bible. No event shows a person, addresses the player or
 - `occupancy`: a terminal tell (section 11), so it waits for Movement 3. It never settles who, or whether.
 - `lastinput`: 03:14 is channel nine's hour. It keys off a real absence, not a covenant lapse, because a covenant can lapse for someone who plays daily.
 
-## Going live
+## Turning them off
 
-Set `SCARES_LIVE` to `true`, update the first test in `tests/scares.test.ts`, and add the events to the bible's New canon log. To cut one, remove it from `SCARES`.
+Set `SCARES_LIVE` in `src/scares/plan.ts` to `false` to stop all of them (and update the first test in `tests/scares.test.ts`). To cut one, leave it in `SCARES`, because saves store its position there, and make `allowed` return `false` for it.

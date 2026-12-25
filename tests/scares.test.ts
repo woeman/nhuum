@@ -10,8 +10,8 @@ const m = (over: Partial<Moment> = {}): Moment => ({
 });
 
 describe('rare events', () => {
-  it('stay held until Will has seen them', () => {
-    expect(SCARES_LIVE).toBe(false);
+  it('are switched on', () => {
+    expect(SCARES_LIVE).toBe(true);
   });
 
   it('never reach a new player', () => {
