@@ -18,6 +18,7 @@ import { toast } from '../ui/sheet.ts';
 import { recordSheet } from './archive.ts';
 import { allSealed, appeasedLine } from '../core/seals.ts';
 import { glyphSvg } from '../glyphs/glyphs.ts';
+import { haunt } from '../scares/stage.ts';
 
 const STATUS: Record<string, { word: string; line: string }> = {
   none: { word: 'Unbound', line: 'No covenant.' },
@@ -304,8 +305,10 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   }, 5000);
 
   el.append(screen);
-  const releaseOrb = mountOrb(app, viewport);
+  const event = haunt(app, 'home', screen);
+  const releaseOrb = mountOrb(app, viewport, event.unwind);
   return () => {
+    event.stop();
     releaseOrb();
     clearInterval(idleTimer);
     clearInterval(noticeTimer);

@@ -71,6 +71,7 @@ Add `?fresh` to the address to play without saving progress. Add `?haunt=4,0.8` 
 - [docs/COVENANT.md](docs/COVENANT.md): the covenant, grace period and boundary cases
 - [docs/ASSETS.md](docs/ASSETS.md): how to deliver ChatGPT artwork and Suno music
 - [docs/RITUALS.md](docs/RITUALS.md): how to add a new puzzle type, puzzles or lore
+- [docs/SCARES.md](docs/SCARES.md): the rare events (held), their rules, and the `?scares` preview
 - [docs/NATIVE.md](docs/NATIVE.md): the iOS and Android apps, installing the APK, and the account steps for TestFlight and Play
 
 ## Data

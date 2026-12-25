@@ -29,6 +29,7 @@ import './edition/levels.css';
 import './edition/records.css';
 import './edition/board.css';
 import './edition/results.css';
+import './scares/scares.css';
 import { App } from './app.ts';
 import { setEphemeral } from './core/storage.ts';
 import { installGlyphs } from './glyphs/numerals.ts';
@@ -39,7 +40,7 @@ const banks = loadBanks();
 
 // ?fresh plays without reading or writing saved progress (previews, demos).
 const params = new URLSearchParams(location.search);
-if (params.has('fresh')) setEphemeral(true);
+if (params.has('fresh') || params.has('scares')) setEphemeral(true);
 
 installGlyphs();
 
@@ -65,10 +66,19 @@ if (root) {
   } else {
     void banksOrNotice(root).then((ok) => {
       if (!ok) return;
+      if (params.has('scares')) return startPreview(root);
       new App(root).start();
       afterFirstScreen();
     });
   }
+}
+
+/** Will's preview of the rare events, on a throwaway save (docs/SCARES.md). */
+function startPreview(el: HTMLElement) {
+  const app = new App(el);
+  app.start();
+  afterFirstScreen();
+  void import('./scares/preview.ts').then((m) => m.preview(app));
 }
 
 /** The puzzles' solutions are only needed once a board opens: fetch them once the first screen is up. */

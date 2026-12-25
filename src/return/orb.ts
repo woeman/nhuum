@@ -3,6 +3,7 @@ import { linkTitle, orbWidth } from '../edition/orbit.ts';
 import { buzz } from '../core/haptics.ts';
 import { unit, weather, world, type Look } from './memory.ts';
 import { surface } from './surface.ts';
+import type { Unwind } from '../scares/stage.ts';
 
 // An installed web app can load the previous offline renderer during an
 // update. Keep the full-screen layer alive even when it lacks pigments().
@@ -28,7 +29,7 @@ function edgeColour(theme: Look, dye: number[], strength: number) {
   }).join('');
 }
 
-export function mountOrb(app: App, host: HTMLElement): () => void {
+export function mountOrb(app: App, host: HTMLElement, unwind?: Unwind): () => void {
   const state = world(app.save);
   const canvas = document.createElement('canvas');
   canvas.className = 'return-orb';
@@ -38,6 +39,11 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
   let turn = state.trace[0] * 6.28, pitch = .12, force = 0, velocity = 0;
   let active = -1, x = 0, y = 0, dx = 0, dy = 0, stamp = 0;
   let rare = -1, start = 0, pressed = 0, lastTouch = -30000;
+  // A rare event (docs/SCARES.md): once a spin has settled, the sphere goes
+  // back, unasked, to where it was before it was touched.
+  let origin: { turn: number; pitch: number } | undefined;
+  let back: { turn: number; pitch: number; age: number; length: number } | undefined;
+  let held = 0;
   const quiet = () => app.reducedMotion || app.settings.atmosphere === 'minimal';
   const title = linkTitle(host, canvas, () => layer.wake(), quiet);
   // Keep the touch target and ink/particle masks on the sphere. Light alone
@@ -103,7 +109,26 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
       } else {
         force += ((active === -1 ? 0 : 1) - force) * (1 - Math.exp(-dt * 4.8));
       }
-      if (active === -1) {
+      if (origin && active === -1 && !pull && rare < 0 && Math.abs(velocity) < .05) {
+        if (!back && Math.abs(turn - origin.turn) > .9) {
+          back = { turn, pitch, age: 0, length: Math.max(4, Math.min(9, 1.15 * Math.abs(turn - origin.turn))) };
+          unwind?.began();
+        }
+        if (!back) origin = undefined;
+      }
+      if (back && origin) {
+        // Dead still, then the same way back, then dead still again.
+        const q = unit((back.age - 2.4) / back.length), e = q * q * (3 - 2 * q);
+        back.age += dt;
+        held += dt;
+        velocity = force = 0;
+        turn = back.turn + (origin.turn - back.turn) * e;
+        pitch = back.pitch + (origin.pitch - back.pitch) * e;
+        if (back.age > back.length + 4.4) {
+          back = origin = undefined;
+          if (unwind) unwind.armed = false;
+        }
+      } else if (active === -1) {
         turn += dt * (velocity + .064);
         velocity *= Math.exp(-dt * 1.38);
         pitch *= Math.exp(-dt * .44);
@@ -155,12 +180,13 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
         lastUpdate = now;
       }
     } else unpaint();
-    art.orb(ctx, { ...state, ...sky, pageTint, theme, frame: orbWidth(box) / box.width, t: calm ? 3.2 : t, turn, pitch, force, dx, dy,
+    art.orb(ctx, { ...state, ...sky, pageTint, theme, frame: orbWidth(box) / box.width, t: calm ? 3.2 : t - held, turn, pitch, force, dx, dy,
       speed: unit(Math.abs(velocity) / 4), rare, rareProgress: unit((t - start) / 8),
       intensity: calm ? .14 : sky.intensity * (muted ? .45 : 1) });
-    title?.paint({ theme, t, turn, velocity, force, dx, gain: muted ? .45 : 1, calm });
+    title?.paint({ theme, t: t - held, turn, velocity, force, dx, gain: muted ? .45 : 1, calm });
     host.classList.add('return-orb-ready');
     if (calm) return 0;
+    if (back) return 30;
     if (active !== -1 || Math.abs(velocity) > .23 || force > .05) return 36;
     if (rare >= 0) return 24;
     return muted || (t > 16 && now - lastTouch > 10000) ? 7 : 16;
@@ -178,6 +204,8 @@ export function mountOrb(app: App, host: HTMLElement): () => void {
   grip.onpointerdown = canvas.onpointerdown = e => {
     if (e.button !== 0 || active !== -1 || app.reducedMotion || app.settings.atmosphere === 'minimal') return;
     title?.stop();
+    back = undefined;
+    origin = unwind?.armed ? { turn, pitch } : undefined;
     active = e.pointerId;
     canvas.setPointerCapture(active);
     touch(e);
