@@ -58,7 +58,6 @@ html[data-theme]:not([data-theme=terminal]) {
     margin: 0; font: var(--t-display-weight) clamp(21px,7.8vw,32px)/1.06 var(--t-display) !important;
     text-align: center; text-transform: none;
   }
-  & .ed-options .ed-mark { display: none; }
   & .ed-mark { color: var(--t-ink); display: inline-grid; flex: none; width: 27px; height: 27px; place-items: center; }
   & .ed-mark svg { display: block; width: 100%; height: 100%; }
   & .ed-primary {
@@ -82,7 +81,7 @@ html[data-theme=swiss]:not([data-theme=terminal]) {
   & .ed-primary { justify-content: flex-start; padding: 8px 14px; width: 100%; font-size: 1.24rem; font-weight: 500; letter-spacing: -.04em; }
 }
 html[data-theme=archive]:not([data-theme=terminal]) {
-  & .ed-head > .ed-mark { color: var(--t-accent); }
+  & .ed-head :is(.ed-mark, .ed-crest .ed-mark) { color: var(--t-accent); }
   & .ed-primary, & .toast, & .btn--primary {
     --tick: linear-gradient(var(--t-accent), var(--t-accent));
     background: var(--tick) top left, var(--tick) top left, var(--tick) top right, var(--tick) top right,
@@ -94,8 +93,7 @@ html[data-theme=archive]:not([data-theme=terminal]) {
 }
 html[data-theme=ink]:not([data-theme=terminal]) {
   & .ed-head h1 { font-size: clamp(21px,7vw,29px) !important; }
-  & .ed-options > svg { display: none; }
-  & .ed-options .ed-mark, & .ed-mark {
+  & .ed-mark {
     display: grid; color: #ffedca; background: #ab351b; padding: 3px;
     outline: 1px solid #ac341d; outline-offset: 1px; transform: rotate(-3deg);
   }

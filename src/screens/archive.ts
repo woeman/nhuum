@@ -222,6 +222,9 @@ export function recordSheet(app: App, id: string, onClose?: () => void) {
     rec.body.map((l) => personalise(l, app.callsign)),
     app.reducedMotion,
   );
+  // The first record is where a new player starts to wonder. Point them at the premise once.
+  if (Object.keys(app.save.unlocked).length === 1)
+    body.append(h('button', { class: 'btn record__about', type: 'button', onclick: () => aboutSheet(app) }, 'Explanation'));
   openSheet({
     title: rec.title,
     body,

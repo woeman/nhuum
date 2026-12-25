@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allSealed, appeasedDays, sealLineup, sealsFor } from '../src/core/seals.ts';
+import { FIRST_ANCHOR, allSealed, appeasedDays, sealLineup, sealsFor } from '../src/core/seals.ts';
 import { SEAL_POOL } from '../src/puzzles/registry.ts';
 import { dailyPick } from '../src/core/daily.ts';
 import { startOfDay } from '../src/core/time.ts';
@@ -21,7 +21,7 @@ describe('seals', () => {
       // The featured ritual (rotating the same way) always has the first seal.
       expect(l[0]).toBe(dailyPick(r.rituals, key, new Set()).ritual.id);
     }
-    // A brand-new player is featured the Tribute, so the Tribute anchors the lineup.
+    // Any ritual can anchor the lineup and then comes first.
     for (const key of ['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']) expect(sealLineup(SEAL_POOL, key, 'tribute')[0]).toBe('tribute');
     expect(sealLineup(SEAL_POOL, day, 'conduit')).toEqual(['conduit', 'precedence', 'tribute']);
   });
@@ -75,7 +75,12 @@ describe('seals', () => {
     expect(seen.size).toBe(4);
   });
 
-  it("a new player's first day is judged on the Tribute-anchored lineup they were shown", () => {
+  it("a new player's first day from Dec 26 is judged on the Order-anchored lineup", () => {
+    const at = (r: string, hh: number) => t(r, hh, true, '2026-12-27');
+    expect(sealLineup(SEAL_POOL, '2026-12-27', FIRST_ANCHOR)).toEqual(['order', 'conduit', 'precedence']);
+    expect(appeasedDays(SEAL_POOL, [at('order', 8), at('conduit', 9), at('precedence', 10)], tz)).toEqual(['2026-12-27']);
+  });
+  it("an older first day is judged on the Tribute-anchored lineup they were shown", () => {
     // Nov 29 rotates to the Conduit (conduit, precedence, tribute); a first day shows tribute, order, conduit.
     const first = [t('tribute', 8), t('order', 9), t('conduit', 10)];
     expect(appeasedDays(SEAL_POOL, first, tz)).toEqual([day]);

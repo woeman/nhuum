@@ -102,7 +102,7 @@ html[data-theme] dialog.sheet.ed-full {
     pointer-events: none;
     background: none;
     & .board {
-      --size: min(100%, calc(var(--frame) * .37 * var(--cols) / var(--rows)));
+      --size: min(100%, calc(var(--frame) * var(--board-share, .37) * var(--cols) / var(--rows)));
       width: var(--size);
       height: auto;
       margin: auto;
@@ -130,6 +130,23 @@ html[data-theme] dialog.sheet.ed-full {
     & dd.long-time { font-size: clamp(14px, 5vw, 22px); }
   }
   & .ed-primary { width: 69%; grid-row: 7; }
+  & .ed-primary:has(.ed-primary__kind) { flex-direction: column; gap: 3px; }
+  & .ed-primary__kind { font: 400 .78rem/1.1 var(--t-label); font-style: normal; letter-spacing: .02em; opacity: .8; }
+  /* A day that recovers something: the solved board gives up a little height
+     so the record sits above Next instead of under the fold. */
+  & .ed-ending--found {
+    --board-share: .33;
+    grid-template-rows: 11% 13.6% 33% 2.6% 9.6% 2.4% 10.4% 3.4% 7.6% 6.4%;
+    & .ed-primary { grid-row: 9; }
+  }
+  & .ed-found {
+    grid-row: 7; width: 86%; height: 100%; min-height: 58px; padding: 0 2px; cursor: pointer;
+    display: grid; grid-template-columns: minmax(0, 1fr) 26px; align-content: center; column-gap: 12px; row-gap: 4px;
+    text-align: left; background: none; border: 0; border-bottom: 1px solid var(--t-line-2); color: var(--t-ink);
+    & .ed-found__tag { color: var(--t-accent-2); font: 400 .8rem/1.2 var(--t-label); letter-spacing: var(--t-label-track); }
+    & .ed-found__title { grid-column: 1; font: var(--t-display-weight) 1.25rem/1.15 var(--t-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & .ed-found__go { grid-area: 1 / 2 / span 2; align-self: center; color: var(--t-accent); }
+  }
   & .ed-mini {
     width: min(69.6%, calc(var(--frame) * .32));
     aspect-ratio: 1;

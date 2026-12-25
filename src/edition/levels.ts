@@ -2,7 +2,7 @@
 import type { App } from '../app.ts';
 import { numeral } from '../glyphs/numerals.ts';
 import { shownRituals } from '../puzzles/registry.ts';
-import { DIFFICULTIES, kindLabel, puzzleKey, variantOf, type Difficulty, type PuzzleBase, type Ritual } from '../puzzles/types.ts';
+import { controlsHere, DIFFICULTIES, kindLabel, puzzleKey, variantOf, type Difficulty, type PuzzleBase, type Ritual } from '../puzzles/types.ts';
 import { h } from '../ui/dom.ts';
 import { ICONS, RITUAL_ART } from '../ui/art.ts';
 import { openSheet } from '../ui/sheet.ts';
@@ -36,7 +36,7 @@ function index(app: App, banks: Bank[]) {
     const how = () => {
       const body = h('div', { class: 'level-rules' }, h('p', {}, r.summary),
         h('ul', {}, ...r.rules.map(text => h('li', {}, text))),
-        h('ul', {}, ...r.controls.map(text => h('li', {}, text))));
+        h('ul', {}, ...controlsHere(r.controls).map(text => h('li', {}, text))));
       const variants = [...new Set(r.puzzles.map((p: PuzzleBase) => variantOf(r, p)))];
       for (const v of variants) {
         const pool = r.puzzles.filter((p: PuzzleBase) => variantOf(r, p) === v);
@@ -44,7 +44,7 @@ function index(app: App, banks: Bank[]) {
         const kind = variants.length > 1 ? ' ' + kindLabel(r, pool[0]) : '';
         body.append(h('button', { class: 'btn btn--wide', type: 'button', disabled: !next,
           onclick: () => next && app.go({ name: 'play', ritual: r.id, puzzle: next.id }) },
-        (next ? 'Next unanswered' : 'All answered') + kind));
+        (next ? 'Play the next one' : 'All answered') + kind));
       }
       openSheet({ title: r.name, className: 'sheet--rules', body });
     };
@@ -159,7 +159,7 @@ function picker(app: App, bank: Bank) {
         if (look === 'archive') {
           b.append(h('span', { class: 'level__glyph', 'aria-hidden': 'true' }, numeral(n, mode === 'dialect' ? mode : 'native')),
             miniature(p));
-          if (on) b.append(h('span', { class: 'level__action' }, 'Continue'));
+          if (on) b.append(h('span', { class: 'level__action' }, saved ? 'Continue' : 'Begin'));
         }
         if (on || done || saved || look === 'archive') {
           b.append(h('span', { class: 'level__mark', 'aria-hidden': 'true',

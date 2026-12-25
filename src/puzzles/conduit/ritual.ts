@@ -118,6 +118,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     for (let i = 0; i < n; i++) {
       const cell = cells[i];
       clear(cell);
+      cell.classList.remove('cell--barred');
       const cp = p.checkpoints[i];
       if (cp !== undefined) {
         const mark = h('span', { class: `checkpoint ${cp < exp ? 'checkpoint--passed' : ''} ${cp === exp ? 'checkpoint--next' : ''}` });
@@ -145,6 +146,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
       const probs = pathProblems(p, st.path);
       msg.append(h('span', { class: 'warn' }, probs.includes('end') ? ' · the line must end on the highest checkpoint' : ' · the order is wrong'));
     } else if (left === 0 && solved) msg.textContent = 'The conduit holds.';
+    else if (st.path[st.path.length - 1] === endCell) msg.append(h('span', { class: 'warn' }, ` · ${left} left dark`));
     info.append(msg);
     undoBtn.disabled = !st.history.length || solved;
     backBtn.disabled = !st.path.length || solved;
@@ -183,6 +185,25 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     const cp = p.checkpoints[j];
     if (cp !== undefined && cp !== expected()) return false;
     return true;
+  }
+
+  /** Running into a wall says so and lights it, and so does a number out of turn. Wordless refusals read as a broken board. */
+  function strike(j: number) {
+    const head = st.path[st.path.length - 1];
+    if (head === undefined || !walls.has(wallKey(head, j))) {
+      // A number met too early is a different mistake: do not leave the wall to blame.
+      const cp = p.checkpoints[j];
+      if (head === undefined || cp === undefined || cp === expected() || st.path.includes(j) || !adj[head].includes(j)) return;
+      draw();
+      info.append(h('span', { class: 'warn' }, ' · out of order'));
+      return;
+    }
+    const cell = cells[Math.min(head, j)];
+    if (cell.classList.contains('cell--barred')) return;
+    draw();
+    cell.classList.add('cell--barred');
+    info.append(h('span', { class: 'warn' }, ' · sealed wall'));
+    ctx.announce('A sealed wall.');
   }
 
   function extend(j: number, record = true): boolean {
@@ -249,6 +270,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     } else if (!extend(i)) {
       ctx.onFeedback('invalid');
       draw();
+      strike(i);
     }
   });
   board.addEventListener('pointermove', (e) => {
@@ -262,7 +284,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
       setPath(st.path.slice(0, -1), false);
       ctx.onFeedback('erase');
     } else if (k < 0) {
-      extend(i, false);
+      if (!extend(i, false)) strike(i);
     }
   });
   const endDrag = () => {

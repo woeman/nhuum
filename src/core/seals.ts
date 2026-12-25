@@ -10,7 +10,7 @@
 // slot, so any puzzle type can count as one of the three.
 
 import { daysBetween, dateKey } from './time.ts';
-import { EPOCH } from './daily.ts';
+import { EPOCH, FIRST_RITUAL } from './daily.ts';
 
 export const SEAL_COUNT = 3;
 
@@ -36,7 +36,7 @@ interface Tribute {
  * featured ritual and the ones after it in pool order, so the daily pick
  * (src/core/daily.ts, which rotates the same way) always has a seal.
  * `anchor` names the featured ritual when it differs from the rotation (a
- * brand-new player is always shown the Tribute first). It is also the first
+ * brand-new player is always shown the Order first). It is also the first
  * seal on screen. Deterministic per date.
  */
 export function sealLineup(pool: readonly string[], key: string, anchor?: string): string[] {
@@ -70,13 +70,16 @@ export function sealsFor(lineup: readonly string[], tributes: readonly Tribute[]
 export const allSealed = (seals: readonly Seal[]) => seals.length > 0 && seals.every((s) => s.sealed);
 
 /** The ritual a brand-new player is featured (src/core/daily.ts), which anchors their first day's lineup. */
-export const FIRST_ANCHOR = 'tribute';
+export const FIRST_ANCHOR = FIRST_RITUAL;
+
+/** Until Dec 25 2026 first days were anchored on the Tribute. Days already lived keep the lineup they showed. */
+const firstAnchorOn = (key: string) => (key <= '2026-12-25' ? 'tribute' : FIRST_ANCHOR);
 
 /** Every local date on which all three seals were pressed (the Log's mark). */
 export function appeasedDays(pool: readonly string[], tributes: readonly Tribute[], tz: string): string[] {
   const days = [...new Set(tributes.filter((t) => t.eligible).map((t) => dateKey(t.at, tz)))].sort();
-  // The first day with a tribute began at clearance 0, so its lineup was anchored on the Tribute.
-  return days.filter((k, i) => allSealed(sealsFor(sealLineup(pool, k, i === 0 ? FIRST_ANCHOR : undefined), tributes, k, tz)));
+  // The first day with a tribute began at clearance 0, so its lineup had its own anchor.
+  return days.filter((k, i) => allSealed(sealsFor(sealLineup(pool, k, i === 0 ? firstAnchorOn(k) : undefined), tributes, k, tz)));
 }
 
 /** The rare line Murmured carries on an appeased day, the same for everyone that date. */

@@ -92,23 +92,24 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const sessions = liveSessions(app.save.sessions).sort((a, b) => b.updatedAt - a.updatedAt);
   const seals = app.seals();
   const last = sessions[0]?.key.split(':')[0];
-  // A first visit starts with the small Order board. The featured daily
-  // and its seals stay independent, and a real saved session always wins.
-  const first = !last && !app.save.completions.length
-    ? RITUALS.find(r => r.id === 'order')?.puzzles.find(p => p.id === 'order-6e001')
-    : undefined;
-  const target = first ? 'order' : last ?? (!daily.solved ? daily.ritual.id :
-    seals.find(s => !s.sealed)?.ritual ?? daily.ritual.id);
-  const route: Parameters<App['go']>[0] = first
-    ? { name: 'play', ritual: target, puzzle: first.id }
-    : ritualTarget(app, target, daily, sessions).route;
-  const name = RITUALS.find(r => r.id === target)?.name ?? 'Rituals';
-  const index = route.name === 'play' ? String(Number(route.puzzle.slice(-3))).padStart(2, '0') : 'All';
+  // A saved session wins, then the daily (on a first visit, the small Order
+  // board), then the open seals. With all three pressed it offers the ritual
+  // that rested today, never the one just answered, which looked like a solve
+  // that had not counted.
+  const rested = RITUALS.find(r => !seals.some(s => s.ritual === r.id || s.by === r.id));
+  const target = last ?? (!daily.solved && !allSealed(seals) ? daily.ritual.id :
+    seals.find(s => !s.sealed)?.ritual ?? rested?.id ?? daily.ritual.id);
+  const route: Parameters<App['go']>[0] = ritualTarget(app, target, daily, sessions).route;
+  const ritual = RITUALS.find(r => r.id === target);
+  const puzzle = route.name === 'play' ? ritual?.puzzles.find(p => p.id === route.puzzle) : undefined;
+  const name = ritual?.name ?? 'Rituals';
+  const kind = ritual && puzzle ? kindLabel(ritual, puzzle).replace(/^(Quick|Classic) /, '') : 'All puzzles';
+  const resume = !!puzzle && sessions.some(s => s.key.startsWith(`${target}:${puzzle.id}@`));
 
   // The front page fills the safe viewport. Its middle control scrolls to
   // this focusable section, which is also reachable by a normal swipe.
   const today = h('section', { class: 'ed-today', tabindex: -1, 'aria-label': 'Today' });
-  screen.append(titlePage(app, viewport, route, name, index), today);
+  screen.append(titlePage(app, viewport, route, name, kind, resume), today);
   const arrow = () => h('span', { class: 'ed-next', 'aria-hidden': 'true', html: arrowSvg });
   const label = (value: string) => h('span', { class: 'ed-aside' }, value);
   const openCovenant = () => covenantSheet(app, () => app.render());

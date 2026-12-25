@@ -63,11 +63,10 @@ html[data-theme][data-route=terminal] .ed-front {
   & .ed-continue span { display: grid; color: var(--t-accent); align-self: center; }
   & .ed-continue svg { width: 6.3cqw; height: auto; }
   & .ed-subject { display: flex; font: 400 3.35cqw/1.2 var(--t-label); gap: 4.6cqw; color: var(--t-ink-2); }
-  & .ed-links { position: absolute; left: 5.7%; right: 5.7%; top: 92.55%; transform: translateY(-50%); display: grid; grid-template-columns: 1fr 44px 1fr; justify-items: center; align-items: center; }
+  & .ed-links { position: absolute; left: 5.7%; right: 5.7%; top: 92.55%; transform: translateY(-50%); display: grid; grid-template-columns: 1fr auto 1fr; justify-items: center; align-items: center; }
   & .ed-links > * { min-height: 44px; align-items: center; display: flex; justify-content: center; min-width: 44px; }
-  & .ed-links a { font-size: 4.25cqw; }
-  & .ed-links button:before { content: ""; background: var(--t-accent); width: 1cqw; height: 1cqw; border-radius: 50%; }
-  & .ed-links button .ed-mark, & .ed-notation { display: none; }
+  & .ed-links > * { font-size: 4.25cqw; }
+  & .ed-notation { display: none; }
   & .ed-figure { position: absolute; left: 50%; top: 48.5%; transform: translate(-50%,-50%); width: min(100cqw, 49cqh); aspect-ratio: 1; }
   & .ed-orb { --orb-size: calc(100% * var(--orb-scale)); position: absolute; inset: 0; display: grid; place-items: center; }
   & .ed-orb:before {
@@ -106,10 +105,9 @@ html[data-theme=swiss] .ed-front.ed-front {
   & .ed-continue { width: 100%; justify-content: space-between; font-size: 8cqw; font-weight: 500; letter-spacing: -.065em; }
   & .ed-continue svg { width: 10cqw; stroke-width: 1.6; }
   & .ed-subject { gap: 1.65cqw; font-size: 3.6cqw; letter-spacing: -.03em; }
-  & .ed-links a { font-size: 4.5cqw; font-weight: 500; letter-spacing: -.045em; }
+  & .ed-links > * { font-size: 4.5cqw; font-weight: 500; letter-spacing: -.045em; }
   & .ed-links a:first-child { justify-self: start; }
   & .ed-links a:last-child { justify-self: end; }
-  & .ed-links button { visibility: hidden; }
 }
 html[data-theme=archive][data-route=terminal] body { background: #000; }
 html[data-theme=archive] .ed-front.ed-front {
@@ -132,8 +130,8 @@ html[data-theme=archive] .ed-front.ed-front {
   & .ed-title-action { inset-inline: 11.6%; bottom: 12.3%; height: 13.4%; border-bottom: 1px solid #473521; flex-direction: column-reverse; gap: 2.3cqh; }
   & .ed-subject { text-transform: uppercase; color: var(--t-accent); font-size: 3.04cqw; letter-spacing: .12em; }
   & .ed-continue { font-size: 7.2cqw; }
-  & .ed-links { left: 14%; right: 14%; }
-  & .ed-links a { font: 400 3.32cqw var(--t-label); letter-spacing: .12em; text-transform: uppercase; }
+  & .ed-links { left: 11.6%; right: 11.6%; }
+  & .ed-links > * { font: 400 3.32cqw var(--t-label); letter-spacing: .12em; text-transform: uppercase; }
 }
 html[data-theme=ink] .ed-front.ed-front {
   --ed-wordmark: url('../assets/themes/ink-wordmark.webp');
@@ -169,8 +167,6 @@ html[data-theme=glass] .ed-front.ed-front {
   & .ed-continue span { margin-right: -5cqw; }
   & .ed-subject { font-size: 3.9cqw; gap: 2.5cqw; }
   & .ed-links { left: 13%; right: 13%; }
-  & .ed-links button:before { display: none; }
-  & .ed-links button .ed-mark { display: block; width: 4.3cqw; }
 }
 /* The orb extends into the controls. Keep hit boxes outside the motion. */
 html[data-theme][data-route=terminal] .ed-front {

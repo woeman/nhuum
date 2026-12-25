@@ -49,11 +49,13 @@ export const tribute: Ritual<KakuroPuzzle, EntryState> = {
       const line = h('span', { class: 'run' }, h('span', { class: 'run__dir' }, run.dir === 'across' ? 'Across' : 'Down'), ' ');
       line.append(numeral(run.sum, mode), ` in ${run.cells.length} · `);
       const list = h('span', { class: 'run__combos' });
-      combos.slice(0, 4).forEach((m, k) => {
+      // Long sums take more room each, so fewer are listed: the strip keeps to two lines a run.
+      const listed = run.cells.length === 2 ? 4 : run.cells.length === 3 ? 3 : 2;
+      combos.slice(0, listed).forEach((m, k) => {
         if (k) list.append(h('span', { class: 'run__sep' }, ' or '));
         list.append(comboText(m).join('+'));
       });
-      if (combos.length > 4) list.append(` (+${combos.length - 4})`);
+      if (combos.length > listed) list.append(` (+${combos.length - listed})`);
       if (!combos.length) list.append('no sum fits');
       line.append(list);
       if (placed.length) line.append(h('span', { class: 'run__total' }, ` · so far ${total}`));

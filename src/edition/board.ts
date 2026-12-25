@@ -13,6 +13,8 @@ interface BoardCaption {
   timer?: HTMLElement;
   flag?: string;
   actions: HTMLElement;
+  /** Offered until this ritual has been solved once. Never opens by itself. */
+  lesson?: () => void;
   leave: () => void;
   pause: () => void;
 }
@@ -46,13 +48,17 @@ export function boardHeading(c: BoardCaption) {
   size && slash(), size && h('span', { class: 'ed-spec__size' }, size), slash(), index());
   return h('header', { class: 'play__head' }, row, tools,
     h('div', { class: 'ed-playing__tail' },
-      c.flag && h('span', {}, c.flag), !c.timer && !c.flag && editionMark(), c.timer));
+      c.flag && h('span', {}, c.flag),
+      c.lesson && h('button', { class: 'ed-first-lesson', type: 'button', onclick: c.lesson }, 'How to play'),
+      !c.timer && !c.flag && !c.lesson && editionMark(), c.timer));
 }
 
 interface PauseActions {
   resume: () => void;
   restart: () => void;
   tutorial: () => void;
+  /** What the numerals item does now: 'Plain numbers' or back to the symbols. */
+  numerals: { label: string; swap: () => void };
   quit: () => void;
 }
 
@@ -69,6 +75,6 @@ export function pauseBoard(opts: PauseActions) {
       afterClose = action;
       sheet.close();
     } }, label, !action && h('span', { class: 'ed-pause__arrow', html: arrowSvg }));
-  body.append(item('Resume'), item('Restart', opts.restart), item('How to play', opts.tutorial), item('Quit', opts.quit));
+  body.append(item('Resume'), item('Restart', opts.restart), item('How to play', opts.tutorial), item(opts.numerals.label, opts.numerals.swap), item('Quit', opts.quit));
   body.querySelector('button')?.focus({ preventScroll: true });
 }

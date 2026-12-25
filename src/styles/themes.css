@@ -399,7 +399,7 @@ html[data-theme]:not([data-theme='terminal']) {
   & .record-row__lock svg, & .record-row__clip svg { color: var(--t-ink-3); }
   & .record-row__chain, & .archive__quiet { color: var(--t-ink-3); }
   & .record--transmission .record__text p:not(:last-child), & .record--radar .record__text p:first-child { color: var(--t-accent-2); font-family: var(--t-label); font-size: 1rem; }
-  & .typed--live::after { color: var(--t-accent); }
+  & .typed--live > :first-child::after { color: var(--t-accent); }
   & .clip { background: var(--t-surface-solid); border-color: var(--t-line); }
   & .clip__btn { border-color: var(--t-line-2); color: var(--t-ink); border-radius: var(--t-pill); }
   & .clip__track { background: var(--t-line); }
@@ -458,6 +458,8 @@ html[data-theme]:not([data-theme='terminal']) {
   & .cell--path.cell--head { background: var(--t-select); }
   & .cell.wall-r { border-right-color: var(--t-ink); }
   & .cell.wall-b { border-bottom-color: var(--t-ink); }
+  & .cell--barred.wall-r { border-right-color: var(--t-danger); }
+  & .cell--barred.wall-b { border-bottom-color: var(--t-danger); }
   & .checkpoint { background: var(--t-ink); color: var(--t-bg); box-shadow: 0 0 0 2px var(--t-board); }
   & .checkpoint .num--board.num--dual .num__label { color: var(--t-bg); opacity: 0.75; }
   & .checkpoint--passed { background: var(--t-accent); color: var(--t-on-accent); }
