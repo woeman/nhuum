@@ -35,13 +35,13 @@ function heading(label: string, index: string, kind: string) {
 }
 
 export function finishPage(app: App, record: CompletionRecord, grid: HTMLElement, moves: number,
-  details: HTMLElement, dialog: HTMLDialogElement, next?: HTMLButtonElement) {
+  details: HTMLElement, dialog: HTMLDialogElement, next?: HTMLButtonElement, found?: HTMLElement) {
   const ritual = ritualById(record.ritual);
   if (!ritual) return;
   const size = grid.style.getPropertyValue('--cols') + ' × ' + grid.style.getPropertyValue('--rows');
   const label = record.ritual === 'order' ? (size === '6 × 6' ? 'Quick' : 'Classic') : record.difficulty;
   const index = two(Number(record.puzzleId.slice(-3)));
-  const header = editionHeader(ritual.name, '#/rituals');
+  const header = editionHeader(ritual.name, '#/rituals', 'stats');
   const chapter = heading(label + '    /    ' + size, index, 'Puzzle solved');
   // A best time belongs to the same board version, including any repeat plays.
   const best = app.save.completions.reduce((ms, c) => c.key === record.key ? Math.min(ms, c.elapsedMs) : ms, record.elapsedMs);
@@ -54,7 +54,9 @@ export function finishPage(app: App, record: CompletionRecord, grid: HTMLElement
   // records and full allocation details remain on the same scroll surface.
   const forward = next ? action('Next', next) : action('Rituals');
   if (!next) forward.addEventListener('click', () => app.go({ name: 'rituals' }, true));
-  const page = h('section', { class: 'ed-ending', tabindex: -1, 'aria-label': 'Puzzle solved' }, header, chapter, reviewBoard(grid), times, forward);
+  const page = h('section', { class: 'ed-ending', tabindex: -1, 'aria-label': 'Puzzle solved' }, header, chapter, reviewBoard(grid), times, found, forward);
+  // What the solve recovered is the reason to solve the next one: keep it in the first view.
+  if (found) page.classList.add('ed-ending--found');
   details.before(page);
   dialog.classList.add('ed-full');
   page.focus({ preventScroll: true });

@@ -13,10 +13,11 @@ export function editionMark() {
 }
 
 /** Shared navigation for the four illustrated editions. All links have full-size hit areas. */
-export function editionHeader(title: string, href = '#/terminal', action: 'settings' | 'mark' | 'empty' = 'mark') {
+export function editionHeader(title: string, href = '#/terminal', action: 'settings' | 'stats' | 'mark' | 'empty' = 'mark') {
   return h('header', { class: 'ed-head' },
     h('a', { href, class: 'ed-back', 'aria-label': 'Back', html: backSvg }),
     h('h1', {}, title),
-    action === 'settings' ? h('a', { href: '#/settings', class: 'ed-options', 'aria-label': 'Settings', html: adjustSvg }, editionMark())
+    action === 'settings' ? h('a', { href: '#/settings', class: 'ed-options', 'aria-label': 'Settings', html: adjustSvg })
+      : action === 'stats' ? h('a', { href: '#/log', class: 'ed-crest', 'aria-label': 'Stats and career' }, editionMark())
       : action === 'mark' ? editionMark() : h('span'));
 }

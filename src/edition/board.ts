@@ -13,6 +13,8 @@ interface BoardCaption {
   timer?: HTMLElement;
   flag?: string;
   actions: HTMLElement;
+  /** Offered until this ritual has been solved once. Never opens by itself. */
+  lesson?: () => void;
   leave: () => void;
   pause: () => void;
 }
@@ -46,7 +48,9 @@ export function boardHeading(c: BoardCaption) {
   size && slash(), size && h('span', { class: 'ed-spec__size' }, size), slash(), index());
   return h('header', { class: 'play__head' }, row, tools,
     h('div', { class: 'ed-playing__tail' },
-      c.flag && h('span', {}, c.flag), !c.timer && !c.flag && editionMark(), c.timer));
+      c.flag && h('span', {}, c.flag),
+      c.lesson && h('button', { class: 'ed-first-lesson', type: 'button', onclick: c.lesson }, 'How to play'),
+      !c.timer && !c.flag && !c.lesson && editionMark(), c.timer));
 }
 
 interface PauseActions {

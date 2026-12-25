@@ -100,13 +100,16 @@ export function terminalScreen(app: App, el: HTMLElement): () => void {
   const route: Parameters<App['go']>[0] = first
     ? { name: 'play', ritual: target, puzzle: first.id }
     : ritualTarget(app, target, daily, sessions).route;
-  const name = RITUALS.find(r => r.id === target)?.name ?? 'Rituals';
-  const index = route.name === 'play' ? String(Number(route.puzzle.slice(-3))).padStart(2, '0') : 'All';
+  const ritual = RITUALS.find(r => r.id === target);
+  const puzzle = route.name === 'play' ? ritual?.puzzles.find(p => p.id === route.puzzle) : undefined;
+  const name = ritual?.name ?? 'Rituals';
+  const kind = ritual && puzzle ? kindLabel(ritual, puzzle).replace(/^(Quick|Classic) /, '') : 'All puzzles';
+  const resume = !!puzzle && sessions.some(s => s.key.startsWith(`${target}:${puzzle.id}@`));
 
   // The front page fills the safe viewport. Its middle control scrolls to
   // this focusable section, which is also reachable by a normal swipe.
   const today = h('section', { class: 'ed-today', tabindex: -1, 'aria-label': 'Today' });
-  screen.append(titlePage(app, viewport, route, name, index), today);
+  screen.append(titlePage(app, viewport, route, name, kind, resume), today);
   const arrow = () => h('span', { class: 'ed-next', 'aria-hidden': 'true', html: arrowSvg });
   const label = (value: string) => h('span', { class: 'ed-aside' }, value);
   const openCovenant = () => covenantSheet(app, () => app.render());

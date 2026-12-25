@@ -24,6 +24,8 @@ import { UI_HAPTICS } from '../audio/kit.ts';
 import { returnFrame, type ReturnFrame } from '../puzzles/return-frame.ts';
 import { mountReturn } from '../return/play.ts';
 import { finishPage, openTutorial } from '../edition/results.ts';
+import { LOGS } from '../content/archive/index.ts';
+import { arrowSvg } from '../edition/common.ts';
 import { boardHeading, pauseBoard } from '../edition/board.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
@@ -102,6 +104,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     timer: app.settings.timer ? timerEl : undefined,
     flag: [layer, flag].filter(Boolean).join(' · '),
     actions, leave, pause,
+    lesson: app.save.completions.some((c) => c.ritual === ritual.id) ? undefined : () => watch(openTutorial(app, ritual.id, help)),
   });
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const legend = h('div', { class: 'legend legend--strip', hidden: true, 'aria-label': 'Glyph legend' });
@@ -463,13 +466,24 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   if (app.covenant.condition === 'unstable') body.append(h('p', { class: 'warn' }, `${app.covenant.arrears} tribute${app.covenant.arrears === 1 ? '' : 's'} still outstanding.`));
   if (app.progress.stage > res.before.stage) body.append(h('p', { class: 'complete__stage' }, `Reach · ${app.progress.stageName}`));
   if (app.progress.rank.index > res.before.rank) body.append(h('p', { class: 'complete__stage' }, `Clearance · ${app.progress.rank.name}`));
+  let found: HTMLElement | undefined;
   if (res.unlocked.length) {
     window.setTimeout(() => {
       app.sound.ui('teleprinter');
       feel(UI_HAPTICS.teleprinter);
     }, sealed ? sealAt + 850 : sealAt);
-    const list = h('div', { class: 'unlocks' }, h('p', { class: 'eyebrow' }, res.unlocked.length === 1 ? 'Record recovered' : 'Records recovered'));
-    for (const id of res.unlocked) {
+    // The day's release, record or log, sits on the solved page itself. Anything more stays below.
+    const firstId = run.grid ? res.unlocked[0] : undefined;
+    const others = run.grid ? res.unlocked.slice(1) : res.unlocked;
+    const log = LOGS.find((x) => x.id === firstId);
+    const first = LORE.find((x) => x.id === firstId) ?? log;
+    if (first)
+      found = h('button', { class: 'ed-found', type: 'button', onclick: () => (log ? app.go({ name: 'log' }) : recordSheet(app, first.id)) },
+        h('span', { class: 'ed-found__tag' }, log ? 'Log recovered' : 'Record recovered'),
+        h('span', { class: 'ed-found__title' }, first.title),
+        h('span', { class: 'ed-found__go', html: arrowSvg, 'aria-hidden': 'true' }));
+    const list = h('div', { class: 'unlocks' }, h('p', { class: 'eyebrow' }, others.length === 1 ? 'Record recovered' : 'Records recovered'));
+    for (const id of others) {
       const rec = LORE.find((x) => x.id === id);
       if (!rec) continue;
       list.append(
@@ -481,7 +495,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
         ),
       );
     }
-    body.append(list);
+    if (list.children.length > 1) body.append(list);
   }
   const next = app.nextPuzzle(ritualId, puzzle as never);
   const row = h('div', { class: 'row row--stack' });
@@ -537,7 +551,7 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
   );
   // The main action moves onto the solved board. Keep the other routes before any records.
   body.insertBefore(row, body.querySelector('.unlocks'));
-  if (run.grid) finishPage(app, r, run.grid, run.moves, body, sheet.el, forward);
+  if (run.grid) finishPage(app, r, run.grid, run.moves, body, sheet.el, forward, found);
 }
 
 /**

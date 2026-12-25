@@ -105,6 +105,12 @@ html[data-theme] .play.ed-play {
     padding-top: 3px;
   }
   & .ed-playing__tail .ed-mark { display: none; }
+  /* Shares the caption line, so offering it never moves the board. */
+  & .ed-first-lesson {
+    position: relative; appearance: none; margin: 0; padding: 0; min-height: 0; border: 0; background: none;
+    font: inherit; color: var(--t-accent-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  & .ed-first-lesson::after { content: ''; position: absolute; inset: -13px -16px; }
   & .ed-playing__tail .timer { font-size: inherit; line-height: inherit; }
   & .play__actions {
     margin-block: 2px 16px;
@@ -132,6 +138,8 @@ html[data-theme] .play.ed-play {
   & .legend--strip .legend__item + .legend__item { border-left: 1px solid var(--t-line); }
   & .legend--strip .legend__num { color: var(--t-ink-2); font: 400 .75rem/1 var(--t-num); }
   & .board-info { color: var(--t-ink-2); font-family: var(--t-label); }
+  /* A fixed slot, so the board and keys stay put while the sums change length. */
+  & .board-info:has(.runs) { height: 5.6em; padding-block: 0; margin-block: 0 10px; align-items: flex-end; box-sizing: border-box; }
   & .board-info .run__dir { color: var(--t-accent-2); }
   & .board-info .run__combos { color: var(--t-ink); }
   & .board--conduit, & .board--redaction, & .board--kakuro { box-shadow: none; }
