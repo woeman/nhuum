@@ -131,3 +131,15 @@ Canon lives in `docs/lore-bible.md`; every record and Murmured line is checked a
 - **The day's featured ritual is fixed at dawn** (clearance the day began with), so a new player's seals never reshuffle mid-day.
 - **First layers hold a year of daily seals.** Quick 6×6 Order 40 → 280, Easy Kakuro 70 → 280, Futoshiki 90 → 420 (280 easy, 70 medium, 70 hard). Purely additive; audit and remaining gaps in docs/DESCENT.md, "Supply".
 - **Every descent layer holds a year (280).** Easy Conduit, every deeper layer, and classic Easy and Medium Order grow to 280. The banks move out of the main script. Puzzles without solutions are preloaded and loaded before the app starts; the solutions follow the first screen (`src/puzzles/banks.ts`), so the first screen is as fast as before. See docs/DESCENT.md, "Supply".
+
+## Dec 25 2026: the first month's pacing
+
+From the 30-day simulation of 29 Nov (three players). Full rules and a before-and-after table in docs/PACING.md.
+
+- **The story sets the movement, not clearance.** Clearance is the earliest a movement can open; the Crew counter, results lines and top reach stage wait for its opening record. Ranks still follow tributes. Older saves keep what they had been shown.
+- **Main story first,** with a side record after every two story days. When tributes outrun the story, backbone and chain records go ahead of texture.
+- **Covenant records arrive when they are news** and take that day's release. Old news waits for the next time.
+- **A lapse is said once,** on the first day the app is open after it.
+- **The featured ritual is the first seal.** The pool's fixed order had made Kakuro the first seal three days in four.
+- **"Quiz night, answer sheet" moves after "First transmission"** (seq 6 → 16; the chair instructions 9 → 11).
+- **Eighteen appeased lines instead of five,** and none repeats until all have been used.
