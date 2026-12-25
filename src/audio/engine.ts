@@ -18,6 +18,7 @@ import { assetUrl, audioById } from '../assets/manifest.ts';
 import type { Settings, Theme } from '../core/storage.ts';
 import { playFinale, type FinaleTheme } from './finale.ts';
 import { MIN_GAP, UI_SLOTS, voice, type UiSound } from './kit.ts';
+import { heavyKnock, lightTaps } from '../scares/dread.ts';
 
 export type Scene = 'terminal' | 'ritual' | 'archive' | 'silent';
 export type Sfx = 'click' | 'place' | 'erase' | 'note' | 'step' | 'invalid' | 'complete' | 'unlock' | 'whisper';
@@ -872,6 +873,65 @@ export class Sound {
         /* already gone */
       }
     }, (dur + 6) * 1000);
+  }
+
+  // ------------------------------------------------------------------ rare events (docs/SCARES.md)
+
+  /**
+   * Every loop falls away, the room is empty for seven seconds, there is one
+   * heavy knock, and the sound comes back slowly. Returns a cancel function,
+   * or null if nothing can be heard right now.
+   */
+  silence(onKnock?: () => void): (() => void) | null {
+    const s = this.settings;
+    if (!this.audible() || !s.sfx || !(s.ambience || s.music)) return null;
+    const c = this.ctx!;
+    const t = c.currentTime;
+    const knock = t + 9;
+    const loops = [[this.buses.music, s.music], [this.buses.ambience, s.ambience]] as const;
+    for (const [bus, level] of loops) {
+      bus.gain.cancelScheduledValues(t);
+      bus.gain.setValueAtTime(bus.gain.value, t);
+      bus.gain.linearRampToValueAtTime(0, t + 2);
+      bus.gain.setValueAtTime(0, knock + 3.5);
+      bus.gain.linearRampToValueAtTime(level, knock + 11);
+    }
+    const out = c.createGain();
+    out.connect(this.buses.sfx);
+    heavyKnock(c, out, knock);
+    const felt = window.setTimeout(() => onKnock?.(), 9000);
+    const over = window.setTimeout(() => out.disconnect(), 21_000);
+    return () => {
+      clearTimeout(felt);
+      clearTimeout(over);
+      out.disconnect();
+      if (c.currentTime < knock + 11) {
+        for (const [bus] of loops) bus.gain.cancelScheduledValues(c.currentTime);
+        this.applyVolumes();
+      }
+    };
+  }
+
+  /** That many light taps through the grille, off to one side. Returns a cancel function, or null if nothing can be heard. */
+  taps(count: number): (() => void) | null {
+    if (!this.audible() || !this.settings.sfx) return null;
+    const c = this.ctx!;
+    const wall = c.createBiquadFilter();
+    wall.type = 'lowpass';
+    wall.frequency.value = 1600;
+    const pan = c.createStereoPanner();
+    pan.pan.value = -0.45;
+    wall.connect(pan).connect(this.buses.sfx);
+    const length = lightTaps(c, wall, c.currentTime + 0.05, count);
+    const over = window.setTimeout(() => pan.disconnect(), (length + 0.5) * 1000);
+    return () => {
+      clearTimeout(over);
+      pan.disconnect();
+    };
+  }
+
+  private audible(): boolean {
+    return !this.hidden && this.settings.enabled && !!this.settings.master && this.ensure() && this.ctx?.state === 'running';
   }
 
   // ------------------------------------------------------------------ effects

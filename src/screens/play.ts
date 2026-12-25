@@ -25,6 +25,7 @@ import { returnFrame, type ReturnFrame } from '../puzzles/return-frame.ts';
 import { mountReturn } from '../return/play.ts';
 import { finishPage, openTutorial } from '../edition/results.ts';
 import { boardHeading, pauseBoard } from '../edition/board.ts';
+import { haunt } from '../scares/stage.ts';
 
 /** Results lines shown this session, newest last, so a run of solves does not repeat. */
 const RECENT_LINES: string[] = [];
@@ -159,6 +160,8 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       return undefined;
     }
   }
+  // Sound only during a puzzle: nothing is ever drawn on the board (docs/SCARES.md).
+  const event = haunt(app, 'play', screen);
   let frame: ReturnFrame | undefined;
   const board: BoardController = ritual.mount(boardWrap, {
     puzzle,
@@ -171,7 +174,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
       state = s;
       if (sol) {
         const v = valuesOf(s);
-        for (let i = 0; i < v.length; i++) if (v[i] && v[i] !== lastValues[i]) lastPlaced = v[i];
+        for (let i = 0; i < v.length; i++) if (v[i] && v[i] !== lastValues[i]) event.placed((lastPlaced = v[i]));
         if (placing) for (let i = 0; i < v.length; i++) if (v[i] && v[i] !== lastValues[i] && v[i] !== sol[i]) session.errors = (session.errors ?? 0) + 1;
         lastValues = v;
       }
@@ -352,6 +355,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     if (finished) return;
     tick();
     finished = true;
+    event.stop();
     const pureMode = !session.mixed && session.mode === app.settings.numerals ? session.mode : null;
     const firstToday = !app.save.completions.some((c) => c.eligible && c.at < app.now && dateKey(c.at, app.tz) === todayKey && c.sessionId !== session.sessionId);
     const result = app.complete(ritual, puzzle, { sessionId: session.sessionId, elapsedMs: elapsed, hints: session.hints, daily: isDaily ? todayKey : undefined, errors: session.errors, pureMode, depth });
@@ -418,6 +422,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
     clearTimeout(resultsTimer);
     clearTimeout(resumeSolved);
     accepted = false;
+    event.stop();
     scene?.destroy();
     persist();
     board.destroy();
