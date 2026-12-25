@@ -118,6 +118,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     for (let i = 0; i < n; i++) {
       const cell = cells[i];
       clear(cell);
+      cell.classList.remove('cell--barred');
       const cp = p.checkpoints[i];
       if (cp !== undefined) {
         const mark = h('span', { class: `checkpoint ${cp < exp ? 'checkpoint--passed' : ''} ${cp === exp ? 'checkpoint--next' : ''}` });
@@ -185,6 +186,18 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     return true;
   }
 
+  /** Running into a wall says so and lights it. Wordless refusals read as a broken board. */
+  function strike(j: number) {
+    const head = st.path[st.path.length - 1];
+    if (head === undefined || !walls.has(wallKey(Math.min(head, j), Math.max(head, j)))) return;
+    const cell = cells[Math.min(head, j)];
+    if (cell.classList.contains('cell--barred')) return;
+    draw();
+    cell.classList.add('cell--barred');
+    info.append(h('span', { class: 'warn' }, ' · sealed wall'));
+    ctx.announce('A sealed wall.');
+  }
+
   function extend(j: number, record = true): boolean {
     if (!canExtend(j)) return false;
     setPath([...st.path, j], record);
@@ -249,6 +262,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
     } else if (!extend(i)) {
       ctx.onFeedback('invalid');
       draw();
+      strike(i);
     }
   });
   board.addEventListener('pointermove', (e) => {
@@ -262,7 +276,7 @@ function mountConduit(el: HTMLElement, p: ConduitPuzzle, ctx: Parameters<Ritual<
       setPath(st.path.slice(0, -1), false);
       ctx.onFeedback('erase');
     } else if (k < 0) {
-      extend(i, false);
+      if (!extend(i, false)) strike(i);
     }
   });
   const endDrag = () => {

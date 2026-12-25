@@ -8,7 +8,7 @@ import { dateKey } from '../core/time.ts';
 import { GLYPHS } from '../glyphs/glyphs.ts';
 import { numeral } from '../glyphs/numerals.ts';
 import { findPuzzle, isLab, ritualById } from '../puzzles/registry.ts';
-import { kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
+import { controlsHere, kindLabel, puzzleKey, puzzleLabel, type BoardController } from '../puzzles/types.ts';
 import { ICONS } from '../ui/art.ts';
 import { fmtDuration, h } from '../ui/dom.ts';
 import { openSheet, toast } from '../ui/sheet.ts';
@@ -272,7 +272,7 @@ export function playScreen(app: App, el: HTMLElement, route: Extract<Route, { na
   }
 
   function help() {
-    const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...ritual.controls.map((t) => h('li', {}, t))));
+    const body = h('div', { class: 'help' }, h('p', { class: 'lede' }, ritual.summary), h('h3', {}, 'Rules'), h('ul', {}, ...ritual.rules.map((t) => h('li', {}, t))), h('h3', {}, 'Controls'), h('ul', {}, ...controlsHere(ritual.controls).map((t) => h('li', {}, t))));
     body.prepend(h('div', { class: 'row' },
       h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); doHint(); } }, 'Listen'),
       !legendBtn.hidden && h('button', { class: 'btn', type: 'button', onclick: () => { sheet.close(); toggleLegend(); } }, 'Legend')));
@@ -497,7 +497,14 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
     }
     if (list.children.length > 1) body.append(list);
   }
-  const next = app.nextPuzzle(ritualId, puzzle as never);
+  // The first of a kind today leads on to the day's next open seal, so a new
+  // player meets a different puzzle rather than the same one again. After that,
+  // Next stays with the kind being played.
+  const same = app.nextPuzzle(ritualId, puzzle as never);
+  const openSeal = r.eligible && pressed && run.depth === 1 ? seals.find((x) => !x.sealed) : undefined;
+  const today = app.daily();
+  const turn = !openSeal ? null : today.ritual.id === openSeal.ritual && !today.solved ? { ...today, daily: true } : app.nextPuzzle(openSeal.ritual);
+  const next = turn ?? same;
   const row = h('div', { class: 'row row--stack' });
   const sheet = openSheet({ title: 'Puzzle solved', body, className: 'sheet--complete' });
   // The descent: a harder layer of the same ritual, linked to this one.
@@ -529,12 +536,20 @@ function completionSheet(app: App, res: CompletionResult, ritualId: string, puzz
           type: 'button',
           onclick: () => {
             sheet.close();
-            app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id }, true);
+            app.go({ name: 'play', ritual: next.ritual.id, puzzle: next.puzzle.id, daily: (next as { daily?: boolean }).daily }, true);
           },
         },
         `Next: ${next.ritual.name} · ${next.ritual.variantOf ? `${kindLabel(next.ritual, next.puzzle)} · ` : ''}${puzzleLabel(next.puzzle)}`,
       ) : undefined;
-  if (forward) row.append(forward);
+  if (forward && next) {
+    forward.dataset.kind = kindLabel(next.ritual, next.puzzle).replace(/^(Quick|Classic) /, '');
+    row.append(forward);
+  }
+  if (turn && same)
+    row.append(h('button', { class: 'btn', type: 'button', onclick: () => {
+      sheet.close();
+      app.go({ name: 'play', ritual: same.ritual.id, puzzle: same.puzzle.id }, true);
+    } }, `Another ${kindLabel(same.ritual, same.puzzle).replace(/^(Quick|Classic) /, '')}`));
   row.append(
     h(
       'button',

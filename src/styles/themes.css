@@ -458,6 +458,8 @@ html[data-theme]:not([data-theme='terminal']) {
   & .cell--path.cell--head { background: var(--t-select); }
   & .cell.wall-r { border-right-color: var(--t-ink); }
   & .cell.wall-b { border-bottom-color: var(--t-ink); }
+  & .cell--barred.wall-r { border-right-color: var(--t-danger); }
+  & .cell--barred.wall-b { border-bottom-color: var(--t-danger); }
   & .checkpoint { background: var(--t-ink); color: var(--t-bg); box-shadow: 0 0 0 2px var(--t-board); }
   & .checkpoint .num--board.num--dual .num__label { color: var(--t-bg); opacity: 0.75; }
   & .checkpoint--passed { background: var(--t-accent); color: var(--t-on-accent); }

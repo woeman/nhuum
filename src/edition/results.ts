@@ -11,10 +11,10 @@ import { arrowSvg, editionHeader } from './common.ts';
 
 const two = (n: number) => String(n).padStart(2, '0');
 
-function action(label: string, button = h('button', { type: 'button' })) {
+function action(label: string, button = h('button', { type: 'button' }), kind = '') {
   button.className = 'ed-primary';
   const arrow = h('span', { html: arrowSvg });
-  button.replaceChildren(label, arrow.firstElementChild!);
+  button.replaceChildren(h('span', {}, label), kind ? h('span', { class: 'ed-primary__kind' }, kind) : '', arrow.firstElementChild!);
   return button;
 }
 
@@ -42,6 +42,12 @@ export function finishPage(app: App, record: CompletionRecord, grid: HTMLElement
   const label = record.ritual === 'order' ? (size === '6 × 6' ? 'Quick' : 'Classic') : record.difficulty;
   const index = two(Number(record.puzzleId.slice(-3)));
   const header = editionHeader(ritual.name, '#/rituals', 'stats');
+  // Back returns to wherever this puzzle was opened from, as it does on the board.
+  header.querySelector('a')!.addEventListener('click', (e) => {
+    if (history.length < 2) return;
+    e.preventDefault();
+    history.back();
+  });
   const chapter = heading(label + '    /    ' + size, index, 'Puzzle solved');
   // A best time belongs to the same board version, including any repeat plays.
   const best = app.save.completions.reduce((ms, c) => c.key === record.key ? Math.min(ms, c.elapsedMs) : ms, record.elapsedMs);
@@ -52,7 +58,7 @@ export function finishPage(app: App, record: CompletionRecord, grid: HTMLElement
 
   // Keep the original next-puzzle action. The descent, live seal, recovered
   // records and full allocation details remain on the same scroll surface.
-  const forward = next ? action('Next', next) : action('Rituals');
+  const forward = next ? action('Next', next, next.dataset.kind) : action('Rituals');
   if (!next) forward.addEventListener('click', () => app.go({ name: 'rituals' }, true));
   const page = h('section', { class: 'ed-ending', tabindex: -1, 'aria-label': 'Puzzle solved' }, header, chapter, reviewBoard(grid), times, found, forward);
   // What the solve recovered is the reason to solve the next one: keep it in the first view.

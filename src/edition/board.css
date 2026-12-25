@@ -160,6 +160,8 @@ html[data-theme] .play.ed-play {
     border-color: var(--field-line);
     border-width: var(--field-stroke);
   }
+  /* Rows never grow as a digit goes in. */
+  & .board.board--kakuro { grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
   & .board.board--entry:not(.board--kakuro) {
     background: var(--play-ground);
     box-shadow: none;
@@ -314,6 +316,9 @@ html[data-theme='ink'] .play.ed-play {
     transform: none;
     pointer-events: none;
   }
+  /* The ring is drawn under the digit and its small number, never over them. */
+  & .cell--selected { isolation: isolate; }
+  & .cell--selected:not(.cell--conflict)::after { z-index: -1; inset: 2% 13% 13% 2%; }
   & .ed-spec__index::after { inset: 50% auto auto 50%; width: 2.65em; height: 2.65em; transform: translate(-50%, -50%); }
   & .tools { margin-top: calc(var(--play-gap) * 1.17 - 24px); }
   & .keypad { border-block: 1px solid rgb(39 35 32 / 48%); }

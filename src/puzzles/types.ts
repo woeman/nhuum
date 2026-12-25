@@ -79,6 +79,12 @@ export function kindLabel(r: Ritual<any, any>, p: PuzzleBase): string {
   return r.kindOf?.(p) ?? r.standard;
 }
 
+/** The controls worth listing on this device: a phone has no use for the keyboard line. */
+export function controlsHere(controls: readonly string[]): string[] {
+  const touch = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  return touch ? controls.filter((t) => !t.startsWith('Keyboard')) : [...controls];
+}
+
 /** Which board format a puzzle uses within its ritual ('' when the ritual has only one). */
 export function variantOf(r: Ritual<any, any>, p: PuzzleBase): string {
   return r.variantOf?.(p) ?? '';

@@ -262,7 +262,7 @@ export class App {
     }
     // The day's pick is settled by the clearance the day started with, so it
     // (and the seal lineup anchored on it) never changes mid-day: a new player
-    // who answers an Order first still keeps the Tribute featured until midnight.
+    // who answers a Conduit first still keeps the Order featured until midnight.
     const dawn = startOfDay(key, this.tz);
     const atDawn = computeProgress(this.save.completions.filter((c) => c.at < dawn)).clearance;
     const pick = dailyPick(RITUALS, key, this.progress.solvedKeys, atDawn, this.progress.answeredIds);

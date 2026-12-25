@@ -314,10 +314,9 @@ describe('daily tribute', () => {
     const b = dailyPick(RITUALS, '2026-12-03', new Set());
     expect(a.puzzle.id).toBe(b.puzzle.id);
   });
-  it('starts a new player on an easy Kakuro', () => {
+  it('starts a new player on the first quick Order', () => {
     const a = dailyPick(RITUALS, '2026-12-06', new Set(), 0);
-    expect(a.ritual.id).toBe('tribute');
-    expect(a.puzzle.difficulty).toBe('easy');
+    expect(a.puzzle.id).toBe('order-6e001');
   });
   it('caps difficulty while a player is new, and follows the week after', () => {
     expect(dailyPick(RITUALS, '2026-12-06', new Set(), 3).puzzle.difficulty).toBe('easy'); // Sunday

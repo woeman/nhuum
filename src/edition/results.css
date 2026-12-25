@@ -102,7 +102,7 @@ html[data-theme] dialog.sheet.ed-full {
     pointer-events: none;
     background: none;
     & .board {
-      --size: min(100%, calc(var(--frame) * var(--board, .37) * var(--cols) / var(--rows)));
+      --size: min(100%, calc(var(--frame) * var(--board-share, .37) * var(--cols) / var(--rows)));
       width: var(--size);
       height: auto;
       margin: auto;
@@ -130,10 +130,12 @@ html[data-theme] dialog.sheet.ed-full {
     & dd.long-time { font-size: clamp(14px, 5vw, 22px); }
   }
   & .ed-primary { width: 69%; grid-row: 7; }
+  & .ed-primary:has(.ed-primary__kind) { flex-direction: column; gap: 3px; }
+  & .ed-primary__kind { font: 400 .78rem/1.1 var(--t-label); font-style: normal; letter-spacing: .02em; opacity: .8; }
   /* A day that recovers something: the solved board gives up a little height
      so the record sits above Next instead of under the fold. */
   & .ed-ending--found {
-    --board: .33;
+    --board-share: .33;
     grid-template-rows: 11% 13.6% 33% 2.6% 9.6% 2.4% 10.4% 3.4% 7.6% 6.4%;
     & .ed-primary { grid-row: 9; }
   }
